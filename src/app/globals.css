@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f7f5f0;
+  --surface: #ffffff;
+  --foreground: #1d1b18;
+  --muted: #6f6a61;
+  --border: #e4dfd5;
+  --accent: #2f6f5e;
+  --accent-soft: #e3efe9;
+  --danger: #b3412e;
+  --warn: #a8741a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #141412;
+    --surface: #1d1c1a;
+    --foreground: #ece8e0;
+    --muted: #9c968b;
+    --border: #2e2c28;
+    --accent: #6cbfa6;
+    --accent-soft: #1f3a32;
+    --danger: #e0715c;
+    --warn: #e0b25c;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-danger: var(--danger);
+  --color-warn: var(--warn);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-surface px-3 py-1.5 text-sm font-medium transition hover:border-foreground/30 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply border-accent bg-accent text-white hover:opacity-90 dark:text-black;
+  }
+  .btn-ghost {
+    @apply border-transparent bg-transparent hover:bg-foreground/5;
+  }
+  .btn-danger {
+    @apply text-danger;
+  }
+  .panel {
+    @apply rounded-xl border border-border bg-surface p-4;
+  }
+  .input {
+    @apply w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm outline-none focus:border-accent;
+  }
+  .label {
+    @apply mb-1 block text-xs font-medium uppercase tracking-wide text-muted;
+  }
+  .h1 {
+    @apply text-2xl font-semibold tracking-tight;
+  }
+  .h2 {
+    @apply text-lg font-semibold;
+  }
+  .chip {
+    @apply inline-flex items-center rounded-full bg-accent-soft px-2 py-0.5 text-xs font-medium text-accent;
+  }
+}

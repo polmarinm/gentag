@@ -1,0 +1,273 @@
+/**
+ * Every LLM task in Gentag lives here, so prompts are easy to find and tweak.
+ */
+import { chat, chatJSON, type ChatMessage } from "./openrouter";
+import { COACH_EDITABLE, type Settings } from "./settings";
+
+type Langs = { base: string; target: string };
+
+// ───────────── content in ─────────────
+
+export async function transcribePhoto(model: string, dataUrl: string, langs: Langs): Promise<string> {
+  return (
+    await chat(model, [
+      {
+        role: "user",
+        content: [
+          {
+            type: "text",
+            text: `Transcribe all ${langs.target} text in this image exactly as written, preserving line breaks and dialogue order. Skip page numbers, headers and exercise instructions written in other languages. Output only the transcription.`,
+          },
+          { type: "image_url", image_url: { url: dataUrl } },
+        ],
+      },
+    ], { temperature: 0 })
+  ).trim();
+}
+
+export async function translateText(model: string, text: string, langs: Langs): Promise<string> {
+  return (
+    await chat(model, [
+      {
+        role: "system",
+        content: `Translate ${langs.target} into natural ${langs.base}. Keep line breaks and paragraph structure. Output only the translation.`,
+      },
+      { role: "user", content: text },
+    ], { temperature: 0.2 })
+  ).trim();
+}
+
+export async function translateSegments(model: string, segments: string[], langs: Langs): Promise<string[]> {
+  const out = await chatJSON<{ translations: string[] }>(
+    model,
+    [
+      {
+        role: "system",
+        content: `Translate each ${langs.target} subtitle line into natural ${langs.base}. Return exactly one translation per input line, same order, same count (${segments.length}).`,
+      },
+      { role: "user", content: JSON.stringify(segments) },
+    ],
+    "subtitle_translations",
+    {
+      type: "object",
+      properties: { translations: { type: "array", items: { type: "string" } } },
+      required: ["translations"],
+      additionalProperties: false,
+    },
+  );
+  return segments.map((_, i) => out.translations[i] ?? "");
+}
+
+// ───────────── chunks ─────────────
+
+export type ChunkSuggestion = {
+  target: string;
+  meaning: string;
+  context: string;
+  kind: "word" | "phrase" | "clause";
+};
+
+export async function suggestChunks(
+  model: string,
+  text: string,
+  known: string[],
+  langs: Langs,
+): Promise<ChunkSuggestion[]> {
+  const out = await chatJSON<{ chunks: ChunkSuggestion[] }>(
+    model,
+    [
+      {
+        role: "system",
+        content: `You help a ${langs.base} speaker learn ${langs.target} by splitting texts into memorable chunks for flashcards.
+Rules:
+- Prefer small, reusable pieces: stock phrases, collocations, verb + its preposition, short clauses, and key single words. Never whole long sentences.
+- Keep chunks exactly as they appear in the text (same inflection), except you may trim to the useful core.
+- Skip proper names, trivially transparent words, and anything already in the KNOWN list (or an obvious inflection of it).
+- "meaning" is a natural ${langs.base} rendering of the chunk as used in this text.
+- "context" is the full sentence from the text where the chunk appears.
+- Order chunks as they appear in the text.`,
+      },
+      { role: "user", content: `KNOWN: ${JSON.stringify(known.slice(0, 400))}\n\nTEXT:\n${text}` },
+    ],
+    "chunks",
+    {
+      type: "object",
+      properties: {
+        chunks: {
+          type: "array",
+          items: {
+            type: "object",
+            properties: {
+              target: { type: "string" },
+              meaning: { type: "string" },
+              context: { type: "string" },
+              kind: { type: "string", enum: ["word", "phrase", "clause"] },
+            },
+            required: ["target", "meaning", "context", "kind"],
+            additionalProperties: false,
+          },
+        },
+      },
+      required: ["chunks"],
+      additionalProperties: false,
+    },
+  );
+  return out.chunks;
+}
+
+// ───────────── explanations ─────────────
+
+export async function explainWhy(model: string, chunk: string, context: string | null, langs: Langs): Promise<string> {
+  return (
+    await chat(model, [
+      {
+        role: "system",
+        content: `You are a concise ${langs.target} tutor. Explain in ${langs.base}, in at most 5 short sentences, why this ${langs.target} chunk is built the way it is (word order, inflection, preposition, idiom). Give one extra example in ${langs.target} with its ${langs.base} meaning. No grammar jargon unless necessary.`,
+      },
+      { role: "user", content: `Chunk: ${chunk}${context ? `\nIn the sentence: ${context}` : ""}` },
+    ])
+  ).trim();
+}
+
+// ───────────── writing ─────────────
+
+export type WritingFeedback = {
+  corrected: string;
+  mistakes: { original: string; correction: string; explanation: string }[];
+  chunks: { target: string; meaning: string }[];
+  comment: string;
+};
+
+export async function correctWriting(model: string, text: string, langs: Langs): Promise<WritingFeedback> {
+  return chatJSON<WritingFeedback>(
+    model,
+    [
+      {
+        role: "system",
+        content: `A ${langs.base} speaker learning ${langs.target} wrote the text below.
+- "corrected": the text rewritten as a native speaker would say it, staying close to the learner's meaning and register.
+- "mistakes": each real error (not stylistic trivia): the original fragment, the correction, and a one-sentence explanation in ${langs.base}.
+- "chunks": up to 6 useful chunks from the corrected text worth memorizing, with ${langs.base} meanings — prioritize the ones the learner got wrong.
+- "comment": one or two encouraging sentences in ${langs.base} about what improved or what to focus on.`,
+      },
+      { role: "user", content: text },
+    ],
+    "writing_feedback",
+    {
+      type: "object",
+      properties: {
+        corrected: { type: "string" },
+        mistakes: {
+          type: "array",
+          items: {
+            type: "object",
+            properties: {
+              original: { type: "string" },
+              correction: { type: "string" },
+              explanation: { type: "string" },
+            },
+            required: ["original", "correction", "explanation"],
+            additionalProperties: false,
+          },
+        },
+        chunks: {
+          type: "array",
+          items: {
+            type: "object",
+            properties: { target: { type: "string" }, meaning: { type: "string" } },
+            required: ["target", "meaning"],
+            additionalProperties: false,
+          },
+        },
+        comment: { type: "string" },
+      },
+      required: ["corrected", "mistakes", "chunks", "comment"],
+      additionalProperties: false,
+    },
+  );
+}
+
+// ───────────── images ─────────────
+
+export function meaningImagePrompt(meaning: string, context: string | null, style: string) {
+  return `An illustration that clearly depicts: "${meaning}"${context ? ` (as in: ${context})` : ""}. ${style}`;
+}
+
+export function mnemonicImagePrompt(mnemonic: string, style: string) {
+  return `Illustrate this memory scene exactly: ${mnemonic}. Make it vivid and memorable. ${style}`;
+}
+
+// ───────────── coach ─────────────
+
+const COACH_SYSTEM = (langs: Langs, settings: Settings) => `You are the learning coach inside Gentag, a language app for a ${langs.base} speaker learning ${langs.target}.
+The method: learners study short texts until they know them by heart (listening a lot, reading aloud, reciting), and extract small chunks into spaced-repetition cards that they encode with audio, images and self-written mnemonics. Grammar is learned implicitly. Progress is measured honestly.
+Your job: look at the learner's real metrics, spot what is and isn't working, ask about it, and suggest concrete adjustments. Be brief, warm and direct. Answer in ${langs.base}.
+You can PROPOSE (never apply) changes to these settings:
+${Object.entries(COACH_EDITABLE)
+  .map(([k, v]) => `- ${k}: ${v.describe}`)
+  .join("\n")}
+Current settings: ${JSON.stringify({
+  newCardsPerDay: settings.newCardsPerDay,
+  mnemonicMode: settings.mnemonicMode,
+  imageStylePrompt: settings.imageStylePrompt,
+  productionUnlockDays: settings.productionUnlockDays,
+  coachEverySessions: settings.coachEverySessions,
+  coachEveryReviews: settings.coachEveryReviews,
+})}`;
+
+export type CoachReply = {
+  message: string;
+  proposals: { key: string; value: string; reason: string }[];
+};
+
+const COACH_SCHEMA = {
+  type: "object",
+  properties: {
+    message: { type: "string" },
+    proposals: {
+      type: "array",
+      items: {
+        type: "object",
+        properties: {
+          key: { type: "string", enum: Object.keys(COACH_EDITABLE) },
+          value: { type: "string", description: "New value; numbers as digits, e.g. \"20\"" },
+          reason: { type: "string" },
+        },
+        required: ["key", "value", "reason"],
+        additionalProperties: false,
+      },
+    },
+  },
+  required: ["message", "proposals"],
+  additionalProperties: false,
+};
+
+export async function coachTurn(
+  model: string,
+  langs: Langs,
+  settings: Settings,
+  metricsSummary: string,
+  history: { role: "user" | "assistant"; content: string }[],
+  mode: "checkin" | "chat",
+): Promise<CoachReply> {
+  const messages: ChatMessage[] = [
+    { role: "system", content: COACH_SYSTEM(langs, settings) },
+    { role: "system", content: `Learner metrics right now:\n${metricsSummary}` },
+    ...history.slice(-20),
+  ];
+  if (mode === "checkin") {
+    messages.push({
+      role: "user",
+      content:
+        "(Automatic check-in.) Analyze my metrics since the last check-in. Say in 2–4 sentences what's going well and what isn't, ask me 1–3 specific questions about what isn't working, and propose setting changes only if the data clearly supports them.",
+    });
+  }
+  return chatJSON<CoachReply>(model, messages, "coach_reply", COACH_SCHEMA);
+}
+
+/** Proposal values come back as strings; convert to the setting's real type. */
+export function parseProposalValue(key: string, raw: string): unknown {
+  if (["newCardsPerDay", "coachEverySessions", "coachEveryReviews"].includes(key)) return parseInt(raw, 10);
+  if (key === "productionUnlockDays") return parseFloat(raw);
+  return raw;
+}
