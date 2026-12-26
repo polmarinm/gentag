@@ -24,13 +24,13 @@ export default function TextBody({
   const paragraphs = new Map<number, number[]>();
   sentences.forEach((s, i) => paragraphs.set(s.paragraph, [...(paragraphs.get(s.paragraph) ?? []), i]));
   return (
-    <div dir={textDir(lang)} lang={lang} className="space-y-4 text-lg leading-9">
+    <div dir={textDir(lang)} lang={lang} className="space-y-5 text-xl font-bold leading-9">
       {[...paragraphs.values()].map((indexes) => {
         const first = sentences[indexes[0]];
         return (
           <div key={first.id} className={first.emoji ? "flex items-start gap-3" : ""}>
             {first.emoji && <span aria-hidden className="text-3xl leading-9">{first.emoji}</span>}
-            {first.image_path && <MediaImage path={first.image_path} alt="" className="mb-2 aspect-[4/3] w-full max-w-md" />}
+            {first.image_path && <MediaImage path={first.image_path} alt="" className="mb-2 aspect-square w-full max-w-sm bg-white" />}
             <div>
               {indexes.map((i) => {
                 const s = sentences[i];
@@ -44,7 +44,7 @@ export default function TextBody({
                       <span className={cls}>{content}</span>
                     )}{" "}
                     {showTranslation && s.translation && (
-                      <span dir="auto" lang="" className="block pb-2 text-base leading-7 text-muted">{s.translation}</span>
+                      <span dir="auto" lang="" className="block pb-2 text-base font-semibold leading-7 text-muted">{s.translation}</span>
                     )}
                   </span>
                 );
@@ -62,6 +62,6 @@ function Spoken({ text, word }: { text: string; word: number }) {
   let n = -1;
   return text.split(/(\s+)/).map((part, i) => {
     if (part.trim()) n++;
-    return part.trim() && n === word ? <span key={i} className="rounded bg-accent text-surface">{part}</span> : part;
+    return part.trim() && n === word ? <span key={i} className="rounded bg-accent text-on-accent">{part}</span> : part;
   });
 }

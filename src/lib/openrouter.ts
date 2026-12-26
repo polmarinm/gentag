@@ -3,6 +3,8 @@
  * which is kept in localStorage and never sent to our server.
  */
 
+import { tr } from "./i18n";
+
 const BASE = "https://openrouter.ai/api/v1";
 const KEY_STORAGE = "gentag.openrouterKey";
 
@@ -26,13 +28,13 @@ export function setApiKey(key: string | null) {
 
 function headers(): HeadersInit {
   const key = getApiKey();
-  if (!key) throw new Error("No OpenRouter API key set. Add it in Settings.");
-  return { Authorization: `Bearer ${key}`, "X-Title": "Gentag", "Content-Type": "application/json" };
+  if (!key) throw new Error(tr("err.noKey"));
+  return { Authorization: `Bearer ${key}`, "Content-Type": "application/json" };
 }
 
 async function fail(res: Response): Promise<never> {
-  if (res.status === 401) throw new Error("OpenRouter rejected your API key. Check it in Settings.");
-  if (res.status === 402) throw new Error("Your OpenRouter account is out of credits.");
+  if (res.status === 401) throw new Error(tr("err.badKey"));
+  if (res.status === 402) throw new Error(tr("err.noCredit"));
   let msg = `${res.status} ${res.statusText}`;
   try {
     const body = await res.json();
@@ -84,7 +86,7 @@ export async function chatJSON<T>(
   try {
     return JSON.parse(cleaned) as T;
   } catch {
-    throw new Error("The model did not return valid JSON. Try again or pick another chat model.");
+    throw new Error(tr("err.answer"));
   }
 }
 
@@ -98,7 +100,7 @@ export async function generateImage(model: string, prompt: string): Promise<Blob
   if (!res.ok) await fail(res);
   const data = await res.json();
   const img = data.data?.[0];
-  if (!img) throw new Error("No image returned");
+  if (!img) throw new Error(tr("err.answer"));
   if (img.b64_json) {
     const bytes = Uint8Array.from(atob(img.b64_json), (c) => c.charCodeAt(0));
     return new Blob([bytes], { type: img.media_type ?? "image/png" });
@@ -107,7 +109,7 @@ export async function generateImage(model: string, prompt: string): Promise<Blob
     const r = await fetch(img.url);
     return await r.blob();
   }
-  throw new Error("Unexpected image response");
+  throw new Error(tr("err.answer"));
 }
 
 /** Text-to-speech, returned as an MP3 blob. */
@@ -126,7 +128,7 @@ export async function textToSpeech(model: string, voice: string, input: string):
       const bytes = Uint8Array.from(atob(data.audio), (c) => c.charCodeAt(0));
       return new Blob([bytes], { type: data.media_type ?? "audio/mpeg" });
     }
-    throw new Error("Unexpected speech response");
+    throw new Error(tr("err.answer"));
   }
   return new Blob([await res.arrayBuffer()], { type: "audio/mpeg" });
 }

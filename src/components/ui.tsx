@@ -1,9 +1,14 @@
 "use client";
 
+import { ArrowLeft, CircleHelp, RotateCcw, Volume2, X, type LucideIcon } from "lucide-react";
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { mediaUrl } from "@/lib/media";
 import { explainWhy } from "@/lib/ai";
 import type { DiffToken } from "@/lib/diff";
+import { tr, useT } from "@/lib/i18n";
+import { mediaUrl } from "@/lib/media";
+import { getApiKey } from "@/lib/openrouter";
+import { playClip } from "@/lib/sound";
 import { useApp } from "./AppShell";
 
 /** Resolves a private storage path into a signed URL. */
@@ -23,38 +28,42 @@ export function useMediaUrl(path: string | null | undefined) {
   return resolved && resolved.path === path ? resolved.url : null;
 }
 
+/** A loudspeaker that says something. Says it by itself if `autoPlay`. */
 export function AudioButton({
   path,
   autoPlay = false,
-  label = "▶ Play",
-  className = "btn",
+  big = false,
+  rate = 1,
+  icon: Icon = Volume2,
+  label,
 }: {
   path: string | null | undefined;
   autoPlay?: boolean;
+  big?: boolean;
+  rate?: number;
+  icon?: LucideIcon;
   label?: string;
-  className?: string;
 }) {
-  const url = useMediaUrl(path);
-  const audio = useRef<HTMLAudioElement | null>(null);
+  const t = useT();
+  const [on, setOn] = useState(false);
+  const alive = useRef(true);
   const play = useCallback(() => {
-    if (!url) return;
-    audio.current?.pause();
-    audio.current = new Audio(url);
-    void audio.current.play().catch(() => {});
-  }, [url]);
+    if (!path) return;
+    setOn(true);
+    playClip(path, rate).catch(() => {}).finally(() => alive.current && setOn(false));
+  }, [path, rate]);
   useEffect(() => {
-    if (autoPlay && url) play();
-  }, [autoPlay, url, play]);
-  useEffect(
-    () => () => {
-      audio.current?.pause();
-    },
-    [],
-  );
+    alive.current = true;
+    if (autoPlay) play();
+    return () => {
+      alive.current = false;
+    };
+  }, [autoPlay, play]);
   if (!path) return null;
   return (
-    <button type="button" className={className} onClick={play} disabled={!url}>
-      {label}
+    <button type="button" aria-label={label ?? t("listen")} onClick={play}
+      className={`btn btn-icon ${big ? "btn-primary h-20 w-20 rounded-3xl" : on ? "text-accent" : ""}`}>
+      <Icon className={`${big ? "size-10" : "size-6"} ${on ? "animate-pulse" : ""}`} />
     </button>
   );
 }
@@ -62,9 +71,9 @@ export function AudioButton({
 export function MediaImage({ path, alt, className = "" }: { path: string | null | undefined; alt: string; className?: string }) {
   const url = useMediaUrl(path);
   if (!path) return null;
-  if (!url) return <div className={`animate-pulse rounded-lg bg-foreground/5 ${className}`} />;
+  if (!url) return <div className={`animate-pulse rounded-2xl bg-foreground/5 ${className}`} />;
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src={url} alt={alt} className={`rounded-lg object-cover ${className}`} />;
+  return <img src={url} alt={alt} className={`rounded-2xl object-cover ${className}`} />;
 }
 
 /** Microphone recorder. */
@@ -91,7 +100,7 @@ export function useRecorder() {
       r.start();
       setRecording(true);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Microphone unavailable");
+      setError((e as Error)?.name === "NotAllowedError" ? tr("err.micDenied") : tr("err.mic"));
     }
   }, []);
 
@@ -125,8 +134,7 @@ export function DiffView({ tokens }: { tokens: DiffToken[] }) {
                 ? "rounded bg-danger/15 px-0.5 text-danger underline decoration-dotted"
                 : "rounded bg-warn/15 px-0.5 text-warn line-through"
           }
-          title={t.status === "missing" ? "missing" : t.status === "extra" ? "not in the text" : undefined}
-        >
+                  >
           {t.word}{" "}
         </span>
       ))}
@@ -134,28 +142,20 @@ export function DiffView({ tokens }: { tokens: DiffToken[] }) {
   );
 }
 
-export function DiffLegend() {
-  return (
-    <p className="text-xs text-muted">
-      <span className="text-danger underline decoration-dotted">red</span> = missing or wrong ·{" "}
-      <span className="text-warn line-through">amber</span> = not in the text
-    </p>
-  );
-}
-
-/** "Why?" — on-demand explanation of a chunk's structure. */
+/** "Why?" — on-demand explanation of a chunk's structure. Only for those who have an AI to ask. */
 export function WhyButton({ chunk, context }: { chunk: string; context?: string | null }) {
   const { settings, langs } = useApp();
+  const t = useT();
   const [text, setText] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
-  if (text)
-    return <div className="whitespace-pre-wrap rounded-lg bg-accent-soft/60 p-3 text-sm">{text}</div>;
+  if (!getApiKey()) return null;
+  if (text) return <div className="whitespace-pre-wrap rounded-2xl bg-accent-soft p-4 text-start text-base">{text}</div>;
   return (
     <div>
       <button
         type="button"
-        className="btn btn-ghost text-muted"
+        className="btn btn-ghost"
         disabled={busy}
         onClick={async () => {
           setBusy(true);
@@ -169,7 +169,7 @@ export function WhyButton({ chunk, context }: { chunk: string; context?: string 
           }
         }}
       >
-        {busy ? "Thinking…" : "Why?"}
+        <CircleHelp className="size-5" /> {busy ? t("thinking") : t("why")}
       </button>
       {err && <ErrorNote message={err} />}
     </div>
@@ -177,11 +177,58 @@ export function WhyButton({ chunk, context }: { chunk: string; context?: string 
 }
 
 export function ErrorNote({ message, onRetry }: { message: string | null; onRetry?: () => void }) {
+  const t = useT();
   if (!message) return null;
   return (
-    <div role="alert" className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-danger/10 px-3 py-2 text-sm text-danger">
-      <p>{message}</p>
-      {onRetry && <button type="button" className="btn" onClick={onRetry}>Try again</button>}
+    <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-danger-soft px-4 py-3 text-sm font-bold text-danger">
+      <p className="min-w-0 flex-1">{message}</p>
+      {onRetry && <button type="button" className="btn" onClick={onRetry}><RotateCcw className="size-4" /> {t("retry")}</button>}
+    </div>
+  );
+}
+
+/** Three dots while something loads. */
+export function Loading({ label }: { label?: string | null }) {
+  const t = useT();
+  return (
+    <div role="status" className="flex flex-col items-center gap-3 py-16 text-muted">
+      <span className="flex gap-2" aria-hidden>
+        {[0, 1, 2].map((i) => <span key={i} className="size-3 animate-bounce rounded-full bg-accent" style={{ animationDelay: `${i * 0.12}s` }} />)}
+      </span>
+      {label === undefined ? <span className="sr-only">{t("loading")}</span> : <span className="text-sm font-bold">{label}</span>}
+    </div>
+  );
+}
+
+/** Top of the inner screens: a way back, a title and maybe something else. */
+export function TopBar({ title, back, children }: { title: string; back?: string; children?: React.ReactNode }) {
+  const t = useT();
+  return (
+    <header className="flex min-h-11 items-center gap-2">
+      {back && <Link href={back} className="btn btn-ghost btn-icon -ms-2" aria-label={t("back")}><ArrowLeft className="size-6" /></Link>}
+      <h1 className="h1 min-w-0 flex-1 truncate">{title}</h1>
+      {children}
+    </header>
+  );
+}
+
+/** Slides up from below, over whatever you were doing. */
+export function Sheet({ onClose, children }: { onClose: () => void; children: React.ReactNode }) {
+  const t = useT();
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
+  return (
+    <div className="fixed inset-0 z-40 flex items-end justify-center bg-black/50" onClick={onClose}>
+      <div role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}
+        className="max-h-[88dvh] w-full max-w-lg animate-pop overflow-y-auto rounded-t-3xl bg-background p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] text-start">
+        <div className="mb-2 flex justify-end">
+          <button className="btn btn-ghost btn-icon" onClick={onClose} aria-label={t("close")}><X className="size-6" /></button>
+        </div>
+        {children}
+      </div>
     </div>
   );
 }
@@ -191,6 +238,6 @@ export function errText(e: unknown) {
   const text = e instanceof Error ? e.message : String((e as { message?: string } | null)?.message ?? e);
   // Each browser has its own words for "no connection".
   if (/load failed|failed to fetch|networkerror|network request failed|connection was lost|timed out|timeout|aborted/i.test(text))
-    return "No connection. Nothing was lost: try again in a moment.";
+    return tr("err.offline");
   return text;
 }

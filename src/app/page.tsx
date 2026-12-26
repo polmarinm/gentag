@@ -1,129 +1,159 @@
 "use client";
 
+import { Check, Flame, Play, Star } from "lucide-react";
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useApp } from "@/components/AppShell";
-import { ErrorNote, errText } from "@/components/ui";
-import { coachCheckinDue } from "@/lib/metrics";
-import { buildQueue } from "@/lib/srs";
-import { supabase } from "@/lib/supabase";
+import Parrot from "@/components/Parrot";
+import Ring from "@/components/Ring";
+import { Level, StepRing } from "@/components/steps";
+import { ErrorNote, errText, Loading, MediaImage } from "@/components/ui";
+import { useT } from "@/lib/i18n";
+import { currentStop, isDone, loadPath, openStop, type Stop } from "@/lib/path";
+import { loadPracticeDays } from "@/lib/practice";
+import { computeStreak, localDay, weekSeconds, type PracticeDay } from "@/lib/progress";
 
-type CurrentText = { id: string; title: string; status: string };
-
-/** The optional guided path: reviews → current text → new cards → writing. */
+/** The path, how the week is going, and one button. */
 export default function TodayPage() {
-  const { settings, profile, langs } = useApp();
-  const [due, setDue] = useState<number | null>(null);
-  const [fresh, setFresh] = useState(0);
-  const [current, setCurrent] = useState<CurrentText | null>(null);
-  const [wroteToday, setWroteToday] = useState(false);
-  const [coachDue, setCoachDue] = useState(false);
+  const t = useT();
+  const { profile, langs } = useApp();
+  const [stops, setStops] = useState<Stop[] | null>(null);
+  const [days, setDays] = useState<PracticeDay[]>([]);
   const [err, setErr] = useState<string | null>(null);
 
   const load = useCallback(async () => {
-      setErr(null);
-      try {
-        const q = await buildQueue(settings);
-        setDue(q.due.length);
-        setFresh(q.fresh.length);
-
-        // Current text: first not-yet-memorized text, in library order (studied ones first).
-        const { data: texts } = await supabase
-          .from("texts")
-          .select("id, title, status, position, collection:collections(position, kind)")
-          .neq("status", "memorized")
-          .limit(500);
-        const sorted = ((texts ?? []) as unknown as (CurrentText & { position: number; collection: { position: number; kind: string } | null })[])
-          .filter((t) => t.collection?.kind !== "writing")
-          .sort(
-            (a, b) =>
-              (a.status === "studied" ? 0 : 1) - (b.status === "studied" ? 0 : 1) ||
-              (a.collection?.position ?? 0) - (b.collection?.position ?? 0) ||
-              a.position - b.position,
-          );
-        setCurrent(sorted[0] ?? null);
-
-        const today = new Date();
-        today.setHours(0, 0, 0, 0);
-        const { count } = await supabase.from("writings").select("id", { count: "exact", head: true }).gte("created_at", today.toISOString());
-        setWroteToday((count ?? 0) > 0);
-
-        setCoachDue(await coachCheckinDue(profile.last_coach_checkin_at, settings.coachEverySessions, settings.coachEveryReviews));
-      } catch (e) {
-        setErr(errText(e));
-      }
-  }, [settings, profile.last_coach_checkin_at]);
+    setErr(null);
+    try {
+      const [path, practised] = await Promise.all([loadPath(langs), loadPracticeDays()]);
+      setStops(path);
+      setDays(practised);
+    } catch (e) {
+      setErr(errText(e));
+    }
+  }, [langs]);
   useEffect(() => {
     void load();
   }, [load]);
 
-  const steps = [
-    {
-      title: "Reviews",
-      done: due === 0,
-      body: due === null ? "…" : due ? `${due} cards due.` : "Nothing due.",
-      href: "/review",
-      cta: "Review",
-      show: true,
-    },
-    {
-      title: "Your current text",
-      done: false,
-      body: current
-        ? `${current.title} — ${current.status === "new" ? "read and listen until you understand every word" : "listen again, read aloud, then try reciting it"}.`
-        : "Add a text to your library to start.",
-      href: current ? `/texts/${current.id}` : "/library",
-      cta: current ? "Open text" : "Library",
-      show: true,
-    },
-    {
-      title: "New cards",
-      done: fresh === 0,
-      body: fresh ? `${fresh} new cards ready from studied texts.` : "No new cards available today.",
-      href: "/review",
-      cta: "Learn",
-      show: fresh > 0,
-    },
-    {
-      title: "Write something",
-      done: wroteToday,
-      body: wroteToday ? "Done for today." : `A few sentences in ${langs.target} about your day.`,
-      href: "/writing",
-      cta: "Write",
-      show: true,
-    },
-  ].filter((s) => s.show);
+  const today = localDay();
+  const streak = computeStreak(days, today);
+  const goal = profile.weekly_goal_minutes;
+  const week = Math.round(weekSeconds(days, today) / 60);
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6">
-      <div>
-        <h1 className="h1">Today</h1>
-        <p className="text-sm text-muted">A suggested path. Everything is also in the menu — do it in any order.</p>
-      </div>
-      <ErrorNote message={err} onRetry={load} />
-
-      {coachDue && (
-        <Link href="/coach" className="panel flex items-center justify-between gap-3 border-accent/40 bg-accent-soft/40">
-          <span className="text-sm">Your coach has enough new data for a check-in.</span>
-          <span className="btn btn-primary">Check in</span>
+    <>
+      <header className="sticky top-0 z-20 -mx-4 -mt-3 flex items-center justify-between bg-background px-4 pb-2 pt-3">
+        <Link href="/me" className={`flex items-center gap-1.5 text-xl font-black ${streak.practisedToday ? "text-build" : "text-muted"}`} aria-label={`${streak.current} ${t("streak", { n: streak.current })}`}>
+          <Flame className={`size-8 ${streak.practisedToday ? "fill-current" : ""}`} /> {streak.current}
         </Link>
-      )}
+        <span className="text-xl font-black">{langs.targetCode ? <TargetName /> : "Gentag"}</span>
+        <Link href="/me" aria-label={t("week.of", { n: week, goal })}>
+          <Ring value={week / goal} className="size-12" width={12}><span className="text-xs font-black tabular-nums">{week}′</span></Ring>
+        </Link>
+      </header>
 
-      <ol className="space-y-3">
-        {steps.map((s, i) => (
-          <li key={s.title} className={`panel flex items-center gap-4 ${s.done ? "opacity-60" : ""}`}>
-            <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-semibold ${s.done ? "bg-accent text-white dark:text-black" : "bg-accent-soft text-accent"}`}>
-              {s.done ? "✓" : i + 1}
-            </span>
-            <div className="flex-1">
-              <p className="font-medium">{s.title}</p>
-              <p className="text-sm text-muted">{s.body}</p>
-            </div>
-            {!s.done && <Link href={s.href} className="btn">{s.cta}</Link>}
-          </li>
-        ))}
-      </ol>
-      <p className="text-center text-xs text-muted">Keep something in {langs.target} playing in the background whenever you can.</p>
+      <ErrorNote message={err} onRetry={load} />
+      {!stops ? !err && <Loading /> : stops.length ? <Path stops={stops} at={currentStop(stops, profile.path_start)} onError={setErr} /> : <NoPath />}
+
+      <div className="pointer-events-none fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-20 bg-gradient-to-t from-background via-background/90 to-transparent px-4 pb-3 pt-8">
+        <Link href="/learn" className="btn btn-primary btn-big pointer-events-auto mx-auto flex max-w-[30rem] text-xl"><Play className="size-7 fill-current" /> {t("start")}</Link>
+      </div>
+    </>
+  );
+}
+
+function TargetName() {
+  const { langs } = useApp();
+  return <span lang={langs.targetCode}>{langs.targetNative}</span>;
+}
+
+/** Languages whose stories are not ready yet: your own texts are the way. */
+function NoPath() {
+  const t = useT();
+  return (
+    <div className="flex flex-col items-center gap-4 py-12 text-center">
+      <Parrot className="size-32" />
+      <p className="text-lg font-bold">{t("path.none")}</p>
+      <Link className="btn" href="/texts/new">{t("texts.add")}</Link>
     </div>
+  );
+}
+
+/** How far each stop is to the side, in rem: the path winds down the screen. */
+const WINDING = [0, 3.2, 4.6, 3.2, 0, -3.2, -4.6, -3.2];
+
+function Path({ stops, at, onError }: { stops: Stop[]; at: number; onError: (m: string) => void }) {
+  const { langs } = useApp();
+  const t = useT();
+  const router = useRouter();
+  const [opening, setOpening] = useState<string | null>(null);
+  const here = useRef<HTMLLIElement>(null);
+  useEffect(() => {
+    setOpening(null);
+    here.current?.scrollIntoView({ block: "center" });
+  }, [at]);
+
+  async function open(stop: Stop) {
+    setOpening(stop.id);
+    try {
+      router.push(`/texts/${await openStop(stop, langs)}`);
+    } catch (e) {
+      onError(errText(e));
+      setOpening(null);
+    }
+  }
+
+  return (
+    <ol className="flex flex-col items-center gap-5 pb-24 pt-6">
+      {stops.map((stop, i) => {
+        const done = isDone(stop.steps);
+        const now = i === at;
+        const newLevel = i === 0 || stops[i - 1].level !== stop.level;
+        return (
+          <li key={stop.id} ref={now ? here : undefined} className="flex w-full flex-col items-center">
+            {newLevel && (
+              <div className="mb-6 mt-2 flex w-full items-center gap-3 text-recite" aria-label={t("level", { n: stop.level })}>
+                <span className="h-0.5 flex-1 bg-border" />
+                <Level n={stop.level} />
+                <span className="h-0.5 flex-1 bg-border" />
+              </div>
+            )}
+            <button onClick={() => open(stop)} disabled={!!opening} aria-current={now ? "step" : undefined}
+              className={`flex w-40 flex-col items-center gap-1.5 ${opening === stop.id ? "animate-pulse" : ""}`}
+              style={{ transform: `translateX(${WINDING[i % WINDING.length]}rem)` }}>
+              <StopFace stop={stop} state={done ? "done" : now ? "now" : i < at || at < 0 ? "open" : "later"} />
+              <span lang={langs.targetCode} className={`text-center text-sm font-extrabold leading-tight ${now ? "text-base" : done ? "" : "text-muted"}`}>{stop.title}</span>
+              {now && <span className="text-center text-sm leading-tight text-muted">{stop.titles[langs.baseCode] ?? stop.titles.en}</span>}
+            </button>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+/** Done: whole ring and a tick. Now: bigger and moving. Later: grey. */
+function StopFace({ stop, state }: { stop: Stop; state: "done" | "now" | "open" | "later" }) {
+  const size = state === "now" ? "size-32" : "size-24";
+  return (
+    <span className={`relative block ${size} ${state === "now" ? "animate-bob" : ""}`}>
+      <StepRing steps={stop.steps} />
+      <span className={`absolute inset-[11%] overflow-hidden rounded-full border-b-4 border-black/10 bg-accent-soft ${state === "later" ? "opacity-45 grayscale" : ""}`}>
+        {stop.cover_path ? (
+          <MediaImage path={stop.cover_path} alt="" className="h-full w-full rounded-none bg-white" />
+        ) : (
+          <span aria-hidden className={`flex h-full w-full items-center justify-center ${state === "now" ? "text-5xl" : "text-4xl"}`}>{stop.emoji}</span>
+        )}
+      </span>
+      {state === "done" && (
+        <span className={`absolute -end-1 bottom-0 flex size-9 items-center justify-center rounded-full border-4 border-background text-surface ${stop.steps.recite ? "bg-recite" : "bg-accent"}`}>
+          {stop.steps.recite ? <Star className="size-4 fill-current" /> : <Check className="size-5" strokeWidth={4} />}
+        </span>
+      )}
+      {state === "now" && (
+        <span className="absolute -end-1 bottom-0 flex size-11 items-center justify-center rounded-full border-4 border-background bg-accent text-on-accent"><Play className="size-5 fill-current" /></span>
+      )}
+    </span>
   );
 }

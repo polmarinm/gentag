@@ -3,19 +3,21 @@
 import { useRef, useState } from "react";
 import { useApp } from "@/components/AppShell";
 import { ErrorNote, errText, useMediaUrl } from "@/components/ui";
+import { useT } from "@/lib/i18n";
 import { usePractice } from "@/lib/practice";
 import { translateSentences } from "@/lib/texts";
 import type { TextProps } from "./props";
 
 const PASSES = [
-  { n: 1, label: "1 · No subtitles", subs: "none" },
-  { n: 2, label: "2 · Target subtitles", subs: "target" },
-  { n: 3, label: "3 · Your-language subtitles", subs: "base" },
-  { n: 4, label: "4 · Target subtitles again", subs: "target" },
+  { n: 1, label: "scene.none", subs: "none" },
+  { n: 2, label: "scene.target", subs: "target" },
+  { n: 3, label: "scene.base", subs: "base" },
+  { n: 4, label: "scene.target", subs: "target" },
 ] as const;
 
 /** Ilis's 4-pass scene routine: none → target → base → target. */
 export default function ScenePasses({ text, update }: TextProps) {
+  const t = useT();
   const { settings, langs } = useApp();
   const { handsFree } = usePractice("listen", text.id);
   const url = useMediaUrl(text.media_path);
@@ -46,21 +48,18 @@ export default function ScenePasses({ text, update }: TextProps) {
 
   return (
     <div className="space-y-4">
-      <p className="text-sm text-muted">
-        Watch the whole scene once per pass. Copy useful lines into chunks as you go.
-      </p>
-      <div className="flex flex-wrap gap-2">
+      <div className="grid grid-cols-2 gap-2">
         {PASSES.map((p) => (
           <button
             key={p.n}
             className={`btn ${pass.n === p.n ? "btn-primary" : ""}`}
             onClick={() => void choose(p)}
           >
-            {p.label}
+            {p.n} · {t(p.label, { base: langs.baseNative, target: langs.targetNative })}
           </button>
         ))}
       </div>
-      <div className="relative overflow-hidden rounded-xl bg-black">
+      <div className="relative overflow-hidden rounded-2xl bg-black">
         {url && (
           <video
             ref={video}
@@ -79,7 +78,7 @@ export default function ScenePasses({ text, update }: TextProps) {
           </div>
         )}
       </div>
-      {busy && <p className="text-sm text-muted">Translating subtitles…</p>}
+      {busy && <p className="text-sm text-muted">{t("busy.translating")}</p>}
       <ErrorNote message={err} />
     </div>
   );

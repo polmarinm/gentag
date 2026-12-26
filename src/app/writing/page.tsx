@@ -1,24 +1,20 @@
 "use client";
 
+import { ArrowRight, BookOpen, Check, Feather, Layers, Shuffle, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useApp } from "@/components/AppShell";
-import { ErrorNote, WhyButton, errText } from "@/components/ui";
+import { ErrorNote, errText, TopBar, WhyButton } from "@/components/ui";
 import { correctWriting, type WritingFeedback } from "@/lib/ai";
 import { useDraft } from "@/lib/drafts";
+import { useT, type Key } from "@/lib/i18n";
 import { createItems, linkToSentences } from "@/lib/items";
+import { textDir } from "@/lib/languages";
 import { usePractice } from "@/lib/practice";
 import { supabase, must } from "@/lib/supabase";
 import { createText, voiceSentences } from "@/lib/texts";
 
-const PROMPTS = [
-  "What did you do today?",
-  "What are you planning for tomorrow?",
-  "Describe the room you're in.",
-  "Tell a short story about someone you saw recently.",
-  "What's something you changed your mind about?",
-  "Describe a scene from a series or film you watched.",
-];
+const PROMPTS = ["writing.p1", "writing.p2", "writing.p3", "writing.p4", "writing.p5", "writing.p6"] as const satisfies Key[];
 
 type Past = {
   id: string;
@@ -30,22 +26,14 @@ type Past = {
 };
 type Kept = { id: string; keep: boolean };
 
-async function writingCollectionId(): Promise<string> {
-  const existing = await supabase.from("collections").select("id").eq("kind", "writing").maybeSingle();
-  if (existing.data) return existing.data.id;
-  const { count } = await supabase.from("collections").select("id", { count: "exact", head: true });
-  const created = must(
-    await supabase.from("collections").insert({ title: "My writing", kind: "writing", position: count ?? 0 }).select("id").single(),
-  ) as { id: string };
-  return created.id;
-}
-
 export default function WritingPage() {
+  const t = useT();
   const { userId, settings, langs } = useApp();
   const { note } = usePractice("writing");
   // Everything you type stays on this device until it is safely saved.
   const [draft, setDraft, clearDraft] = useDraft("writing");
   const [prompt, setPrompt, clearPrompt] = useDraft("writing-prompt", PROMPTS[0]);
+  const question = (PROMPTS as readonly string[]).includes(prompt) ? t(prompt as Key) : prompt;
   /** Which row this draft is saved as: correcting it again updates the same one. */
   const [draftId, setDraftId, clearDraftId] = useDraft("writing-id");
   const [feedback, setFeedback] = useState<WritingFeedback | null>(null);
@@ -76,13 +64,13 @@ export default function WritingPage() {
 
   async function correct() {
     setErr(null);
-    setBusy("Saving…");
+    setBusy(t("busy.saving"));
     try {
       // Your words first: if the correction fails, they are already safe.
       const id = draftId || crypto.randomUUID();
       setDraftId(id);
-      must(await supabase.from("writings").upsert({ id, prompt, original: draft }));
-      setBusy("Correcting…");
+      must(await supabase.from("writings").upsert({ id, prompt: question, original: draft }));
+      setBusy(t("busy.correcting"));
       const fb = await correctWriting(settings.models.chat, draft, langs);
       must(await supabase.from("writings").update({ corrected: fb.corrected, feedback: fb }).eq("id", id));
       note({ mistakes: fb.mistakes.length, words: draft.trim().split(/\s+/).length });
@@ -100,24 +88,23 @@ export default function WritingPage() {
   function reopen(p: Past) {
     setErr(null);
     if (p.feedback) return show(p.id, p.feedback, p.text_id);
-    if (draft.trim() && draft !== p.original && !confirm("This replaces what you are writing now. Continue?")) return;
+    if (draft.trim() && draft !== p.original && !confirm(t("writing.replaceAsk"))) return;
     setDraft(p.original);
     setPrompt(p.prompt ?? PROMPTS[0]);
     setDraftId(p.id);
   }
 
-  /** Saves the corrected text into "My writing" (already studied) and adds the ticked chunks as cards. */
+  /** Saves the corrected text among yours (already studied) and turns what is ticked into cards. */
   async function saveAsText() {
     if (!feedback || !writingId) return;
     setErr(null);
     try {
-      setBusy("Saving text…");
+      setBusy(t("busy.saving"));
       const text = await createText(
         {
           id: newTextId,
-          title: `${new Date().toLocaleDateString()} — ${prompt}`,
+          title: `${question} · ${new Date().toLocaleDateString()}`,
           content: feedback.corrected,
-          collectionId: await writingCollectionId(),
           source: "writing",
           studied: true,
         },
@@ -127,9 +114,9 @@ export default function WritingPage() {
       const chunks = feedback.chunks.flatMap((c, i) =>
         kept[i]?.keep ? [{ id: kept[i].id, target: c.target, meaning: c.meaning, context: null, kind: "phrase" }] : [],
       );
-      const cards = await createItems(userId, text.id, linkToSentences(chunks, text.sentences), settings, (d, t) => setBusy(`Creating cards… ${d}/${t}`));
-      const voice = await voiceSentences(userId, text.sentences, settings, (_, d, t) => setBusy(`Creating audio… ${d}/${t}`));
-      if (cards.failed || voice.failed) setErr("Saved, but some audio is missing. You can generate it from the text.");
+      const cards = await createItems(userId, text.id, linkToSentences(chunks, text.sentences), settings, (d, of) => setBusy(`${t("busy.voice")} ${d}/${of}`));
+      const voice = await voiceSentences(userId, text.sentences, settings, (_, d, of) => setBusy(`${t("busy.voice")} ${d}/${of}`));
+      if (cards.failed || voice.failed) setErr(t("err.noVoice", { n: cards.failed + voice.failed }));
       setSavedTextId(text.id);
     } catch (e) {
       setErr(errText(e));
@@ -147,70 +134,57 @@ export default function WritingPage() {
   }
 
   return (
-    <div className="mx-auto max-w-2xl space-y-5">
-      <div>
-        <h1 className="h1">Writing</h1>
-        <p className="text-sm text-muted">
-          Write a few sentences in {langs.target} — about your day, your plans, anything. Mistakes are the point.
-        </p>
-      </div>
+    <div className="space-y-5">
+      <TopBar title={t("practice.write")} back="/practice" />
 
       {!feedback ? (
         <>
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="chip">{prompt}</span>
-            <button className="text-xs text-muted hover:text-foreground" onClick={() => setPrompt(PROMPTS[(PROMPTS.indexOf(prompt) + 1) % PROMPTS.length])}>
-              another prompt
-            </button>
-          </div>
-          <textarea className="input min-h-48 text-lg leading-8" lang={langs.targetCode} disabled={!!busy} value={draft} onChange={(e) => setDraft(e.target.value)} />
-          <button className="btn btn-primary" disabled={!draft.trim() || !!busy} onClick={correct}>
-            {busy ?? "Correct it"}
+          <button className="btn w-full justify-between py-3 text-start text-base" disabled={!!busy}
+            onClick={() => setPrompt(PROMPTS[(PROMPTS.indexOf(prompt as (typeof PROMPTS)[number]) + 1) % PROMPTS.length])} aria-label={`${question}. ${t("writing.another")}`}>
+            <span>{question}</span> <Shuffle className="size-5 shrink-0 text-accent" />
+          </button>
+          <textarea className="input min-h-48 text-lg leading-8" lang={langs.targetCode} dir={textDir(langs.targetCode)} placeholder={t("writing.in", { language: langs.targetNative })} aria-label={t("writing.in", { language: langs.targetNative })}
+            disabled={!!busy} value={draft} onChange={(e) => setDraft(e.target.value)} />
+          <button className="btn btn-primary btn-big" disabled={!draft.trim() || !!busy} onClick={correct}>
+            <Sparkles className="size-6" /> {busy ?? t("writing.correct")}
           </button>
         </>
       ) : (
         <div className="space-y-5">
-          <div className="panel space-y-2">
-            <p className="label">Corrected</p>
-            <p className="whitespace-pre-wrap text-lg leading-8">{feedback.corrected}</p>
-            <p className="text-sm text-muted">{feedback.comment}</p>
+          <div className="space-y-2 rounded-2xl bg-accent-soft p-4">
+            <p className="flex items-center gap-2 font-black text-accent"><Check className="size-6" strokeWidth={4} /> {t("writing.corrected")}</p>
+            <p lang={langs.targetCode} dir={textDir(langs.targetCode)} className="whitespace-pre-wrap text-lg font-bold leading-8">{feedback.corrected}</p>
+            <p className="text-sm">{feedback.comment}</p>
           </div>
 
-          {feedback.mistakes.length > 0 && (
-            <div className="space-y-2">
-              <p className="label">Mistakes</p>
-              {feedback.mistakes.map((m, i) => (
-                <div key={i} className="panel space-y-1 py-3">
-                  <p>
-                    <span className="text-danger line-through">{m.original}</span> → <span className="font-medium text-accent">{m.correction}</span>
-                  </p>
-                  <p className="text-sm text-muted">{m.explanation}</p>
-                  <WhyButton chunk={m.correction} context={feedback.corrected} />
-                </div>
-              ))}
+          {feedback.mistakes.map((m, i) => (
+            <div key={i} className="panel space-y-1 py-3">
+              <p className="flex flex-wrap items-center gap-2 font-extrabold">
+                <span className="text-danger line-through">{m.original}</span>
+                <ArrowRight className="size-4 text-muted" />
+                <span className="text-accent">{m.correction}</span>
+              </p>
+              <p className="text-sm text-muted">{m.explanation}</p>
+              <WhyButton chunk={m.correction} context={feedback.corrected} />
             </div>
-          )}
+          ))}
 
           {!savedTextId ? (
             <div className="panel space-y-3">
-              <p className="text-sm">
-                Save the corrected version as a text (in “My writing”) to memorize it, and turn these chunks into cards:
-              </p>
+              <p className="flex items-center gap-2 font-extrabold"><Layers className="size-5 text-accent" /> {t("writing.keep")}</p>
               {feedback.chunks.map((c, i) => (
-                <label key={i} className="flex items-center gap-2 text-sm">
-                  <input type="checkbox" checked={kept[i]?.keep ?? false} onChange={(e) => setKept((k) => k.map((v, j) => (j === i ? { ...v, keep: e.target.checked } : v)))} />
-                  <span className="font-medium">{c.target}</span> <span className="text-muted">— {c.meaning}</span>
+                <label key={i} className="flex min-h-11 items-center gap-3">
+                  <input type="checkbox" className="size-6 shrink-0 accent-[var(--accent)]" checked={kept[i]?.keep ?? false} onChange={(e) => setKept((k) => k.map((v, j) => (j === i ? { ...v, keep: e.target.checked } : v)))} />
+                  <span className="leading-tight"><span lang={langs.targetCode} className="block font-extrabold">{c.target}</span><span className="text-sm text-muted">{c.meaning}</span></span>
                 </label>
               ))}
-              <div className="flex gap-2">
-                <button className="btn btn-primary" disabled={!!busy} onClick={saveAsText}>{busy ?? "Save text + cards"}</button>
-                <button className="btn btn-ghost" onClick={reset}>Skip</button>
-              </div>
+              <button className="btn btn-primary btn-big" disabled={!!busy} onClick={saveAsText}>{busy ?? t("save")}</button>
+              <button className="btn btn-ghost w-full" onClick={reset} disabled={!!busy}>{t("skip")}</button>
             </div>
           ) : (
-            <div className="flex gap-2">
-              <Link className="btn btn-primary" href={`/texts/${savedTextId}`}>Open the text</Link>
-              <button className="btn" onClick={reset}>Write another</button>
+            <div className="grid gap-3">
+              <Link className="btn btn-primary btn-big" href={`/texts/${savedTextId}`}><BookOpen className="size-6" /> {t("writing.open")}</Link>
+              <button className="btn btn-big" onClick={reset}><Feather className="size-6" /> {t("writing.again")}</button>
             </div>
           )}
         </div>
@@ -218,17 +192,17 @@ export default function WritingPage() {
       <ErrorNote message={err} />
 
       {past.length > 0 && !feedback && (
-        <div>
-          <p className="label">Recent</p>
-          <ul className="space-y-1 text-sm">
-            {past.map((p) => (
-              <li key={p.id} className="flex justify-between gap-3 text-muted">
-                <button className="truncate text-start hover:text-foreground" onClick={() => reopen(p)}>{p.original}</button>
-                <span className="shrink-0">{p.feedback ? new Date(p.created_at).toLocaleDateString() : "not corrected"}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <ul className="grid gap-2" aria-label={t("writing.past")}>
+          {past.map((p) => (
+            <li key={p.id}>
+              <button className="panel flex w-full items-center gap-3 p-3 text-start" onClick={() => reopen(p)}>
+                {p.feedback ? <Check className="size-5 shrink-0 text-accent" strokeWidth={4} /> : <Feather className="size-5 shrink-0 text-warn" />}
+                <span className="min-w-0 flex-1 truncate">{p.original}</span>
+                <span className="shrink-0 text-xs text-muted">{new Date(p.created_at).toLocaleDateString()}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
       )}
     </div>
   );

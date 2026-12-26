@@ -1,10 +1,15 @@
 "use client";
 
+import { BookOpen, CloudOff, Dumbbell, House, UserRound, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { forgetDrafts, useOnline } from "@/lib/drafts";
-import { language, langsOf, type Langs } from "@/lib/languages";
+import { langsOf, type Langs } from "@/lib/languages";
+import { setUiLanguage, useT, useUiLanguage, type Key } from "@/lib/i18n";
+import { unlockSound } from "@/lib/sound";
+import Parrot from "./Parrot";
+import { Loading } from "./ui";
 import { resolveSettings, settingsToSave, type Settings } from "@/lib/settings";
 import { supabase } from "@/lib/supabase";
 import { openOutbox, outbox, retryNow } from "@/lib/sync";
@@ -29,16 +34,15 @@ export function useApp(): AppCtx {
 }
 
 const PUBLIC_ROUTES = ["/login"];
-const SETUP_ROUTES = ["/setup", "/settings"];
+const SETUP_ROUTES = ["/setup"];
+/** Screens with one thing to do: nothing else to tap. */
+const FULL_SCREEN = ["/learn", "/setup"];
 
-const NAV = [
-  { href: "/", label: "Today" },
-  { href: "/library", label: "Library" },
-  { href: "/review", label: "Review" },
-  { href: "/writing", label: "Writing" },
-  { href: "/coach", label: "Coach" },
-  { href: "/stats", label: "Stats" },
-  { href: "/settings", label: "Settings" },
+const NAV: { href: string; label: Key; icon: LucideIcon; also?: string[] }[] = [
+  { href: "/", label: "nav.today", icon: House },
+  { href: "/texts", label: "nav.texts", icon: BookOpen },
+  { href: "/practice", label: "nav.practice", icon: Dumbbell, also: ["/writing"] },
+  { href: "/me", label: "nav.me", icon: UserRound, also: ["/settings", "/coach", "/stats"] },
 ];
 
 /** The last known profile, so the app opens (and stays open) without a connection. */
@@ -58,6 +62,7 @@ export async function signOut() {
 }
 
 export default function AppShell({ children }: { children: React.ReactNode }) {
+  const t = useT();
   const pathname = usePathname();
   const router = useRouter();
   // undefined = still finding out, null = nobody signed in.
@@ -115,6 +120,26 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
   useEffect(() => setTracking(!!profile?.consent_at), [profile?.consent_at]);
 
+  // The language of the app travels with the account.
+  const ui = profile?.settings?.uiLanguage;
+  const shownIn = useUiLanguage();
+  useEffect(() => {
+    if (ui) setUiLanguage(ui);
+  }, [ui]);
+  useEffect(() => {
+    document.documentElement.lang = shownIn === "zz" ? "zh" : shownIn;
+  }, [shownIn]);
+
+  // iPhone only allows sounds that start in a tap, until one has.
+  useEffect(() => {
+    window.addEventListener("pointerup", unlockSound, { once: true });
+    window.addEventListener("keydown", unlockSound, { once: true });
+    return () => {
+      window.removeEventListener("pointerup", unlockSound);
+      window.removeEventListener("keydown", unlockSound);
+    };
+  }, []);
+
   useEffect(() => {
     if (userId === undefined) return;
     if (!userId && !isPublic) router.replace("/login");
@@ -127,11 +152,11 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     return {
       userId,
       profile,
-      settings: resolveSettings(profile.settings, profile.target_language ?? ""),
+      settings: resolveSettings(profile),
       langs: langsOf(profile.base_language, profile.target_language),
       refreshProfile: () => loadProfile(userId),
       saveSettings: async (s: Settings) => {
-        const { error } = await supabase.from("profiles").update({ settings: settingsToSave(s, profile.target_language ?? "") }).eq("id", userId);
+        const { error } = await supabase.from("profiles").update({ settings: settingsToSave(s, profile) }).eq("id", userId);
         if (error) throw new Error(error.message);
         await loadProfile(userId);
       },
@@ -141,43 +166,39 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   if (isPublic) return <>{children}</>;
   if (!value)
     return failed && userId ? (
-      <div className="mx-auto max-w-sm space-y-3 p-8 text-center">
-        <p>Can&apos;t reach Gentag.</p>
-        <button className="btn btn-primary w-full" onClick={() => void loadProfile(userId)}>Try again</button>
-        <button className="btn btn-ghost w-full text-muted" onClick={() => void signOut()}>Sign out</button>
+      <div className="mx-auto flex min-h-dvh max-w-sm flex-col items-center justify-center gap-3 p-6 text-center">
+        <Parrot />
+        <p className="font-bold">{t("err.server")}</p>
+        <button className="btn btn-primary btn-big" onClick={() => void loadProfile(userId)}>{t("retry")}</button>
+        <button className="btn btn-ghost" onClick={() => void signOut()}>{t("signOut")}</button>
       </div>
     ) : (
-      <div className="p-8 text-sm text-muted">Loading…</div>
+      <Loading />
     );
 
+  const full = FULL_SCREEN.some((r) => pathname.startsWith(r));
   return (
     <Ctx.Provider value={value}>
-      <div className="mx-auto flex min-h-screen max-w-5xl flex-col">
-        <header className="flex flex-wrap items-center gap-x-1 gap-y-2 border-b border-border px-4 py-3">
-          <Link href="/" className="mr-4 text-lg font-semibold tracking-tight">
-            Gentag
-            {profile?.target_language && (
-              <span className="ml-2 text-sm font-normal text-muted">{language(profile.target_language).native}</span>
-            )}
-          </Link>
-          <nav className="flex flex-wrap gap-1">
-            {NAV.map((n) => {
-              const active = n.href === "/" ? pathname === "/" : pathname.startsWith(n.href);
+      <SyncNotice />
+      <main className={`mx-auto max-w-lg px-4 ${full ? "" : "pb-[calc(6rem+env(safe-area-inset-bottom))] pt-[calc(0.75rem+env(safe-area-inset-top))]"}`}>
+        {children}
+      </main>
+      {!full && (
+        <nav className="fixed inset-x-0 bottom-0 z-30 border-t-2 border-border bg-background pb-[env(safe-area-inset-bottom)]">
+          <div className="mx-auto grid max-w-lg grid-cols-4">
+            {NAV.map(({ href, label, icon: Icon, also = [] }) => {
+              const active = href === "/" ? pathname === "/" : [href, ...also].some((r) => pathname.startsWith(r));
               return (
-                <Link
-                  key={n.href}
-                  href={n.href}
-                  className={`rounded-md px-2.5 py-1 text-sm ${active ? "bg-accent-soft font-medium text-accent" : "text-muted hover:text-foreground"}`}
-                >
-                  {n.label}
+                <Link key={href} href={href} aria-current={active ? "page" : undefined}
+                  className={`flex h-16 flex-col items-center justify-center gap-0.5 text-xs font-extrabold ${active ? "text-accent" : "text-muted"}`}>
+                  <span className={`rounded-full px-4 py-0.5 ${active ? "bg-accent-soft" : ""}`}><Icon className="size-6" strokeWidth={active ? 2.6 : 2.1} /></span>
+                  {t(label)}
                 </Link>
               );
             })}
-          </nav>
-        </header>
-        <SyncNotice />
-        <main className="flex-1 px-4 py-6">{children}</main>
-      </div>
+          </div>
+        </nav>
+      )}
     </Ctx.Provider>
   );
 }
@@ -186,6 +207,7 @@ const NOTHING = [] as const;
 
 /** Says that work is safe while there is no connection. Silent otherwise. */
 function SyncNotice() {
+  const t = useT();
   const online = useOnline();
   const box = outbox();
   const pending = useSyncExternalStore(box.subscribe, () => box.pending(), () => NOTHING);
@@ -199,9 +221,9 @@ function SyncNotice() {
   }, [work]);
   if (online && !(work && stuck)) return null;
   return (
-    <p role="status" className="bg-warn/10 px-4 py-2 text-center text-sm text-warn">
-      {online ? "Reconnecting… " : "Offline. "}
-      {work ? "Your work is saved here and will be sent by itself." : "You can carry on with what you have open."}
+    <p role="status" className="sticky top-0 z-20 flex items-center justify-center gap-2 bg-background px-4 pb-2 pt-[calc(0.5rem+env(safe-area-inset-top))] text-center text-sm font-bold text-warn">
+      <CloudOff className="size-4 shrink-0" />
+      {work ? t("sync.saved") : t("sync.offline")}
     </p>
   );
 }

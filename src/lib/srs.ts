@@ -4,7 +4,7 @@ import { outbox } from "./sync";
 import type { CardRow, Item } from "./types";
 import type { Settings } from "./settings";
 
-export { Rating, State };
+export { Rating, State, type Grade };
 export const LEECH_LAPSES = 4;
 
 const scheduler = fsrs(generatorParameters({ enable_fuzz: true, request_retention: 0.9 }));
@@ -100,7 +100,9 @@ export function undoReview(reviewId: string) {
   outbox().add({ id: reviewId, type: "undo", args: { p_id: reviewId } });
 }
 
-export type QueueCard = CardRow & { item: Item };
+/** With the picture of the sentence it comes from: most cards have none of their own. */
+export type QueueCard = CardRow & { item: Item & { sentence?: { image_path: string | null; emoji: string | null } | null } };
+const WITH_ITEM = "*, item:items(*, sentence:sentences(image_path, emoji))";
 
 function startOfToday() {
   const d = new Date();
@@ -131,7 +133,7 @@ export async function buildQueue(settings: Settings): Promise<{ due: QueueCard[]
   const due = must(
     await supabase
       .from("cards")
-      .select("*, item:items(*)")
+      .select(WITH_ITEM)
       .neq("state", State.New)
       .eq("suspended", false)
       .lte("due", new Date().toISOString())
@@ -141,7 +143,7 @@ export async function buildQueue(settings: Settings): Promise<{ due: QueueCard[]
 
   const remaining = Math.max(0, settings.newCardsPerDay - (await newCardsDoneToday()));
   const fresh = remaining
-    ? (must(await supabase.rpc("next_new_cards", { p_limit: remaining }).select("*, item:items(*)")) as unknown as QueueCard[])
+    ? (must(await supabase.rpc("next_new_cards", { p_limit: remaining }).select(WITH_ITEM)) as unknown as QueueCard[])
     : [];
   const unanswered = (c: QueueCard) => !waiting.has(c.id);
   return { due: due.filter(unanswered), fresh: fresh.filter(unanswered) };

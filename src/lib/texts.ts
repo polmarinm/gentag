@@ -1,5 +1,6 @@
 /** Loading, saving and voicing texts. */
 import { translateSegments } from "./ai";
+import { tr } from "./i18n";
 import type { Langs } from "./languages";
 import { removeMedia, uploadMedia } from "./media";
 import { textToSpeech } from "./openrouter";
@@ -31,7 +32,6 @@ export async function createText(
     id: string;
     title: string;
     content: string;
-    collectionId: string | null;
     source: TextSource;
     mediaPath?: string | null;
     segments?: Segment[] | null;
@@ -40,7 +40,7 @@ export async function createText(
   lang: string,
 ): Promise<TextWithSentences> {
   const split = splitSentences(t.content, lang);
-  if (!split.length) throw new Error("Write or paste some text.");
+  if (!split.length) throw new Error(tr("err.emptyText"));
   // Recordings keep one sentence per subtitle line, so each knows when it sounds.
   const timed: Sentence[] = (t.segments ?? []).map((s, i) =>
     newSentence(t.id, { content: s.text.trim(), paragraph: i }, { start_s: s.start, end_s: s.end, position: i }),
@@ -50,7 +50,6 @@ export async function createText(
     {
       id: t.id,
       title: t.title,
-      collection_id: t.collectionId,
       source_type: t.source,
       media_path: t.mediaPath ?? null,
       ...(t.studied ? { status: "studied", first_studied_at: new Date().toISOString() } : {}),
@@ -72,8 +71,8 @@ function applyEditedLines(textId: string, old: Sentence[], content: string, lang
 
 export async function editText(text: TextWithSentences, title: string, content: string, lang: string): Promise<TextWithSentences> {
   const sentences = applyEditedLines(text.id, text.sentences, content, lang);
-  if (!title.trim()) throw new Error("Give it a title.");
-  if (!sentences.length) throw new Error("The text can't be empty.");
+  if (!title.trim()) throw new Error(tr("err.title"));
+  if (!sentences.length) throw new Error(tr("err.emptyText"));
   await save({ id: text.id, title: title.trim(), source_type: text.source_type }, sentences, lang);
   const kept = new Set(sentences.map((s) => s.audio_path));
   await removeMedia(text.sentences.map((s) => s.audio_path).filter((p) => !kept.has(p)));
@@ -122,7 +121,7 @@ export async function translateSentences(sentences: Sentence[], settings: Settin
   const missing = sentences.filter((s) => !s.translation);
   if (!missing.length) return sentences;
   const out = await translateSegments(settings.models.chat, missing.map((s) => s.content), langs);
-  if (out.length !== missing.length) throw new Error("The translation arrived incomplete. Try again.");
+  if (out.length !== missing.length) throw new Error(tr("err.translation"));
   const byId = new Map(missing.map((s, i) => [s.id, out[i]]));
   for (const [id, translation] of byId) must(await supabase.from("sentences").update({ translation }).eq("id", id));
   return sentences.map((s) => (byId.has(s.id) ? { ...s, translation: byId.get(s.id)! } : s));

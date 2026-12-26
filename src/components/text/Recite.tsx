@@ -1,9 +1,11 @@
 "use client";
 
+import { Mic, Square, Star } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useApp } from "@/components/AppShell";
-import { BlobAudio, DiffLegend, DiffView, ErrorNote, errText, useRecorder } from "@/components/ui";
+import { BlobAudio, DiffView, ErrorNote, errText, useRecorder } from "@/components/ui";
 import { wordDiff, type DiffToken } from "@/lib/diff";
+import { useT } from "@/lib/i18n";
 import { audioExt } from "@/lib/media";
 import { whisperCode } from "@/lib/languages";
 import { transcribe } from "@/lib/openrouter";
@@ -16,13 +18,14 @@ const MEMORIZED_THRESHOLD = 0.95;
 
 /** Recite from memory → Whisper transcribes → word diff against the text. */
 export default function Recite({ text, update }: TextProps) {
+  const t = useT();
   const { settings, langs } = useApp();
   const rec = useRecorder();
   const { handsFree } = usePractice("recite", text.id);
   useEffect(() => handsFree(rec.recording), [rec.recording, handsFree]);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
-  const [result, setResult] = useState<{ tokens: DiffToken[]; accuracy: number; transcript: string } | null>(null);
+  const [result, setResult] = useState<{ tokens: DiffToken[]; accuracy: number } | null>(null);
   const [history, setHistory] = useState<{ accuracy: number; created_at: string }[]>([]);
 
   useEffect(() => {
@@ -40,14 +43,14 @@ export default function Recite({ text, update }: TextProps) {
     setBusy(true);
     setErr(null);
     try {
-      const t = await transcribe(settings.models.stt, rec.blob, `recital.${audioExt(rec.blob)}`, {
+      const said = await transcribe(settings.models.stt, rec.blob, `recital.${audioExt(rec.blob)}`, {
         language: whisperCode(langs.targetCode),
       });
-      const d = wordDiff(text.content, t.text);
-      setResult({ ...d, transcript: t.text });
+      const d = wordDiff(text.content, said.text);
+      setResult(d);
       await supabase.from("recitations").insert({
         text_id: text.id,
-        transcript: t.text,
+        transcript: said.text,
         accuracy: d.accuracy,
         diff: d.tokens,
       });
@@ -59,58 +62,50 @@ export default function Recite({ text, update }: TextProps) {
   }
 
   return (
-    <div className="space-y-4">
-      <p className="text-sm text-muted">
-        Recite the whole text from memory without looking. Whisper transcribes it and shows what you missed.
-        At {Math.round(MEMORIZED_THRESHOLD * 100)}% or more you can mark it as known by heart.
-      </p>
-      <div className="panel flex flex-wrap items-center gap-3">
-        {!rec.recording ? (
-          <button className="btn btn-primary" onClick={() => { setResult(null); void rec.start(); }}>● Start reciting</button>
-        ) : (
-          <button className="btn btn-danger" onClick={rec.stop}>■ Done</button>
-        )}
-        <BlobAudio blob={rec.blob} />
-        {rec.blob && !rec.recording && (
-          <button className="btn" onClick={check} disabled={busy}>{busy ? "Transcribing…" : "Check it"}</button>
-        )}
-      </div>
+    <div className="space-y-4 text-center">
+      <p className="text-xl font-black">{t("recite.title")}</p>
+      <p className="font-bold text-muted">{t("recite.how")}</p>
+      <button
+        onClick={() => {
+          if (rec.recording) return rec.stop();
+          setResult(null);
+          void rec.start();
+        }}
+        disabled={busy} aria-label={t(rec.recording ? "stop" : "record")}
+        className={`mx-auto flex size-24 items-center justify-center rounded-full border-b-8 text-white ${rec.recording ? "animate-pulse border-red-800 bg-danger" : "border-black/25 bg-recite"}`}
+      >
+        {rec.recording ? <Square className="size-10 fill-current" /> : <Mic className="size-12" />}
+      </button>
+      {rec.blob && !rec.recording && (
+        <div className="space-y-3">
+          <BlobAudio blob={rec.blob} />
+          {!result && <button className="btn btn-primary btn-big" onClick={check} disabled={busy}>{busy ? t("busy.listening") : t("check")}</button>}
+        </div>
+      )}
       <ErrorNote message={rec.error ?? err} />
 
       {result && (
-        <div className="panel space-y-3">
-          <p className="text-lg font-semibold">{Math.round(result.accuracy * 100)}% accurate</p>
+        <div className="panel animate-pop space-y-3">
+          <p className="text-4xl font-black">{Math.round(result.accuracy * 100)} %</p>
           <DiffView tokens={result.tokens} />
-          <DiffLegend />
-          <details className="text-sm text-muted">
-            <summary>What Whisper heard</summary>
-            <p className="mt-2 whitespace-pre-wrap">{result.transcript}</p>
-          </details>
           {result.accuracy >= MEMORIZED_THRESHOLD && text.status !== "memorized" && (
             <button
-              className="btn btn-primary"
+              className="btn btn-primary btn-big"
               onClick={() => {
                 const now = new Date().toISOString();
                 completeStep(text.id, "recite", result.accuracy);
                 update({ status: "memorized", memorized_at: now, first_studied_at: text.first_studied_at ?? now });
               }}
             >
-              ★ Mark as known by heart
+              <Star className="size-6 fill-current" /> {t("recite.star")}
             </button>
           )}
         </div>
       )}
 
       {history.length > 0 && (
-        <div>
-          <p className="label">Previous recitals</p>
-          <div className="flex flex-wrap gap-2">
-            {history.map((h) => (
-              <span key={h.created_at} className="chip" title={new Date(h.created_at).toLocaleString()}>
-                {Math.round(h.accuracy * 100)}%
-              </span>
-            ))}
-          </div>
+        <div className="flex flex-wrap justify-center gap-2" aria-label={t("recite.before")}>
+          {history.map((h) => <span key={h.created_at} className="chip">{Math.round(h.accuracy * 100)} %</span>)}
         </div>
       )}
     </div>

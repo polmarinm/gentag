@@ -1,0 +1,112 @@
+"use client";
+
+import { Check, Plus, Star } from "lucide-react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useCallback, useEffect, useState } from "react";
+import { useApp } from "@/components/AppShell";
+import { ErrorNote, errText, Loading, MediaImage, TopBar } from "@/components/ui";
+import { useT } from "@/lib/i18n";
+import { textDir } from "@/lib/languages";
+import { isDone, loadPath, openStop, withPending, type Steps, type Stop } from "@/lib/path";
+import { supabase, must } from "@/lib/supabase";
+import type { TextRow, TextSource, TextStep } from "@/lib/types";
+
+type Mine = Pick<TextRow, "id" | "title" | "source_type" | "status"> & { steps: Steps };
+const FACE: Record<TextSource, string> = { paste: "📄", photo: "📷", video: "🎬", audio: "🎧", writing: "✏️", catalog: "📖" };
+
+/** Yours first, then Gentag's. */
+export default function TextsPage() {
+  const t = useT();
+  const { langs } = useApp();
+  const router = useRouter();
+  const [mine, setMine] = useState<Mine[] | null>(null);
+  const [stops, setStops] = useState<Stop[]>([]);
+  const [opening, setOpening] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+
+  const load = useCallback(async () => {
+    setErr(null);
+    setOpening(false);
+    try {
+      const [own, path] = await Promise.all([
+        supabase.from("texts").select("id, title, source_type, status, text_steps(step)").neq("source_type", "catalog").order("created_at", { ascending: false }),
+        loadPath(langs),
+      ]);
+      const rows = must(own) as (Omit<Mine, "steps"> & { text_steps: { step: TextStep }[] })[];
+      setMine(rows.map(({ text_steps, ...x }) => ({ ...x, steps: withPending(x.id, text_steps.map((s) => s.step)) })));
+      setStops(path);
+    } catch (e) {
+      setErr(errText(e));
+    }
+  }, [langs]);
+  useEffect(() => {
+    void load();
+  }, [load]);
+
+  async function open(stop: Stop) {
+    setOpening(true);
+    try {
+      router.push(`/texts/${await openStop(stop, langs)}`);
+    } catch (e) {
+      setErr(errText(e));
+      setOpening(false);
+    }
+  }
+
+  return (
+    <div className="space-y-5">
+      <TopBar title={t("nav.texts")}>
+        <Link href="/texts/new" className="btn btn-primary btn-icon" aria-label={t("texts.add")}><Plus className="size-7" strokeWidth={3} /></Link>
+      </TopBar>
+      <ErrorNote message={err} onRetry={load} />
+      {!mine && !err && <Loading />}
+      {!!mine?.length && (
+        <section className="space-y-3">
+          <h2 className="h2">{t("texts.mine")}</h2>
+          <Grid>
+            {mine.map((x) => (
+              <Link key={x.id} href={`/texts/${x.id}`}><Tile title={x.title} emoji={FACE[x.source_type]} steps={x.steps} /></Link>
+            ))}
+          </Grid>
+        </section>
+      )}
+      {!!stops.length && (
+        <section className="space-y-3">
+          {!!mine?.length && <h2 className="h2">Gentag</h2>}
+          <Grid>
+            {stops.map((s) => (
+              <button key={s.id} onClick={() => open(s)} disabled={opening} className="text-start">
+                <Tile title={s.title} sub={s.titles[langs.baseCode] ?? s.titles.en} cover={s.cover_path} emoji={s.emoji} steps={s.steps} />
+              </button>
+            ))}
+          </Grid>
+        </section>
+      )}
+    </div>
+  );
+}
+
+const Grid = ({ children }: { children: React.ReactNode }) => <div className="grid grid-cols-2 gap-x-3 gap-y-5">{children}</div>;
+
+function Tile({ title, sub, cover, emoji, steps }: { title: string; sub?: string; cover?: string | null; emoji: string | null; steps: Steps }) {
+  const { langs } = useApp();
+  return (
+    <span className="block space-y-1.5">
+      <span className="relative block">
+        {cover ? (
+          <MediaImage path={cover} alt="" className="aspect-square w-full border-2 border-border bg-white" />
+        ) : (
+          <span aria-hidden className="flex aspect-square w-full items-center justify-center rounded-2xl bg-accent-soft text-6xl">{emoji}</span>
+        )}
+        {isDone(steps) && (
+          <span className={`absolute end-2 top-2 flex size-8 items-center justify-center rounded-full text-surface ${steps.recite ? "bg-recite" : "bg-accent"}`}>
+            {steps.recite ? <Star className="size-4 fill-current" /> : <Check className="size-5" strokeWidth={4} />}
+          </span>
+        )}
+      </span>
+      <span lang={langs.targetCode} dir={textDir(langs.targetCode)} className="block font-extrabold leading-tight">{title}</span>
+      {sub && <span className="block text-sm leading-tight text-muted">{sub}</span>}
+    </span>
+  );
+}

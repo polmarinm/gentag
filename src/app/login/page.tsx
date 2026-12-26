@@ -1,81 +1,86 @@
 "use client";
 
+import { KeyRound, Mail, Ticket, type LucideIcon } from "lucide-react";
 import { useState } from "react";
+import Parrot from "@/components/Parrot";
+import UiLanguages from "@/components/UiLanguages";
+import { errText } from "@/components/ui";
+import { tr, useT, type Key } from "@/lib/i18n";
 import { supabase } from "@/lib/supabase";
 
+/** The ones people run into, in their language. The rest, as they come. */
+function authText(e: unknown): string {
+  const code = (e as { code?: string })?.code;
+  const known: Record<string, Key> = {
+    invalid_credentials: "login.wrong",
+    user_already_exists: "login.exists",
+    email_not_confirmed: "login.confirm",
+    weak_password: "login.weak",
+    over_request_rate_limit: "login.slow",
+  };
+  if (code && known[code]) return tr(known[code]);
+  // The database refuses sign-ups without a valid code.
+  if (/database error/i.test((e as Error)?.message ?? "")) return tr("login.badInvite");
+  return errText(e);
+}
+
 export default function LoginPage() {
+  const t = useT();
   const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [invite, setInvite] = useState("");
   const [busy, setBusy] = useState(false);
-  const [msg, setMsg] = useState<string | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  const [sent, setSent] = useState(false);
+  const signup = mode === "signup";
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setBusy(true);
-    setMsg(null);
+    setErr(null);
+    setSent(false);
     try {
-      if (mode === "signin") {
-        const { error } = await supabase.auth.signInWithPassword({ email, password });
-        if (error) throw error;
-      } else {
-        const { data, error } = await supabase.auth.signUp({
-          email,
-          password,
-          options: { data: { invite_code: invite.trim() } },
-        });
-        if (error) {
-          // The DB trigger rejects sign-ups without a valid code.
-          throw new Error(
-            /database error/i.test(error.message)
-              ? "That invite code isn't valid (or has no uses left). Ask the owner of this Gentag instance for one."
-              : error.message,
-          );
-        }
-        if (!data.session) setMsg("Check your email to confirm your account, then sign in.");
-      }
-    } catch (err) {
-      setMsg(err instanceof Error ? err.message : String(err));
+      const { data, error } = signup
+        ? await supabase.auth.signUp({ email, password, options: { data: { invite_code: invite.trim() } } })
+        : await supabase.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      if (!data.session) setSent(true);
+    } catch (e) {
+      setErr(authText(e));
     } finally {
       setBusy(false);
     }
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center p-4">
-      <form onSubmit={submit} className="panel w-full max-w-sm space-y-4">
-        <div>
-          <h1 className="h1">Gentag</h1>
-          <p className="text-sm text-muted">Repeat real language until it&apos;s yours.</p>
-        </div>
-        <div>
-          <label className="label" htmlFor="email">Email</label>
-          <input id="email" className="input" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
-        </div>
-        <div>
-          <label className="label" htmlFor="password">Password</label>
-          <input id="password" className="input" type="password" required minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} />
-        </div>
-        {mode === "signup" && (
-          <div>
-            <label className="label" htmlFor="invite">Invite code</label>
-            <input id="invite" className="input" value={invite} onChange={(e) => setInvite(e.target.value)} placeholder="Not needed for the first account" />
-            <p className="mt-1 text-xs text-muted">The first account on a new instance becomes its owner and needs no code.</p>
-          </div>
-        )}
-        {msg && <p className="text-sm text-danger">{msg}</p>}
-        <button className="btn btn-primary w-full" disabled={busy}>
-          {busy ? "…" : mode === "signin" ? "Sign in" : "Create account"}
-        </button>
-        <button
-          type="button"
-          className="w-full text-center text-sm text-muted hover:text-foreground"
-          onClick={() => setMode(mode === "signin" ? "signup" : "signin")}
-        >
-          {mode === "signin" ? "No account? Sign up" : "Have an account? Sign in"}
-        </button>
+    <main className="mx-auto flex min-h-dvh max-w-sm flex-col justify-center gap-6 px-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-[calc(1.5rem+env(safe-area-inset-top))]">
+      <div className="flex justify-end"><UiLanguages /></div>
+      <div className="flex flex-col items-center gap-2 text-center">
+        <Parrot className="size-36" mood={signup ? "happy" : "calm"} />
+        <h1 className="text-4xl font-black">Gentag</h1>
+        <p className="text-lg font-bold text-muted">{t("login.tagline")}</p>
+      </div>
+      <form onSubmit={submit} className="space-y-3">
+        <Box icon={Mail} label={t("login.email")} type="email" autoComplete="email" required value={email} onChange={setEmail} />
+        <Box icon={KeyRound} label={t("login.password")} type="password" autoComplete={signup ? "new-password" : "current-password"} required minLength={6} value={password} onChange={setPassword} />
+        {signup && <Box icon={Ticket} label={t("login.invite")} autoComplete="off" value={invite} onChange={setInvite} />}
+        {err && <p role="alert" className="rounded-2xl bg-danger-soft px-4 py-3 text-sm font-bold text-danger">{err}</p>}
+        {sent && <p role="status" className="rounded-2xl bg-accent-soft px-4 py-3 text-sm font-bold text-accent">{t("login.confirm")}</p>}
+        <button className="btn btn-primary btn-big" disabled={busy}>{t(busy ? "loading" : signup ? "login.create" : "login.enter")}</button>
       </form>
-    </div>
+      <button className="btn btn-ghost" onClick={() => { setMode(signup ? "signin" : "signup"); setErr(null); }}>
+        {t(signup ? "login.haveOne" : "login.noAccount")}
+      </button>
+    </main>
+  );
+}
+
+function Box({ icon: Icon, label, onChange, ...input }: { icon: LucideIcon; label: string; onChange: (v: string) => void } & Omit<React.InputHTMLAttributes<HTMLInputElement>, "onChange">) {
+  return (
+    <label className="relative block">
+      <Icon className="absolute start-4 top-1/2 size-5 -translate-y-1/2 text-muted" aria-hidden />
+      <input {...input} className="input min-h-14 ps-12" placeholder={label} aria-label={label} onChange={(e) => onChange(e.target.value)} />
+    </label>
   );
 }

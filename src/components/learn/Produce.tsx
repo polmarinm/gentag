@@ -1,0 +1,174 @@
+"use client";
+
+import { Check, Lightbulb, Mic, MicOff, RotateCcw, Square } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useApp } from "@/components/AppShell";
+import { DiffView, ErrorNote, errText, useRecorder } from "@/components/ui";
+import { wordDiff, type DiffToken } from "@/lib/diff";
+import { useT } from "@/lib/i18n";
+import { textDir, whisperCode } from "@/lib/languages";
+import { hintOf, judgeWriting, specialLetters } from "@/lib/lesson";
+import { audioExt } from "@/lib/media";
+import { getApiKey, transcribe } from "@/lib/openrouter";
+import { playUrl } from "@/lib/sound";
+import { Answer, Ask, Cue, Footer, Meaning, Speakers, Target, type ExerciseProps } from "./parts";
+
+/** Write what you hear. */
+export function Write({ sentences, s, player, onNext }: ExerciseProps) {
+  const t = useT();
+  const { langs } = useApp();
+  const sentence = sentences[s];
+  const letters = useMemo(() => specialLetters(sentences), [sentences]);
+  const box = useRef<HTMLTextAreaElement>(null);
+  const [answer, setAnswer] = useState("");
+  const [hint, setHint] = useState(false);
+  const [result, setResult] = useState<ReturnType<typeof judgeWriting> | null>(null);
+  const { play } = player;
+  useEffect(() => void play(s).catch(() => {}), [play, s]);
+
+  function type(letter: string) {
+    const b = box.current;
+    if (!b) return;
+    const at = b.selectionStart;
+    setAnswer(answer.slice(0, at) + letter + answer.slice(b.selectionEnd));
+    b.focus();
+    requestAnimationFrame(() => b.setSelectionRange(at + letter.length, at + letter.length));
+  }
+  function check() {
+    setResult(judgeWriting(sentence.content, answer));
+    box.current?.blur();
+    void play(s).catch(() => {});
+  }
+
+  return (
+    <>
+      <div className="flex flex-1 flex-col justify-center gap-5 py-4">
+        <Ask label="ask.write" />
+        <div className="flex items-center justify-center gap-4">
+          {/* The picture centres itself: in its own box, the group stays together. */}
+          <div className="shrink-0"><Cue sentence={sentence} size="small" /></div>
+          <Speakers s={s} sentences={sentences} player={player} />
+        </div>
+        {sentence.translation && <Meaning>{sentence.translation}</Meaning>}
+        <textarea
+          ref={box} rows={2} enterKeyHint="done" aria-label={t("ask.write")}
+          className="input resize-none text-xl font-bold"
+          lang={langs.targetCode} dir={textDir(langs.targetCode)} autoCorrect="off" autoCapitalize="off" autoComplete="off" spellCheck={false}
+          value={answer} disabled={!!result}
+          onChange={(e) => setAnswer(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key !== "Enter") return;
+            e.preventDefault();
+            e.stopPropagation();
+            if (answer.trim()) check();
+          }}
+        />
+        {!result && (
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            {/* Keeps the keyboard open: the box never loses the focus. */}
+            {letters.map((l) => (
+              <button key={l} lang={langs.targetCode} className="btn min-w-11 px-3 text-xl" onPointerDown={(e) => e.preventDefault()} onClick={() => type(l)}>{l}</button>
+            ))}
+            <button className={`btn btn-icon ${hint ? "text-accent" : ""}`} onClick={() => setHint(true)} aria-label={t("hint")}><Lightbulb className="size-6" /></button>
+          </div>
+        )}
+        {hint && !result && <p lang={langs.targetCode} className="text-center font-mono text-lg tracking-widest text-muted">{hintOf(sentence.content)}</p>}
+      </div>
+      {!result ? (
+        <Footer label="check" onClick={check} disabled={!answer.trim()} />
+      ) : (
+        <Footer tone={result} onClick={() => onNext(result !== "wrong")}
+          note={result === "right" ? <Answer sentence={sentence} /> : <DiffView tokens={wordDiff(sentence.content, answer).tokens} />} />
+      )}
+    </>
+  );
+}
+
+const GOOD_ENOUGH = 0.7;
+
+/**
+ * Say it out loud. With a key, the recording is transcribed and compared;
+ * without one you hear yourself next to the original, and you decide.
+ */
+export function Say({ sentences, s, player, onNext, onMute }: ExerciseProps & { onMute: () => void }) {
+  const t = useT();
+  const { settings, langs } = useApp();
+  const sentence = sentences[s];
+  const rec = useRecorder();
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  const [heard, setHeard] = useState<{ tokens: DiffToken[]; accuracy: number } | null>(null);
+  const { play } = player;
+  useEffect(() => void play(s).catch(() => {}), [play, s]);
+
+  const { blob } = rec;
+  useEffect(() => {
+    if (!blob) return;
+    let alive = true;
+    const url = URL.createObjectURL(blob);
+    void (async () => {
+      setErr(null);
+      setHeard(null);
+      if (getApiKey()) {
+        setBusy(true);
+        try {
+          const said = await transcribe(settings.models.stt, blob, `say.${audioExt(blob)}`, { language: whisperCode(langs.targetCode) });
+          if (alive) setHeard(wordDiff(sentence.content, said.text));
+        } catch (e) {
+          if (alive) setErr(errText(e));
+        }
+        if (alive) setBusy(false);
+      } else {
+        await playUrl(() => url).catch(() => {});
+        if (alive) await play(s).catch(() => {});
+      }
+    })();
+    return () => {
+      alive = false;
+      URL.revokeObjectURL(url);
+    };
+  }, [blob, langs.targetCode, play, s, sentence.content, settings.models.stt]);
+
+  const good = !!heard && heard.accuracy >= GOOD_ENOUGH;
+  const tries = blob && !rec.recording && !busy;
+  return (
+    <>
+      <div className="flex flex-1 flex-col justify-center gap-5 py-4">
+        <Ask label="ask.say" />
+        <Cue sentence={sentence} size="small" />
+        <Target>{sentence.content}</Target>
+        {sentence.translation && <Meaning>{sentence.translation}</Meaning>}
+        <Speakers s={s} sentences={sentences} player={player} />
+        <button
+          onClick={() => {
+            if (rec.recording) return rec.stop();
+            player.stop();
+            void rec.start();
+          }}
+          disabled={busy}
+          aria-label={t(rec.recording ? "stop" : "record")}
+          className={`mx-auto flex size-24 items-center justify-center rounded-full border-b-8 text-white transition active:translate-y-1 ${rec.recording ? "animate-pulse border-red-800 bg-danger" : "border-black/25 bg-produce"} ${busy ? "animate-pulse" : ""}`}
+        >
+          {rec.recording ? <Square className="size-10 fill-current" /> : <Mic className="size-12" />}
+        </button>
+        <ErrorNote message={rec.error ?? err} />
+      </div>
+      {tries && heard ? (
+        <Footer tone={good ? "right" : "close"} note={<DiffView tokens={heard.tokens} />} onClick={() => onNext(good)}>
+          {!good && <button className="btn btn-big" onClick={rec.reset}><RotateCcw className="size-5" /> {t("again")}</button>}
+        </Footer>
+      ) : tries ? (
+        <Footer>
+          <div className="grid grid-cols-2 gap-3">
+            <button className="btn btn-big" onClick={rec.reset}><RotateCcw className="size-6" /> {t("again")}</button>
+            <button className="btn btn-primary btn-big" onClick={() => onNext(true)}><Check className="size-6" /> {t("good")}</button>
+          </div>
+        </Footer>
+      ) : (
+        <Footer>
+          <button className="btn btn-ghost w-full" onClick={onMute} disabled={rec.recording}><MicOff className="size-5" /> {t("cantSpeak")}</button>
+        </Footer>
+      )}
+    </>
+  );
+}

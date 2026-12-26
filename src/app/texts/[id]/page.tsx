@@ -1,62 +1,60 @@
 "use client";
 
+import { BookOpen, Check, ChevronRight, Clapperboard, EllipsisVertical, Layers, Mic, Pencil, Play, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
-import { ErrorNote, errText } from "@/components/ui";
-import ReadListen from "@/components/text/ReadListen";
-import ScenePasses from "@/components/text/ScenePasses";
-import ReadAloud from "@/components/text/ReadAloud";
-import Dictation from "@/components/text/Dictation";
-import EditText from "@/components/text/EditText";
-import Recite from "@/components/text/Recite";
+import { STEP_LOOK } from "@/components/steps";
 import Chunks from "@/components/text/Chunks";
 import Credits from "@/components/text/Credits";
+import EditText from "@/components/text/EditText";
+import ReadListen from "@/components/text/ReadListen";
+import Recite from "@/components/text/Recite";
+import ScenePasses from "@/components/text/ScenePasses";
+import { ErrorNote, errText, Loading, Sheet, TopBar } from "@/components/ui";
+import { useT, type Key } from "@/lib/i18n";
+import { STEPS } from "@/lib/lesson";
 import { removeMedia } from "@/lib/media";
+import { nextStep, withPending, type Steps } from "@/lib/path";
 import { supabase, must } from "@/lib/supabase";
 import { loadText } from "@/lib/texts";
-import type { TextRow, TextWithSentences } from "@/lib/types";
+import type { TextRow, TextStep, TextWithSentences } from "@/lib/types";
 
-const TABS = [
-  { id: "read", label: "Read & listen" },
-  { id: "scene", label: "Scene passes", videoOnly: true },
-  { id: "aloud", label: "Read aloud" },
-  { id: "dictation", label: "Dictation" },
-  { id: "recite", label: "Recite" },
-  { id: "chunks", label: "Chunks" },
-] as const;
-type Tab = (typeof TABS)[number]["id"];
+type View = "text" | "cards" | "scene";
 
+/** One text: its five steps, and below everything it says. */
 export default function TextPage() {
+  const t = useT();
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
   const [text, setText] = useState<TextWithSentences | null>(null);
-  const [tab, setTab] = useState<Tab>("read");
-  const [editing, setEditing] = useState(false);
+  const [steps, setSteps] = useState<Steps>({});
+  const [view, setView] = useState<View>("text");
+  const [open, setOpen] = useState<"menu" | "edit" | "recite" | null>(null);
   const [err, setErr] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     setErr(null);
     try {
-      setText(await loadText(id));
+      const [loaded, done] = await Promise.all([loadText(id), supabase.from("text_steps").select("step").eq("text_id", id)]);
+      setText(loaded);
+      setSteps(withPending(id, (must(done) as { step: TextStep }[]).map((s) => s.step)));
     } catch (e) {
       setErr(errText(e));
     }
   }, [id]);
-
   useEffect(() => {
     void load();
   }, [load]);
 
-  const update = useCallback((fields: Partial<TextWithSentences>) => setText((t) => t && { ...t, ...fields }), []);
-
+  const update = useCallback((fields: Partial<TextWithSentences>) => setText((x) => x && { ...x, ...fields }), []);
   async function patch(fields: Partial<TextRow>) {
     must(await supabase.from("texts").update(fields).eq("id", id));
     update(fields);
   }
 
   async function remove() {
-    if (!text || !confirm(`Delete “${text.title}”, its chunks, cards and their history? This can't be undone.`)) return;
+    if (!text || !confirm(t("text.deleteAsk", { title: text.title }))) return;
     try {
       const items = must(await supabase.from("items").select("audio_path, image_path, mnemonic_image_path").eq("text_id", id));
       must(await supabase.from("texts").delete().eq("id", id));
@@ -65,60 +63,70 @@ export default function TextPage() {
         ...text.sentences.flatMap((s) => [s.audio_path, s.image_path]),
         ...(items ?? []).flatMap((i) => [i.audio_path, i.image_path, i.mnemonic_image_path]),
       ]);
-      router.replace(back);
+      router.replace("/texts");
     } catch (e) {
       setErr(errText(e));
+      setOpen(null);
     }
   }
 
-  const back = text?.collection_id ? `/library/${text.collection_id}` : "/library";
-  if (!text) return err ? <ErrorNote message={err} onRetry={load} /> : <p className="text-sm text-muted">Loading…</p>;
-  const tabs = TABS.filter((t) => !("videoOnly" in t) || text.source_type === "video");
+  if (!text) return err ? <ErrorNote message={err} onRetry={load} /> : <Loading />;
+  const next = nextStep(steps);
+  const views: { id: View; icon: typeof Mic; label: Key }[] = [
+    { id: "text", icon: BookOpen, label: "text.text" },
+    ...(text.source_type === "video" ? [{ id: "scene" as const, icon: Clapperboard, label: "text.scene" as const }] : []),
+    { id: "cards", icon: Layers, label: "text.cards" },
+  ];
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <Link href={back} className="text-sm text-muted hover:text-foreground">← {text.collection_id ? "Collection" : "Library"}</Link>
-          <h1 className="h1">{text.title}</h1>
-          <p className="text-sm text-muted">
-            {text.status === "new" && "Not studied yet — read & listen first, then its cards unlock."}
-            {text.status === "studied" && "Studied. Keep repeating until you can recite it."}
-            {text.status === "memorized" && "★ Known by heart — an anchor text."}
-          </p>
-        </div>
-        {!editing && (
-          <div className="flex gap-2">
-            <button className="btn" onClick={() => setEditing(true)}>Edit</button>
-            <button className="btn btn-danger" onClick={remove}>Delete</button>
-          </div>
-        )}
-      </div>
+      <TopBar title={text.title} back="/texts">
+        <button className="btn btn-ghost btn-icon" onClick={() => setOpen("menu")} aria-label={t("more")}><EllipsisVertical className="size-6" /></button>
+      </TopBar>
       <ErrorNote message={err} />
 
-      {editing ? (
-        <EditText text={text} onSaved={setText} onClose={() => setEditing(false)} />
-      ) : (
-        <>
-          <div className="flex flex-wrap gap-1 border-b border-border">
-            {tabs.map((t) => (
-              <button
-                key={t.id}
-                onClick={() => setTab(t.id)}
-                className={`-mb-px border-b-2 px-3 py-2 text-sm ${tab === t.id ? "border-accent font-medium text-accent" : "border-transparent text-muted hover:text-foreground"}`}
-              >
-                {t.label}
-              </button>
-            ))}
-          </div>
-          {tab === "read" && <ReadListen text={text} update={update} patch={patch} onStudied={() => setTab("chunks")} />}
-          {tab === "scene" && <ScenePasses text={text} update={update} />}
-          {tab === "aloud" && <ReadAloud text={text} />}
-          {tab === "dictation" && <Dictation text={text} update={update} />}
-          {tab === "recite" && <Recite text={text} update={update} />}
-          {tab === "chunks" && <Chunks text={text} />}
-          {text.catalog_text_id && <Credits id={text.catalog_text_id} />}
-        </>
+      <ol className="space-y-2">
+        {STEPS.map((step) => {
+          const { icon: Icon, label, bg } = STEP_LOOK[step];
+          const now = step === next;
+          return (
+            <li key={step}>
+              <Link href={`/learn?text=${id}&step=${step}`} aria-current={now ? "step" : undefined}
+                className={`btn w-full justify-start gap-3 px-3 py-2 text-base ${now ? "btn-primary min-h-16 text-lg" : ""}`}>
+                <span className={`flex size-10 items-center justify-center rounded-full text-white ${now ? "bg-black/20" : bg} ${!now && !steps[step] ? "opacity-50" : ""}`}><Icon className="size-6" /></span>
+                <span className="flex-1 text-start">{t(label)}</span>
+                {steps[step] ? <Check className="size-6 text-accent" strokeWidth={4} aria-label={t("done")} /> : now ? <Play className="size-6 fill-current" /> : <ChevronRight className="size-5 text-muted" />}
+              </Link>
+            </li>
+          );
+        })}
+      </ol>
+
+      <div className="flex gap-2 rounded-2xl bg-border/50 p-1">
+        {views.map((v) => (
+          <button key={v.id} onClick={() => setView(v.id)} aria-pressed={view === v.id}
+            className={`flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl text-sm font-extrabold ${view === v.id ? "bg-surface text-accent shadow-sm" : "text-muted"}`}>
+            <v.icon className="size-5" /> {t(v.label)}
+          </button>
+        ))}
+      </div>
+      {view === "text" && <ReadListen text={text} update={update} patch={patch} />}
+      {view === "scene" && <ScenePasses text={text} update={update} />}
+      {view === "cards" && <Chunks text={text} />}
+      {text.catalog_text_id && <Credits id={text.catalog_text_id} />}
+
+      {open && (
+        <Sheet onClose={() => setOpen(null)}>
+          {open === "menu" && (
+            <div className="grid gap-2">
+              <button className="btn btn-big justify-start" onClick={() => setOpen("recite")}><Mic className="size-6 text-recite" /> {t("text.reciteAll")}</button>
+              {!text.catalog_text_id && <button className="btn btn-big justify-start" onClick={() => setOpen("edit")}><Pencil className="size-6" /> {t("edit")}</button>}
+              <button className="btn btn-big btn-danger justify-start" onClick={remove}><Trash2 className="size-6" /> {t("delete")}</button>
+            </div>
+          )}
+          {open === "edit" && <EditText text={text} onSaved={setText} onClose={() => setOpen(null)} />}
+          {open === "recite" && <Recite text={text} update={update} />}
+        </Sheet>
       )}
     </div>
   );

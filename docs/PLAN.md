@@ -121,20 +121,23 @@ Cada fase acaba con algo que puedes abrir y probar, y con un commit. No se empie
 
 **Necesito de ti:** la clave de OpenRouter (puesta, con un límite de 5 dólares) y, si puede ser, alguien que sepa danés y escuche cinco minutos.
 
-### Fase 3. La app nueva
-- [ ] Barra inferior, pantalla Hoy, camino y botón Empezar.
-- [ ] Los cinco pasos y sus ejercicios.
-- [ ] Repaso con botones grandes, audio que suena solo y deshacer.
-- [ ] Que se entienda sin leer: iconos, dibujos y estados visibles en cada pantalla.
-- [ ] Todo en inglés y en español, sin jerga, con los textos de la app en un solo sitio.
-- [ ] Icono y modo app en la pantalla de inicio.
+### Fase 3. La app nueva (hecha el 26 de diciembre)
+- [x] Barra inferior, pantalla Hoy, camino y botón Empezar.
+- [x] Los cinco pasos y sus ejercicios.
+- [x] Repaso con botones grandes, audio que suena solo y deshacer.
+- [x] Que se entienda sin leer: iconos, dibujos y estados visibles en cada pantalla.
+- [x] Todo en inglés y en español, sin jerga, con los textos de la app en un solo sitio.
+- [x] Icono y modo app en la pantalla de inicio.
 
 **Hecha cuando:** se hace una sesión entera con el pulgar, en el simulador de iPhone, de principio a fin y con los textos de la app cambiados a caracteres chinos.
+
+**Queda por ver en un iPhone de verdad:** grabar la voz. En el simulador se ha probado negar el permiso, y la grabación en el navegador con un sonido fabricado.
 
 ### Fase 4. De la manita
 - [ ] Bienvenida, nivel, objetivo, aviso de datos y primera lección guiada.
 - [ ] Explicaciones la primera vez que sale cada cosa, y ayuda a un toque.
 - [ ] Prueba de nivel para quien no empieza de cero.
+- [ ] Proponer la pantalla de inicio al principio: en iPhone la app instalada tiene memoria aparte y hay que volver a entrar en ella.
 
 **Hecha cuando:** se llega de crear la cuenta a terminar la primera lección en menos de cinco minutos, sin clave y sin leer instrucciones aparte.
 
@@ -150,6 +153,7 @@ Cada fase acaba con algo que puedes abrir y probar, y con un commit. No se empie
 - [ ] Los fallos de iPhone: vídeo, imágenes pesadas, micrófono y corrector del teclado.
 - [ ] Recitar: aceptar a mano los errores de transcripción.
 - [ ] Avisar siempre que algo falle, con botón de reintentar.
+- [ ] Sin clave, que los botones de dibujar y de voz expliquen qué falta en vez de fallar.
 - [ ] Probar cada función con una clave real y anotar lo que cuesta un día normal.
 
 **Hecha cuando:** cada función de IA ha pasado una prueba real, no solo compila.

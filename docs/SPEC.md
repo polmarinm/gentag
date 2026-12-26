@@ -2,9 +2,8 @@
 
 > *Gentag* (Danish/Norwegian): "repeat".
 
-This describes how Gentag works **today**. Where it is going (the guided path, the
-catalog of stories, the game, first steps for beginners) and in what order is in
-[PLAN.md](PLAN.md).
+This describes how Gentag works **today**. Where it is going (first steps for beginners,
+the game, more languages) and in what order is in [PLAN.md](PLAN.md).
 
 Gentag is a small, open-source language learning web app built for one learner's
 method, combining two approaches:
@@ -32,6 +31,8 @@ The goal is not the perfect method for everyone, but a simple tool that implemen
 8. **Nothing you do gets lost.** What you type or answer is kept on the device until the
    database confirms it, with or without a connection.
 9. **Real texts only.** The LLM never invents the texts you learn from.
+10. **Understood without reading.** Icons, pictures, colour and position say what each
+    thing is. Every screen must work with its words turned into Chinese characters.
 
 ## 2. Architecture
 
@@ -78,7 +79,7 @@ stored under the learner's **local** day, which is what streaks and weekly goals
 |---|---|
 | `profiles` | One per user: base and target language (ISO codes), level, weekly goal in minutes, data consent, owner flag, `settings` JSON. |
 | `invite_codes` | Codes created by the owner, with remaining uses. |
-| `collections` | Ordered groups of texts (a textbook, "Skam scenes", "My writing"). |
+| `collections` | Not used any more: your texts are one list. Kept for older data. |
 | `texts` | Title, source (paste / photo / video / audio / writing / catalog), media path, place in the path, status (`new` → `studied` → `memorized`). `content` is its sentences joined. |
 | `sentences` | **The unit of every text**: content, translation, reading aid, picture and sound. It sounds like its own `audio_path` or like a stretch (`start_s`–`end_s`) of the text's recording. |
 | `text_steps` | Which of the five steps of a text are done (listen, understand, build, produce, recite), how many times and the best score. |
@@ -100,7 +101,8 @@ at all: `record_review`, `undo_review`, `record_practice`, `complete_step`, `sav
 
 ### Settings (in `profiles.settings`, editable by you or by accepted coach proposals)
 
-- `newCardsPerDay` (default 15)
+- `uiLanguage`: `en` (default) · `es`
+- `newCardsPerDay`: unless you change it, it follows your weekly goal (one new card a day for every 18 minutes a week, from 3 to 20)
 - `mnemonicMode`: when the app *asks* for a mnemonic. `leeches` (cards you keep failing, the default) · `full` (every card) · `off`. The button to write one is always there unless `off`.
 - `imageStylePrompt` — appended to every image prompt
 - `productionUnlockDays` — a recognition card spawns its production card once its stability passes this (default 3)
@@ -109,45 +111,76 @@ at all: `record_review`, `undo_review`, `record_practice`, `complete_step`, `sav
 
 ## 4. Features
 
-### Library
-Collections of ordered texts. Add a text by **pasting it**, uploading a **photo**
-(a vision model transcribes it) or uploading a **video** (kept for rewatching;
-the audio is extracted in the browser and transcribed with Whisper, keeping timestamps).
-Texts are split into sentences, and each one gets its own generated voice (recordings
-keep one sentence per subtitle line and use their own sound). If some voices fail, the
-text is saved anyway and a button generates only the missing ones. Editing a text keeps
-the voice and translation of every sentence you didn't touch.
+The app is made for a phone held in one hand: a bottom bar with four tabs (**Today**,
+**Texts**, **Practice**, **Me**), and one big button at the bottom of each exercise. On a
+computer it is the same column, centred, and the exercises also work with the keyboard.
 
-### Text study (Ilis's engine)
-On each text page:
-- **Read & listen**: text with audio, a translation toggle, and your own pronunciation notes.
-- **Scene passes** (videos): 1 no subtitles → 2 target-language subtitles → 3 base-language subtitles → 4 target-language subtitles.
-- **Read aloud**: record yourself and compare with the reference audio.
-- **Dictation**: hear each sentence, type it, see the differences.
-- **Recite**: record the whole text from memory; Whisper transcribes it and the app
-  highlights missing or wrong words. At ≥95% accuracy you can mark the text **memorized**.
-- Finishing "Read & listen" once marks the text **studied** and unlocks its cards.
+### Today
+The path of your language: real texts from the catalog, by level, each with a ring that
+shows its finished steps. **Start** always knows what comes next (`src/lib/session.ts`):
+up to 12 cards that are due or new, and then the next step of the path. It takes a few
+minutes and ends with what you did. You can also open any text of the path, or skip it
+altogether from the other tabs.
 
-### Chunks and cards (Taylor's engine)
-- **Extract chunks**: the LLM proposes chunks (stock phrases, clauses, key words),
-  skipping ones you already have; you tick, edit or drop them before saving.
-- Each item gets audio automatically. In the item editor you **write the mnemonic**,
-  then render it as an image; you can also render a meaning image. Both use your image style prompt.
-- **Cards**: each item starts with a **recognition** card (target → meaning). When it's
-  stable, a **production** card is added (meaning + image → say it aloud → reveal).
-- **Review**: FSRS queue of due cards plus new cards (within the daily limit, only from
-  studied texts, in the order you studied them). Grade Again / Hard / Good / Easy, with
-  no waiting for the network, one answer per showing and an undo button. A card failed
-  4 or more times is a **leech**; with `mnemonicMode = leeches` the app asks for a mnemonic for it.
-- **"Why?"**: on any card or correction, ask the LLM for a short explanation in your base language.
+### The five steps of a text
+Every text, yours or Gentag's, is learned in the same steps. The exercises are made from
+the text itself (`src/lib/lesson.ts`), with no network and no AI:
+
+1. **Listen**: sentence by sentence, with picture, sound and translation. Tap the
+   words with a card to see what they mean.
+2. **Understand**: hear a sentence and choose its picture or its meaning.
+3. **Build**: put the words in order, find the missing one, or choose the sentence.
+4. **Write and say**: write what you hear, and say it out loud. With a key, what you say is
+   transcribed and compared; without one you hear yourself next to the original and you
+   decide. "Can't speak now" leaves the spoken ones out.
+5. **By heart**: say it from memory with the picture as the only help. It is optional: it
+   doesn't hold up the path.
+
+What you get wrong comes back at the end of the step, up to three times. If you leave half
+way, "Listen" remembers the sentence; the other steps take two minutes and start again.
+Finishing "Listen" marks the text **studied** and unlocks its cards.
+
+### Cards
+- Catalog texts bring their cards. For your own, **the LLM proposes chunks** (stock
+  phrases, clauses, key words), skipping ones you already have; you tick, edit or drop them.
+- Each item starts with a **recognition** card (target → meaning). When it's stable, a
+  **production** card is added (meaning and picture → say it aloud → reveal).
+- **Review**: FSRS queue of due cards, then new ones (within the daily limit, only from
+  studied texts, in the order you studied them). The sound plays by itself. Three answers:
+  Again / Good / Easy, each with its next date, no waiting for the network, one answer per
+  showing, and an undo button.
+- **Tricks (mnemonics)**: always one tap away. A card failed 4 or more times is a
+  **leech**, and there the app asks for one (`mnemonicMode`). In the item editor you write
+  it and can have it drawn; you can also have the meaning drawn.
+- **"Why?"**: on a card or a correction, ask the LLM for a short explanation in your base
+  language. Hidden without a key.
+
+### Texts
+The catalog and yours. Add one by **pasting it**, uploading a **photo** (a vision model
+transcribes it), an **audio** or a **video** (transcribed with Whisper, keeping timestamps;
+videos are kept for rewatching). Texts are split into sentences, and each one gets its own
+generated voice (recordings keep one sentence per subtitle line and use their own sound).
+If some voices fail, the text is saved anyway and a button generates only the missing ones.
+Editing a text keeps the voice and translation of every sentence you didn't touch.
+
+A text's page has its five steps, the whole text to play (also slowly, with or without
+translation) and its cards. Videos add **scene passes**: 1 no subtitles → 2 target-language
+subtitles → 3 base-language subtitles → 4 target-language subtitles. **Recite** records the
+whole text from memory and highlights missing or wrong words; at ≥95% accuracy you can mark
+the text **memorized**.
+
+### Practice
+For when you don't want the path: only cards, writing, or one of the five steps, with the
+text you have gone longest without practising that way.
 
 ### Writing
 Write in the target language (e.g. about your day). The LLM returns a corrected version,
 a list of mistakes with explanations, and suggested chunks. You can save the corrected
-text into the "My writing" collection (already marked studied) and turn chunks into cards.
+text among your texts (already marked studied) and turn chunks into cards.
 
-### Stats
-Cards by state, reviews per day, retention, minutes of real practice, texts studied/memorized, leeches,
+### Me and statistics
+Your week against your goal, your streak, what you know, the coach and the settings. The statistics
+show cards by state, minutes per day, retention, minutes of real practice, texts studied/memorized, leeches,
 and retention with versus without a mnemonic.
 
 ### Coach
@@ -157,10 +190,18 @@ and retention with versus without a mnemonic.
   working, and may **propose** setting changes.
 - Each proposal shows the change and the reason; nothing applies until you accept it.
 
-### Today (optional guided path)
-A home page showing the suggested order: due reviews → continue current text → new
-cards → writing prompt, plus a coach check-in banner when one is due. Every section is
-also reachable on its own from the navigation.
+### Words of the interface
+All of them live in `src/lib/strings.ts`, in English and Spanish, and a missing translation
+doesn't compile. Add `?ui=zz` to any address to turn every word into Chinese characters:
+that is how we check that a screen can be used without reading it. `?ui=en` turns it off.
+
+### On the phone's home screen
+Gentag can be added to the home screen and opens like an app, without the browser's bars.
+On iPhone the installed app keeps its own storage, so you sign in there once more (and
+enter your key again, if you use one). The icons come from the mascot: `npm run icons`.
+
+Phones only let a page play sound after a tap. There is one shared audio element
+(`src/lib/sound.ts`) that the first tap unlocks, and from then on exercises play by themselves.
 
 ## 5. Out of scope
 Background-listening player, app-store apps, Anki import/export, sharing collections

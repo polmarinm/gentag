@@ -2,6 +2,7 @@
  * The voices of a language: the mp3 files in content/audio/<language>/ and, in
  * content/<language>/_voices.json, who reads and how each clip turned out.
  */
+import { distances, likeness as likenessOf } from "../../src/lib/likeness";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -81,23 +82,8 @@ function letters(s: string, lang: string): string {
     .replace(/[^\p{L}\p{N}]/gu, "");
 }
 
-/** Edit distances between every beginning of a and every beginning of b. */
-function distances(a: string, b: string): number[][] {
-  const d = [Array.from({ length: b.length + 1 }, (_, i) => i)];
-  for (let i = 1; i <= a.length; i++) {
-    d[i] = [i];
-    for (let j = 1; j <= b.length; j++)
-      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-  }
-  return d;
-}
-
 /** 1 when the checker heard exactly the text, 0 when nothing coincides. */
-export function likeness(text: string, heard: string, lang: string): number {
-  const [a, b] = [letters(text, lang), letters(heard, lang)];
-  if (!a.length && !b.length) return 1;
-  return Math.round((1 - distances(a, b)[a.length][b.length] / Math.max(a.length, b.length)) * 100) / 100;
-}
+export const likeness = (text: string, heard: string, lang: string) => likenessOf(letters(text, lang), letters(heard, lang));
 
 /**
  * When each word on the screen sounds, from the words the checker heard. They

@@ -1,6 +1,9 @@
+import type { UiLanguage } from "./i18n";
+
 export type MnemonicMode = "full" | "leeches" | "off";
 
 export type Settings = {
+  uiLanguage: UiLanguage;
   newCardsPerDay: number;
   mnemonicMode: MnemonicMode;
   imageStylePrompt: string;
@@ -33,8 +36,8 @@ export function defaultVoice(lang: string): Pick<Settings["models"], "tts" | "tt
 }
 
 /** Chosen by comparing prices and results in Danish: see docs/MODELS.md. */
-const DEFAULT_SETTINGS: Omit<Settings, "models"> & { models: Omit<Settings["models"], "tts" | "ttsVoice"> } = {
-  newCardsPerDay: 15,
+const DEFAULT_SETTINGS: Omit<Settings, "models" | "newCardsPerDay"> & { models: Omit<Settings["models"], "tts" | "ttsVoice"> } = {
+  uiLanguage: "en",
   mnemonicMode: "leeches",
   imageStylePrompt:
     "Simple, vivid, slightly exaggerated cartoon illustration, bold colors, plain background, no text or letters.",
@@ -52,19 +55,30 @@ const DEFAULT_SETTINGS: Omit<Settings, "models"> & { models: Omit<Settings["mode
 /** What a learner has changed; it is all their profile stores. */
 export type SavedSettings = Partial<Omit<Settings, "models">> & { models?: Partial<Settings["models"]> };
 
-export function resolveSettings(saved: SavedSettings | null | undefined, targetCode: string): Settings {
+export type Learner = { settings: SavedSettings | null; target_language: string | null; weekly_goal_minutes: number };
+
+/**
+ * New cards a day that fit the weekly goal: one costs about eight reviews in its
+ * first weeks, and reviewing should leave more than half of the time for texts.
+ */
+export const newCardsFor = (weeklyMinutes: number) => Math.min(20, Math.max(3, Math.round(weeklyMinutes / 18)));
+
+export function resolveSettings({ settings: saved, target_language, weekly_goal_minutes }: Learner): Settings {
   return {
     ...DEFAULT_SETTINGS,
+    newCardsPerDay: newCardsFor(weekly_goal_minutes),
     ...(saved ?? {}),
-    models: { ...DEFAULT_SETTINGS.models, ...defaultVoice(targetCode), ...(saved?.models ?? {}) },
+    models: { ...DEFAULT_SETTINGS.models, ...defaultVoice(target_language ?? ""), ...(saved?.models ?? {}) },
   };
 }
 
-/** Leaves out the models nobody touched, so that a better default reaches everyone. */
-export function settingsToSave(s: Settings, targetCode: string): SavedSettings {
-  const defaults = resolveSettings(null, targetCode).models;
-  const changed = Object.entries(s.models).filter(([k, v]) => v !== defaults[k as keyof Settings["models"]]);
-  return { ...s, models: Object.fromEntries(changed) };
+/** Leaves out what nobody touched, so that a better default reaches everyone. */
+export function settingsToSave(s: Settings, learner: Learner): SavedSettings {
+  const defaults = resolveSettings({ ...learner, settings: null });
+  const changed = <O extends object>(mine: O, theirs: O) =>
+    Object.fromEntries(Object.entries(mine).filter(([k, v]) => k !== "models" && v !== theirs[k as keyof O]));
+  const models = changed(s.models, defaults.models);
+  return { ...changed(s, defaults), ...(Object.keys(models).length && { models }) };
 }
 
 /**

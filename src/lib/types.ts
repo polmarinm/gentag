@@ -17,15 +17,6 @@ export type Profile = {
   created_at: string;
 };
 
-export type Collection = {
-  id: string;
-  title: string;
-  description: string | null;
-  kind: "normal" | "writing";
-  position: number;
-  created_at: string;
-};
-
 /** Subtitle line with its place in the recording, in seconds. */
 export type Segment = { start: number; end: number; text: string };
 
@@ -57,6 +48,8 @@ export type CatalogText = {
   /** Title by base language. */
   titles: Record<string, string>;
   level: number;
+  /** Its place in the path. */
+  position: number;
   cover_path: string | null;
   emoji: string | null;
   source: string;
@@ -70,7 +63,6 @@ export type TextStep = "listen" | "understand" | "build" | "produce" | "recite";
 
 export type TextRow = {
   id: string;
-  collection_id: string | null;
   catalog_text_id: string | null;
   title: string;
   position: number;

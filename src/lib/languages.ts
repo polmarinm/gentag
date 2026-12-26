@@ -45,7 +45,7 @@ export function language(code: string | null | undefined): Language {
 }
 
 /** Names for prompts plus codes for everything else. */
-export type Langs = { base: string; target: string; baseCode: string; targetCode: string };
+export type Langs = { base: string; target: string; baseCode: string; targetCode: string; targetNative: string; baseNative: string };
 
 export function langsOf(baseCode: string | null, targetCode: string | null): Langs {
   return {
@@ -53,6 +53,8 @@ export function langsOf(baseCode: string | null, targetCode: string | null): Lan
     target: language(targetCode).english,
     baseCode: baseCode ?? "en",
     targetCode: targetCode ?? "",
+    targetNative: language(targetCode).native,
+    baseNative: language(baseCode ?? "en").native,
   };
 }
 

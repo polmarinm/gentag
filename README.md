@@ -41,13 +41,15 @@ Then:
 npm run dev                 # http://localhost:3000
 ```
 
+To try it on a phone or for a long time, `npm run build && npm start` is faster and steadier.
+
 Supabase Studio (to browse the database) is at http://127.0.0.1:54323.
 `npx supabase db reset` wipes the local database and re-applies the migrations.
 
 ## Tests
 
 ```bash
-npm test                    # logic: reviews, practice time, streaks, sentences, offline queue
+npm test                    # logic: exercises, reviews, practice time, streaks, sentences, offline queue
 npm run test:db             # database functions and permissions, against the local Supabase
 ```
 
@@ -86,10 +88,14 @@ docs/SPEC.md                 the method and how it works today
 docs/PLAN.md                 the phases ahead (in Spanish)
 supabase/migrations/         database schema, RLS policies, storage bucket, auth triggers
 src/lib/                     supabase client, OpenRouter calls, prompts (ai.ts), FSRS (srs.ts), offline queue (outbox.ts), practice time, texts, media
-src/components/              app shell, shared UI, item editor, text study modes
-src/app/                     pages: today, library, texts, items, review, writing, coach, stats, settings
+src/components/              app shell, shared UI, exercises (learn/), text study modes (text/), item editor
+src/app/                     pages: today, learn (the session), texts, practice, me, items, writing, coach, stats, settings
 tests/                       unit tests and database tests
 ```
+
+Every word of the interface lives in `src/lib/strings.ts`, in English and Spanish. Open any page
+with `?ui=zz` to see it in Chinese characters and check that it is understood without reading
+(`?ui=en` goes back). `npm run icons` redraws the app icons from the mascot.
 
 All LLM prompts live in `src/lib/ai.ts`. Default models and settings live in `src/lib/settings.ts`.
 Users can change models in Settings.
