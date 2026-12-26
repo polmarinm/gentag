@@ -4,16 +4,19 @@ import { BookOpen, CloudOff, Dumbbell, House, UserRound, type LucideIcon } from 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { needsConsent } from "@/lib/consent";
 import { forgetDrafts, useOnline } from "@/lib/drafts";
 import { langsOf, type Langs } from "@/lib/languages";
 import { setUiLanguage, useT, useUiLanguage, type Key } from "@/lib/i18n";
+import { setChimes, unlockChimes } from "@/lib/chimes";
 import { unlockSound } from "@/lib/sound";
-import Parrot from "./Parrot";
+import { AiNeeded, Notice } from "./Ai";
+import Cactus from "./Cactus";
 import { Loading } from "./ui";
 import { resolveSettings, settingsToSave, type Settings } from "@/lib/settings";
 import { supabase } from "@/lib/supabase";
 import { openOutbox, outbox, retryNow } from "@/lib/sync";
-import { setTracking } from "@/lib/track";
+import { setTracking, track, trackErrors } from "@/lib/track";
 import type { Profile } from "@/lib/types";
 
 type AppCtx = {
@@ -34,9 +37,11 @@ export function useApp(): AppCtx {
 }
 
 const PUBLIC_ROUTES = ["/login"];
+/** Can be read signed in or not. */
+const OPEN_ROUTES = ["/privacy"];
 const SETUP_ROUTES = ["/setup"];
 /** Screens with one thing to do: nothing else to tap. */
-const FULL_SCREEN = ["/learn", "/setup"];
+const FULL_SCREEN = ["/learn", "/setup", "/connect"];
 
 const NAV: { href: string; label: Key; icon: LucideIcon; also?: string[] }[] = [
   { href: "/", label: "nav.today", icon: House },
@@ -116,9 +121,19 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   // Only trust a profile that belongs to the current session.
   const profile = rawProfile && rawProfile.id === userId ? rawProfile : null;
   const isPublic = PUBLIC_ROUTES.includes(pathname);
-  const needsSetup = !!profile && (!profile.base_language || !profile.target_language);
+  const isOpen = OPEN_ROUTES.includes(pathname);
+  const needsSetup = !!profile && (!profile.base_language || !profile.target_language || needsConsent(profile));
 
-  useEffect(() => setTracking(!!profile?.consent_at), [profile?.consent_at]);
+  const consented = !!profile?.consent_at;
+  useEffect(() => {
+    setTracking(consented);
+    // Which screens are used, without saying which text or word.
+    if (consented) track("screen", { screen: pathname.replace(/[0-9a-f]{8}-[0-9a-f-]{27}/g, "·") });
+  }, [consented, pathname]);
+  useEffect(trackErrors, []);
+
+  const chimes = profile?.settings?.chimes ?? true;
+  useEffect(() => setChimes(chimes), [chimes]);
 
   // The language of the app travels with the account.
   const ui = profile?.settings?.uiLanguage;
@@ -134,18 +149,23 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     window.addEventListener("pointerup", unlockSound, { once: true });
     window.addEventListener("keydown", unlockSound, { once: true });
+    // This one falls asleep when the app goes to the background.
+    window.addEventListener("pointerup", unlockChimes);
+    window.addEventListener("keydown", unlockChimes);
     return () => {
       window.removeEventListener("pointerup", unlockSound);
       window.removeEventListener("keydown", unlockSound);
+      window.removeEventListener("pointerup", unlockChimes);
+      window.removeEventListener("keydown", unlockChimes);
     };
   }, []);
 
   useEffect(() => {
-    if (userId === undefined) return;
+    if (userId === undefined || isOpen) return;
     if (!userId && !isPublic) router.replace("/login");
     else if (userId && isPublic) router.replace("/");
     else if (needsSetup && !SETUP_ROUTES.includes(pathname)) router.replace("/setup");
-  }, [userId, isPublic, needsSetup, pathname, router]);
+  }, [userId, isPublic, isOpen, needsSetup, pathname, router]);
 
   const value = useMemo<AppCtx | null>(() => {
     if (!userId || !profile) return null;
@@ -163,11 +183,11 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     };
   }, [userId, profile, loadProfile]);
 
-  if (isPublic) return <>{children}</>;
+  if (isPublic || isOpen) return <>{children}</>;
   if (!value)
     return failed && userId ? (
       <div className="mx-auto flex min-h-dvh max-w-sm flex-col items-center justify-center gap-3 p-6 text-center">
-        <Parrot />
+        <Cactus />
         <p className="font-bold">{t("err.server")}</p>
         <button className="btn btn-primary btn-big" onClick={() => void loadProfile(userId)}>{t("retry")}</button>
         <button className="btn btn-ghost" onClick={() => void signOut()}>{t("signOut")}</button>
@@ -180,6 +200,8 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <Ctx.Provider value={value}>
       <SyncNotice />
+      <Notice />
+      <AiNeeded />
       <main className={`mx-auto max-w-lg px-4 ${full ? "" : "pb-[calc(6rem+env(safe-area-inset-bottom))] pt-[calc(0.75rem+env(safe-area-inset-top))]"}`}>
         {children}
       </main>

@@ -40,7 +40,7 @@ async function stepBlock(textId: string, step: TextStep, { userId, settings, lan
   if (text.sentences.some((s) => !s.translation) && (step !== "listen" || getApiKey()))
     text.sentences = await translateSentences(text.sentences, settings, langs);
   if (getApiKey() && text.sentences.some((s) => !hasSound(s)))
-    await voiceSentences(userId, text.sentences, settings, (voiced) => {
+    await voiceSentences(userId, text.sentences, settings, langs.targetCode, (voiced) => {
       text.sentences = text.sentences.map((s) => (s.id === voiced.id ? voiced : s));
     });
   return { kind: "step", step, text, items };

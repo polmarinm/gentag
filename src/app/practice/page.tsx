@@ -50,10 +50,10 @@ export default function PracticePage() {
       <TopBar title={t("nav.practice")} />
       <ErrorNote message={err} onRetry={load} />
       <div className="grid grid-cols-2 gap-3">
-        <Tile {...STEP_LOOK.review} href={cards ? "/learn?only=review" : null} count={cards ?? undefined} />
+        <Tile {...STEP_LOOK.review} href={cards ? "/learn?only=review&from=/practice" : null} count={cards ?? undefined} />
         {STEPS.map((step) => {
           const id = rusty(step);
-          return <Tile key={step} {...STEP_LOOK[step]} href={id && `/learn?text=${id}&step=${step}`} />;
+          return <Tile key={step} {...STEP_LOOK[step]} href={id && `/learn?text=${id}&step=${step}&from=/practice`} />;
         })}
         <Tile icon={Feather} label="practice.write" bg="bg-listen" href="/writing" wide />
       </div>

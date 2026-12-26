@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { addDays, computeStreak, localDay, weekSeconds, weekStart } from "@/lib/progress";
 
+const REST = { points: 0, answers: 0, right: 0, steps: 0, perfect: 0, words: 0, kinds: 1 };
 const days = (from: string, pattern: string) =>
-  [...pattern].flatMap((c, i) => (c === "x" ? [{ day: addDays(from, i), seconds: 300, points: 0 }] : []));
+  [...pattern].flatMap((c, i) => (c === "x" ? [{ day: addDays(from, i), seconds: 300, ...REST }] : []));
 
 describe("days and weeks", () => {
   it("uses the local day, not UTC", () => {
@@ -45,6 +46,6 @@ describe("computeStreak", () => {
     expect(computeStreak(days("2026-11-01", "x".repeat(28) + "..x"), "2026-12-01").current).toBe(29);
   });
   it("a few seconds do not count as a day", () => {
-    expect(computeStreak([{ day: "2026-12-26", seconds: 20, points: 0 }], "2026-12-26").current).toBe(0);
+    expect(computeStreak([{ day: "2026-12-26", seconds: 20, ...REST }], "2026-12-26").current).toBe(0);
   });
 });

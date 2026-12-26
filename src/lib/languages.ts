@@ -1,47 +1,48 @@
 /**
  * Languages, by ISO code. Profiles store the code; prompts use `english`. The
  * interface shows `native`: everyone recognises their own language in its own
- * words. `whisper` is the transcription hint when it differs.
+ * words, with a flag from one of the places where it is spoken, only to find it
+ * at a glance. `whisper` is the transcription hint when it differs.
  */
-export type Language = { code: string; english: string; native: string; whisper?: string; rtl?: boolean; noSpaces?: boolean };
+export type Language = { code: string; english: string; native: string; flag: string; whisper?: string; rtl?: boolean; noSpaces?: boolean };
 
 export const LANGUAGES: Language[] = [
-  { code: "en", english: "English", native: "English" },
-  { code: "es", english: "Spanish", native: "Español" },
-  { code: "ca", english: "Catalan", native: "Català" },
-  { code: "fr", english: "French", native: "Français" },
-  { code: "de", english: "German", native: "Deutsch" },
-  { code: "it", english: "Italian", native: "Italiano" },
-  { code: "pt", english: "Portuguese", native: "Português" },
-  { code: "nl", english: "Dutch", native: "Nederlands" },
-  { code: "nb", english: "Norwegian", native: "Norsk", whisper: "no" },
-  { code: "sv", english: "Swedish", native: "Svenska" },
-  { code: "da", english: "Danish", native: "Dansk" },
-  { code: "fi", english: "Finnish", native: "Suomi" },
-  { code: "is", english: "Icelandic", native: "Íslenska" },
-  { code: "pl", english: "Polish", native: "Polski" },
-  { code: "cs", english: "Czech", native: "Čeština" },
-  { code: "ru", english: "Russian", native: "Русский" },
-  { code: "uk", english: "Ukrainian", native: "Українська" },
-  { code: "el", english: "Greek", native: "Ελληνικά" },
-  { code: "tr", english: "Turkish", native: "Türkçe" },
-  { code: "ar", english: "Arabic", native: "العربية", rtl: true },
-  { code: "he", english: "Hebrew", native: "עברית", rtl: true },
-  { code: "fa", english: "Persian", native: "فارسی", rtl: true },
-  { code: "hi", english: "Hindi", native: "हिन्दी" },
-  { code: "ja", english: "Japanese", native: "日本語", noSpaces: true },
-  { code: "ko", english: "Korean", native: "한국어" },
-  { code: "zh", english: "Mandarin Chinese", native: "中文", noSpaces: true },
-  { code: "yue", english: "Cantonese", native: "廣東話", whisper: "zh", noSpaces: true },
-  { code: "vi", english: "Vietnamese", native: "Tiếng Việt" },
-  { code: "th", english: "Thai", native: "ไทย", noSpaces: true },
-  { code: "id", english: "Indonesian", native: "Bahasa Indonesia" },
+  { code: "en", english: "English", native: "English", flag: "🇬🇧" },
+  { code: "es", english: "Spanish", native: "Español", flag: "🇪🇸" },
+  { code: "ca", english: "Catalan", native: "Català", flag: "🇦🇩" },
+  { code: "fr", english: "French", native: "Français", flag: "🇫🇷" },
+  { code: "de", english: "German", native: "Deutsch", flag: "🇩🇪" },
+  { code: "it", english: "Italian", native: "Italiano", flag: "🇮🇹" },
+  { code: "pt", english: "Portuguese", native: "Português", flag: "🇵🇹" },
+  { code: "nl", english: "Dutch", native: "Nederlands", flag: "🇳🇱" },
+  { code: "nb", english: "Norwegian", native: "Norsk", flag: "🇳🇴", whisper: "no" },
+  { code: "sv", english: "Swedish", native: "Svenska", flag: "🇸🇪" },
+  { code: "da", english: "Danish", native: "Dansk", flag: "🇩🇰" },
+  { code: "fi", english: "Finnish", native: "Suomi", flag: "🇫🇮" },
+  { code: "is", english: "Icelandic", native: "Íslenska", flag: "🇮🇸" },
+  { code: "pl", english: "Polish", native: "Polski", flag: "🇵🇱" },
+  { code: "cs", english: "Czech", native: "Čeština", flag: "🇨🇿" },
+  { code: "ru", english: "Russian", native: "Русский", flag: "🇷🇺" },
+  { code: "uk", english: "Ukrainian", native: "Українська", flag: "🇺🇦" },
+  { code: "el", english: "Greek", native: "Ελληνικά", flag: "🇬🇷" },
+  { code: "tr", english: "Turkish", native: "Türkçe", flag: "🇹🇷" },
+  { code: "ar", english: "Arabic", native: "العربية", flag: "🇸🇦", rtl: true },
+  { code: "he", english: "Hebrew", native: "עברית", flag: "🇮🇱", rtl: true },
+  { code: "fa", english: "Persian", native: "فارسی", flag: "🇮🇷", rtl: true },
+  { code: "hi", english: "Hindi", native: "हिन्दी", flag: "🇮🇳" },
+  { code: "ja", english: "Japanese", native: "日本語", flag: "🇯🇵", noSpaces: true },
+  { code: "ko", english: "Korean", native: "한국어", flag: "🇰🇷" },
+  { code: "zh", english: "Mandarin Chinese", native: "中文", flag: "🇨🇳", noSpaces: true },
+  { code: "yue", english: "Cantonese", native: "廣東話", flag: "🇭🇰", whisper: "zh", noSpaces: true },
+  { code: "vi", english: "Vietnamese", native: "Tiếng Việt", flag: "🇻🇳" },
+  { code: "th", english: "Thai", native: "ไทย", flag: "🇹🇭", noSpaces: true },
+  { code: "id", english: "Indonesian", native: "Bahasa Indonesia", flag: "🇮🇩" },
 ];
 
 const byCode = new Map(LANGUAGES.map((l) => [l.code, l]));
 
 export function language(code: string | null | undefined): Language {
-  return byCode.get(code ?? "") ?? { code: code ?? "", english: code ?? "", native: code ?? "" };
+  return byCode.get(code ?? "") ?? { code: code ?? "", english: code ?? "", native: code ?? "", flag: "" };
 }
 
 /** Names for prompts plus codes for everything else. */
@@ -60,3 +61,13 @@ export function langsOf(baseCode: string | null, targetCode: string | null): Lan
 
 export const textDir = (code: string) => (language(code).rtl ? "rtl" : "ltr");
 export const whisperCode = (code: string) => language(code).whisper ?? code;
+
+/** The one this browser is in, if we know it. */
+export function browserLanguage(): string {
+  const wanted = typeof navigator === "undefined" ? [] : navigator.languages.map((l) => l.toLowerCase());
+  for (const l of wanted) {
+    const code = l.startsWith("no") || l.startsWith("nn") ? "nb" : l.startsWith("zh-hk") ? "yue" : l.split("-")[0];
+    if (byCode.has(code)) return code;
+  }
+  return "en";
+}

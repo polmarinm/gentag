@@ -4,19 +4,23 @@ import { BookOpen, Check, ChevronRight, Clapperboard, EllipsisVertical, Layers, 
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
+import { useApp } from "@/components/AppShell";
 import { STEP_LOOK } from "@/components/steps";
 import Chunks from "@/components/text/Chunks";
 import Credits from "@/components/text/Credits";
 import EditText from "@/components/text/EditText";
 import ReadListen from "@/components/text/ReadListen";
 import Recite from "@/components/text/Recite";
+import type { TextProps } from "@/components/text/props";
 import ScenePasses from "@/components/text/ScenePasses";
-import { ErrorNote, errText, Loading, Sheet, TopBar } from "@/components/ui";
+import { ErrorNote, errText, Loading, Sheet, Switch, TopBar } from "@/components/ui";
 import { useT, type Key } from "@/lib/i18n";
 import { STEPS } from "@/lib/lesson";
 import { removeMedia } from "@/lib/media";
-import { nextStep, withPending, type Steps } from "@/lib/path";
+import { joinPath, nextStep, withPending, type Steps } from "@/lib/path";
 import { supabase, must } from "@/lib/supabase";
+import { cardsDraft } from "@/lib/cards";
+import { hasDraft } from "@/lib/drafts";
 import { loadText } from "@/lib/texts";
 import type { TextRow, TextStep, TextWithSentences } from "@/lib/types";
 
@@ -27,9 +31,12 @@ export default function TextPage() {
   const t = useT();
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
+  const { langs, profile } = useApp();
   const [text, setText] = useState<TextWithSentences | null>(null);
   const [steps, setSteps] = useState<Steps>({});
   const [view, setView] = useState<View>("text");
+  /** Suggested cards nobody has looked at yet. */
+  const [waiting, setWaiting] = useState(() => hasDraft(cardsDraft(id)));
   const [open, setOpen] = useState<"menu" | "edit" | "recite" | null>(null);
   const [err, setErr] = useState<string | null>(null);
 
@@ -47,7 +54,7 @@ export default function TextPage() {
     void load();
   }, [load]);
 
-  const update = useCallback((fields: Partial<TextWithSentences>) => setText((x) => x && { ...x, ...fields }), []);
+  const update = useCallback<TextProps["update"]>((fields) => setText((x) => x && { ...x, ...(typeof fields === "function" ? fields(x) : fields) }), []);
   async function patch(fields: Partial<TextRow>) {
     must(await supabase.from("texts").update(fields).eq("id", id));
     update(fields);
@@ -56,14 +63,25 @@ export default function TextPage() {
   async function remove() {
     if (!text || !confirm(t("text.deleteAsk", { title: text.title }))) return;
     try {
-      const items = must(await supabase.from("items").select("audio_path, image_path, mnemonic_image_path").eq("text_id", id));
+      const items = must(await supabase.from("items").select("audio_path, audio_path_2, image_path, mnemonic_image_path").eq("text_id", id));
       must(await supabase.from("texts").delete().eq("id", id));
       await removeMedia([
         text.media_path,
-        ...text.sentences.flatMap((s) => [s.audio_path, s.image_path]),
-        ...(items ?? []).flatMap((i) => [i.audio_path, i.image_path, i.mnemonic_image_path]),
+        ...text.sentences.flatMap((s) => [s.audio_path, s.audio_path_2, s.image_path]),
+        ...(items ?? []).flatMap((i) => [i.audio_path, i.audio_path_2, i.image_path, i.mnemonic_image_path]),
       ]);
       router.replace("/texts");
+    } catch (e) {
+      setErr(errText(e));
+      setOpen(null);
+    }
+  }
+
+  async function setInPath(yes: boolean) {
+    setErr(null);
+    try {
+      if (yes) update({ path_position: await joinPath(id, langs, profile.path_start) });
+      else await patch({ path_position: null });
     } catch (e) {
       setErr(errText(e));
       setOpen(null);
@@ -91,7 +109,7 @@ export default function TextPage() {
           const now = step === next;
           return (
             <li key={step}>
-              <Link href={`/learn?text=${id}&step=${step}`} aria-current={now ? "step" : undefined}
+              <Link href={`/learn?text=${id}&step=${step}&from=/texts/${id}`} aria-current={now ? "step" : undefined}
                 className={`btn w-full justify-start gap-3 px-3 py-2 text-base ${now ? "btn-primary min-h-16 text-lg" : ""}`}>
                 <span className={`flex size-10 items-center justify-center rounded-full text-white ${now ? "bg-black/20" : bg} ${!now && !steps[step] ? "opacity-50" : ""}`}><Icon className="size-6" /></span>
                 <span className="flex-1 text-start">{t(label)}</span>
@@ -104,9 +122,10 @@ export default function TextPage() {
 
       <div className="flex gap-2 rounded-2xl bg-border/50 p-1">
         {views.map((v) => (
-          <button key={v.id} onClick={() => setView(v.id)} aria-pressed={view === v.id}
+          <button key={v.id} onClick={() => { setView(v.id); if (v.id === "cards") setWaiting(false); }} aria-pressed={view === v.id}
             className={`flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl text-sm font-extrabold ${view === v.id ? "bg-surface text-accent shadow-sm" : "text-muted"}`}>
             <v.icon className="size-5" /> {t(v.label)}
+            {v.id === "cards" && waiting && <span className="size-2.5 rounded-full bg-build" />}
           </button>
         ))}
       </div>
@@ -121,6 +140,7 @@ export default function TextPage() {
             <div className="grid gap-2">
               <button className="btn btn-big justify-start" onClick={() => setOpen("recite")}><Mic className="size-6 text-recite" /> {t("text.reciteAll")}</button>
               {!text.catalog_text_id && <button className="btn btn-big justify-start" onClick={() => setOpen("edit")}><Pencil className="size-6" /> {t("edit")}</button>}
+              {!text.catalog_text_id && <Switch on={text.path_position !== null} label={t("path.add")} onChange={setInPath} />}
               <button className="btn btn-big btn-danger justify-start" onClick={remove}><Trash2 className="size-6" /> {t("delete")}</button>
             </div>
           )}

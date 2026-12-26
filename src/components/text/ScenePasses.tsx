@@ -6,7 +6,7 @@ import { ErrorNote, errText, useMediaUrl } from "@/components/ui";
 import { useT } from "@/lib/i18n";
 import { usePractice } from "@/lib/practice";
 import { translateSentences } from "@/lib/texts";
-import type { TextProps } from "./props";
+import { merge, type TextProps } from "./props";
 
 const PASSES = [
   { n: 1, label: "scene.none", subs: "none" },
@@ -36,7 +36,7 @@ export default function ScenePasses({ text, update }: TextProps) {
     setBusy(true);
     setErr(null);
     try {
-      update({ sentences: await translateSentences(text.sentences, settings, langs) });
+      update(merge(await translateSentences(text.sentences, settings, langs), "translation", "emoji"));
     } catch (e) {
       setErr(errText(e));
     } finally {

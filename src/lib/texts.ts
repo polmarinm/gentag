@@ -1,14 +1,16 @@
 /** Loading, saving and voicing texts. */
 import { translateSegments } from "./ai";
+import { cardsDraft, suggestCards } from "./cards";
+import { leaveDraft } from "./drafts";
 import { tr } from "./i18n";
 import type { Langs } from "./languages";
-import { removeMedia, uploadMedia } from "./media";
-import { textToSpeech } from "./openrouter";
+import { removeMedia } from "./media";
 import { joinSentences, newSentence, reconcileSentences, splitSentences } from "./sentences";
 import type { Settings } from "./settings";
 import { supabase, must } from "./supabase";
 import { outbox } from "./sync";
 import type { Segment, Sentence, TextSource, TextStep, TextWithSentences } from "./types";
+import { eachOf, record, type Recorded } from "./voicing";
 
 export async function loadText(id: string): Promise<TextWithSentences> {
   const row = must(
@@ -74,8 +76,9 @@ export async function editText(text: TextWithSentences, title: string, content: 
   if (!title.trim()) throw new Error(tr("err.title"));
   if (!sentences.length) throw new Error(tr("err.emptyText"));
   await save({ id: text.id, title: title.trim(), source_type: text.source_type }, sentences, lang);
-  const kept = new Set(sentences.map((s) => s.audio_path));
-  await removeMedia(text.sentences.map((s) => s.audio_path).filter((p) => !kept.has(p)));
+  const recordings = (list: Sentence[]) => list.flatMap((s) => [s.audio_path, s.audio_path_2]);
+  const kept = new Set(recordings(sentences));
+  await removeMedia(recordings(text.sentences).filter((p) => !kept.has(p)));
   return loadText(text.id);
 }
 
@@ -86,34 +89,61 @@ export const isRecording = (t: { source_type: TextSource }) => t.source_type ===
 /** Has its own voice, or a place in the recording. */
 export const hasSound = (s: Sentence) => !!s.audio_path || s.start_s !== null;
 
+const AT_ONCE = 4;
+/** Sentences being recorded right now: two screens asking for the same one pay for it once. */
+const recording = new Map<string, Promise<Recorded>>();
+
+function voiceSentence(userId: string, s: Sentence, settings: Settings, lang: string): Promise<Recorded> {
+  const already = recording.get(s.id);
+  if (already) return already;
+  const job = (async () => {
+    const recorded = await record(userId, s.content, settings, lang);
+    must(await supabase.from("sentences").update(recorded).eq("id", s.id));
+    return recorded;
+  })().finally(() => recording.delete(s.id));
+  recording.set(s.id, job);
+  return job;
+}
+
 /**
- * Gives a voice to the sentences that lack one, one by one, saving each as it
- * is ready: stopping half-way loses nothing and trying again only does the rest.
+ * Gives a voice to the sentences that lack one, saving each as it is ready:
+ * stopping half-way loses nothing and trying again only does the rest.
  */
 export async function voiceSentences(
   userId: string,
   sentences: Sentence[],
   settings: Settings,
+  lang: string,
   onVoiced: (s: Sentence, done: number, total: number) => void = () => {},
 ): Promise<{ failed: number; error: unknown }> {
   const missing = sentences.filter((s) => !hasSound(s));
   let failed = 0;
   let error: unknown = null;
   let done = 0;
-  for (const s of missing) {
+  await eachOf(missing, AT_ONCE, async (s) => {
+    // If none of the first ones works, it is the key or the connection: the rest would fail too.
+    if (failed >= AT_ONCE && !done) return void failed++;
     try {
-      const mp3 = await textToSpeech(settings.models.tts, settings.models.ttsVoice, s.content);
-      const audio_path = await uploadMedia(userId, "audio", mp3, "mp3");
-      must(await supabase.from("sentences").update({ audio_path }).eq("id", s.id));
-      onVoiced({ ...s, audio_path }, ++done, missing.length);
+      const recorded = await voiceSentence(userId, s, settings, lang);
+      onVoiced({ ...s, ...recorded }, ++done, missing.length);
     } catch (e) {
       failed++;
       error = e;
-      // The first one failing means a key or connection problem: the rest would too.
-      if (!done) return { failed: missing.length, error };
     }
-  }
+  });
   return { failed, error };
+}
+
+/**
+ * What a new text of yours needs to be studied like one of Gentag's: what it
+ * means and some cards to choose from. Its voices, which take longer, are
+ * recorded once it is open. What fails can be tried again later.
+ */
+export async function prepareText(text: TextWithSentences, settings: Settings, langs: Langs) {
+  await Promise.allSettled([
+    translateSentences(text.sentences, settings, langs),
+    suggestCards(text, settings, langs).then((cards) => leaveDraft(cardsDraft(text.id), cards)),
+  ]);
 }
 
 /** Translates the sentences that lack a translation and saves them. */
@@ -121,11 +151,18 @@ export async function translateSentences(sentences: Sentence[], settings: Settin
   const missing = sentences.filter((s) => !s.translation);
   if (!missing.length) return sentences;
   const out = await translateSegments(settings.models.chat, missing.map((s) => s.content), langs);
-  if (out.length !== missing.length) throw new Error(tr("err.translation"));
-  const byId = new Map(missing.map((s, i) => [s.id, out[i]]));
-  for (const [id, translation] of byId) must(await supabase.from("sentences").update({ translation }).eq("id", id));
-  return sentences.map((s) => (byId.has(s.id) ? { ...s, translation: byId.get(s.id)! } : s));
+  if (out.length !== missing.length || out.some((x) => !x.translation)) throw new Error(tr("err.translation"));
+  // A picture says it faster than words: until there is one, an emoji will do.
+  const byId = new Map(missing.map((s, i) => [s.id, { translation: out[i].translation, emoji: s.emoji ?? (s.image_path ? null : out[i].emoji) }]));
+  await eachOf([...byId], 6, async ([id, fields]) => {
+    must(await supabase.from("sentences").update(fields).eq("id", id));
+  });
+  return sentences.map((s) => ({ ...s, ...byId.get(s.id) }));
 }
+
+/** By heart means by heart: with less than this it is worth another go. */
+const BY_HEART = 0.9;
+export const isComplete = (step: TextStep, score: number) => step !== "recite" || score >= BY_HEART;
 
 /** Marks a step as done, connection or not. */
 export function completeStep(textId: string, step: TextStep, score: number | null = null) {

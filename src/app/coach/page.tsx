@@ -3,7 +3,7 @@
 import { ArrowRight, Check, SendHorizontal, Sparkles, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useApp } from "@/components/AppShell";
-import Parrot from "@/components/Parrot";
+import Cactus from "@/components/Cactus";
 import { ErrorNote, errText, Loading, TopBar } from "@/components/ui";
 import { coachTurn, parseProposalValue } from "@/lib/ai";
 import { useDraft } from "@/lib/drafts";
@@ -82,7 +82,7 @@ export default function CoachPage() {
     try {
       const metrics = summarizeMetrics(await computeMetrics());
       const turns = history.map((m) => ({ role: m.role, content: m.content }));
-      const answer = await coachTurn(settings.models.chat, langs, settings, metrics, turns, mode);
+      const answer = await coachTurn(settings.models.chat, langs, settings, { reason: profile.reason, weeklyMinutes: profile.weekly_goal_minutes }, metrics, turns, mode);
       const proposals: Proposal[] = answer.proposals.map((p) => ({
         key: p.key,
         value: parseProposalValue(p.key, p.value),
@@ -132,7 +132,7 @@ export default function CoachPage() {
       <div className="flex-1 space-y-3">
         {messages.length === 0 && !busy && (
           <div className="flex flex-col items-center gap-4 py-8 text-center">
-            <Parrot className="size-32" />
+            <Cactus className="size-32" />
             <p className="font-bold text-muted">{t("coach.what")}</p>
           </div>
         )}

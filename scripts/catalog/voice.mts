@@ -1,39 +1,47 @@
 /**
- * npm run catalog:voice -- da [--estimate] [--limit=20] [--again]
+ * npm run catalog:voice -- da [--estimate] [--short] [--limit=20] [--again]
  * npm run catalog:voice -- da --sample=<voice>,<voice> [--model=elevenlabs/eleven-v4-turbo]
  *
- * Records every sentence and card that has no voice yet, transcribes each clip
- * to check that it says what it should, and records the doubtful ones again.
+ * Has every reader record every sentence and card they haven't read yet, in the
+ * order they are learned. Sentences are transcribed, to check that they say what
+ * they should and to know when each word sounds. Cards and short sentences are
+ * compared between voices, to check that they are well pronounced, and what
+ * doesn't sound like the others is recorded again.
+ *
  * It can be stopped at any moment: run it again and it goes on where it was.
- * --again gives the doubtful ones another try. --sample reads a few sentences
- * with several voices, to choose one, into content/audio/<language>/samples.
+ * --short leaves the sentences of the stories for later. --again gives the
+ * doubtful ones another try. --sample reads a few sentences with several voices,
+ * to choose, into content/audio/<language>/samples.
  *
  * The OpenRouter key is read from .env.catalog, which git ignores and the app
  * never loads: OPENROUTER_API_KEY=…
  */
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { defaultVoice } from "../../src/lib/settings";
-import { whisperCode } from "../../src/lib/languages";
+import { language, whisperCode } from "../../src/lib/languages";
+import { levels, macSays, macVoice, placeOf, samples, shape, type Shape } from "./ear.mts";
 import { AUDIO, ROOT, readTexts } from "./format.mts";
 import {
-  audioFile, clipOf, doubtful, forgetUnused, likeness, readerName, readVoices, saveAudio, timeWords, toSay, writeVoices,
-  type Clip, type Reader, type Voices,
+  audioFile, clipBy, doubtful, forgetUnused, likeness, readerName, READERS, readVoices, saveAudio, timeWords, toSay, writeVoices,
+  type Clip, type Reader, type Said, type Voices,
 } from "./voices.mts";
 
 const API = "https://openrouter.ai/api/v1/audio";
 const CHECKER = "openai/whisper-large-v3";
 /** Understands lone words better, at seven times the price: only asked when the first one doubts. */
 const SECOND_OPINION = "elevenlabs/scribe-v3";
-/** Dollars per character, to say what it will cost before spending it. */
+/** Dollars per character, to say what it will cost before spending it. Google charges by the second. */
 const PRICE: Record<string, number> = {
+  "google/gemini-3.8-flash-tts": 0.000016, "google/gemini-3.8-flash-lite-tts": 0.000011,
   "microsoft/mai-voice-2.1-flash": 0.000015, "microsoft/mai-voice-2.1": 0.000022,
   "elevenlabs/eleven-flash-v2.5": 0.00004, "elevenlabs/eleven-v4-turbo": 0.00004, "elevenlabs/eleven-v4": 0.00008,
 };
-const KBPS = 64;
+const KBPS = 48;
 const AT_ONCE = 8;
 const TRIES = 3;
+/** Google lets a new account make twenty requests a minute to each model. */
+const EVERY_MS: Record<string, number> = { google: 3100 };
 
 const [lang, ...flags] = process.argv.slice(2);
 if (!lang || lang.startsWith("-")) throw new Error("Usage: npm run catalog:voice -- <language code>");
@@ -51,7 +59,7 @@ function key(): string {
 }
 
 async function post(path: string, body: object) {
-  for (let wait = 1000; ; wait *= 2) {
+  for (let wait = 2000; ; wait *= 2) {
     const res = await fetch(`${API}/${path}`, {
       method: "POST",
       headers: { Authorization: `Bearer ${key()}`, "Content-Type": "application/json" },
@@ -63,35 +71,64 @@ async function post(path: string, body: object) {
     const detail = res instanceof Error ? res.message : (await res.text()).slice(0, 300);
     // Each call sets some balance aside until it ends: with little left, they take turns.
     const waiting = status === 402 && detail.includes("in-flight");
-    if ([401, 402, 403].includes(status) && !(waiting && wait <= 16_000)) throw new Fatal(`OpenRouter says ${status}: ${detail}`);
-    if ((status && !waiting && status !== 429 && status < 500) || wait > 16_000) throw new Error(`${path} ${status}: ${detail}`);
+    if ([401, 402, 403].includes(status) && !(waiting && wait <= 32_000)) throw new Fatal(`OpenRouter says ${status}: ${detail}`);
+    if ((status && !waiting && status !== 429 && status < 500) || wait > 32_000) throw new Error(`${path} ${status}: ${detail}`);
     await new Promise((r) => setTimeout(r, wait * (0.5 + Math.random() / 2)));
   }
 }
 
-/** The voices leave up to a second of silence at the end, which would sound like a pause. */
-const TRIM = "areverse,silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.2,areverse";
+/** The voices leave up to a second of silence at the end, which would sound like a pause, and some at the start. */
+const TRIM = "silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.06,areverse,silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.2,areverse";
+/** Google sends bare samples; the others, an mp3. */
+const RAW = ["-f", "s16le", "-ar", "24000", "-ac", "1"];
 
-/** Without that silence and in half the size: this is speech, and it is heard on a phone. */
-function compress(mp3: Buffer): Buffer {
-  const r = spawnSync("ffmpeg", ["-v", "error", "-i", "pipe:0", "-af", TRIM, "-ac", "1", "-b:a", `${KBPS}k`, "-write_xing", "0", "-map_metadata", "-1", "-f", "mp3", "pipe:1"], {
-    input: mp3, maxBuffer: 1 << 26,
-  });
+/** Two voices one after the other must sound equally loud. In decibels: what is added, without reaching the ceiling. */
+function gain(audio: Buffer): number {
+  const x = samples(audio);
+  const loud = levels(x);
+  const max = Math.max(...loud);
+  const voiced = loud.filter((l) => l > max / 10);
+  const mean = Math.sqrt(voiced.reduce((n, l) => n + l * l, 0) / voiced.length);
+  const peak = x.reduce((n, v) => Math.max(n, Math.abs(v)), 0);
+  return Math.min(-18 - 20 * Math.log10(mean), -1.5 - 20 * Math.log10(peak));
+}
+
+function ffmpeg(input: Buffer, before: string[], after: string[]): Buffer {
+  const r = spawnSync("ffmpeg", ["-v", "error", ...before, "-i", "pipe:0", ...after, "pipe:1"], { input, maxBuffer: 1 << 26 });
   if (r.error || r.status !== 0) throw new Fatal(`ffmpeg is needed (brew install ffmpeg). ${r.error?.message ?? r.stderr}`);
   return r.stdout;
 }
 
+/** Without that silence, at the same volume and small: this is speech, and it is heard on a phone. */
+function compress(audio: Buffer, raw: boolean): Buffer {
+  const wav = ffmpeg(audio, raw ? RAW : [], ["-af", TRIM, "-ac", "1", "-ar", "24000", "-f", "wav"]);
+  return ffmpeg(wav, [], ["-af", `volume=${gain(wav).toFixed(1)}dB`, "-b:a", `${KBPS}k`, "-write_xing", "0", "-map_metadata", "-1", "-f", "mp3"]);
+}
+
+const nextTurn = new Map<string, number>();
+/** Waits for this model's next free moment. */
+async function turnOf(model: string) {
+  const every = EVERY_MS[model.split("/")[0]] ?? 0;
+  const at = Math.max(Date.now(), nextTurn.get(model) ?? 0);
+  nextTurn.set(model, at + every);
+  await new Promise((r) => setTimeout(r, at - Date.now()));
+}
+
 async function record(text: string, reader: Reader) {
+  const google = reader.model.startsWith("google/");
+  const { english } = language(lang);
+  await turnOf(reader.model);
   const res = await post("speech", {
     model: reader.model,
     voice: reader.voice,
     input: text,
-    response_format: "mp3",
+    response_format: google ? "pcm" : "mp3",
     // A lone word gives no clue of its language: "man" could be English.
+    ...(google && { instructions: `Speak in ${english} (${lang}), clearly, as a native ${english} speaker.` }),
     ...(reader.model.startsWith("elevenlabs/") && { provider: { options: { elevenlabs: { language_code: lang } } } }),
     ...(reader.speed !== 1 && { speed: reader.speed }),
   });
-  const mp3 = compress(Buffer.from(await res.arrayBuffer()));
+  const mp3 = compress(Buffer.from(await res.arrayBuffer()), google);
   return { mp3, seconds: Math.round((mp3.length * 8) / KBPS / 10) / 100 };
 }
 
@@ -125,23 +162,81 @@ async function check(text: string, mp3: Buffer, seconds: number, card: boolean) 
   return best;
 }
 
-/** Records and checks, up to three times, and keeps the best. */
-async function say(text: string, card: boolean, reader: Reader, first: Clip | null): Promise<Clip> {
-  let best = first && { ...first, ...(await check(text, readFileSync(audioFile(lang, first.file)), first.seconds, card)) };
-  for (let i = 0; i < TRIES && (!best || doubtful(text, best)); i++) {
+/** Records it and, if it is a sentence, checks what is understood, up to three times. Keeps the best. */
+async function say({ text, card }: Said, reader: Reader): Promise<Clip> {
+  let best: Clip | null = null;
+  for (let i = 0; i < (card ? 1 : TRIES) && (!best || doubtful(text, best)); i++) {
     const { mp3, seconds } = await record(i === 0 ? text : asSentence(text), reader);
-    const found = await check(text, mp3, seconds, card);
+    // A card is judged by its sound, when all the voices have read it.
+    const found = card ? {} : await check(text, mp3, seconds, card);
     if (best && (found.score ?? 0) <= (best.score ?? 0)) continue;
     best = { file: saveAudio(lang, mp3), by: readerName(reader), seconds, ...found };
   }
   return best!;
 }
 
-async function inParallel<T>(list: T[], work: (x: T) => Promise<void>) {
+/** Longer than this, what is understood says more than how it sounds. */
+const SHORT = 40;
+const CONTRASTS = 30;
+const mac = macVoice(lang);
+const shapes = new Map<string, Shape>();
+function shapeOf(file: string): Shape {
+  const known = shapes.get(file);
+  if (known) return known;
+  const s = shape(samples(file));
+  shapes.set(file, s);
+  return s;
+}
+
+/** Compares a clip with the other voices: the same text among the thirty most alike in length. */
+function place(text: string, clip: Shape, reader: Reader, voices: Voices, shared: string[]): number {
+  const others = voices.readers.filter((r) => r !== reader);
+  const near = shared
+    .filter((t) => t !== text)
+    .sort((a, b) => Math.abs(a.length - text.length) - Math.abs(b.length - text.length) || (a < b ? -1 : 1))
+    .slice(0, CONTRASTS);
+  const all = [text, ...near];
+  return placeOf(clip, [
+    ...others.map((r) => all.map((t) => shapeOf(audioFile(lang, clipBy(voices, t, r)!.file)))),
+    ...(mac ? [all.map((t) => shapeOf(macSays(lang, mac, t)))] : []),
+  ]);
+}
+
+/** Judges by its sound everything short that all the voices have read, and records again what fails. */
+async function compare(voices: Voices, said: Said[], retake: boolean) {
+  const shared = said.map((x) => x.text).filter((t) => t.length <= SHORT && voices.readers.every((r) => clipBy(voices, t, r)));
+  if (shared.length <= CONTRASTS || (voices.readers.length < 2 && !mac)) return;
+  const judge = () => {
+    for (const t of shared)
+      for (const r of voices.readers) {
+        const clip = clipBy(voices, t, r)!;
+        clip.place = place(t, shapeOf(audioFile(lang, clip.file)), r, voices, shared);
+      }
+  };
+  judge();
+  if (!retake) return;
+  const cards = new Map(said.map((x) => [x.text, x.card]));
+  const wrong = voices.readers.map((r) => shared.filter((t) => doubtful(t, clipBy(voices, t, r)!)));
+  console.log(`Unlike the other voices: ${voices.readers.map((r, i) => `${r.voice} ${wrong[i].length}`).join(", ")}, of ${shared.length}`);
+  await Promise.all(voices.readers.map((reader, i) => inParallel(wrong[i], async (text) => {
+    const clip = clipBy(voices, text, reader)!;
+    for (let n = 0; n < TRIES && doubtful(text, clip); n++) {
+      const { mp3, seconds } = await record(n % 2 ? text : asSentence(text), reader);
+      const at = place(text, shape(samples(mp3)), reader, voices, shared);
+      if (at >= clip.place!) continue;
+      const found = cards.get(text) ? {} : await check(text, mp3, seconds, false);
+      if (found.score !== undefined && found.score < (clip.score ?? 0) - 0.1) continue;
+      Object.assign(clip, { file: saveAudio(lang, mp3), seconds, place: at, ...found });
+    }
+  }, 3)));
+  judge();
+}
+
+async function inParallel<T>(list: T[], work: (x: T) => Promise<void>, atOnce = AT_ONCE) {
   const queue = [...list];
   let fatal: unknown = null;
   await Promise.all(
-    Array.from({ length: AT_ONCE }, async () => {
+    Array.from({ length: atOnce }, async () => {
       for (let x = queue.shift(); x !== undefined && !fatal; x = queue.shift())
         await work(x).catch((e) => {
           if (e instanceof Fatal) fatal = e;
@@ -154,11 +249,7 @@ async function inParallel<T>(list: T[], work: (x: T) => Promise<void>) {
 
 const texts = readTexts(lang);
 const saved = readVoices(lang);
-const reader: Reader = {
-  model: value("model") ?? saved?.model ?? defaultVoice(lang).tts,
-  voice: value("voice") ?? saved?.voice ?? defaultVoice(lang).ttsVoice,
-  speed: Number(value("speed") ?? saved?.speed ?? 1),
-};
+const readers = saved?.readers.length ? saved.readers : READERS;
 
 async function sample(names: string[]) {
   const dir = join(AUDIO, lang, "samples");
@@ -167,7 +258,7 @@ async function sample(names: string[]) {
   const all = texts.map((t) => t.sentences[1].text);
   const phrases = [0, 3, 6, 9, 15, 20, 30, 40].flatMap((i) => all[i] ?? []);
   await inParallel(names, async (voice) => {
-    const r = { ...reader, voice };
+    const r = { ...readers[0], model: value("model") ?? readers[0].model, voice };
     const { mp3, seconds } = await record(phrases.join(" "), r);
     const file = join(dir, `${r.model.split("/")[1]}-${voice.replace(/:.*/, "")}.mp3`);
     writeFileSync(file, mp3);
@@ -176,45 +267,65 @@ async function sample(names: string[]) {
 }
 
 async function all() {
-  const voices: Voices = { ...reader, clips: saved?.clips ?? {} };
-  const pending = toSay(texts)
-    .map((x) => ({ ...x, clip: clipOf(voices, x.text) }))
-    .filter(({ text, clip }) => !clip || !existsSync(audioFile(lang, clip.file)) || (flag("again") && doubtful(text, clip)))
-    .slice(0, Number(value("limit") ?? Infinity));
-  const chars = pending.reduce((n, x) => n + x.text.length, 0);
-  console.log(`${readerName(reader)}: ${pending.length} clips, ${chars} characters, about $${(chars * (PRICE[reader.model] ?? 0.0001) * 1.1).toFixed(2)}`);
-  if (flag("estimate") || !pending.length) return report(voices);
+  const voices: Voices = { readers, clips: saved?.clips ?? {} };
+  const wanted = toSay(texts);
+  const said = wanted.filter((x) => !flag("short") || x.card || x.phrase);
+  const pending = readers.map((reader) => {
+    const have = (text: string) => {
+      const clip = clipBy(voices, text, reader);
+      // The short ones get their second chance when they are compared.
+      const redo = flag("again") && clip && text.length > SHORT && doubtful(text, clip);
+      return !!clip && !redo && existsSync(audioFile(lang, clip.file));
+    };
+    return { reader, list: said.filter((x) => !have(x.text)).slice(0, Number(value("limit") ?? Infinity)) };
+  });
+  for (const { reader, list } of pending) {
+    const chars = list.reduce((n, x) => n + x.text.length, 0);
+    console.log(`${readerName(reader)}: ${list.length} clips, ${chars} characters, about $${(chars * (PRICE[reader.model] ?? 0.0001) * 1.1).toFixed(2)}`);
+  }
+  if (flag("estimate")) return;
   let done = 0;
+  const total = pending.reduce((n, p) => n + p.list.length, 0);
   const save = () => writeVoices(lang, voices);
   process.on("SIGINT", () => {
     save();
     process.exit(130);
   });
   try {
-    await inParallel(pending, async ({ text, card, clip }) => {
-      voices.clips[text] = await say(text, card, reader, clip && existsSync(audioFile(lang, clip.file)) ? clip : null);
+    await Promise.all(pending.map(({ reader, list }) => inParallel(list, async (x) => {
+      const clip = await say(x, reader);
+      voices.clips[x.text] = [...(voices.clips[x.text] ?? []).filter((c) => c.by !== clip.by), clip];
       if (++done % 50) return;
       save();
-      console.log(`  ${done}/${pending.length}`);
-    });
+      console.log(`  ${done}/${total}`);
+    }, AT_ONCE / 2)));
+    save();
+    await compare(voices, said, total > 0 || !!flag("again"));
   } finally {
     save();
   }
+  // Former readers stand in for the current ones until those have read everything.
+  const names = readers.map(readerName);
+  if (wanted.every((x) => readers.every((r) => clipBy(voices, x.text, r)))) {
+    for (const [text, list] of Object.entries(voices.clips)) voices.clips[text] = list.filter((c) => names.includes(c.by));
+    save();
+  }
   forgetUnused(lang, voices);
-  report(voices);
+  report(voices, wanted);
 }
 
-function report(voices: Voices) {
-  const wanted = toSay(texts);
-  const clips = wanted.flatMap(({ text, card }) => {
-    const clip = clipOf(voices, text);
-    return clip ? [{ text, card, clip }] : [];
-  });
-  const minutes = clips.reduce((n, c) => n + c.clip.seconds, 0) / 60;
-  const silent = clips.filter((c) => !c.card && !c.clip.words).length;
-  const doubts = clips.filter((c) => doubtful(c.text, c.clip)).sort((a, b) => (a.clip.score ?? 0) - (b.clip.score ?? 0));
-  console.log(`${clips.length}/${wanted.length} recorded, ${minutes.toFixed(0)} min. ${silent} sentences without word timings. ${doubts.length} to listen to:`);
-  for (const { text, clip } of doubts.slice(0, 60)) console.log(`  ${clip.score}  ${text}  →  ${clip.heard}  (${clip.file})`);
+function report(voices: Voices, wanted: Said[]) {
+  for (const reader of readers) {
+    const clips = wanted.flatMap(({ text, card }) => {
+      const clip = clipBy(voices, text, reader);
+      return clip ? [{ text, card, clip }] : [];
+    });
+    const minutes = clips.reduce((n, c) => n + c.clip.seconds, 0) / 60;
+    const silent = clips.filter((c) => !c.card && !c.clip.words).length;
+    const doubts = clips.filter((c) => doubtful(c.text, c.clip)).sort((a, b) => (b.clip.place ?? 0) - (a.clip.place ?? 0) || (a.clip.score ?? 0) - (b.clip.score ?? 0));
+    console.log(`${reader.voice}: ${clips.length}/${wanted.length} recorded, ${minutes.toFixed(0)} min. ${silent} sentences without word timings. ${doubts.length} to listen to:`);
+    for (const { text, clip } of doubts.slice(0, 40)) console.log(`  #${clip.place ?? "–"} ${clip.score ?? ""}  ${text}  ${clip.heard ? `→  ${clip.heard}  ` : ""}(${clip.file})`);
+  }
 }
 
 try {

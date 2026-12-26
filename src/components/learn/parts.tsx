@@ -1,10 +1,11 @@
 "use client";
 
-import { Check, Snail, Volume2, X } from "lucide-react";
+import { ArrowLeft, Check, Snail, Volume2, X, type LucideIcon } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { MediaImage } from "@/components/ui";
 import { textDir } from "@/lib/languages";
 import { useApp } from "@/components/AppShell";
+import { chime } from "@/lib/chimes";
 import { useT, type Key } from "@/lib/i18n";
 import { hasSound } from "@/lib/texts";
 import type { Item, Sentence } from "@/lib/types";
@@ -19,6 +20,31 @@ export type ExerciseProps = {
   /** Goes on. `right` says whether it was right the first time. */
   onNext: (right: boolean) => void;
 };
+
+/** Draws the top of the session. A block says how to go back within itself, if it can. */
+export type Top = (back: (() => void) | null) => React.ReactNode;
+
+/** Back to the previous card on the left, how much is left, and out on the right. */
+export function SessionTop({ look, share, onBack, onClose }: {
+  look: { icon: LucideIcon; label: Key; color: string; bg: string };
+  share: number;
+  onBack: (() => void) | null;
+  onClose: () => void;
+}) {
+  const t = useT();
+  return (
+    <header className="flex h-14 items-center gap-2">
+      <button className="btn btn-ghost btn-icon -ms-2 disabled:opacity-25" onClick={onBack ?? undefined} disabled={!onBack} aria-label={t("previous")}>
+        <ArrowLeft className="size-7" strokeWidth={2.6} />
+      </button>
+      <span title={t(look.label)} className={look.color}><look.icon className="size-7" strokeWidth={2.6} aria-label={t(look.label)} /></span>
+      <div role="progressbar" aria-valuenow={Math.round(share * 100)} aria-valuemin={0} aria-valuemax={100} className="ms-1 h-4 flex-1 overflow-hidden rounded-full bg-border">
+        <div className={`h-full rounded-full transition-[width] duration-500 ${look.bg}`} style={{ width: `${Math.max(4, share * 100)}%` }} />
+      </div>
+      <button className="btn btn-ghost btn-icon -me-2" onClick={onClose} aria-label={t("close")}><X className="size-7" strokeWidth={2.6} /></button>
+    </header>
+  );
+}
 
 /** What to do, in a few words and always in the same place. */
 export function Ask({ label }: { label: Key }) {
@@ -97,6 +123,13 @@ export function Footer({ tone, label = "continue", onClick, disabled = false, no
   const button = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     if (tone) button.current?.focus({ preventScroll: true });
+  }, [tone]);
+  // Once: coming back to look at it is not getting it right again.
+  const rung = useRef(false);
+  useEffect(() => {
+    if (!tone || rung.current) return;
+    rung.current = true;
+    chime(tone === "wrong" ? "wrong" : "right");
   }, [tone]);
   const bad = tone === "wrong";
   return (

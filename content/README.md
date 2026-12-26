@@ -38,7 +38,8 @@ what is missing.
 
 ```bash
 npm run catalog:voice -- nb --sample=nb-NO-Harper:MAI-Voice-2.1-Flash   # hear other voices, if you want
-npm run catalog:voice -- nb       # record and check every sentence and card
+npm run catalog:voice -- nb --short   # record and check the cards and the everyday phrases
+npm run catalog:voice -- nb           # and then the sentences of the stories
 npm run catalog:publish -- nb     # local database; --remote for the real one
 ```
 
@@ -49,6 +50,12 @@ it and the app never loads it):
 OPENROUTER_API_KEY=
 ```
 
-`catalog:voice` transcribes each clip and compares it with the text. What it
-can't understand after three attempts is listed for someone to listen to. The voice of each language is in
-`src/lib/settings.ts`, and the reasons for each model in [docs/MODELS.md](../docs/MODELS.md).
+Everything is read by two voices (`READERS` in `scripts/catalog/voices.mts`).
+Sentences are transcribed and compared with the text. Cards and short phrases are
+compared by their sound with the other voice and, on a Mac, with the one it has for
+that language: a word that resembles others more than itself is recorded again.
+What is still doubtful after three attempts is listed for someone to listen to.
+
+You can stop it at any moment and run it again: it goes on where it was. Publishing
+also updates the texts that learners have already started. The reasons for each
+model are in [docs/MODELS.md](../docs/MODELS.md).

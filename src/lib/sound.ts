@@ -3,6 +3,7 @@
  * after it has played once in a tap, so everything goes through the same one,
  * unlocked with the first touch. It also means two things never sound at once.
  */
+import { afterChime } from "./chimes";
 import { mediaUrl } from "./media";
 
 let speaker: HTMLAudioElement | null = null;
@@ -18,6 +19,9 @@ export function silence(mine: number) {
   turn++;
   speaker?.pause();
 }
+
+/** Leaving a screen: whatever was sounding stops. */
+export const stopSound = () => silence(turn);
 
 /** A tenth of a second of nothing: a WAV with 800 silent samples. */
 function nothing(): string {
@@ -55,6 +59,7 @@ export async function playUrl(find: () => string | Promise<string>, rate = 1): P
   const a = loudspeaker();
   a.pause();
   const url = await find();
+  await afterChime();
   if (!isTurn(mine)) return;
   if (a.src !== url) a.src = url;
   a.currentTime = 0;
@@ -83,6 +88,6 @@ export function finished(a: HTMLAudioElement, end: number | null, cancelled: () 
 }
 
 /** Has the next clips ready, so they sound the moment they are needed. */
-export function prepare(paths: (string | null | undefined)[]) {
-  for (const p of paths) if (p) void mediaUrl(p).then((url) => fetch(url)).catch(() => {});
+export function prepare(clips: { path: string }[]) {
+  for (const { path } of clips) void mediaUrl(path).then((url) => fetch(url)).catch(() => {});
 }

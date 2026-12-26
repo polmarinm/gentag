@@ -19,9 +19,18 @@ export type Clip = {
   /** What the checker understood, and how much it resembles the text (0–1). */
   heard?: string;
   score?: number;
+  /** Its place among thirty others when it is compared with other voices: 1 is right (see ear.mts). */
+  place?: number;
 };
 export type Reader = { model: string; voice: string; speed: number };
-export type Voices = Reader & { clips: Record<string, Clip> };
+/** Everything is read by all the readers, so that no one learns a word from one mistake. */
+export type Voices = { readers: Reader[]; clips: Record<string, Clip[]> };
+
+/** Chosen by comparing how seven voices pronounce the same words: see docs/MODELS.md. */
+export const READERS: Reader[] = [
+  { model: "google/gemini-3.8-flash-tts", voice: "Kore", speed: 1 },
+  { model: "google/gemini-3.8-flash-lite-tts", voice: "Puck", speed: 1 },
+];
 
 export const readerName = (r: Reader) => `${r.model}/${r.voice}/${r.speed}`;
 export const audioFile = (lang: string, file: string) => join(AUDIO, lang, file);
@@ -31,13 +40,11 @@ export function readVoices(lang: string): Voices | null {
   return existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : null;
 }
 
-export function writeVoices(lang: string, { clips, ...reader }: Voices) {
+export function writeVoices(lang: string, { readers, clips }: Voices) {
   const rows = Object.entries(clips).sort(([a], [b]) => (a < b ? -1 : 1));
-  const lines = rows.map(([text, clip]) => `    ${JSON.stringify(text)}: ${JSON.stringify(clip)}`);
-  writeFileSync(
-    textPath(lang, "_voices"),
-    `${JSON.stringify(reader, null, 2).replace(/\n}$/, "")},\n  "clips": {\n${lines.join(",\n")}\n  }\n}\n`,
-  );
+  const lines = rows.map(([text, list]) => `    ${JSON.stringify(text)}: [\n${list.map((c) => `      ${JSON.stringify(c)}`).join(",\n")}\n    ]`);
+  const who = readers.map((r) => `    ${JSON.stringify(r)}`).join(",\n");
+  writeFileSync(textPath(lang, "_voices"), `{\n  "readers": [\n${who}\n  ],\n  "clips": {\n${lines.join(",\n")}\n  }\n}\n`);
 }
 
 export function saveAudio(lang: string, mp3: Buffer): string {
@@ -49,22 +56,34 @@ export function saveAudio(lang: string, mp3: Buffer): string {
 
 /** Deletes the recordings that a better one has replaced. */
 export function forgetUnused(lang: string, voices: Voices) {
-  const used = new Set(Object.values(voices.clips).map((c) => c.file));
+  const used = new Set(Object.values(voices.clips).flat().map((c) => c.file));
   for (const f of readdirSync(join(AUDIO, lang))) if (/^[0-9a-f]{16}\.mp3$/.test(f) && !used.has(f)) unlinkSync(audioFile(lang, f));
 }
 
-/** Everything that has to be said: sentences, and cards on their own. */
-export function toSay(texts: CatalogText[]): { text: string; card: boolean }[] {
-  const all = new Map<string, boolean>();
-  for (const t of texts) for (const i of t.items) all.set(i.text, true);
-  for (const t of texts) for (const s of t.sentences) all.set(s.text, false);
-  return [...all].map(([text, card]) => ({ text, card }));
+export type Said = { text: string; card: boolean; phrase: boolean };
+/** Everything that has to be said, in the order it is learned: sentences, and cards on their own. */
+export function toSay(texts: CatalogText[]): Said[] {
+  const all = new Map<string, Said>();
+  for (const t of texts) {
+    for (const s of t.sentences) all.set(s.text, { text: s.text, card: false, phrase: t.kind === "phrases" });
+    for (const i of t.items) if (!all.has(i.text)) all.set(i.text, { text: i.text, card: true, phrase: false });
+  }
+  return [...all.values()];
 }
 
-/** The clip of a text, if it is recorded by the current reader. */
-export function clipOf(voices: Voices | null, text: string): Clip | null {
-  const clip = voices?.clips[text];
-  return clip && clip.by === readerName(voices!) ? clip : null;
+/** The clip of a text by one of the readers. */
+export const clipBy = (voices: Voices | null, text: string, reader: Reader): Clip | null =>
+  voices?.clips[text]?.find((c) => c.by === readerName(reader)) ?? null;
+
+/**
+ * What a learner hears, one clip per voice. If one of them is doubtful, only the
+ * other: better one voice than a word learned wrong. A former reader stands in
+ * until the current ones have read it.
+ */
+export function clipsOf(voices: Voices | null, text: string): Clip[] {
+  const now = (voices?.readers ?? []).flatMap((r) => clipBy(voices, text, r) ?? []);
+  const sure = now.filter((c) => !doubtful(text, c));
+  return sure.length ? sure : now.length ? now : (voices?.clips[text]?.slice(0, 1) ?? []);
 }
 
 /** How the checker writes small numbers, against how the texts spell them. */
@@ -123,8 +142,12 @@ export function timeWords(text: string, heard: { word: string; start: number; en
   });
 }
 
-/** Worth hearing again: misunderstood, or far too long or short for what it says. */
-export function doubtful(text: string, clip: Pick<Clip, "score" | "seconds">): boolean {
+/** Something long is easy to transcribe; a lone word is better judged by its sound. */
+const LONG = 15;
+/** Worth hearing again: misunderstood, unlike the other voices, or far too long or short for what it says. */
+export function doubtful(text: string, clip: Pick<Clip, "score" | "seconds" | "place">): boolean {
   const perSecond = text.length / clip.seconds;
-  return (clip.score ?? 0) < (text.length > 15 ? 0.85 : 0.7) || perSecond > 30 || (perSecond < 3 && clip.seconds > 2.5);
+  if (perSecond > 30 || (perSecond < 3 && clip.seconds > 2.5) || (clip.place ?? 1) > 2) return true;
+  if (clip.score === undefined) return clip.place === undefined;
+  return clip.score < (text.length > LONG ? 0.85 : clip.place ? 0.4 : 0.7);
 }

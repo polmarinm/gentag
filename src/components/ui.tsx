@@ -1,15 +1,20 @@
 "use client";
 
-import { ArrowLeft, CircleHelp, RotateCcw, Volume2, X, type LucideIcon } from "lucide-react";
+import { ArrowLeft, CircleHelp, RotateCcw, Volume2, X } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { explainWhy } from "@/lib/ai";
-import type { DiffToken } from "@/lib/diff";
+import { accept, type DiffToken } from "@/lib/diff";
 import { tr, useT } from "@/lib/i18n";
 import { mediaUrl } from "@/lib/media";
-import { getApiKey } from "@/lib/openrouter";
+import { notify } from "@/lib/notice";
 import { playClip } from "@/lib/sound";
+import type { Item } from "@/lib/types";
+import { nextTake, takesOf } from "@/lib/voices";
 import { useApp } from "./AppShell";
+
+/** For boxes in the language you are learning: a phone that "corrects" Danish into Spanish ruins every word. */
+export const NATIVE = { autoCorrect: "off", autoCapitalize: "off", autoComplete: "off", spellCheck: false } as const;
 
 /** Resolves a private storage path into a signed URL. */
 export function useMediaUrl(path: string | null | undefined) {
@@ -28,30 +33,19 @@ export function useMediaUrl(path: string | null | undefined) {
   return resolved && resolved.path === path ? resolved.url : null;
 }
 
-/** A loudspeaker that says something. Says it by itself if `autoPlay`. */
-export function AudioButton({
-  path,
-  autoPlay = false,
-  big = false,
-  rate = 1,
-  icon: Icon = Volume2,
-  label,
-}: {
-  path: string | null | undefined;
-  autoPlay?: boolean;
-  big?: boolean;
-  rate?: number;
-  icon?: LucideIcon;
-  label?: string;
-}) {
+/** A loudspeaker for a card, that says it by itself if `autoPlay`. With two voices, each time it is the other one. */
+export function AudioButton({ of: said, autoPlay = false, big = false }: { of: Pick<Item, "audio_path" | "audio_path_2">; autoPlay?: boolean; big?: boolean }) {
   const t = useT();
+  const { voices } = useApp().settings;
   const [on, setOn] = useState(false);
   const alive = useRef(true);
+  const { audio_path, audio_path_2 } = said;
   const play = useCallback(() => {
-    if (!path) return;
+    const take = nextTake(takesOf({ audio_path, audio_path_2 }, voices));
+    if (!take) return;
     setOn(true);
-    playClip(path, rate).catch(() => {}).finally(() => alive.current && setOn(false));
-  }, [path, rate]);
+    playClip(take.path).catch(() => notify(tr("err.sound"))).finally(() => alive.current && setOn(false));
+  }, [audio_path, audio_path_2, voices]);
   useEffect(() => {
     alive.current = true;
     if (autoPlay) play();
@@ -59,11 +53,11 @@ export function AudioButton({
       alive.current = false;
     };
   }, [autoPlay, play]);
-  if (!path) return null;
+  if (!audio_path) return null;
   return (
-    <button type="button" aria-label={label ?? t("listen")} onClick={play}
+    <button type="button" aria-label={t("listen")} onClick={play}
       className={`btn btn-icon ${big ? "btn-primary h-20 w-20 rounded-3xl" : on ? "text-accent" : ""}`}>
-      <Icon className={`${big ? "size-10" : "size-6"} ${on ? "animate-pulse" : ""}`} />
+      <Volume2 className={`${big ? "size-10" : "size-6"} ${on ? "animate-pulse" : ""}`} />
     </button>
   );
 }
@@ -82,18 +76,28 @@ export function useRecorder() {
   const [blob, setBlob] = useState<Blob | null>(null);
   const [error, setError] = useState<string | null>(null);
   const rec = useRef<MediaRecorder | null>(null);
+  /** Leaving the card, or the page, lets go of the microphone and of what was half said. */
+  const here = useRef(false);
+  useEffect(() => {
+    here.current = true;
+    return () => {
+      here.current = false;
+      if (rec.current?.state === "recording") rec.current.stop();
+    };
+  }, []);
 
   const start = useCallback(async () => {
     setError(null);
     setBlob(null);
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      if (!here.current) return stream.getTracks().forEach((t) => t.stop());
       const chunks: Blob[] = [];
       const r = new MediaRecorder(stream);
       r.ondataavailable = (e) => e.data.size && chunks.push(e.data);
       r.onstop = () => {
         stream.getTracks().forEach((t) => t.stop());
-        setBlob(new Blob(chunks, { type: r.mimeType || "audio/webm" }));
+        if (here.current) setBlob(new Blob(chunks, { type: r.mimeType || "audio/webm" }));
         setRecording(false);
       };
       rec.current = r;
@@ -121,35 +125,30 @@ export function BlobAudio({ blob }: { blob: Blob | null }) {
   return <audio controls src={entry.url} className="h-9 w-full max-w-sm" />;
 }
 
-export function DiffView({ tokens }: { tokens: DiffToken[] }) {
+/** What was said against what it should be. The ear can fail too: tapping a word says it was right. */
+export function DiffView({ tokens, onAccept }: { tokens: DiffToken[]; onAccept?: (tokens: DiffToken[]) => void }) {
   return (
-    <p className="leading-8">
-      {tokens.map((t, i) => (
-        <span
-          key={i}
-          className={
-            t.status === "ok"
-              ? ""
-              : t.status === "missing"
-                ? "rounded bg-danger/15 px-0.5 text-danger underline decoration-dotted"
-                : "rounded bg-warn/15 px-0.5 text-warn line-through"
-          }
-                  >
-          {t.word}{" "}
-        </span>
-      ))}
+    <p className="leading-9">
+      {tokens.map((x, i) => {
+        if (x.status === "ok") return <span key={i}>{x.word} </span>;
+        const look = x.status === "missing" ? "bg-danger/15 text-danger underline decoration-dotted" : "bg-warn/15 text-warn line-through";
+        return onAccept ? (
+          <button key={i} type="button" className={`me-1 rounded px-1 ${look}`} onClick={() => onAccept(accept(tokens, i))}>{x.word}</button>
+        ) : (
+          <span key={i} className={`me-1 rounded px-1 ${look}`}>{x.word}</span>
+        );
+      })}
     </p>
   );
 }
 
-/** "Why?" — on-demand explanation of a chunk's structure. Only for those who have an AI to ask. */
+/** "Why?" — on-demand explanation of a chunk's structure. */
 export function WhyButton({ chunk, context }: { chunk: string; context?: string | null }) {
   const { settings, langs } = useApp();
   const t = useT();
   const [text, setText] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
-  if (!getApiKey()) return null;
   if (text) return <div className="whitespace-pre-wrap rounded-2xl bg-accent-soft p-4 text-start text-base">{text}</div>;
   return (
     <div>
@@ -230,6 +229,16 @@ export function Sheet({ onClose, children }: { onClose: () => void; children: Re
         {children}
       </div>
     </div>
+  );
+}
+
+/** On or off, the whole row. */
+export function Switch({ on, label, onChange }: { on: boolean; label: string; onChange: (on: boolean) => void }) {
+  return (
+    <button type="button" role="switch" aria-checked={on} className="btn btn-big justify-between text-base" onClick={() => onChange(!on)}>
+      {label}
+      <span className={`flex h-8 w-14 shrink-0 rounded-full p-1 transition ${on ? "justify-end bg-accent" : "bg-border"}`}><span className="size-6 rounded-full bg-white shadow" /></span>
+    </button>
   );
 }
 

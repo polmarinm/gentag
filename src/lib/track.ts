@@ -21,3 +21,16 @@ export function track(name: string, props: Record<string, string | number | bool
     args: { name, props, at: new Date().toISOString(), visit_id: visitId, app_version: process.env.NEXT_PUBLIC_APP_VERSION ?? null },
   });
 }
+
+/** What breaks on people's phones, which nobody would tell us about. */
+export function trackErrors() {
+  const report = (what: unknown) => track("error", { message: String((what as Error)?.message ?? what).slice(0, 200), screen: location.pathname.split("/")[1] ?? "" });
+  const onError = (e: ErrorEvent) => report(e.error ?? e.message);
+  const onReject = (e: PromiseRejectionEvent) => report(e.reason);
+  window.addEventListener("error", onError);
+  window.addEventListener("unhandledrejection", onReject);
+  return () => {
+    window.removeEventListener("error", onError);
+    window.removeEventListener("unhandledrejection", onReject);
+  };
+}

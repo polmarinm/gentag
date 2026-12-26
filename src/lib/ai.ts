@@ -4,6 +4,7 @@
 import { chat, chatJSON, type ChatMessage } from "./openrouter";
 import type { Langs } from "./languages";
 import { COACH_EDITABLE, type Settings } from "./settings";
+import type { Reason } from "./types";
 
 // ───────────── content in ─────────────
 
@@ -24,25 +25,43 @@ export async function transcribePhoto(model: string, dataUrl: string, langs: Lan
   ).trim();
 }
 
-export async function translateSegments(model: string, segments: string[], langs: Langs): Promise<string[]> {
-  const out = await chatJSON<{ translations: string[] }>(
+export function firstEmoji(s: string): string | null {
+  for (const { segment } of new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(s))
+    if (/\p{Extended_Pictographic}|\p{Regional_Indicator}{2}/u.test(segment)) return segment;
+  return null;
+}
+
+export async function translateSegments(model: string, segments: string[], langs: Langs): Promise<{ translation: string; emoji: string | null }[]> {
+  const out = await chatJSON<{ translations: { translation: string; emoji: string }[] }>(
     model,
     [
       {
         role: "system",
-        content: `Translate each ${langs.target} line into natural ${langs.base}. The lines are consecutive sentences of one text: use the others as context. Return exactly one translation per input line, same order, same count (${segments.length}).`,
+        content: `Translate each ${langs.target} line into natural ${langs.base}. The lines are consecutive sentences of one text: use the others as context. Return exactly one entry per input line, same order, same count (${segments.length}).
+With each one, the single emoji that best pictures what that line says, so that someone who doesn't read ${langs.target} can tell the lines apart: different lines, different emojis whenever possible.`,
       },
       { role: "user", content: JSON.stringify(segments) },
     ],
     "translations",
     {
       type: "object",
-      properties: { translations: { type: "array", items: { type: "string" } } },
+      properties: {
+        translations: {
+          type: "array",
+          items: {
+            type: "object",
+            properties: { translation: { type: "string" }, emoji: { type: "string" } },
+            required: ["translation", "emoji"],
+            additionalProperties: false,
+          },
+        },
+      },
       required: ["translations"],
       additionalProperties: false,
     },
   );
-  return segments.map((_, i) => out.translations[i] ?? "");
+  // Only an emoji: some models add a word next to it.
+  return out.translations.map(({ translation, emoji }) => ({ translation: translation.trim(), emoji: firstEmoji(emoji) }));
 }
 
 // ───────────── chunks ─────────────
@@ -86,7 +105,7 @@ Rules:
             type: "object",
             properties: {
               target: { type: "string" },
-              meaning: { type: "string" },
+              meaning: { type: "string", description: `In ${langs.base}` },
               context: { type: "string" },
               kind: { type: "string", enum: ["word", "phrase", "clause"] },
             },
@@ -109,7 +128,7 @@ export async function explainWhy(model: string, chunk: string, context: string |
     await chat(model, [
       {
         role: "system",
-        content: `You are a concise ${langs.target} tutor. Explain in ${langs.base}, in at most 5 short sentences, why this ${langs.target} chunk is built the way it is (word order, inflection, preposition, idiom). Give one extra example in ${langs.target} with its ${langs.base} meaning. No grammar jargon unless necessary.`,
+        content: `You are a concise ${langs.target} tutor. Explain in ${langs.base}, in at most 5 short sentences, why this ${langs.target} chunk is built the way it is (word order, inflection, preposition, idiom). Give one extra example in ${langs.target} with its ${langs.base} meaning. Plain text: no Markdown. No grammar jargon unless necessary.`,
       },
       { role: "user", content: `Chunk: ${chunk}${context ? `\nIn the sentence: ${context}` : ""}` },
     ])
@@ -131,11 +150,11 @@ export async function correctWriting(model: string, text: string, langs: Langs):
     [
       {
         role: "system",
-        content: `A ${langs.base} speaker learning ${langs.target} wrote the text below.
+        content: `A ${langs.base} speaker learning ${langs.target} wrote the text below. Talk to them in ${langs.base}: they don't understand explanations in ${langs.target}.
 - "corrected": the text rewritten as a native speaker would say it, staying close to the learner's meaning and register.
-- "mistakes": each real error (not stylistic trivia): the original fragment, the correction, and a one-sentence explanation in ${langs.base}.
+- "mistakes": each real error (not stylistic trivia): the original fragment, the correction, and a one-sentence explanation, written in ${langs.base}.
 - "chunks": up to 6 useful chunks from the corrected text worth memorizing, with ${langs.base} meanings — prioritize the ones the learner got wrong.
-- "comment": one or two encouraging sentences in ${langs.base} about what improved or what to focus on.`,
+- "comment": one or two encouraging sentences, written in ${langs.base}, about what improved or what to focus on.`,
       },
       { role: "user", content: text },
     ],
@@ -151,7 +170,7 @@ export async function correctWriting(model: string, text: string, langs: Langs):
             properties: {
               original: { type: "string" },
               correction: { type: "string" },
-              explanation: { type: "string" },
+              explanation: { type: "string", description: `In ${langs.base}` },
             },
             required: ["original", "correction", "explanation"],
             additionalProperties: false,
@@ -161,12 +180,12 @@ export async function correctWriting(model: string, text: string, langs: Langs):
           type: "array",
           items: {
             type: "object",
-            properties: { target: { type: "string" }, meaning: { type: "string" } },
+            properties: { target: { type: "string", description: `In ${langs.target}` }, meaning: { type: "string", description: `In ${langs.base}` } },
             required: ["target", "meaning"],
             additionalProperties: false,
           },
         },
-        comment: { type: "string" },
+        comment: { type: "string", description: `In ${langs.base}` },
       },
       required: ["corrected", "mistakes", "chunks", "comment"],
       additionalProperties: false,
@@ -186,8 +205,16 @@ export function mnemonicImagePrompt(mnemonic: string, style: string) {
 
 // ───────────── coach ─────────────
 
-const COACH_SYSTEM = (langs: Langs, settings: Settings) => `You are the learning coach inside Gentag, a language app for a ${langs.base} speaker learning ${langs.target}.
+const REASONS: Record<Reason, string> = {
+  live: "to live where it is spoken", people: "to talk with family or friends", travel: "to travel", work: "for work or studies",
+  culture: "to enjoy films, books and music", fun: "just because they like it",
+};
+/** Who is learning, as far as it helps to teach them. */
+export type Who = { reason: Reason | null; weeklyMinutes: number };
+
+const COACH_SYSTEM = (langs: Langs, settings: Settings, who: Who) => `You are the learning coach inside Gentag, a language app for a ${langs.base} speaker learning ${langs.target}.
 The method: learners study short texts until they know them by heart (listening a lot, reading aloud, reciting), and extract small chunks into spaced-repetition cards that they encode with audio, images and self-written mnemonics. Grammar is learned implicitly. Progress is measured honestly.
+${who.reason ? `They are learning ${REASONS[who.reason]}. ` : ""}Their goal is ${who.weeklyMinutes} minutes of practice a week; it is theirs to change, on the "Me" page.
 Your job: look at the learner's real metrics, spot what is and isn't working, ask about it, and suggest concrete adjustments. Be brief, warm and direct. Answer in ${langs.base}.
 You can PROPOSE (never apply) changes to these settings:
 ${Object.entries(COACH_EDITABLE)
@@ -233,12 +260,13 @@ export async function coachTurn(
   model: string,
   langs: Langs,
   settings: Settings,
+  who: Who,
   metricsSummary: string,
   history: { role: "user" | "assistant"; content: string }[],
   mode: "checkin" | "chat",
 ): Promise<CoachReply> {
   const messages: ChatMessage[] = [
-    { role: "system", content: COACH_SYSTEM(langs, settings) },
+    { role: "system", content: COACH_SYSTEM(langs, settings, who) },
     { role: "system", content: `Learner metrics right now:\n${metricsSummary}` },
     ...history.slice(-20),
   ];

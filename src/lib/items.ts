@@ -1,9 +1,10 @@
-import { uploadMedia, removeMedia, toWebp } from "./media";
-import { generateImage, textToSpeech } from "./openrouter";
+import { removeMedia, shrink, uploadMedia } from "./media";
+import { generateImage, getApiKey } from "./openrouter";
 import { meaningImagePrompt, mnemonicImagePrompt } from "./ai";
 import { supabase, must } from "./supabase";
 import type { Settings } from "./settings";
 import type { Item, Sentence } from "./types";
+import { eachOf, record } from "./voicing";
 
 /** Keep the same `id` when trying again: a chunk is saved only once. */
 export type NewChunk = {
@@ -34,11 +35,12 @@ export async function createItems(
   textId: string,
   chunks: NewChunk[],
   settings: Settings,
+  lang: string,
   onProgress?: (done: number, total: number) => void,
 ): Promise<{ items: Item[]; failed: number }> {
   if (!chunks.length) return { items: [], failed: 0 };
   const items = must(await supabase.rpc("save_items", { p_text_id: textId, p_items: chunks })) as Item[];
-  return { items, failed: await voiceItems(userId, items, settings, onProgress) };
+  return { items, failed: getApiKey() ? await voiceItems(userId, items, settings, lang, onProgress) : 0 };
 }
 
 /** Generates the audio that is missing. Returns how many are still without it. */
@@ -46,31 +48,32 @@ export async function voiceItems(
   userId: string,
   items: Item[],
   settings: Settings,
+  lang: string,
   onProgress?: (done: number, total: number) => void,
 ): Promise<number> {
   const missing = items.filter((i) => !i.audio_path);
+  let done = 0;
   let failed = 0;
-  for (const [k, item] of missing.entries()) {
-    onProgress?.(k, missing.length);
+  onProgress?.(0, missing.length);
+  await eachOf(missing, AT_ONCE, async (item) => {
+    // If none of the first ones works, it is the key or the connection: the rest would fail too.
+    if (failed >= AT_ONCE && !done) return void failed++;
     try {
-      await generateItemAudio(userId, item, settings);
-    } catch (e) {
-      console.warn("Audio failed for", item.target, e);
-      // The first one failing means a key or connection problem: the rest would too.
-      if (k === 0) return missing.length;
+      await generateItemAudio(userId, item, settings, lang);
+      onProgress?.(++done, missing.length);
+    } catch {
       failed++;
     }
-  }
-  onProgress?.(missing.length, missing.length);
+  });
   return failed;
 }
 
-export async function generateItemAudio(userId: string, item: Item, settings: Settings): Promise<string> {
-  const mp3 = await textToSpeech(settings.models.tts, settings.models.ttsVoice, item.target);
-  const path = await uploadMedia(userId, "audio", mp3, "mp3");
-  must(await supabase.from("items").update({ audio_path: path }).eq("id", item.id));
-  await removeMedia([item.audio_path]);
-  return path;
+const AT_ONCE = 4;
+
+export async function generateItemAudio(userId: string, item: Item, settings: Settings, lang: string) {
+  const recorded = await record(userId, item.target, settings, lang);
+  must(await supabase.from("items").update(recorded).eq("id", item.id));
+  await removeMedia([item.audio_path, item.audio_path_2]);
 }
 
 export async function generateItemImage(
@@ -84,7 +87,8 @@ export async function generateItemImage(
       ? meaningImagePrompt(item.meaning, item.context, settings.imageStylePrompt)
       : mnemonicImagePrompt(item.mnemonic ?? "", settings.imageStylePrompt);
   const raw = await generateImage(settings.models.image, prompt);
-  const path = await uploadMedia(userId, "images", await toWebp(raw, 512, 0.8), "webp");
+  const small = await shrink(raw, 512, 0.8);
+  const path = await uploadMedia(userId, "images", small.blob, small.ext);
   const field = which === "meaning" ? "image_path" : "mnemonic_image_path";
   must(await supabase.from("items").update({ [field]: path }).eq("id", item.id));
   await removeMedia([which === "meaning" ? item.image_path : item.mnemonic_image_path]);
@@ -93,5 +97,5 @@ export async function generateItemImage(
 
 export async function deleteItem(item: Item) {
   must(await supabase.from("items").delete().eq("id", item.id));
-  await removeMedia([item.audio_path, item.image_path, item.mnemonic_image_path]);
+  await removeMedia([item.audio_path, item.audio_path_2, item.image_path, item.mnemonic_image_path]);
 }

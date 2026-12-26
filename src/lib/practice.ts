@@ -25,11 +25,13 @@ export function usePractice(kind: PracticeKind, textId: string | null = null) {
     meter.current = m;
     stats.current = {};
     let sent = 0;
+    let told = stats.current;
 
     const save = () => {
       const seconds = m.seconds(Date.now());
-      if (seconds < 5 || seconds === sent) return;
+      if (seconds < 5 || (seconds === sent && told === stats.current)) return;
       sent = seconds;
+      told = stats.current;
       outbox().add({
         id,
         type: "practice",
@@ -69,10 +71,14 @@ export function usePractice(kind: PracticeKind, textId: string | null = null) {
   }, [kind, textId]);
 
   const handsFree = useCallback((on: boolean) => meter.current?.setHandsFree(on, Date.now()), []);
+  /** Adds to a count of this stretch of practice: what it says never repeats what the previous one said. */
+  const count = useCallback((name: string, by = 1) => {
+    stats.current = { ...stats.current, [name]: Math.max(0, ((stats.current[name] as number) ?? 0) + by) };
+  }, []);
   const note = useCallback((more: Record<string, unknown>) => {
     stats.current = { ...stats.current, ...more };
   }, []);
-  return { handsFree, note };
+  return { handsFree, note, count };
 }
 
 export async function loadPracticeDays(from: string | null = null): Promise<PracticeDay[]> {

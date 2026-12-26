@@ -47,20 +47,33 @@ describe("voiceSentences", () => {
   const three = ["Et.", "To.", "Tre."].map((content) => newSentence("t", { content, paragraph: 0 }));
   const settings = { models: { tts: "m", ttsVoice: "v" } } as Parameters<typeof voiceSentences>[2];
 
+  const clip = { blob: new Blob(), ext: "aac" };
+
   it("one failure does not stop the others, and is reported", async () => {
-    tts.mockResolvedValueOnce(new Blob()).mockRejectedValueOnce(new Error("x")).mockResolvedValueOnce(new Blob());
+    tts.mockResolvedValueOnce(clip).mockRejectedValueOnce(new Error("x")).mockResolvedValueOnce(clip);
     const voiced: string[] = [];
-    expect((await voiceSentences("u", three, settings, (s) => voiced.push(s.content))).failed).toBe(1);
+    expect((await voiceSentences("u", three, settings, "da", (s) => voiced.push(s.content))).failed).toBe(1);
     expect(voiced).toEqual(["Et.", "Tre."]);
   });
-  it("gives up at once when nothing works, instead of paying for every try", async () => {
+  it("gives up when nothing works, instead of paying for every try", async () => {
     tts.mockRejectedValue(new Error("no key"));
-    expect((await voiceSentences("u", three, settings)).failed).toBe(3);
-    expect(tts).toHaveBeenCalledTimes(1);
+    const many = Array.from({ length: 20 }, (_, i) => newSentence("t", { content: `Nr. ${i}`, paragraph: 0 }));
+    expect((await voiceSentences("u", many, settings, "da")).failed).toBe(20);
+    expect(tts.mock.calls.length).toBeLessThan(10);
   });
   it("only asks for what is missing", async () => {
-    tts.mockResolvedValue(new Blob());
-    await voiceSentences("u", [{ ...three[0], audio_path: "a" }, { ...three[1], start_s: 3 }, three[2]], settings);
+    tts.mockResolvedValue(clip);
+    await voiceSentences("u", [{ ...three[0], audio_path: "a" }, { ...three[1], start_s: 3 }, three[2]], settings, "da");
     expect(tts).toHaveBeenCalledTimes(1);
+  });
+  it("both voices read it, and one is enough if the other fails", async () => {
+    const two = { models: { ...settings.models, tts2: "n", ttsVoice2: "w" } } as typeof settings;
+    tts.mockResolvedValueOnce(clip).mockResolvedValueOnce(clip);
+    const voiced: Sentence[] = [];
+    await voiceSentences("u", [three[0]], two, "da", (s) => voiced.push(s));
+    expect(tts.mock.calls.map(([speaker]) => speaker)).toEqual([{ model: "m", voice: "v" }, { model: "n", voice: "w" }]);
+    tts.mockRejectedValueOnce(new Error("x")).mockResolvedValueOnce(clip);
+    expect((await voiceSentences("u", [three[1]], two, "da", (s) => voiced.push(s))).failed).toBe(0);
+    expect(voiced.map((s) => [!!s.audio_path, !!s.audio_path_2])).toEqual([[true, true], [true, false]]);
   });
 });

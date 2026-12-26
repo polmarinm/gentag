@@ -1,25 +1,28 @@
 /**
- * Draws the app's icons from the parrot in src/components/Parrot.tsx.
- * Run it after changing the parrot: npm run icons
+ * Draws the app's icons from the cactus in src/components/Cactus.tsx.
+ * Run it after changing the cactus: npm run icons
  */
 import { writeFile } from "node:fs/promises";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import sharp from "sharp";
-import * as parrotModule from "../src/components/Parrot.tsx";
+import * as cactusModule from "../src/components/Cactus.tsx";
 
 // Out here the component arrives wrapped once more than inside the app.
-const inner = parrotModule.default as unknown as { default?: typeof parrotModule.default };
-const Parrot = inner.default ?? parrotModule.default;
+const inner = cactusModule.default as unknown as { default?: typeof cactusModule.default };
+const Cactus = inner.default ?? cactusModule.default;
 
 const BACKGROUND = "#bfe6ff";
-const parrot = renderToStaticMarkup(createElement(Parrot)).replace(/^<svg[^>]*>|<\/svg>$/g, "");
+const cactus = renderToStaticMarkup(createElement(Cactus)).replace(/^<svg[^>]*>|<\/svg>$/g, "");
 
-/** `room`: how much of the square the parrot takes. Android cuts the edges of "maskable" icons. */
-const icon = (room: number, radius = 0) => {
-  const scale = (100 * room) / 120;
-  const at = (100 - 120 * scale) / 2;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="${radius}" fill="${BACKGROUND}"/><g transform="translate(${at} ${at}) scale(${scale})">${parrot}</g></svg>`;
+/**
+ * `width` and `top`: how much of the square the cactus takes, out of 100, and
+ * where it starts. Big enough for its face to be seen, its pot goes out below.
+ * Android cuts the edges of "maskable" icons.
+ */
+const icon = (width: number, top: number, radius = 0) => {
+  const scale = width / 120;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><clipPath id="edge"><rect width="100" height="100" rx="${radius}"/></clipPath><g clip-path="url(#edge)"><rect width="100" height="100" fill="${BACKGROUND}"/><g transform="translate(${(100 - width) / 2} ${top}) scale(${scale})">${cactus}</g></g></svg>`;
 };
 const png = (svg: string, size: number) => sharp(Buffer.from(svg), { density: 72 * (size / 100) * 2 }).resize(size, size).png().toBuffer();
 
@@ -37,11 +40,11 @@ function ico(image: Buffer, size: number): Buffer {
   return Buffer.concat([head, image]);
 }
 
-const round = icon(0.86, 22);
+const round = icon(96, 6, 22);
 await writeFile("src/app/icon.svg", round);
 await writeFile("src/app/favicon.ico", ico(await png(round, 32), 32));
-await writeFile("src/app/apple-icon.png", await png(icon(0.82), 180));
+await writeFile("src/app/apple-icon.png", await png(icon(92, 10), 180));
 await writeFile("public/icon-192.png", await png(round, 192));
 await writeFile("public/icon-512.png", await png(round, 512));
-await writeFile("public/icon-maskable-512.png", await png(icon(0.62), 512));
+await writeFile("public/icon-maskable-512.png", await png(icon(66, 16), 512));
 console.log("Icons drawn.");

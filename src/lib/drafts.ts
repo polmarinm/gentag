@@ -12,6 +12,10 @@ function read(key: string): string | null {
   }
 }
 
+/** Leaves something ready for a screen that is not open. */
+export const leaveDraft = (key: string, value: string) => write(key, value);
+export const hasDraft = (key: string) => !!read(key);
+
 function write(key: string, value: string | null) {
   try {
     if (value) localStorage.setItem(PREFIX + key, value);

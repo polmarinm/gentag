@@ -4,17 +4,24 @@ import { ArrowRight, BookOpen, Check, Feather, Layers, Shuffle, Sparkles } from 
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useApp } from "@/components/AppShell";
-import { ErrorNote, errText, TopBar, WhyButton } from "@/components/ui";
+import { ErrorNote, errText, NATIVE, TopBar, WhyButton } from "@/components/ui";
 import { correctWriting, type WritingFeedback } from "@/lib/ai";
 import { useDraft } from "@/lib/drafts";
 import { useT, type Key } from "@/lib/i18n";
 import { createItems, linkToSentences } from "@/lib/items";
 import { textDir } from "@/lib/languages";
+import { getApiKey } from "@/lib/openrouter";
 import { usePractice } from "@/lib/practice";
 import { supabase, must } from "@/lib/supabase";
 import { createText, voiceSentences } from "@/lib/texts";
+import type { Reason } from "@/lib/types";
 
-const PROMPTS = ["writing.p1", "writing.p2", "writing.p3", "writing.p4", "writing.p5", "writing.p6"] as const satisfies Key[];
+const ANYONE = ["writing.p1", "writing.p2", "writing.p3", "writing.p4", "writing.p5", "writing.p6"] as const satisfies Key[];
+/** Closer to what each one is learning for. */
+const FOR_REASON: Record<Reason, Key[]> = {
+  live: ["writing.live1", "writing.live2"], people: ["writing.people1", "writing.people2"], travel: ["writing.travel1", "writing.travel2"],
+  work: ["writing.work1", "writing.work2"], culture: ["writing.culture1", "writing.culture2"], fun: ["writing.fun1", "writing.fun2"],
+};
 
 type Past = {
   id: string;
@@ -28,12 +35,13 @@ type Kept = { id: string; keep: boolean };
 
 export default function WritingPage() {
   const t = useT();
-  const { userId, settings, langs } = useApp();
+  const { userId, settings, langs, profile } = useApp();
+  const [prompts] = useState<Key[]>(() => [...(profile.reason ? FOR_REASON[profile.reason] : []), ...ANYONE]);
   const { note } = usePractice("writing");
   // Everything you type stays on this device until it is safely saved.
   const [draft, setDraft, clearDraft] = useDraft("writing");
-  const [prompt, setPrompt, clearPrompt] = useDraft("writing-prompt", PROMPTS[0]);
-  const question = (PROMPTS as readonly string[]).includes(prompt) ? t(prompt as Key) : prompt;
+  const [prompt, setPrompt, clearPrompt] = useDraft("writing-prompt", prompts[0]);
+  const question = (prompts as string[]).includes(prompt) ? t(prompt as Key) : prompt;
   /** Which row this draft is saved as: correcting it again updates the same one. */
   const [draftId, setDraftId, clearDraftId] = useDraft("writing-id");
   const [feedback, setFeedback] = useState<WritingFeedback | null>(null);
@@ -90,7 +98,7 @@ export default function WritingPage() {
     if (p.feedback) return show(p.id, p.feedback, p.text_id);
     if (draft.trim() && draft !== p.original && !confirm(t("writing.replaceAsk"))) return;
     setDraft(p.original);
-    setPrompt(p.prompt ?? PROMPTS[0]);
+    setPrompt(p.prompt ?? prompts[0]);
     setDraftId(p.id);
   }
 
@@ -114,8 +122,8 @@ export default function WritingPage() {
       const chunks = feedback.chunks.flatMap((c, i) =>
         kept[i]?.keep ? [{ id: kept[i].id, target: c.target, meaning: c.meaning, context: null, kind: "phrase" }] : [],
       );
-      const cards = await createItems(userId, text.id, linkToSentences(chunks, text.sentences), settings, (d, of) => setBusy(`${t("busy.voice")} ${d}/${of}`));
-      const voice = await voiceSentences(userId, text.sentences, settings, (_, d, of) => setBusy(`${t("busy.voice")} ${d}/${of}`));
+      const cards = await createItems(userId, text.id, linkToSentences(chunks, text.sentences), settings, langs.targetCode, (d, of) => setBusy(`${t("busy.voice")} ${d}/${of}`));
+      const voice = !getApiKey() ? { failed: 0 } : await voiceSentences(userId, text.sentences, settings, langs.targetCode, (_, d, of) => setBusy(`${t("busy.voice")} ${d}/${of}`));
       if (cards.failed || voice.failed) setErr(t("err.noVoice", { n: cards.failed + voice.failed }));
       setSavedTextId(text.id);
     } catch (e) {
@@ -126,7 +134,7 @@ export default function WritingPage() {
   }
 
   function reset() {
-    clearPrompt(PROMPTS[Math.floor(Math.random() * PROMPTS.length)]);
+    clearPrompt(prompts[Math.floor(Math.random() * prompts.length)]);
     setFeedback(null);
     setWritingId(null);
     setSavedTextId(null);
@@ -140,10 +148,10 @@ export default function WritingPage() {
       {!feedback ? (
         <>
           <button className="btn w-full justify-between py-3 text-start text-base" disabled={!!busy}
-            onClick={() => setPrompt(PROMPTS[(PROMPTS.indexOf(prompt as (typeof PROMPTS)[number]) + 1) % PROMPTS.length])} aria-label={`${question}. ${t("writing.another")}`}>
+            onClick={() => setPrompt(prompts[(prompts.indexOf(prompt as Key) + 1) % prompts.length])} aria-label={`${question}. ${t("writing.another")}`}>
             <span>{question}</span> <Shuffle className="size-5 shrink-0 text-accent" />
           </button>
-          <textarea className="input min-h-48 text-lg leading-8" lang={langs.targetCode} dir={textDir(langs.targetCode)} placeholder={t("writing.in", { language: langs.targetNative })} aria-label={t("writing.in", { language: langs.targetNative })}
+          <textarea {...NATIVE} autoCapitalize="sentences" className="input min-h-48 text-lg leading-8" lang={langs.targetCode} dir={textDir(langs.targetCode)} placeholder={t("writing.in", { language: langs.targetNative })} aria-label={t("writing.in", { language: langs.targetNative })}
             disabled={!!busy} value={draft} onChange={(e) => setDraft(e.target.value)} />
           <button className="btn btn-primary btn-big" disabled={!draft.trim() || !!busy} onClick={correct}>
             <Sparkles className="size-6" /> {busy ?? t("writing.correct")}

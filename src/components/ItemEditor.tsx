@@ -3,7 +3,7 @@
 import { AudioLines, ImagePlus, Lightbulb } from "lucide-react";
 import { useState } from "react";
 import { useApp } from "@/components/AppShell";
-import { AudioButton, ErrorNote, MediaImage, errText } from "@/components/ui";
+import { AudioButton, ErrorNote, MediaImage, NATIVE, errText } from "@/components/ui";
 import { useDraft } from "@/lib/drafts";
 import { useT, type Key } from "@/lib/i18n";
 import { generateItemAudio, generateItemImage } from "@/lib/items";
@@ -44,7 +44,7 @@ export default function ItemEditor({ item, onChange }: { item: Item; onChange: (
           target: draft.target.trim(),
           meaning: draft.meaning.trim(),
           mnemonic: mnemonic.trim() || null,
-          ...(reworded ? { audio_path: null } : {}),
+          ...(reworded ? { audio_path: null, audio_path_2: null } : {}),
         })
         .eq("id", item.id)
         .select()
@@ -52,7 +52,7 @@ export default function ItemEditor({ item, onChange }: { item: Item; onChange: (
     ) as Item;
     mnemonicSaved(updated.mnemonic ?? "");
     onChange(updated);
-    if (reworded) await removeMedia([item.audio_path]);
+    if (reworded) await removeMedia([item.audio_path, item.audio_path_2]);
     return updated;
   }
 
@@ -74,7 +74,7 @@ export default function ItemEditor({ item, onChange }: { item: Item; onChange: (
     <div className="space-y-4">
       <div className="grid gap-3">
         <label><span className="label">{langs.targetNative}</span>
-          <input className="input text-lg font-extrabold" lang={langs.targetCode} value={draft.target} onChange={(e) => setDraft({ ...draft, target: e.target.value })} /></label>
+          <input {...NATIVE} className="input text-lg font-extrabold" lang={langs.targetCode} value={draft.target} onChange={(e) => setDraft({ ...draft, target: e.target.value })} /></label>
         <label><span className="label">{langs.baseNative}</span>
           <input className="input text-lg" value={draft.meaning} onChange={(e) => setDraft({ ...draft, meaning: e.target.value })} /></label>
       </div>
@@ -89,15 +89,15 @@ export default function ItemEditor({ item, onChange }: { item: Item; onChange: (
         </button>
       </section>
 
-      <button className="btn btn-primary btn-big" disabled={!dirty || !!busy} onClick={() => run("busy.saving", async (i) => { if (!i.audio_path && getApiKey()) await generateItemAudio(userId, i, settings); })}>
+      <button className="btn btn-primary btn-big" disabled={!dirty || !!busy} onClick={() => run("busy.saving", async (i) => { if (!i.audio_path && getApiKey()) await generateItemAudio(userId, i, settings, langs.targetCode); })}>
         {t("save")}
       </button>
       {busy && <p role="status" className="text-center text-sm font-bold text-muted">{t(busy)}</p>}
       <ErrorNote message={err} />
 
       <div className="flex items-center gap-2">
-        <AudioButton path={item.audio_path} />
-        <button className="btn flex-1" disabled={!!busy} onClick={() => run("busy.voice", (i) => generateItemAudio(userId, i, settings))}>
+        <AudioButton of={item} />
+        <button className="btn flex-1" disabled={!!busy} onClick={() => run("busy.voice", (i) => generateItemAudio(userId, i, settings, langs.targetCode))}>
           <AudioLines className="size-5" /> {t(item.audio_path ? "voice.again" : "voice.make")}
         </button>
       </div>

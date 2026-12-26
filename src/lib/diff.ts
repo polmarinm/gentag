@@ -43,9 +43,28 @@ export function wordDiff(reference: string, attempt: string): { tokens: DiffToke
   while (i < a.length) tokens.push({ word: a[i++], status: "missing" });
   while (j < b.length) tokens.push({ word: b[j++], status: "extra" });
 
-  const matched = dp[0][0];
-  // Penalize both missing and extra words, relative to the reference length.
-  const extra = b.length - matched;
-  const accuracy = a.length === 0 ? 0 : Math.max(0, (matched - extra * 0.5) / a.length);
-  return { tokens, accuracy };
+  return { tokens, accuracy: accuracyOf(tokens) };
+}
+
+/** Penalizes both missing and extra words, relative to the length of the reference. */
+export function accuracyOf(tokens: DiffToken[]): number {
+  const count = (status: DiffToken["status"]) => tokens.filter((t) => t.status === status).length;
+  const reference = count("ok") + count("missing");
+  return reference ? Math.max(0, (count("ok") - count("extra") * 0.5) / reference) : 0;
+}
+
+/**
+ * The learner says that word was right: whoever listened got it wrong. A word
+ * heard in place of another goes away with it.
+ */
+export function accept(tokens: DiffToken[], i: number): DiffToken[] {
+  if (tokens[i].status === "ok") return tokens;
+  let from = i;
+  while (from > 0 && tokens[from - 1].status !== "ok") from--;
+  let to = i;
+  while (to < tokens.length && tokens[to].status !== "ok") to++;
+  const at = (status: DiffToken["status"]) => Array.from({ length: to - from }, (_, k) => from + k).filter((k) => tokens[k].status === status);
+  const [missing, extra] = [at("missing"), at("extra")];
+  const pair = (tokens[i].status === "missing" ? missing : extra).indexOf(i);
+  return tokens.flatMap((t, k): DiffToken[] => (k === extra[pair] ? [] : k === missing[pair] ? [{ ...t, status: "ok" }] : [t]));
 }

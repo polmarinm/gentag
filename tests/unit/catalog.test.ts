@@ -1,7 +1,8 @@
 import { readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { CONTENT, problems, readPath, readTexts } from "../../scripts/catalog/format.mts";
-import { doubtful, likeness, timeWords } from "../../scripts/catalog/voices.mts";
+import { placeOf, shape } from "../../scripts/catalog/ear.mts";
+import { clipsOf, doubtful, likeness, readerName, READERS, timeWords } from "../../scripts/catalog/voices.mts";
 import { language } from "@/lib/languages";
 
 const languages = readdirSync(CONTENT, { withFileTypes: true })
@@ -49,5 +50,34 @@ describe("voices", () => {
     expect(doubtful("Hvor er min kat?", clip)).toBe(false);
     expect(doubtful("Hvor er min kat?", { ...clip, score: 0.4 })).toBe(true);
     expect(doubtful("Hej!", { ...clip, seconds: 9 })).toBe(true);
+  });
+
+  it("doubts a word that is understood but doesn't sound like the other voices", () => {
+    const word = { file: "", by: "", seconds: 0.8 };
+    expect(doubtful("Goddag!", { ...word, score: 1, place: 24 })).toBe(true);
+    expect(doubtful("Goddag!", { ...word, score: 0.5, place: 1 })).toBe(false);
+    expect(doubtful("Goddag!", word)).toBe(true);
+    expect(doubtful("Goddag!", { ...word, place: 1 })).toBe(false);
+  });
+
+  it("gives what each reader has recorded, and the old recording while there is nothing else", () => {
+    const [kore, puck] = READERS.map((r, i) => ({ file: `${i}.mp3`, by: readerName(r), seconds: 1 }));
+    const old = { file: "old.mp3", by: "someone else", seconds: 1 };
+    const voices = { readers: READERS, clips: { "Hej!": [puck, old, kore], Tak: [old], Farvel: [old, puck] } };
+    expect(clipsOf(voices, "Hej!").map((c) => c.file)).toEqual(["0.mp3", "1.mp3"]);
+    expect(clipsOf(voices, "Tak").map((c) => c.file)).toEqual(["old.mp3"]);
+    expect(clipsOf(voices, "Farvel").map((c) => c.file)).toEqual(["1.mp3"]);
+    expect(clipsOf(voices, "Nej")).toEqual([]);
+  });
+
+  it("tells one sound from another, however long each one is", () => {
+    const tone = (hz: number[], seconds: number) => {
+      const n = Math.round(16_000 * seconds);
+      return shape(Float32Array.from({ length: n }, (_, i) => Math.sin((2 * Math.PI * hz[Math.floor((i / n) * hz.length)] * i) / 16_000)));
+    };
+    const words = [[300, 900], [900, 300], [2500, 500], [500, 2500], [1500, 200]];
+    const voice = words.map((w) => tone(w, 0.5));
+    expect(placeOf(tone([300, 900], 0.8), [voice])).toBe(1);
+    expect(placeOf(tone([2500, 500], 0.8), [voice])).toBeGreaterThan(1);
   });
 });

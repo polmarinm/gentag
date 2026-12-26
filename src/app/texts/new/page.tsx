@@ -4,14 +4,16 @@ import { Camera, Check, Clapperboard, ClipboardPaste, RotateCcw, Upload } from "
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useApp } from "@/components/AppShell";
-import { ErrorNote, errText, Loading, TopBar } from "@/components/ui";
+import { ErrorNote, errText, Loading, NATIVE, Switch, TopBar } from "@/components/ui";
 import { transcribePhoto } from "@/lib/ai";
 import { useDraft } from "@/lib/drafts";
 import { useT } from "@/lib/i18n";
 import { textDir, whisperCode } from "@/lib/languages";
-import { blobToDataUrl, extractAudioWav, toWebp, uploadMedia } from "@/lib/media";
-import { transcribe } from "@/lib/openrouter";
-import { createText, voiceSentences } from "@/lib/texts";
+import { blobToDataUrl, extractAudioWav, shrink, uploadMedia } from "@/lib/media";
+import { getApiKey, transcribe } from "@/lib/openrouter";
+import { joinPath } from "@/lib/path";
+import { splitSegments, titleOf } from "@/lib/sentences";
+import { createText, prepareText } from "@/lib/texts";
 import type { Segment } from "@/lib/types";
 
 type Source = "paste" | "photo" | "video";
@@ -25,7 +27,7 @@ const SOURCES = [
 export default function NewTextPage() {
   const t = useT();
   const router = useRouter();
-  const { userId, settings, langs } = useApp();
+  const { userId, settings, langs, profile } = useApp();
   const [source, setSource] = useState<Source>("paste");
   const [title, setTitle, clearTitle] = useDraft("new-title");
   const [content, setContent, clearContent] = useDraft("new");
@@ -35,6 +37,7 @@ export default function NewTextPage() {
   const [file, setFile] = useState<File | null>(null);
   const [segments, setSegments] = useState<Segment[] | null>(null);
   const [step, setStep] = useState<string | null>(null);
+  const [addToPath, setAddToPath] = useState(true);
   const [err, setErr] = useState<string | null>(null);
 
   function pick(next: Source) {
@@ -50,8 +53,8 @@ export default function NewTextPage() {
     try {
       if (source === "photo") {
         setStep(t("busy.photo"));
-        const small = await toWebp(file, 2000, 0.9);
-        setContent(await transcribePhoto(settings.models.vision, await blobToDataUrl(small), langs));
+        const small = await shrink(file, 2000, 0.9);
+        setContent(await transcribePhoto(settings.models.vision, await blobToDataUrl(small.blob), langs));
       } else {
         if (file.size > MAX_VIDEO_MB * 1024 * 1024) throw new Error(t("err.videoSize", { mb: MAX_VIDEO_MB }));
         setStep(t("busy.listening"));
@@ -60,8 +63,8 @@ export default function NewTextPage() {
           language: whisperCode(langs.targetCode),
           withSegments: true,
         });
-        const lines = (said.segments ?? []).filter((x) => x.text.trim());
-        setContent(lines.length ? lines.map((x) => x.text.trim()).join("\n") : said.text);
+        const lines = splitSegments(said.segments ?? [], said.words ?? [], langs.targetCode);
+        setContent(lines.length ? lines.map((x) => x.text).join("\n") : said.text);
         setSegments(lines.length ? lines : null);
       }
     } catch (e) {
@@ -77,23 +80,25 @@ export default function NewTextPage() {
       let mediaPath = uploaded;
       if (file && source !== "paste" && !mediaPath) {
         setStep(t("busy.uploading"));
-        mediaPath =
-          source === "video"
-            ? await uploadMedia(userId, "videos", file, file.name.split(".").pop() || "mp4")
-            : await uploadMedia(userId, "photos", await toWebp(file, 1600, 0.8), "webp");
+        const { blob, ext } = source === "video" ? { blob: file, ext: file.name.split(".").pop() || "mp4" } : await shrink(file, 1600, 0.8);
+        mediaPath = await uploadMedia(userId, source === "video" ? "videos" : "photos", blob, ext);
         setUploaded(mediaPath);
       }
       setStep(t("busy.saving"));
       const isAudio = source === "video" && !!file?.type.startsWith("audio");
       const text = await createText(
-        { id: textId, title, content, source: isAudio ? "audio" : source, mediaPath, segments },
+        { id: textId, title: title.trim() || titleOf(content), content, source: isAudio ? "audio" : source, mediaPath, segments },
         langs.targetCode,
       );
       clearTitle();
       clearContent();
-      // The text is safe. Recordings bring their own voice; the rest get one now,
-      // and whatever fails can be completed from the text itself.
-      await voiceSentences(userId, text.sentences, settings, (_, d, of) => setStep(`${t("busy.voice")} ${d}/${of}`));
+      // The text is safe. Now, all it needs to be studied like Gentag's own;
+      // whatever fails can be completed from the text itself.
+      if (addToPath) await joinPath(text.id, langs, profile.path_start).catch(() => {});
+      if (getApiKey()) {
+        setStep(t("busy.preparing"));
+        await prepareText(text, settings, langs);
+      }
       router.replace(`/texts/${text.id}`);
     } catch (e) {
       setErr(errText(e));
@@ -137,17 +142,18 @@ export default function NewTextPage() {
 
       {ready && (
         <>
-          <textarea className="input min-h-52 text-lg leading-8" dir={textDir(langs.targetCode)} lang={langs.targetCode} value={content} onChange={(e) => setContent(e.target.value)}
+          <textarea {...NATIVE} className="input min-h-52 text-lg leading-8" dir={textDir(langs.targetCode)} lang={langs.targetCode} value={content} onChange={(e) => setContent(e.target.value)}
             placeholder={t("new.pasteHere", { language: langs.targetNative })} aria-label={t("new.pasteHere", { language: langs.targetNative })} />
           {segments && <p className="text-sm text-muted">{t("new.lines", { n: segments.length })}</p>}
-          <input className="input min-h-14 text-lg font-extrabold" value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t("text.title")} aria-label={t("text.title")} />
+          <input className="input min-h-14 text-lg font-extrabold" value={title} onChange={(e) => setTitle(e.target.value)} placeholder={titleOf(content) || t("text.title")} aria-label={t("text.title")} />
+          <Switch on={addToPath} label={t("path.add")} onChange={setAddToPath} />
         </>
       )}
 
       {step && <Loading label={step} />}
       <ErrorNote message={err} />
       {ready && !step && (
-        <button className="btn btn-primary btn-big" disabled={!title.trim() || !content.trim()} onClick={save}><Check className="size-6" strokeWidth={3} /> {t("save")}</button>
+        <button className="btn btn-primary btn-big" disabled={!content.trim()} onClick={save}><Check className="size-6" strokeWidth={3} /> {t("save")}</button>
       )}
     </div>
   );

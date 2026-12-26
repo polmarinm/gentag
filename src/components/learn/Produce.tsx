@@ -4,7 +4,7 @@ import { Check, Lightbulb, Mic, MicOff, RotateCcw, Square } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useApp } from "@/components/AppShell";
 import { DiffView, ErrorNote, errText, useRecorder } from "@/components/ui";
-import { wordDiff, type DiffToken } from "@/lib/diff";
+import { accuracyOf, tokenize, wordDiff, type DiffToken } from "@/lib/diff";
 import { useT } from "@/lib/i18n";
 import { textDir, whisperCode } from "@/lib/languages";
 import { hintOf, judgeWriting, specialLetters } from "@/lib/lesson";
@@ -102,8 +102,10 @@ export function Say({ sentences, s, player, onNext, onMute }: ExerciseProps & { 
   useEffect(() => void play(s).catch(() => {}), [play, s]);
 
   const { blob } = rec;
+  /** Coming back to this card must not listen to the same recording again. */
+  const judged = useRef<Blob | null>(null);
   useEffect(() => {
-    if (!blob) return;
+    if (!blob || judged.current === blob) return;
     let alive = true;
     const url = URL.createObjectURL(blob);
     void (async () => {
@@ -117,10 +119,14 @@ export function Say({ sentences, s, player, onNext, onMute }: ExerciseProps & { 
         } catch (e) {
           if (alive) setErr(errText(e));
         }
-        if (alive) setBusy(false);
+        if (!alive) return;
+        judged.current = blob;
+        setBusy(false);
       } else {
         await playUrl(() => url).catch(() => {});
-        if (alive) await play(s).catch(() => {});
+        if (!alive) return;
+        judged.current = blob;
+        await play(s).catch(() => {});
       }
     })();
     return () => {
@@ -154,8 +160,14 @@ export function Say({ sentences, s, player, onNext, onMute }: ExerciseProps & { 
         <ErrorNote message={rec.error ?? err} />
       </div>
       {tries && heard ? (
-        <Footer tone={good ? "right" : "close"} note={<DiffView tokens={heard.tokens} />} onClick={() => onNext(good)}>
-          {!good && <button className="btn btn-big" onClick={rec.reset}><RotateCcw className="size-5" /> {t("again")}</button>}
+        <Footer tone={good ? "right" : "close"} note={<DiffView tokens={heard.tokens} onAccept={(tokens) => setHeard({ tokens, accuracy: accuracyOf(tokens) })} />} onClick={() => onNext(good)}>
+          {!good && (
+            <div className="grid grid-cols-2 gap-3">
+              <button className="btn btn-big" onClick={rec.reset}><RotateCcw className="size-5" /> {t("again")}</button>
+              {/* The one listening is not always right. */}
+              <button className="btn btn-big" onClick={() => setHeard({ tokens: tokenize(sentence.content).map((word) => ({ word, status: "ok" })), accuracy: 1 })}><Check className="size-5" strokeWidth={3} /> {t("saidIt")}</button>
+            </div>
+          )}
         </Footer>
       ) : tries ? (
         <Footer>

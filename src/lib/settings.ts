@@ -1,10 +1,14 @@
 import type { UiLanguage } from "./i18n";
+import type { VoiceChoice } from "./voices";
 
 export type MnemonicMode = "full" | "leeches" | "off";
 
 export type Settings = {
   uiLanguage: UiLanguage;
   newCardsPerDay: number;
+  voices: VoiceChoice;
+  /** The little sounds of right, wrong and done. */
+  chimes: boolean;
   mnemonicMode: MnemonicMode;
   imageStylePrompt: string;
   productionUnlockDays: number;
@@ -16,28 +20,26 @@ export type Settings = {
     image: string;
     tts: string;
     ttsVoice: string;
+    tts2: string;
+    ttsVoice2: string;
     stt: string;
   };
 };
 
-/** Microsoft's voices are made for one language each; Grant exists in most of ours. */
-const MAI = "microsoft/mai-voice-2.1-flash";
-const MAI_VOICES: Record<string, string> = {
-  cs: "cs-CZ-Grant", da: "da-DK-Grant", de: "de-DE-Grant", en: "en-US-Grant", es: "es-ES-Marta", fi: "fi-FI-Grant",
-  fr: "fr-FR-Grant", hi: "hi-IN-Grant", id: "id-ID-Grant", it: "it-IT-Grant", ko: "ko-KR-Grant", nb: "nb-NO-Grant",
-  nl: "nl-NL-Grant", pl: "pl-PL-Grant", pt: "pt-PT-Grant", ru: "ru-RU-Grant", sv: "sv-SE-Grant", th: "th-TH-Grant",
-  tr: "tr-TR-Grant", vi: "vi-VN-Grant", zh: "zh-CN-Grant",
+/**
+ * The two readers. They speak every language we offer, and in Danish they were
+ * the ones that pronounced it best: see docs/MODELS.md.
+ */
+export const DEFAULT_VOICES = {
+  tts: "google/gemini-3.8-flash-tts", ttsVoice: "Kore",
+  tts2: "google/gemini-3.8-flash-lite-tts", ttsVoice2: "Puck",
 };
 
-/** The voice of a language. The ones Microsoft lacks (Japanese, Greek…) use one that speaks them all. */
-export function defaultVoice(lang: string): Pick<Settings["models"], "tts" | "ttsVoice"> {
-  const voice = MAI_VOICES[lang];
-  return voice ? { tts: MAI, ttsVoice: `${voice}:MAI-Voice-2.1-Flash` } : { tts: "elevenlabs/eleven-v4-turbo", ttsVoice: "sarah" };
-}
-
 /** Chosen by comparing prices and results in Danish: see docs/MODELS.md. */
-const DEFAULT_SETTINGS: Omit<Settings, "models" | "newCardsPerDay"> & { models: Omit<Settings["models"], "tts" | "ttsVoice"> } = {
+const DEFAULT_SETTINGS: Omit<Settings, "newCardsPerDay"> = {
   uiLanguage: "en",
+  voices: "both",
+  chimes: true,
   mnemonicMode: "leeches",
   imageStylePrompt:
     "Simple, vivid, slightly exaggerated cartoon illustration, bold colors, plain background, no text or letters.",
@@ -49,13 +51,14 @@ const DEFAULT_SETTINGS: Omit<Settings, "models" | "newCardsPerDay"> & { models: 
     vision: "openai/gpt-6-luna",
     image: "meta/muse-image-2",
     stt: "openai/whisper-large-v3",
+    ...DEFAULT_VOICES,
   },
 };
 
 /** What a learner has changed; it is all their profile stores. */
 export type SavedSettings = Partial<Omit<Settings, "models">> & { models?: Partial<Settings["models"]> };
 
-export type Learner = { settings: SavedSettings | null; target_language: string | null; weekly_goal_minutes: number };
+export type Learner = { settings: SavedSettings | null; weekly_goal_minutes: number };
 
 /**
  * New cards a day that fit the weekly goal: one costs about eight reviews in its
@@ -63,12 +66,15 @@ export type Learner = { settings: SavedSettings | null; target_language: string 
  */
 export const newCardsFor = (weeklyMinutes: number) => Math.min(20, Math.max(3, Math.round(weeklyMinutes / 18)));
 
-export function resolveSettings({ settings: saved, target_language, weekly_goal_minutes }: Learner): Settings {
+/** Minutes a week people choose between. */
+export const GOALS = [45, 90, 150];
+
+export function resolveSettings({ settings: saved, weekly_goal_minutes }: Learner): Settings {
   return {
     ...DEFAULT_SETTINGS,
     newCardsPerDay: newCardsFor(weekly_goal_minutes),
     ...(saved ?? {}),
-    models: { ...DEFAULT_SETTINGS.models, ...defaultVoice(target_language ?? ""), ...(saved?.models ?? {}) },
+    models: { ...DEFAULT_SETTINGS.models, ...(saved?.models ?? {}) },
   };
 }
 

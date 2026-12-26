@@ -64,8 +64,8 @@ their own learners and delete them at the end.
 - The **first account** created on an instance becomes its **owner** and needs no code.
 - Everyone after that needs an **invite code**. The owner creates codes in
   **Settings → Invite codes** (each with a number of uses) and shares them with friends.
-- Every user brings their **own OpenRouter key** (optional, only for the AI features), so friends using
-  your instance don't spend your AI credits. They do share your Supabase storage.
+- Every user connects their **own OpenRouter account** with a button (optional, only for the AI features),
+  so friends using your instance don't spend your AI credits. They do share your Supabase storage.
 
 ## Deploy (Supabase cloud + Vercel, free tiers)
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { joinSentences, newSentence, reconcileSentences, splitSentences } from "@/lib/sentences";
+import { joinSentences, newSentence, reconcileSentences, splitSentences, splitSegments, titleOf } from "@/lib/sentences";
 
 const contents = (text: string, lang: string) => splitSentences(text, lang).map((s) => s.content);
 
@@ -61,5 +61,33 @@ describe("reconcileSentences", () => {
     expect(out[1].start_s).toBeNull();
     expect(out[2].start_s).toBeNull();
     expect(out[3].start_s).toBe(2);
+  });
+});
+
+describe("a text without a title", () => {
+  it("is called by how it begins", () => {
+    expect(titleOf("\n – Goddag! Hvad skulle det være?\nTo rundstykker, tak.")).toBe("Goddag! Hvad skulle det være?");
+    expect(titleOf("Der var engang en lille pige, som boede langt ude i en stor skov.")).toBe("Der var engang en lille pige, som boede…");
+    expect(titleOf("猫".repeat(60))).toBe("猫".repeat(40) + "…");
+    expect(titleOf(" \n… ")).toBe("");
+  });
+});
+
+describe("sentences of a recording", () => {
+  const seg = { start: 10, end: 14, text: " Hej, jeg hedder Sara. Hvad hedder du?" };
+  const words = [[" Hej,", 10], [" jeg", 10.4], [" hedder", 10.8], [" Sara.", 11.2], [" Hvad", 12.5], [" hedder", 13], [" du?", 13.5]].map(([word, start]) => ({ word: String(word), start: Number(start), end: Number(start) + 0.3 }));
+  it("each one starts when its first word sounds", () => {
+    expect(splitSegments([seg], words, "da")).toEqual([
+      { start: 10, end: 12.5, text: "Hej, jeg hedder Sara." }, { start: 12.5, end: 14, text: "Hvad hedder du?" },
+    ]);
+  });
+  it("without words, by how long each one is", () => {
+    const [a, b] = splitSegments([seg], [], "da");
+    expect(a.end).toBe(b.start);
+    expect(a.end).toBeGreaterThan(11.5);
+    expect(a.end).toBeLessThan(13);
+  });
+  it("one sentence, or none, is left as it came", () => {
+    expect(splitSegments([{ start: 0, end: 1, text: " Farvel! " }, { start: 1, end: 2, text: "  " }], [], "da")).toEqual([{ start: 0, end: 1, text: "Farvel!" }]);
   });
 });

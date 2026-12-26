@@ -5,21 +5,26 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useApp } from "@/components/AppShell";
-import Parrot from "@/components/Parrot";
+import Cactus from "@/components/Cactus";
 import Ring from "@/components/Ring";
 import { Level, StepRing } from "@/components/steps";
 import { ErrorNote, errText, Loading, MediaImage } from "@/components/ui";
 import { useT } from "@/lib/i18n";
 import { currentStop, isDone, loadPath, openStop, type Stop } from "@/lib/path";
+import { Quests } from "@/components/game";
+import { gameOf, type Game } from "@/lib/game";
 import { loadPracticeDays } from "@/lib/practice";
-import { computeStreak, localDay, weekSeconds, type PracticeDay } from "@/lib/progress";
+import { localDay, weekSeconds } from "@/lib/progress";
+
+/** The medals are not on this page: what they need is not asked for. */
+const NO_TOTALS = { solid: 0, by_heart: 0, own_texts: 0 };
 
 /** The path, how the week is going, and one button. */
 export default function TodayPage() {
   const t = useT();
   const { profile, langs } = useApp();
   const [stops, setStops] = useState<Stop[] | null>(null);
-  const [days, setDays] = useState<PracticeDay[]>([]);
+  const [game, setGame] = useState<Game>(() => gameOf([], NO_TOTALS, localDay()));
   const [err, setErr] = useState<string | null>(null);
 
   const load = useCallback(async () => {
@@ -27,7 +32,7 @@ export default function TodayPage() {
     try {
       const [path, practised] = await Promise.all([loadPath(langs), loadPracticeDays()]);
       setStops(path);
-      setDays(practised);
+      setGame(gameOf(practised, NO_TOTALS, localDay()));
     } catch (e) {
       setErr(errText(e));
     }
@@ -36,14 +41,14 @@ export default function TodayPage() {
     void load();
   }, [load]);
 
-  const today = localDay();
-  const streak = computeStreak(days, today);
+  const { streak } = game;
   const goal = profile.weekly_goal_minutes;
-  const week = Math.round(weekSeconds(days, today) / 60);
+  const week = Math.round(weekSeconds(game.days, localDay()) / 60);
 
   return (
     <>
-      <header className="sticky top-0 z-20 -mx-4 -mt-3 flex items-center justify-between bg-background px-4 pb-2 pt-3">
+      <header className="sticky top-0 z-20 -mx-4 -mt-3 space-y-2 bg-background px-4 pb-2 pt-3">
+        <div className="flex items-center justify-between">
         <Link href="/me" className={`flex items-center gap-1.5 text-xl font-black ${streak.practisedToday ? "text-build" : "text-muted"}`} aria-label={`${streak.current} ${t("streak", { n: streak.current })}`}>
           <Flame className={`size-8 ${streak.practisedToday ? "fill-current" : ""}`} /> {streak.current}
         </Link>
@@ -51,6 +56,8 @@ export default function TodayPage() {
         <Link href="/me" aria-label={t("week.of", { n: week, goal })}>
           <Ring value={week / goal} className="size-12" width={12}><span className="text-xs font-black tabular-nums">{week}′</span></Ring>
         </Link>
+        </div>
+        <Quests quests={game.quests} />
       </header>
 
       <ErrorNote message={err} onRetry={load} />
@@ -73,7 +80,7 @@ function NoPath() {
   const t = useT();
   return (
     <div className="flex flex-col items-center gap-4 py-12 text-center">
-      <Parrot className="size-32" />
+      <Cactus className="size-32" />
       <p className="text-lg font-bold">{t("path.none")}</p>
       <Link className="btn" href="/texts/new">{t("texts.add")}</Link>
     </div>
@@ -109,7 +116,7 @@ function Path({ stops, at, onError }: { stops: Stop[]; at: number; onError: (m: 
       {stops.map((stop, i) => {
         const done = isDone(stop.steps);
         const now = i === at;
-        const newLevel = i === 0 || stops[i - 1].level !== stop.level;
+        const newLevel = stop.level > 0 && stops[i - 1]?.level !== stop.level;
         return (
           <li key={stop.id} ref={now ? here : undefined} className="flex w-full flex-col items-center">
             {newLevel && (

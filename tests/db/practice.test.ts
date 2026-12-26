@@ -17,14 +17,14 @@ describe("record_practice", () => {
     ok(await bea.db.rpc("record_practice", { ...p, p_seconds: 60 }));
     ok(await bea.db.rpc("record_practice", p));
     ok(await bea.db.rpc("record_practice", { ...p, p_seconds: 60 }));
-    expect(ok(await bea.db.rpc("practice_days"))).toEqual([{ day: "2026-12-26", seconds: 240, points: 0 }]);
+    expect(ok(await bea.db.rpc("practice_days"))).toMatchObject([{ day: "2026-12-26", seconds: 240, points: 0 }]);
   });
   it("adds up by day", async () => {
     const leo = await newLearner("leo");
     ok(await leo.db.rpc("record_practice", practice({ p_seconds: 100 })));
     ok(await leo.db.rpc("record_practice", practice({ p_seconds: 50 })));
     ok(await leo.db.rpc("record_practice", practice({ p_day: "2026-12-25" })));
-    expect(ok(await leo.db.rpc("practice_days"))).toEqual([
+    expect(ok(await leo.db.rpc("practice_days"))).toMatchObject([
       { day: "2026-12-25", seconds: 240, points: 0 }, { day: "2026-12-26", seconds: 150, points: 0 },
     ]);
     expect(ok(await leo.db.rpc("practice_days", { p_from: "2026-12-26" }))).toHaveLength(1);
@@ -36,6 +36,46 @@ describe("record_practice", () => {
   });
   it("still counts if the text was deleted meanwhile", async () => {
     expect(ok(await ana.db.rpc("record_practice", practice({ p_text_id: uuid() })))).toBe("ok");
+  });
+});
+
+describe("points", () => {
+  const day = async (who: Learner, ...rows: Record<string, unknown>[]) => {
+    for (const r of rows) ok(await who.db.rpc("record_practice", practice(r)));
+    return (ok(await who.db.rpc("practice_days")) as Record<string, number>[])[0];
+  };
+  it("come from answering, and any answer is worth the same", async () => {
+    const [kay, lou] = [await newLearner("kay"), await newLearner("lou")];
+    const again = await day(kay, { p_kind: "review", p_stats: { reviews: 10, rated_1: 10 } });
+    const easy = await day(lou, { p_kind: "review", p_stats: { reviews: 10, rated_4: 10 } });
+    expect(again).toMatchObject({ points: 20, answers: 10 });
+    expect(easy).toEqual(again);
+  });
+  it("adds exercises, the ones right first time and the step", async () => {
+    const mia = await newLearner("mia");
+    expect(await day(mia, { p_kind: "build", p_stats: { of: 8, right: 6, steps: 1, perfect: 0 } }, { p_kind: "listen", p_stats: { of: 9, right: 9, steps: 1 } }))
+      .toMatchObject({ points: 8 + 6 + 10 + 9 + 10, answers: 17, right: 6, steps: 2, kinds: 2 });
+  });
+  it("are never more than the seconds they took", async () => {
+    const noa = await newLearner("noa");
+    expect(await day(noa, { p_seconds: 6, p_stats: { of: 90, right: 90 } })).toMatchObject({ points: 6 });
+  });
+  it("leaving the app open gives nothing", async () => {
+    const pia = await newLearner("pia");
+    expect(await day(pia, { p_seconds: 240, p_stats: {} })).toMatchObject({ points: 0, answers: 0 });
+  });
+});
+
+describe("game_totals", () => {
+  it("a word that lasted stays won, and each sees only their own", async () => {
+    const [rut, sam] = [await newLearner("rut"), await newLearner("sam")];
+    const { card } = await textWithCard(rut);
+    ok(await admin.from("review_logs").insert([
+      { user_id: rut.id, card_id: card.id, rating: 3, state: 2, stability: 25 },
+      { user_id: rut.id, card_id: card.id, rating: 1, state: 2, stability: 2 },
+    ]));
+    expect(ok(await rut.db.rpc("game_totals"))).toEqual({ solid: 1, by_heart: 0, own_texts: 1 });
+    expect(ok(await sam.db.rpc("game_totals"))).toEqual({ solid: 0, by_heart: 0, own_texts: 0 });
   });
 });
 

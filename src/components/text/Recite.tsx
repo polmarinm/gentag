@@ -4,7 +4,7 @@ import { Mic, Square, Star } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useApp } from "@/components/AppShell";
 import { BlobAudio, DiffView, ErrorNote, errText, useRecorder } from "@/components/ui";
-import { wordDiff, type DiffToken } from "@/lib/diff";
+import { accuracyOf, wordDiff, type DiffToken } from "@/lib/diff";
 import { useT } from "@/lib/i18n";
 import { audioExt } from "@/lib/media";
 import { whisperCode } from "@/lib/languages";
@@ -25,7 +25,7 @@ export default function Recite({ text, update }: TextProps) {
   useEffect(() => handsFree(rec.recording), [rec.recording, handsFree]);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
-  const [result, setResult] = useState<{ tokens: DiffToken[]; accuracy: number } | null>(null);
+  const [result, setResult] = useState<{ id: string; tokens: DiffToken[]; accuracy: number } | null>(null);
   const [history, setHistory] = useState<{ accuracy: number; created_at: string }[]>([]);
 
   useEffect(() => {
@@ -47,8 +47,10 @@ export default function Recite({ text, update }: TextProps) {
         language: whisperCode(langs.targetCode),
       });
       const d = wordDiff(text.content, said.text);
-      setResult(d);
+      const id = crypto.randomUUID();
+      setResult({ id, ...d });
       await supabase.from("recitations").insert({
+        id,
         text_id: text.id,
         transcript: said.text,
         accuracy: d.accuracy,
@@ -59,6 +61,13 @@ export default function Recite({ text, update }: TextProps) {
     } finally {
       setBusy(false);
     }
+  }
+
+  function accepted(tokens: DiffToken[]) {
+    if (!result) return;
+    const accuracy = accuracyOf(tokens);
+    setResult({ ...result, tokens, accuracy });
+    void supabase.from("recitations").update({ accuracy, diff: tokens }).eq("id", result.id).then();
   }
 
   return (
@@ -87,7 +96,8 @@ export default function Recite({ text, update }: TextProps) {
       {result && (
         <div className="panel animate-pop space-y-3">
           <p className="text-4xl font-black">{Math.round(result.accuracy * 100)} %</p>
-          <DiffView tokens={result.tokens} />
+          <DiffView tokens={result.tokens} onAccept={accepted} />
+          {result.tokens.some((x) => x.status !== "ok") && <p className="text-sm font-bold text-muted">{t("recite.accept")}</p>}
           {result.accuracy >= MEMORIZED_THRESHOLD && text.status !== "memorized" && (
             <button
               className="btn btn-primary btn-big"

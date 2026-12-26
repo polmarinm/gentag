@@ -90,11 +90,11 @@ describe("usage events", () => {
 
 describe("catalog", () => {
   const ids: string[] = [];
-  const add = async (published: boolean) => {
+  const add = async (published: boolean, language = "da") => {
     const id = uuid();
     ids.push(id);
     ok(await admin.from("catalog_texts").insert({
-      id, language: "da", slug: `test-${id}`, kind: "story", level: 1, position: 1, title: "Hej", source: "test", license: "CC BY", published,
+      id, language, slug: `test-${id}`, kind: "story", level: 1, position: 1, title: "Hej", source: "test", license: "CC BY", published,
     }));
     const [first, second] = [uuid(), uuid()];
     ok(await admin.from("catalog_sentences").insert([
@@ -133,6 +133,23 @@ describe("catalog", () => {
     expect(hej.cards).toHaveLength(1);
     expect(text.sentences.find((s: { position: number }) => s.position === 1).emoji).toBe("👋");
     expect(hej.sentence_id).toBe(text.sentences.find((s: { position: number }) => s.position === 0).id);
+  });
+
+  it("a new recording reaches those who have already started, except what they recorded themselves", async () => {
+    const id = await add(true, "xx");
+    const copy = ok(await bob.db.rpc("start_catalog_text", { p_catalog_text_id: id, p_base: "es" }));
+    const own = `${bob.id}/audio/mine.mp3`;
+    ok(await bob.db.from("items").update({ audio_path: own }).eq("text_id", copy).eq("target", "farvel").select("id"));
+    const [one, two] = [{ audio_path: "catalog/xx/1.mp3", audio_path_2: "catalog/xx/2.mp3" }, [{ t: "Hej", s: 0, e: 1 }]];
+    ok(await admin.from("catalog_sentences").update({ ...one, words_2: two }).eq("text_id", id).eq("position", 0).select("id"));
+    ok(await admin.from("catalog_items").update(one).eq("text_id", id).select("id"));
+
+    expect((await bob.db.rpc("refresh_voices", { p_language: "xx" })).error).not.toBeNull();
+    expect(ok(await admin.rpc("refresh_voices", { p_language: "xx" }))).toBe(2);
+    expect(await admin.rpc("refresh_voices", { p_language: "xx" }).then((r) => r.data)).toBe(0);
+    const text = ok(await bob.db.from("texts").select("sentences(position, audio_path, audio_path_2, words_2), items(target, audio_path)").eq("id", copy).single());
+    expect(text.sentences.find((s) => s.position === 0)).toMatchObject({ ...one, words_2: two });
+    expect(text.items.map((i) => i.audio_path).sort()).toEqual([own, one.audio_path].sort());
   });
 
   it("shows English to whoever learns from a language without translations", async () => {

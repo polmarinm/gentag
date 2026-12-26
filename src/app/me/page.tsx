@@ -1,34 +1,31 @@
 "use client";
 
-import { BookHeart, ChartColumn, ChevronRight, Flame, Layers, LogOut, MessageCircleHeart, Settings2, Shield, type LucideIcon } from "lucide-react";
+import { ChartColumn, ChevronRight, Flame, LogOut, MessageCircleHeart, Settings2, Shield, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { signOut, useApp } from "@/components/AppShell";
+import { LevelBar, Medals } from "@/components/game";
+import InstallHint from "@/components/InstallHint";
 import Ring from "@/components/Ring";
 import { ErrorNote, errText, TopBar } from "@/components/ui";
 import UiLanguages from "@/components/UiLanguages";
 import { hasDrafts } from "@/lib/drafts";
 import { useT, type Key, type UiLanguage } from "@/lib/i18n";
-import { computeMetrics, type Metrics } from "@/lib/metrics";
-import { loadPracticeDays } from "@/lib/practice";
-import { computeStreak, localDay, weekSeconds, type PracticeDay } from "@/lib/progress";
+import { loadGame, type Game } from "@/lib/game";
+import { localDay, weekSeconds } from "@/lib/progress";
+import { GOALS } from "@/lib/settings";
 import { supabase, must } from "@/lib/supabase";
-
-const GOALS = [45, 90, 150];
 
 export default function MePage() {
   const t = useT();
   const { profile, refreshProfile, settings, saveSettings } = useApp();
-  const [days, setDays] = useState<PracticeDay[]>([]);
-  const [m, setM] = useState<Metrics | null>(null);
+  const [game, setGame] = useState<Game | null>(null);
   const [err, setErr] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     setErr(null);
     try {
-      const [practised, metrics] = await Promise.all([loadPracticeDays(), computeMetrics()]);
-      setDays(practised);
-      setM(metrics);
+      setGame(await loadGame());
     } catch (e) {
       setErr(errText(e));
     }
@@ -56,10 +53,9 @@ export default function MePage() {
     void signOut();
   }
 
-  const today = localDay();
   const goal = profile.weekly_goal_minutes;
-  const week = Math.round(weekSeconds(days, today) / 60);
-  const streak = computeStreak(days, today);
+  const week = game ? Math.round(weekSeconds(game.days, localDay()) / 60) : 0;
+  const { current, shields } = game?.streak ?? { current: 0, shields: 0 };
 
   return (
     <div className="space-y-6">
@@ -67,6 +63,7 @@ export default function MePage() {
         <UiLanguages onChange={keepLanguage} />
       </TopBar>
       <ErrorNote message={err} onRetry={load} />
+      <InstallHint />
 
       <section className="flex flex-col items-center gap-4">
         <Ring value={week / goal} className="size-44">
@@ -84,11 +81,17 @@ export default function MePage() {
       </section>
 
       <section className="grid grid-cols-2 gap-3">
-        <Fact icon={Flame} color="text-build" value={streak.current} label={t("streak", { n: streak.current })} />
-        <Fact icon={Shield} color="text-listen" value={streak.shields} label={t("shields", { n: streak.shields })} />
-        <Fact icon={Layers} color="text-accent" value={m ? m.cards.review : "–"} label={t("me.cards")} />
-        <Fact icon={BookHeart} color="text-recite" value={m ? m.texts.memorized : "–"} label={t("me.byHeart")} />
+        <Fact icon={Flame} color="text-build" value={current} label={t("streak", { n: current })} />
+        <Fact icon={Shield} color="text-listen" value={shields} label={t("shields", { n: shields })} />
+        {game && <div className="col-span-2"><LevelBar game={game} /></div>}
       </section>
+
+      {game && (
+        <section className="space-y-4">
+          <h2 className="h2">{t("medals")}</h2>
+          <Medals medals={game.medals} />
+        </section>
+      )}
 
       <nav className="grid gap-2">
         <Row href="/stats" icon={ChartColumn} label="me.stats" />

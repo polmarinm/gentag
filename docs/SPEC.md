@@ -2,8 +2,8 @@
 
 > *Gentag* (Danish/Norwegian): "repeat".
 
-This describes how Gentag works **today**. Where it is going (first steps for beginners,
-the game, more languages) and in what order is in [PLAN.md](PLAN.md).
+This describes how Gentag works **today**. Where it is going and in what order is in
+[PLAN.md](PLAN.md).
 
 Gentag is a small, open-source language learning web app built for one learner's
 method, combining two approaches:
@@ -40,13 +40,17 @@ The goal is not the perfect method for everyone, but a simple tool that implemen
 - **Supabase**: Postgres (with Row Level Security), Auth (email + password), Storage (media).
 - **OpenRouter** is the only AI provider, called **directly from the browser** with
   the user's own API key (OpenRouter allows CORS). The key lives in the browser's
-  `localStorage` and never touches our server.
+  `localStorage` and never touches our server. It gets there with a button
+  (`src/lib/connect.ts`: their OAuth with PKCE, which proposes a $5 limit) or by typing it.
+  Without a key, anything that needs it opens a sheet that says what it is for.
+  Everything goes through one function (`ask` in `openrouter.ts`), which waits and tries
+  again when they are busy, and notes what it was used for and how it went, never what was said.
   - Chat / JSON: `POST /api/v1/chat/completions` (structured output via `response_format: json_schema`).
   - Images: `POST /api/v1/images` (`b64_json`).
-  - Text-to-speech: `POST /api/v1/audio/speech` (`response_format: "mp3"`, raw bytes back).
+  - Text-to-speech: `POST /api/v1/audio/speech` (bare samples, which the browser trims, levels and compresses).
   - Transcription: `POST /api/v1/audio/transcriptions` (base64 JSON, `openai/whisper-large-v3`, `verbose_json` for segments).
 - **Scheduling**: FSRS via `ts-fsrs` (MIT). No Anki code (Anki is AGPL).
-- **Media**: images converted to WebP in the browser, audio as MP3/WebM, stored in a
+- **Media**: images made small in the browser (WebP, or JPEG on an iPhone), voices as AAC or Opus, stored in a
   private Supabase Storage bucket under `<user_id>/…`.
 - **Self-hosting**: anyone can deploy their own copy. On an instance, the **first user
   becomes the owner**; everyone after needs an **invite code**, which the owner creates in Settings.
@@ -81,17 +85,17 @@ stored under the learner's **local** day, which is what streaks and weekly goals
 | `invite_codes` | Codes created by the owner, with remaining uses. |
 | `collections` | Not used any more: your texts are one list. Kept for older data. |
 | `texts` | Title, source (paste / photo / video / audio / writing / catalog), media path, place in the path, status (`new` → `studied` → `memorized`). `content` is its sentences joined. |
-| `sentences` | **The unit of every text**: content, translation, reading aid, picture and sound. It sounds like its own `audio_path` or like a stretch (`start_s`–`end_s`) of the text's recording. |
+| `sentences` | **The unit of every text**: content, translation, reading aid, picture and sound. It sounds like its own `audio_path` or like a stretch (`start_s`–`end_s`) of the text's recording. `audio_path_2` is the same read by another voice. Those of the catalog also know when each word sounds. |
 | `text_steps` | Which of the five steps of a text are done (listen, understand, build, produce, recite), how many times and the best score. |
 | `items` | A chunk: target text, meaning, the sentence it comes from, mnemonic, images, audio. |
 | `cards` | FSRS state for one direction of an item: `recognition` or `production`. |
 | `review_logs` | Every review: rating, previous state, timings, and the card as it was (to undo). |
-| `study_sessions` | Every stretch of practice: kind, local day, real seconds, points. |
+| `study_sessions` | Every stretch of practice: kind, local day, real seconds, and what was done in it. |
 | `recitations` | A recorded recital of a text: transcript, accuracy, word diff. |
 | `writings` | Your writing (saved before it is corrected), its correction, mistakes found. |
 | `coach_messages` | Coach chat history, including proposals and whether you accepted them. |
 | `events` | Usage log, only with the learner's consent. Can be added to, never changed. |
-| `catalog_texts`, `catalog_sentences`, `catalog_items` | Real texts shared by everyone, with source, licence and authors. Learners read what is published; starting one copies it into their own `texts`. Their media lives in the public `catalog` bucket, with paths that start with `catalog/`. They are written in `content/` and published from there: see `content/README.md`. Phrases carry an emoji instead of a picture. |
+| `catalog_texts`, `catalog_sentences`, `catalog_items` | Real texts shared by everyone, with source, licence and authors. Learners read what is published; starting one copies it into their own `texts`. Their media lives in the public `catalog` bucket, with paths that start with `catalog/`. They are written in `content/` and published from there: see `content/README.md`. Phrases carry an emoji instead of a picture. When they are recorded again, `refresh_voices` updates the copies already started. |
 
 Anything that touches several rows is one database function, so it is saved whole or not
 at all: `record_review`, `undo_review`, `record_practice`, `complete_step`, `save_text`,
@@ -101,13 +105,17 @@ at all: `record_review`, `undo_review`, `record_practice`, `complete_step`, `sav
 
 ### Settings (in `profiles.settings`, editable by you or by accepted coach proposals)
 
+They save themselves as you touch them.
+
 - `uiLanguage`: `en` (default) · `es`
 - `newCardsPerDay`: unless you change it, it follows your weekly goal (one new card a day for every 18 minutes a week, from 3 to 20)
 - `mnemonicMode`: when the app *asks* for a mnemonic. `leeches` (cards you keep failing, the default) · `full` (every card) · `off`. The button to write one is always there unless `off`.
 - `imageStylePrompt` — appended to every image prompt
 - `productionUnlockDays` — a recognition card spawns its production card once its stability passes this (default 3)
+- `voices`: who reads what has two voices. `both` in turns (default) · `first` · `second`
 - `coachEverySessions` (default 10) and `coachEveryReviews` (default 200)
-- `models`: chat, vision, image, tts, ttsVoice, stt
+- `chimes`: the short sounds of the game (on)
+- `models`: chat, vision, image, stt, and the two voices (tts, ttsVoice, tts2, ttsVoice2)
 
 ## 4. Features
 
@@ -115,11 +123,19 @@ The app is made for a phone held in one hand: a bottom bar with four tabs (**Tod
 **Texts**, **Practice**, **Me**), and one big button at the bottom of each exercise. On a
 computer it is the same column, centred, and the exercises also work with the keyboard.
 
+### The first time
+Five taps and straight into the first lesson: your language, the one you want, how much you
+know, what for, and how many minutes a week. Whoever doesn't start from zero can take a
+two-minute test, made with sentences of the five levels, which decides where the path
+starts (`src/lib/placement.ts`). Last comes what is recorded and why, with a clear yes and
+no; saying no changes nothing. No key is needed.
+
 ### Today
 The path of your language: real texts from the catalog, by level, each with a ring that
 shows its finished steps. **Start** always knows what comes next (`src/lib/session.ts`):
 up to 12 cards that are due or new, and then the next step of the path. It takes a few
-minutes and ends with what you did. You can also open any text of the path, or skip it
+minutes and ends with what you did. A text of yours can join the path: it goes right after
+the one you are on. You can also open any text of the path, or skip it
 altogether from the other tabs.
 
 ### The five steps of a text
@@ -140,6 +156,17 @@ What you get wrong comes back at the end of the step, up to three times. If you 
 way, "Listen" remembers the sentence; the other steps take two minutes and start again.
 Finishing "Listen" marks the text **studied** and unlocks its cards.
 
+### The game
+Everything is worked out from what you practised (`src/lib/game.ts`); nothing is stored, so
+nothing can get out of step.
+
+- **Points** measure effort, not talent: up to one for each real second, only for what you
+  answer, and 10 more for a finished step. "I didn't remember" is worth the same as "easy".
+- **Levels** ask for a bit more each time. **Quests** are three a day, the same for everyone
+  who has the same goal. **Medals** are nine, with three grades, and look at what you really know.
+- **Streak**: days in a row. Every seven days earn a shield that saves a lost day.
+- There are no lives and nothing is taken away.
+
 ### Cards
 - Catalog texts bring their cards. For your own, **the LLM proposes chunks** (stock
   phrases, clauses, key words), skipping ones you already have; you tick, edit or drop them.
@@ -147,26 +174,29 @@ Finishing "Listen" marks the text **studied** and unlocks its cards.
   **production** card is added (meaning and picture → say it aloud → reveal).
 - **Review**: FSRS queue of due cards, then new ones (within the daily limit, only from
   studied texts, in the order you studied them). The sound plays by itself. Three answers:
-  Again / Good / Easy, each with its next date, no waiting for the network, one answer per
-  showing, and an undo button.
+  Again / Good / Easy, each with its next date, no waiting for the network, and one answer per
+  showing. Go back to the card before and answer something else to correct yourself.
 - **Tricks (mnemonics)**: always one tap away. A card failed 4 or more times is a
   **leech**, and there the app asks for one (`mnemonicMode`). In the item editor you write
   it and can have it drawn; you can also have the meaning drawn.
 - **"Why?"**: on a card or a correction, ask the LLM for a short explanation in your base
-  language. Hidden without a key.
+  language.
 
 ### Texts
 The catalog and yours. Add one by **pasting it**, uploading a **photo** (a vision model
 transcribes it), an **audio** or a **video** (transcribed with Whisper, keeping timestamps;
 videos are kept for rewatching). Texts are split into sentences, and each one gets its own
-generated voice (recordings keep one sentence per subtitle line and use their own sound).
-If some voices fail, the text is saved anyway and a button generates only the missing ones.
+two voices (recordings use their own sound, and each sentence knows its place in it).
+The text is saved first; then come its translation, an emoji for each sentence and some
+cards to choose from. The voices arrive while you are already in it. If some fail, a button
+generates only the missing ones. A title is optional: without one, it is called by how it begins.
 Editing a text keeps the voice and translation of every sentence you didn't touch.
 
 A text's page has its five steps, the whole text to play (also slowly, with or without
 translation) and its cards. Videos add **scene passes**: 1 no subtitles → 2 target-language
 subtitles → 3 base-language subtitles → 4 target-language subtitles. **Recite** records the
-whole text from memory and highlights missing or wrong words; at ≥95% accuracy you can mark
+whole text from memory and highlights missing or wrong words. Whoever listens can be wrong
+too: tap a word and it counts as right. At ≥95% accuracy you can mark
 the text **memorized**.
 
 ### Practice
@@ -179,7 +209,7 @@ a list of mistakes with explanations, and suggested chunks. You can save the cor
 text among your texts (already marked studied) and turn chunks into cards.
 
 ### Me and statistics
-Your week against your goal, your streak, what you know, the coach and the settings. The statistics
+Your level, your week against your goal, your streak, your medals, the coach and the settings. The statistics
 show cards by state, minutes per day, retention, minutes of real practice, texts studied/memorized, leeches,
 and retention with versus without a mnemonic.
 

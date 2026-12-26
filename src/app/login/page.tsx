@@ -1,10 +1,13 @@
 "use client";
 
 import { KeyRound, Mail, Ticket, type LucideIcon } from "lucide-react";
+import Link from "next/link";
 import { useState } from "react";
-import Parrot from "@/components/Parrot";
+import Cactus from "@/components/Cactus";
+import InstallHint from "@/components/InstallHint";
 import UiLanguages from "@/components/UiLanguages";
 import { errText } from "@/components/ui";
+import { MIN_AGE } from "@/lib/consent";
 import { tr, useT, type Key } from "@/lib/i18n";
 import { supabase } from "@/lib/supabase";
 
@@ -57,7 +60,7 @@ export default function LoginPage() {
     <main className="mx-auto flex min-h-dvh max-w-sm flex-col justify-center gap-6 px-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-[calc(1.5rem+env(safe-area-inset-top))]">
       <div className="flex justify-end"><UiLanguages /></div>
       <div className="flex flex-col items-center gap-2 text-center">
-        <Parrot className="size-36" mood={signup ? "happy" : "calm"} />
+        <Cactus className="size-36" mood={signup ? "happy" : "calm"} />
         <h1 className="text-4xl font-black">Gentag</h1>
         <p className="text-lg font-bold text-muted">{t("login.tagline")}</p>
       </div>
@@ -67,11 +70,13 @@ export default function LoginPage() {
         {signup && <Box icon={Ticket} label={t("login.invite")} autoComplete="off" value={invite} onChange={setInvite} />}
         {err && <p role="alert" className="rounded-2xl bg-danger-soft px-4 py-3 text-sm font-bold text-danger">{err}</p>}
         {sent && <p role="status" className="rounded-2xl bg-accent-soft px-4 py-3 text-sm font-bold text-accent">{t("login.confirm")}</p>}
+        {signup && <p className="text-center text-sm font-bold text-muted">{t("login.age", { age: MIN_AGE })} <Link href="/privacy" className="underline">{t("data.yours")}</Link></p>}
         <button className="btn btn-primary btn-big" disabled={busy}>{t(busy ? "loading" : signup ? "login.create" : "login.enter")}</button>
       </form>
       <button className="btn btn-ghost" onClick={() => { setMode(signup ? "signin" : "signup"); setErr(null); }}>
         {t(signup ? "login.haveOne" : "login.noAccount")}
       </button>
+      <InstallHint />
     </main>
   );
 }

@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { defaultVoice, newCardsFor, resolveSettings, settingsToSave } from "@/lib/settings";
+import { DEFAULT_VOICES, newCardsFor, resolveSettings, settingsToSave } from "@/lib/settings";
 
-const learner = { settings: null, target_language: "da", weekly_goal_minutes: 90 };
+const learner = { settings: null, weekly_goal_minutes: 90 };
 
 describe("settings", () => {
-  it("each language is read by a voice of its own", () => {
-    expect(defaultVoice("da")).toEqual({ tts: "microsoft/mai-voice-2.1-flash", ttsVoice: "da-DK-Grant:MAI-Voice-2.1-Flash" });
-    expect(defaultVoice("ja").tts).not.toContain("microsoft");
+  it("two different voices read what you bring", () => {
+    expect(resolveSettings(learner).models).toMatchObject(DEFAULT_VOICES);
+    expect(DEFAULT_VOICES.ttsVoice).not.toBe(DEFAULT_VOICES.ttsVoice2);
   });
 
   it("only stores what the learner changed, so new defaults reach everyone", () => {

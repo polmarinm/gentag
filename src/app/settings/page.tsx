@@ -1,14 +1,19 @@
 "use client";
 
-import { Check, ChevronDown, Copy, Ticket } from "lucide-react";
-import { useCallback, useEffect, useState } from "react";
+import { Check, ChevronDown, Copy, LoaderCircle, Minus, Plus, Ticket } from "lucide-react";
+import Link from "next/link";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { AiStatus } from "@/components/Ai";
 import { useApp } from "@/components/AppShell";
-import { ErrorNote, errText, TopBar } from "@/components/ui";
+import { ErrorNote, errText, Switch, TopBar } from "@/components/ui";
+import { consent } from "@/lib/consent";
 import { useT, type Key } from "@/lib/i18n";
 import { LANGUAGES } from "@/lib/languages";
-import { getApiKey, listModels, setApiKey } from "@/lib/openrouter";
+import { listModels } from "@/lib/openrouter";
 import { resolveSettings, type MnemonicMode, type Settings } from "@/lib/settings";
 import { supabase, must } from "@/lib/supabase";
+import type { Profile } from "@/lib/types";
+import type { VoiceChoice } from "@/lib/voices";
 
 type Invite = { code: string; uses_left: number; created_at: string };
 type Models = Settings["models"];
@@ -23,71 +28,131 @@ function Field({ label, hint, children }: { label: string; hint?: string; childr
   );
 }
 
+const VOICES: { choice: VoiceChoice; face: string; label: Key }[] = [
+  { choice: "both", face: "👩👨", label: "voices.both" },
+  { choice: "first", face: "👩", label: "voices.first" },
+  { choice: "second", face: "👨", label: "voices.second" },
+];
+
 const MNEMONICS: { mode: MnemonicMode; label: Key }[] = [
   { mode: "leeches", label: "mnemonics.leeches" },
   { mode: "full", label: "mnemonics.full" },
   { mode: "off", label: "mnemonics.off" },
 ];
 
-const MODEL_FIELDS: { key: Exclude<keyof Models, "ttsVoice">; label: Key; list?: "image" | "transcription" | "speech" }[] = [
+const MODEL_FIELDS: { key: Exclude<keyof Models, "ttsVoice" | "ttsVoice2">; label: Key; list?: "image" | "transcription" | "speech"; voice?: "ttsVoice" | "ttsVoice2" }[] = [
   { key: "chat", label: "models.chat" },
   { key: "vision", label: "models.vision" },
   { key: "image", label: "models.image", list: "image" },
   { key: "stt", label: "models.stt", list: "transcription" },
-  { key: "tts", label: "models.tts", list: "speech" },
+  { key: "tts", label: "models.tts", list: "speech", voice: "ttsVoice" },
+  { key: "tts2", label: "models.tts2", list: "speech", voice: "ttsVoice2" },
 ];
 
+/** A number you can set with the thumb. */
+function Stepper({ value, min, max, onChange }: { value: number; min: number; max: number; onChange: (n: number) => void }) {
+  const t = useT();
+  return (
+    <span className="flex items-center gap-2">
+      <button type="button" className="btn btn-icon" aria-label={t("less")} disabled={value <= min} onClick={() => onChange(value - 1)}><Minus className="size-6" /></button>
+      <output className="w-14 text-center text-2xl font-black tabular-nums">{value}</output>
+      <button type="button" className="btn btn-icon" aria-label={t("more")} disabled={value >= max} onClick={() => onChange(value + 1)}><Plus className="size-6" /></button>
+    </span>
+  );
+}
+
+/** Everything saves itself: there is no button to forget. */
 export default function SettingsPage() {
   const t = useT();
   const { settings, saveSettings, profile, refreshProfile, langs } = useApp();
-  const [s, setS] = useState<Settings>(settings);
-  const [key, setKey] = useState(getApiKey() ?? "");
-  const [base, setBase] = useState(profile.base_language ?? "en");
-  const [saved, setSaved] = useState(false);
-  const [busy, setBusy] = useState(false);
+  // Only what you touch here, so as not to undo what changes elsewhere.
+  const [edits, setEdits] = useState<Partial<Settings>>({});
+  const s = { ...settings, ...edits };
+  const [state, setState] = useState<"saving" | "saved" | null>(null);
   const [err, setErr] = useState<string | null>(null);
 
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const line = useRef(Promise.resolve());
+  const latest = useRef(async () => {});
+  useEffect(() => {
+    latest.current = async () => {
+      if (!Object.keys(edits).length) return;
+      await saveSettings({ ...settings, ...edits });
+      setEdits((now) => Object.fromEntries(Object.entries(now).filter(([k, v]) => v !== edits[k as keyof Settings])));
+    };
+  });
+
+  /** One at a time, so that the last thing you chose is the one that stays. */
+  const run = useCallback((job: () => Promise<void>) => {
+    setErr(null);
+    setState("saving");
+    line.current = line.current.then(job).then(
+      () => setState("saved"),
+      (e) => {
+        setState(null);
+        setErr(errText(e));
+      },
+    );
+  }, []);
+  const flush = useCallback(() => {
+    if (!timer.current) return;
+    clearTimeout(timer.current);
+    timer.current = null;
+    run(() => latest.current());
+  }, [run]);
+  useEffect(() => flush, [flush]);
+
   const change = (next: Partial<Settings>) => {
-    setSaved(false);
-    setS((x) => ({ ...x, ...next }));
+    setEdits((x) => ({ ...x, ...next }));
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = setTimeout(flush, 500);
   };
   const setModel = (k: keyof Models, v: string) => change({ models: { ...s.models, [k]: v } });
 
-  async function save() {
-    if (key.trim() && !key.trim().startsWith("sk-")) return setErr(t("err.keyShape"));
-    setErr(null);
-    setBusy(true);
-    try {
-      setApiKey(key.trim() || null);
-      // The app's own language is chosen elsewhere: don't undo it from here.
-      await saveSettings({ ...s, uiLanguage: settings.uiLanguage });
-      if (base !== profile.base_language) {
-        must(await supabase.from("profiles").update({ base_language: base }).eq("id", profile.id));
-        await refreshProfile();
-      }
-      setSaved(true);
-    } catch (e) {
-      setErr(errText(e));
-    } finally {
-      setBusy(false);
-    }
-  }
+  const changeProfile = (next: Partial<Profile>) =>
+    run(async () => {
+      must(await supabase.from("profiles").update(next).eq("id", profile.id));
+      await refreshProfile();
+    });
+  const changeBase = (base_language: string) => changeProfile({ base_language });
+  const changeConsent = (yes: boolean) => changeProfile(consent(yes));
 
   return (
     <div className="space-y-6">
-      <TopBar title={t("me.settings")} back="/me" />
+      <TopBar title={t("me.settings")} back="/me">
+        <span role="status" className="flex items-center gap-1 text-sm font-bold text-muted">
+          {state === "saving" && <LoaderCircle className="size-5 animate-spin" aria-label={t("busy.saving")} />}
+          {state === "saved" && <><Check className="size-5 text-accent" strokeWidth={3.5} /> {t("saved")}</>}
+        </span>
+      </TopBar>
+      <ErrorNote message={err} />
 
-      <Field label={t("key.title")} hint={t("key.what")}>
-        <input className="input font-mono" value={key} onChange={(e) => { setKey(e.target.value); setSaved(false); }} placeholder="sk-or-v1-…" autoComplete="off" />
-      </Field>
+      <div>
+        <span className="label">{t("ai.title")}</span>
+        <AiStatus />
+      </div>
       <Field label={t("setup.speak")}>
-        <select className="input" value={base} onChange={(e) => { setBase(e.target.value); setSaved(false); }}>
+        <select className="input" value={profile.base_language ?? "en"} onChange={(e) => changeBase(e.target.value)}>
           {LANGUAGES.filter((l) => l.code !== langs.targetCode).map((l) => <option key={l.code} value={l.code}>{l.native}</option>)}
         </select>
       </Field>
-      <Field label={t("newPerDay")} hint={t("newPerDay.hint")}>
-        <input className="input" type="number" inputMode="numeric" min={0} max={100} value={s.newCardsPerDay} onChange={(e) => change({ newCardsPerDay: Number(e.target.value) })} />
-      </Field>
+      <div role="group" aria-label={t("newPerDay")}>
+        <span className="label">{t("newPerDay")}</span>
+        <Stepper value={s.newCardsPerDay} min={0} max={100} onChange={(newCardsPerDay) => change({ newCardsPerDay })} />
+        <span className="mt-1 block text-sm text-muted">{t("newPerDay.hint")}</span>
+      </div>
+      <div>
+        <span className="label">{t("voices")}</span>
+        <div className="grid grid-cols-[1.4fr_1fr_1fr] gap-2" role="group" aria-label={t("voices")}>
+          {VOICES.map(({ choice, face, label }) => (
+            <button key={choice} onClick={() => change({ voices: choice })} aria-pressed={s.voices === choice}
+              className={`btn flex-col gap-0 px-2 py-2 text-sm ${s.voices === choice ? "border-accent bg-accent-soft" : ""}`}>
+              <span aria-hidden className="text-3xl leading-tight">{face}</span> {t(label)}
+            </button>
+          ))}
+        </div>
+      </div>
+      <Switch on={s.chimes} label={t("settings.chimes")} onChange={(chimes) => change({ chimes })} />
       <div>
         <span className="label">{t("mnemonics")}</span>
         <div className="grid gap-2" role="group" aria-label={t("mnemonics")}>
@@ -100,24 +165,27 @@ export default function SettingsPage() {
         </div>
       </div>
 
+      <div>
+        <span className="label">{t("data.yours")}</span>
+        <Switch on={!!profile.consent_at} label={t("data.share")} onChange={changeConsent} />
+        <Link href="/privacy" className="mt-2 block text-sm font-bold text-muted underline">{t("data.more")}</Link>
+      </div>
+
       <details className="panel group">
         <summary className="flex cursor-pointer items-center justify-between font-extrabold">{t("advanced")} <ChevronDown className="size-5 text-muted transition group-open:rotate-180" /></summary>
         <div className="mt-4 space-y-5">
           <Field label={t("imageStyle")}>
             <textarea className="input min-h-24" value={s.imageStylePrompt} onChange={(e) => change({ imageStylePrompt: e.target.value })} />
           </Field>
-          <Field label={t("productionAfter")} hint={t("productionAfter.hint")}>
-            <input className="input" type="number" inputMode="numeric" min={1} max={30} value={s.productionUnlockDays} onChange={(e) => change({ productionUnlockDays: Number(e.target.value) })} />
-          </Field>
+          <div role="group" aria-label={t("productionAfter")}>
+            <span className="label">{t("productionAfter")}</span>
+            <Stepper value={s.productionUnlockDays} min={1} max={30} onChange={(productionUnlockDays) => change({ productionUnlockDays })} />
+            <span className="mt-1 block text-sm text-muted">{t("productionAfter.hint")}</span>
+          </div>
           <ModelFields models={s.models} onChange={setModel} />
           <button className="btn w-full" onClick={() => change({ models: resolveSettings({ ...profile, settings: null }).models })}>{t("models.reset")}</button>
         </div>
       </details>
-
-      <ErrorNote message={err} />
-      <button className="btn btn-primary btn-big" onClick={save} disabled={busy}>
-        {saved ? <><Check className="size-6" strokeWidth={3.5} /> {t("saved")}</> : t(busy ? "busy.saving" : "save")}
-      </button>
 
       {profile.is_owner && <Invites />}
     </div>
@@ -135,25 +203,25 @@ function ModelFields({ models, onChange }: { models: Models; onChange: (k: keyof
       alive = false;
     };
   }, []);
-  const voices = lists.speech?.find((m) => m.id === models.tts)?.voices ?? [];
+  const voicesOf = (model: string) => lists.speech?.find((m) => m.id === model)?.voices ?? [];
   return (
     <>
-      {MODEL_FIELDS.map(({ key, label, list }) => (
-        <Field key={key} label={t(label)}>
+      {MODEL_FIELDS.map(({ key, label, list, voice }) => (
+        <div key={key} className="space-y-2">
+        <Field label={t(label)}>
           <input className="input font-mono" list={list && `${list}-models`} value={models[key]} onChange={(e) => onChange(key, e.target.value)} autoComplete="off" autoCapitalize="off" />
           {list && <datalist id={`${list}-models`}>{(lists[list] ?? []).map((m) => <option key={m.id} value={m.id} />)}</datalist>}
         </Field>
-      ))}
-      <Field label={t("models.voice")}>
-        {voices.length ? (
-          <select className="input" value={models.ttsVoice} onChange={(e) => onChange("ttsVoice", e.target.value)}>
-            {!voices.includes(models.ttsVoice) && <option value={models.ttsVoice}>{models.ttsVoice || "–"}</option>}
-            {voices.map((v) => <option key={v}>{v}</option>)}
+        {voice && (voicesOf(models[key]).length ? (
+          <select className="input" aria-label={t("models.voice")} value={models[voice]} onChange={(e) => onChange(voice, e.target.value)}>
+            {!voicesOf(models[key]).includes(models[voice]) && <option value={models[voice]}>{models[voice] || "–"}</option>}
+            {voicesOf(models[key]).map((v) => <option key={v}>{v}</option>)}
           </select>
         ) : (
-          <input className="input font-mono" value={models.ttsVoice} onChange={(e) => onChange("ttsVoice", e.target.value)} />
-        )}
-      </Field>
+          <input className="input font-mono" aria-label={t("models.voice")} value={models[voice]} onChange={(e) => onChange(voice, e.target.value)} />
+        ))}
+        </div>
+      ))}
     </>
   );
 }

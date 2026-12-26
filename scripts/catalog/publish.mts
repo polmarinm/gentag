@@ -12,7 +12,7 @@ import sharp from "sharp";
 import { language } from "../../src/lib/languages";
 import { BASES, CACHE, problems, readPath, readTexts, type ByBase, type CatalogText } from "./format.mts";
 import { owner } from "./database.mts";
-import { audioFile, clipOf, readVoices, toSay } from "./voices.mts";
+import { audioFile, clipsOf, readVoices, toSay } from "./voices.mts";
 
 const PICTURES = "https://raw.githubusercontent.com/global-asp/gsn-imagebank/master";
 const BUCKET = "catalog";
@@ -24,13 +24,11 @@ if (!lang || lang.startsWith("-")) throw new Error("Usage: npm run catalog:publi
 const texts = readTexts(lang);
 const path = readPath(lang);
 const voices = readVoices(lang);
-const clip = (text: string) => {
-  const c = clipOf(voices, text);
-  return c && existsSync(audioFile(lang, c.file)) ? c : null;
-};
+const clips = (text: string) => clipsOf(voices, text).filter((c) => existsSync(audioFile(lang, c.file)));
 
 const wrong = problems(texts, path, !language(lang).noSpaces);
-const mute = toSay(texts).filter((x) => !clip(x.text)).length;
+const mute = toSay(texts).filter((x) => !clips(x.text).length).length;
+const alone = toSay(texts).filter((x) => clips(x.text).length === 1).length;
 if (!texts.length) wrong.push(`there is nothing in content/${lang}`);
 if (mute && !flags.includes("--silent")) wrong.push(`${mute} sentences or cards have no voice: npm run catalog:voice -- ${lang}`);
 if (wrong.length) {
@@ -78,11 +76,16 @@ async function picture(id: string): Promise<Buffer> {
   return webp;
 }
 const pictureName = (id: string) => `pictures/${id.replace("/", "-")}.webp`;
-const voiceName = (text: string) => {
-  const c = clip(text);
-  return c && `${lang}/${c.file}`;
-};
 const inBucket = (name: string | null | undefined) => (name ? `${BUCKET}/${name}` : null);
+/** The two voices of a sentence or a card, as the database wants them. */
+const voiced = (text: string) => {
+  const [a, b] = clips(text).map((c) => inBucket(`${lang}/${c.file}`));
+  return { audio_path: a ?? null, audio_path_2: b ?? null };
+};
+const timed = (text: string) => {
+  const [a, b] = clips(text).map((c) => c.words);
+  return { words: a ?? null, words_2: b ?? null };
+};
 const bases = (x: ByBase) => Object.fromEntries(BASES.map((b) => [b, x[b]]));
 
 async function files() {
@@ -90,9 +93,9 @@ async function files() {
   const ids = [...new Set(texts.flatMap((t) => [t.cover, ...t.sentences.map((s) => s.image)]).filter((x): x is string => !!x))];
   const newPictures = ids.filter((id) => !pictures.has(pictureName(id).split("/")[1]));
   await inParallel(newPictures, async (id) => upload(pictureName(id), await picture(id), "image/webp"));
-  const clips = [...new Set(toSay(texts).flatMap((x) => clip(x.text)?.file ?? []))].filter((f) => !sounds.has(f));
-  await inParallel(clips, (f) => upload(`${lang}/${f}`, readFileSync(audioFile(lang, f)), "audio/mpeg"));
-  console.log(`${ids.length} pictures (${newPictures.length} new), ${clips.length} new voices`);
+  const sound = [...new Set(toSay(texts).flatMap((x) => clips(x.text).map((c) => c.file)))].filter((f) => !sounds.has(f));
+  await inParallel(sound, (f) => upload(`${lang}/${f}`, readFileSync(audioFile(lang, f)), "audio/mpeg"));
+  console.log(`${ids.length} pictures (${newPictures.length} new), ${sound.length} new voices`);
 }
 
 /** Hidden until it is complete: nobody starts a text that is half written. */
@@ -107,7 +110,7 @@ async function publish(t: CatalogText, position: number) {
     t.sentences.map((s, i) => ({
       text_id: id, position: i, paragraph: s.page, content: s.text, translations: bases(s),
       image_path: s.image ? inBucket(pictureName(s.image)) : null, emoji: s.emoji ?? null,
-      audio_path: inBucket(voiceName(s.text)), words: clip(s.text)?.words ?? null,
+      ...voiced(s.text), ...timed(s.text),
     })),
     { onConflict: "text_id,position" },
   ).select("id, position"));
@@ -115,7 +118,7 @@ async function publish(t: CatalogText, position: number) {
   ok(await db.from("catalog_items").upsert(
     t.items.map((it, i) => ({
       text_id: id, sentence_id: idAt.get(it.s), position: i, target: it.text, meanings: bases(it), kind: it.kind,
-      audio_path: inBucket(voiceName(it.text)),
+      ...voiced(it.text),
     })),
     { onConflict: "text_id,position" },
   ).select("id"));
@@ -126,7 +129,9 @@ async function publish(t: CatalogText, position: number) {
 
 await files();
 await inParallel(texts.map((t, i) => [t, i + 1] as const), ([t, position]) => publish(t, position));
+// Whoever has already started a text hears the new recordings too.
+const renewed = ok(await db.rpc("refresh_voices", { p_language: lang }));
 const gone = ok(await db.from("catalog_texts").select("id, slug").eq("language", lang).eq("published", true))
   .filter((t) => !path.includes(t.slug) && !t.slug.startsWith("test-"));
 if (gone.length) ok(await db.from("catalog_texts").update({ published: false }).in("id", gone.map((t) => t.id)).select("id"));
-console.log(`${texts.length} texts published in ${new URL(url).host}${gone.length ? `, ${gone.length} withdrawn` : ""}${mute ? `, ${mute} without voice` : ""}`);
+console.log(`${texts.length} texts published in ${new URL(url).host}${gone.length ? `, ${gone.length} withdrawn` : ""}${mute ? `, ${mute} without voice` : ""}${alone ? `, ${alone} with only one voice` : ""}. ${renewed} recordings renewed in texts already started.`);

@@ -1,6 +1,6 @@
 /** Splitting texts into sentences, and editing them without losing their audio. */
 import { language } from "./languages";
-import type { Sentence } from "./types";
+import type { Segment, Sentence } from "./types";
 
 export type SplitSentence = { content: string; paragraph: number };
 
@@ -60,6 +60,48 @@ export function joinSentences(sentences: SplitSentence[], lang: string): string 
   return out;
 }
 
+const letters = (s: string) => s.replace(/[^\p{L}\p{N}]/gu, "").length;
+
+/**
+ * Who transcribes a recording puts several sentences in one piece. This gives
+ * each its own time: by when its words sound or, without them, by its length.
+ */
+export function splitSegments(segments: Segment[], words: { start: number; end: number; word: string }[], lang: string): Segment[] {
+  return segments.flatMap((seg) => {
+    const parts = splitSentences(seg.text, lang);
+    if (parts.length < 2) return seg.text.trim() ? [{ ...seg, text: seg.text.trim() }] : [];
+    const inside = words.filter((w) => w.start >= seg.start - 0.05 && w.end <= seg.end + 0.05);
+    const total = letters(seg.text);
+    const timed = inside.reduce((n, w) => n + letters(w.word), 0) === total;
+    /** When the letter number `n` starts to sound. */
+    const at = (n: number) => {
+      if (!timed) return seg.start + ((seg.end - seg.start) * n) / total;
+      let seen = 0;
+      for (const w of inside) {
+        if (seen >= n) return w.start;
+        seen += letters(w.word);
+      }
+      return seg.end;
+    };
+    let from = 0;
+    return parts.map((p, i) => {
+      const start = i ? at(from) : seg.start;
+      from += letters(p.content);
+      return { start, end: i < parts.length - 1 ? at(from) : seg.end, text: p.content };
+    });
+  });
+}
+
+const TITLE_MAX = 40;
+/** What a text is called when nobody gave it a name: how it begins. */
+export function titleOf(content: string): string {
+  const line = content.split(/[\r\n]+/).map((l) => l.replace(/^[\s–—\-•"“”«»„]+/u, "").trim()).find((l) => /[\p{L}\p{N}]/u.test(l)) ?? "";
+  if (line.length <= TITLE_MAX) return line;
+  const cut = line.slice(0, TITLE_MAX);
+  // Whole words, where there are spaces to tell them apart.
+  return `${cut.includes(" ") ? cut.slice(0, cut.lastIndexOf(" ")) : cut}…`;
+}
+
 export function newSentence(textId: string, s: SplitSentence, extra: Partial<Sentence> = {}): Sentence {
   return {
     id: crypto.randomUUID(),
@@ -75,6 +117,8 @@ export function newSentence(textId: string, s: SplitSentence, extra: Partial<Sen
     start_s: null,
     end_s: null,
     words: null,
+    audio_path_2: null,
+    words_2: null,
     ...extra,
   };
 }

@@ -8,12 +8,11 @@ import { useApp } from "@/components/AppShell";
 import { ErrorNote, errText, Loading, MediaImage, TopBar } from "@/components/ui";
 import { useT } from "@/lib/i18n";
 import { textDir } from "@/lib/languages";
-import { isDone, loadPath, openStop, withPending, type Steps, type Stop } from "@/lib/path";
+import { FACE, isDone, loadPath, openStop, withPending, type Steps, type Stop } from "@/lib/path";
 import { supabase, must } from "@/lib/supabase";
-import type { TextRow, TextSource, TextStep } from "@/lib/types";
+import type { TextRow, TextStep } from "@/lib/types";
 
 type Mine = Pick<TextRow, "id" | "title" | "source_type" | "status"> & { steps: Steps };
-const FACE: Record<TextSource, string> = { paste: "📄", photo: "📷", video: "🎬", audio: "🎧", writing: "✏️", catalog: "📖" };
 
 /** Yours first, then Gentag's. */
 export default function TextsPage() {
@@ -35,7 +34,7 @@ export default function TextsPage() {
       ]);
       const rows = must(own) as (Omit<Mine, "steps"> & { text_steps: { step: TextStep }[] })[];
       setMine(rows.map(({ text_steps, ...x }) => ({ ...x, steps: withPending(x.id, text_steps.map((s) => s.step)) })));
-      setStops(path);
+      setStops(path.filter((s) => !s.own));
     } catch (e) {
       setErr(errText(e));
     }

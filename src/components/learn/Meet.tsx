@@ -2,10 +2,12 @@
 
 import { Eye, EyeOff } from "lucide-react";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useApp } from "@/components/AppShell";
 import { useT } from "@/lib/i18n";
 import { piecesOf } from "@/lib/lesson";
 import { playClip } from "@/lib/sound";
 import type { Item } from "@/lib/types";
+import { nextTake, takesOf } from "@/lib/voices";
 import { Cue, Footer, Meaning, Speakers, Target, type ExerciseProps } from "./parts";
 
 /** Translations are open until you close them; then they stay closed. */
@@ -35,6 +37,7 @@ function useTranslationOpen(): [boolean, () => void] {
 /** See it, hear it, and tap what you don't know. */
 export default function Meet({ sentences, s, items, player, onNext }: ExerciseProps) {
   const t = useT();
+  const { settings } = useApp();
   const sentence = sentences[s];
   const [open, toggle] = useTranslationOpen();
   const [tapped, setTapped] = useState<Item | null>(null);
@@ -51,7 +54,8 @@ export default function Meet({ sentences, s, items, player, onNext }: ExercisePr
     // A word without a card of its own: the whole sentence explains it.
     if (!item) return open ? undefined : toggle();
     setTapped(item);
-    if (item.audio_path) void playClip(item.audio_path).catch(() => {});
+    const take = nextTake(takesOf(item, settings.voices));
+    if (take) void playClip(take.path).catch(() => {});
   }
 
   let word = -1;

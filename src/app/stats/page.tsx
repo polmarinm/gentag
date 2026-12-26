@@ -1,6 +1,6 @@
 "use client";
 
-import { Brain, CalendarDays, Clock, Lightbulb, Sprout, TreeDeciduous, TriangleAlert, type LucideIcon } from "lucide-react";
+import { BookHeart, BookOpen, Brain, CalendarDays, Clock, Lightbulb, Sprout, TreeDeciduous, TriangleAlert, type LucideIcon } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { useApp } from "@/components/AppShell";
 import Ring from "@/components/Ring";
@@ -73,6 +73,14 @@ export default function StatsPage() {
           <Growth icon={Sprout} color="text-listen" value={m.cards.new + m.cards.learning} label={t("stats.starting")} />
           <Growth icon={Brain} color="text-accent" value={m.cards.review - m.cards.mature} label={t("stats.growing")} />
           <Growth icon={TreeDeciduous} color="text-recite" value={m.cards.mature} label={t("stats.solid")} />
+        </div>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="h2">{t("stats.texts")}</h2>
+        <div className="grid grid-cols-2 gap-3">
+          <Fact icon={BookOpen} color="text-accent" value={String(m.texts.studied)} label={t("stats.studied")} />
+          <Fact icon={BookHeart} color="text-recite" value={String(m.texts.memorized)} label={t("stats.byHeart")} />
         </div>
       </section>
 

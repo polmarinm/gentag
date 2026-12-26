@@ -1,5 +1,8 @@
 import type { SavedSettings } from "./settings";
 
+/** Why someone is learning. */
+export type Reason = "live" | "people" | "travel" | "work" | "culture" | "fun";
+
 export type Profile = {
   id: string;
   display_name: string | null;
@@ -11,6 +14,8 @@ export type Profile = {
   level: number;
   path_start: number;
   weekly_goal_minutes: number;
+  reason: Reason | null;
+  /** Which data notice they answered. With no `consent_at`, they said no. */
   consent_version: string | null;
   consent_at: string | null;
   last_coach_checkin_at: string | null;
@@ -39,6 +44,9 @@ export type Sentence = {
   start_s: number | null;
   end_s: number | null;
   words: { t: string; s: number; e: number }[] | null;
+  /** The same, read by another voice. */
+  audio_path_2: string | null;
+  words_2: Sentence["words"];
 };
 
 /** A text everyone is offered, in the order of the path. */
@@ -95,6 +103,7 @@ export type Item = {
   mnemonic_image_path: string | null;
   image_path: string | null;
   audio_path: string | null;
+  audio_path_2: string | null;
   created_at: string;
 };
 

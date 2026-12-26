@@ -1,32 +1,38 @@
 "use client";
 
-import { LogOut, Play, X } from "lucide-react";
+import { LogOut, Play } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Activity, useCallback, useEffect, useRef, useState } from "react";
 import { useApp } from "@/components/AppShell";
 import { STEP_LOOK } from "@/components/steps";
 import { ErrorNote, errText, Loading, Sheet } from "@/components/ui";
 import { useT } from "@/lib/i18n";
+import { loadGame, type Game } from "@/lib/game";
 import { planSession, type Block, type Want } from "@/lib/session";
-import { completeStep } from "@/lib/texts";
+import { completeStep, isComplete } from "@/lib/texts";
 import { track } from "@/lib/track";
 import type { TextStep } from "@/lib/types";
+import { SessionTop, type Top } from "./parts";
 import ReviewBlock from "./ReviewBlock";
 import StepBlock from "./StepBlock";
 import Summary from "./Summary";
 
-/** By heart means by heart: with less than this it is worth another go. */
-const BY_HEART = 0.9;
-
-/** One sitting: some cards, one step of a text, and how it went. */
-export default function Session({ want, onAgain }: { want: Want; onAgain: () => void }) {
+/**
+ * One sitting: some cards, one step of a text, and how it went. `home` is where
+ * it was started, and where closing it takes you.
+ */
+export default function Session({ want, home, onAgain }: { want: Want; home: string; onAgain: () => void }) {
   const t = useT();
   const router = useRouter();
   const { userId, settings, langs, profile } = useApp();
   const [blocks, setBlocks] = useState<Block[] | null>(null);
   const [at, setAt] = useState(0);
-  const [part, setPart] = useState({ done: 0, total: 1 });
-  const [scores, setScores] = useState<{ step: TextStep; score: number }[]>([]);
+  /** The furthest block opened. The ones before stay as they were, to go back to. */
+  const [reached, setReached] = useState(0);
+  const [part, setPart] = useState({ at: 0, total: 1, reached: 0 });
+  const [scores, setScores] = useState<{ block: number; step: TextStep; score: number }[]>([]);
+  /** How the game was going when it started, to tell what the session brings. */
+  const [before, setBefore] = useState<Game | null>(null);
   const [leaving, setLeaving] = useState(false);
   const [err, setErr] = useState<string | null>(null);
 
@@ -45,56 +51,60 @@ export default function Session({ want, onAgain }: { want: Want; onAgain: () => 
     if (loaded.current) return;
     loaded.current = true;
     load();
+    // Without it there is only less to celebrate.
+    loadGame().then(setBefore, () => {});
   }, [load]);
 
   const block = blocks?.[at];
   const finished = !!blocks && !block;
-  const progress = useCallback((done: number, total: number) => setPart({ done, total }), []);
+  const progress = useCallback((at: number, total: number, reached: number) => setPart({ at, total, reached }), []);
   const next = useCallback(() => {
-    setPart({ done: 0, total: 1 });
-    setAt((n) => n + 1);
-  }, []);
+    setAt(at + 1);
+    setReached((r) => Math.max(r, at + 1));
+  }, [at]);
+  const previous = at > 0 && blocks?.length ? () => setAt(at - 1) : null;
   const stepDone = useCallback((score: number) => {
-    if (block?.kind !== "step") return;
-    const { step, text } = block;
-    if (step !== "recite" || score >= BY_HEART) completeStep(text.id, step, score);
-    track("step_done", { step, score, text: text.catalog_text_id ?? "own" });
-    setScores((s) => [...s, { step, score }]);
+    // Going over it again changes nothing: it is already saved.
+    if (block?.kind === "step" && !scores.some((s) => s.block === at)) {
+      const { step, text } = block;
+      if (isComplete(step, score)) completeStep(text.id, step, score);
+      track("step_done", { step, score, text: text.catalog_text_id ?? "own" });
+      setScores([...scores, { block: at, step, score }]);
+    }
     next();
-  }, [block, next]);
+  }, [block, at, scores, next]);
 
   function close() {
     // Cards are saved one by one and listening remembers the place: only the
     // exercises of a step would have to start again.
-    const loses = block?.kind === "step" && block.step !== "listen" && part.done > 1;
+    const loses = block?.kind === "step" && block.step !== "listen" && part.reached > 1 && !scores.some((s) => s.block === at);
     if (loses) return setLeaving(true);
     leave();
   }
   function leave() {
-    track("session_leave", { block: block?.kind === "step" ? block.step : "review", done: part.done, total: part.total });
-    router.push("/");
+    track("session_leave", { block: block?.kind === "step" ? block.step : "review", done: part.reached, total: part.total });
+    router.replace(home);
   }
 
-  if (err) return <div className="flex min-h-dvh flex-col justify-center gap-4"><ErrorNote message={err} onRetry={load} /><button className="btn" onClick={() => router.push("/")}>{t("back")}</button></div>;
+  if (err) return <div className="flex min-h-dvh flex-col justify-center gap-4"><ErrorNote message={err} onRetry={load} /><button className="btn" onClick={() => router.replace(home)}>{t("back")}</button></div>;
   if (!blocks) return <Loading />;
-  if (finished) return <Summary scores={scores} empty={!blocks.length} onAgain={onAgain} />;
 
-  const look = STEP_LOOK[block!.kind === "step" ? block!.step : "review"];
-  const share = (at + part.done / Math.max(1, part.total)) / blocks.length;
+  const top = (b: Block): Top => function SessionHeader(back) {
+    const share = (at + part.at / Math.max(1, part.total)) / blocks.length;
+    return <SessionTop look={STEP_LOOK[b.kind === "step" ? b.step : "review"]} share={share} onBack={back ?? previous} onClose={close} />;
+  };
   return (
     <div className="flex min-h-dvh flex-col pt-[env(safe-area-inset-top)]">
-      <header className="flex h-14 items-center gap-3">
-        <button className="btn btn-ghost btn-icon -ms-2" onClick={close} aria-label={t("close")}><X className="size-7" strokeWidth={2.6} /></button>
-        <div role="progressbar" aria-valuenow={Math.round(share * 100)} aria-valuemin={0} aria-valuemax={100} className="h-4 flex-1 overflow-hidden rounded-full bg-border">
-          <div className={`h-full rounded-full transition-[width] duration-500 ${look.bg}`} style={{ width: `${Math.max(4, share * 100)}%` }} />
-        </div>
-        <span title={t(look.label)} className={look.color}><look.icon className="size-7" strokeWidth={2.6} aria-label={t(look.label)} /></span>
-      </header>
-      {block!.kind === "review" ? (
-        <ReviewBlock key={at} cards={block!.cards} onProgress={progress} onDone={next} />
-      ) : (
-        <StepBlock key={at} block={block!} onProgress={progress} onDone={stepDone} />
-      )}
+      {blocks.slice(0, reached + 1).map((b, i) => (
+        <Activity key={i} mode={i === at ? "visible" : "hidden"}>
+          {b.kind === "review" ? (
+            <ReviewBlock cards={b.cards} top={top(b)} onProgress={progress} onDone={next} />
+          ) : (
+            <StepBlock block={b} top={top(b)} onProgress={progress} onDone={stepDone} />
+          )}
+        </Activity>
+      ))}
+      {finished && <Summary before={before} scores={scores} empty={!blocks.length} home={home} onBack={previous} onAgain={onAgain} />}
       {leaving && (
         <Sheet onClose={() => setLeaving(false)}>
           <div className="space-y-3 text-center">

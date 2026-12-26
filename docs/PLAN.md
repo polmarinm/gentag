@@ -75,18 +75,20 @@ Pulsas Empezar y Gentag mezcla repaso y paso siguiente hasta llenar tu rato del 
 - **Racha** con protectores: ganas uno cada siete días y salva un día perdido.
 - **Puntos y niveles**, tres **misiones** diarias y **logros** («Primer cuento de memoria»).
 - **Semana:** un anillo que se llena con tus minutos. Eliges 45, 90 o 150 y se puede cambiar.
-- **Mascota:** un loro, porque repite, que es lo que significa *gentag*.
+- **Mascota:** un cactus de los que repiten lo que dices, que es lo que significa *gentag*.
 - **Avisos** a la hora que elijas.
 - **Sin vidas ni castigos por fallar.** En las tarjetas te puntúas tú: si fallar restara, saldría a cuenta mentir, y el repaso dejaría de funcionar. Da los mismos puntos decir «no me acordaba» que «fácil».
 
 **Qué es un minuto real.** Cuenta mientras oyes, hablas, escribes o respondes. Si paras, deja de contar a los 30 segundos. Lo aprendido (frases que sabes decir, textos de memoria) se ve aparte: el objetivo mide el esfuerzo, que es igual de justo para todos, y el progreso mide el resultado.
 
-### De la manita al empezar
+### Al empezar
 1. Qué idioma y para qué.
 2. Cuánto sabes: nada, algo, me defiendo, bastante. Si no es «nada», una prueba de 2 minutos con frases de los cinco niveles.
 3. Tu semana: 45, 90 o 150 minutos.
 4. Aviso de datos y aceptación.
-5. **Primera lección al momento**, con el loro explicando cada cosa la primera vez que sale.
+5. **Primera lección al momento.**
+
+Y lo último de todo, cuando la app esté terminada y Pol dé por buena la interfaz: **el cactus te la enseña**, de la mano y pantalla a pantalla. Antes no, porque habría que rehacerlo con cada cambio.
 
 La primera lección no necesita OpenRouter ni pagar nada, porque su contenido ya está preparado. La IA se conecta más tarde, cuando haga falta por primera vez, con el botón [«Conectar con OpenRouter»](https://openrouter.ai/docs/guides/overview/auth/oauth) en vez de copiar una clave. Quien invita podrá incluir en la invitación una clave con límite de gasto.
 
@@ -133,28 +135,39 @@ Cada fase acaba con algo que puedes abrir y probar, y con un commit. No se empie
 
 **Queda por ver en un iPhone de verdad:** grabar la voz. En el simulador se ha probado negar el permiso, y la grabación en el navegador con un sonido fabricado.
 
-### Fase 4. De la manita
-- [ ] Bienvenida, nivel, objetivo, aviso de datos y primera lección guiada.
-- [ ] Explicaciones la primera vez que sale cada cosa, y ayuda a un toque.
-- [ ] Prueba de nivel para quien no empieza de cero.
-- [ ] Proponer la pantalla de inicio al principio: en iPhone la app instalada tiene memoria aparte y hay que volver a entrar en ella.
+**Después de probarla Pol (26 de diciembre):**
+- [x] Volver a la tarjeta anterior, y corregir la respuesta si te habías equivocado.
+- [x] Al cerrar una sesión se vuelve a donde se empezó.
+- [x] Dos voces que se turnan. La de antes decía mal «goddag» y otras palabras: ver [MODELS.md](MODELS.md).
+- [x] Un cactus en lugar del loro.
+- [x] Los ajustes se guardan solos.
+- [ ] Las frases de los cuentos, con las dos voces nuevas. Las tarjetas y las frases de cada día ya las tienen.
+- [ ] «Escribe y dilo» con la voz de Pol.
 
-**Hecha cuando:** se llega de crear la cuenta a terminar la primera lección en menos de cinco minutos, sin clave y sin leer instrucciones aparte.
+### Fase 4. El alta (hecha el 27 de diciembre)
+- [x] Bienvenida, nivel, objetivo, aviso de datos y directo a la primera lección.
+- [x] Prueba de nivel para quien no empieza de cero.
+- [x] Proponer la pantalla de inicio al principio: en iPhone la app instalada tiene memoria aparte y hay que volver a entrar en ella.
 
-### Fase 5. El juego
-- [ ] Racha, puntos, niveles, misiones, logros, anillo semanal, loro, sonidos y celebraciones.
-- [ ] Pantalla de progreso con lo que de verdad sabes.
+**Hecha cuando:** se llega de crear la cuenta a terminar la primera lección en menos de cinco minutos y sin clave.
 
-**Hecha cuando:** los minutos cuadran con un cronómetro y no se puede ganar nada dejando la app abierta.
+### Fase 5. El juego (hecha el 27 de diciembre)
+- [x] Racha, puntos, niveles, misiones, logros, anillo semanal, cactus, sonidos y celebraciones.
+- [x] Pantalla de progreso con lo que de verdad sabes.
 
-### Fase 6. Tus textos y la IA
-- [ ] Añadir texto, audio, foto y vídeo, y que sigan los mismos pasos que los de Gentag.
-- [ ] Escribir con corrección, «¿Por qué?», coach, mnemotecnia con imagen, hablar y recitar.
-- [ ] Los fallos de iPhone: vídeo, imágenes pesadas, micrófono y corrector del teclado.
-- [ ] Recitar: aceptar a mano los errores de transcripción.
-- [ ] Avisar siempre que algo falle, con botón de reintentar.
-- [ ] Sin clave, que los botones de dibujar y de voz expliquen qué falta en vez de fallar.
-- [ ] Probar cada función con una clave real y anotar lo que cuesta un día normal.
+**Hecha cuando:** los minutos cuadran con un cronómetro y no se puede ganar nada dejando la app abierta. Comprobado: 25,9 segundos de reloj, 25 contados.
+
+### Fase 6. Tus textos y la IA (hecha el 27 de diciembre)
+- [x] Añadir texto, audio, foto y vídeo, y que sigan los mismos pasos que los de Gentag. Entran en el camino con un interruptor, justo después de donde estás.
+- [x] Conectar la IA con un botón, sin copiar claves, con un límite de gasto propuesto de 5 dólares.
+- [x] Escribir con corrección, «¿Por qué?», coach, mnemotecnia con imagen, hablar y recitar.
+- [x] Los fallos de iPhone: los vídeos de su cámara no se podían leer, las imágenes se guardaban diez veces más grandes de la cuenta, y el corrector del teclado cambiaba las palabras.
+- [x] Dos voces y buena pronunciación también en tus textos.
+- [x] Recitar: aceptar a mano los errores de transcripción.
+- [x] Avisar siempre que algo falle, con botón de reintentar. Si OpenRouter está ocupado, espera y sigue solo.
+- [x] Sin clave, los botones de dibujar y de voz explican qué falta en vez de fallar.
+- [x] Probar cada función con una clave real y anotar lo que cuesta un día normal: menos de medio céntimo; un texto nuevo tuyo, un céntimo; cada dibujo, otro. Ver [MODELS.md](MODELS.md).
+- [ ] Conectar OpenRouter de principio a fin con una cuenta de verdad (la de Pol).
 
 **Hecha cuando:** cada función de IA ha pasado una prueba real, no solo compila.
 
@@ -179,8 +192,9 @@ Desde aquí ya puedes empezar con el danés.
 
 **Necesito de ti:** la lista de personas, idioma y nivel.
 
-### Fase 9. Prueba final
-- [ ] Una semana de uso tuyo, con las mejoras que salgan.
+### Fase 9. La guía del cactus y prueba final
+- [ ] Una semana de uso tuyo, con las mejoras que salgan, hasta que des por buena la interfaz.
+- [ ] El cactus te guía por la app la primera vez que entras, y se le puede volver a llamar.
 - [ ] Una persona que no conozca la app la estrena delante de ti, sin ayuda.
 - [ ] Repaso final de seguridad y de todos los puntos de la auditoría.
 

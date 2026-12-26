@@ -1,3 +1,6 @@
+import { soundOf } from "./aac";
+import { tr } from "./i18n";
+import { encodeWav } from "./speech";
 import { supabase } from "./supabase";
 
 const BUCKET = "media";
@@ -34,17 +37,26 @@ export async function mediaUrl(path: string): Promise<string> {
   return data.signedUrl;
 }
 
-/** Re-encodes an image as a small WebP (max side `maxSide` px). */
-export async function toWebp(blob: Blob, maxSide = 512, quality = 0.8): Promise<Blob> {
+/** Makes a picture small: a WebP or, where the browser can't make one (iPhone), a JPEG. */
+export async function shrink(blob: Blob, maxSide = 512, quality = 0.8): Promise<{ blob: Blob; ext: string }> {
   const bitmap = await createImageBitmap(blob);
   const scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height));
   const canvas = document.createElement("canvas");
   canvas.width = Math.round(bitmap.width * scale);
   canvas.height = Math.round(bitmap.height * scale);
-  canvas.getContext("2d")!.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-  return await new Promise((resolve, reject) =>
-    canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("WebP encoding failed"))), "image/webp", quality),
-  );
+  const pen = canvas.getContext("2d")!;
+  // A JPEG has no transparency: without this it would come out black.
+  pen.fillStyle = "#fff";
+  pen.fillRect(0, 0, canvas.width, canvas.height);
+  pen.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  bitmap.close();
+  const make = (type: string) => new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, type, quality));
+  // Asked for something it doesn't know, a browser answers with an enormous PNG.
+  const webp = await make("image/webp");
+  if (webp?.type === "image/webp") return { blob: webp, ext: "webp" };
+  const jpeg = await make("image/jpeg");
+  if (!jpeg) throw new Error(tr("err.photo"));
+  return { blob: jpeg, ext: "jpg" };
 }
 
 /** Reads a blob as a data URL (for sending images to vision models). */
@@ -57,6 +69,17 @@ export function blobToDataUrl(blob: Blob): Promise<string> {
   });
 }
 
+async function decode(ctx: AudioContext, file: Blob): Promise<AudioBuffer> {
+  try {
+    return await ctx.decodeAudioData(await file.arrayBuffer());
+  } catch {
+    // An iPhone doesn't open the videos it films itself: take the sound out for it.
+    const sound = soundOf(await file.arrayBuffer());
+    if (!sound) throw new Error(tr("err.noSound"));
+    return await ctx.decodeAudioData(sound.buffer);
+  }
+}
+
 /**
  * Extracts the audio track of a video (or any audio file) as 16 kHz mono WAV.
  * Keeps transcription uploads small: 5 minutes ≈ 9.6 MB, under Whisper's 25 MB cap.
@@ -64,7 +87,7 @@ export function blobToDataUrl(blob: Blob): Promise<string> {
 export async function extractAudioWav(file: Blob): Promise<Blob> {
   const ctx = new AudioContext();
   try {
-    const decoded = await ctx.decodeAudioData(await file.arrayBuffer());
+    const decoded = await decode(ctx, file);
     const rate = 16000;
     const offline = new OfflineAudioContext(1, Math.ceil(decoded.duration * rate), rate);
     const src = offline.createBufferSource();
@@ -76,32 +99,6 @@ export async function extractAudioWav(file: Blob): Promise<Blob> {
   } finally {
     void ctx.close();
   }
-}
-
-function encodeWav(samples: Float32Array, rate: number): Blob {
-  const buffer = new ArrayBuffer(44 + samples.length * 2);
-  const view = new DataView(buffer);
-  const writeStr = (o: number, s: string) => [...s].forEach((c, i) => view.setUint8(o + i, c.charCodeAt(0)));
-  writeStr(0, "RIFF");
-  view.setUint32(4, 36 + samples.length * 2, true);
-  writeStr(8, "WAVE");
-  writeStr(12, "fmt ");
-  view.setUint32(16, 16, true);
-  view.setUint16(20, 1, true); // PCM
-  view.setUint16(22, 1, true); // mono
-  view.setUint32(24, rate, true);
-  view.setUint32(28, rate * 2, true);
-  view.setUint16(32, 2, true);
-  view.setUint16(34, 16, true);
-  writeStr(36, "data");
-  view.setUint32(40, samples.length * 2, true);
-  let o = 44;
-  for (const s of samples) {
-    const v = Math.max(-1, Math.min(1, s));
-    view.setInt16(o, v < 0 ? v * 0x8000 : v * 0x7fff, true);
-    o += 2;
-  }
-  return new Blob([buffer], { type: "audio/wav" });
 }
 
 /** File extension for a recorded blob's MIME type. */

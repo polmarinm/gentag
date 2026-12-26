@@ -4,8 +4,12 @@
  */
 
 import { tr } from "./i18n";
+import { language } from "./languages";
+import { compress, fromPcm, tidy } from "./speech";
+import { track } from "./track";
 
-const BASE = "https://openrouter.ai/api/v1";
+/** Another address only to try things out, with something in between that holds the key. */
+const BASE = process.env.NEXT_PUBLIC_OPENROUTER_URL ?? "https://openrouter.ai/api/v1";
 const KEY_STORAGE = "gentag.openrouterKey";
 
 export function getApiKey(): string | null {
@@ -26,10 +30,50 @@ export function setApiKey(key: string | null) {
   }
 }
 
-function headers(): HeadersInit {
+let missing = () => {};
+/** Who explains what is needed when something asks for the AI and there is no key. */
+export function whenNoKey(explain: () => void) {
+  missing = explain;
+  return () => {
+    missing = () => {};
+  };
+}
+
+const WAITS_MS = [2_000, 5_000, 12_000, 25_000, 40_000];
+/** They set money aside for each request until it ends: several at once can seem to be more than there is. */
+const onlyBusy = async (res: Response) => res.status === 402 && (await res.clone().text()).includes("in_flight");
+/** What it is used for, how it went and what it cost: never what was said. */
+type Use = "chat" | "image" | "speech" | "listen";
+
+/** Every request goes through here. Too many at once, or a hiccup, only means waiting a little. */
+async function ask(use: Use, path: string, body: Record<string, unknown>): Promise<Response> {
   const key = getApiKey();
-  if (!key) throw new Error(tr("err.noKey"));
-  return { Authorization: `Bearer ${key}`, "Content-Type": "application/json" };
+  if (!key) {
+    missing();
+    throw new Error(tr("err.noKey"));
+  }
+  const started = Date.now();
+  const done = (ok: boolean, status: number) => track("ai", { use, model: String(body.model), ok, status, ms: Date.now() - started });
+  for (let tries = 0; ; tries++) {
+    const res = await fetch(`${BASE}/${path}`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    }).catch((e) => {
+      done(false, 0);
+      throw e;
+    });
+    if (res.ok) {
+      done(true, res.status);
+      return res;
+    }
+    if (tries < WAITS_MS.length && (res.status === 429 || res.status >= 502 || (await onlyBusy(res)))) {
+      await new Promise((r) => setTimeout(r, WAITS_MS[tries] * (0.7 + Math.random() * 0.6)));
+      continue;
+    }
+    done(false, res.status);
+    return fail(res);
+  }
 }
 
 async function fail(res: Response): Promise<never> {
@@ -51,12 +95,7 @@ export type ChatMessage = {
 };
 
 export async function chat(model: string, messages: ChatMessage[], opts: { temperature?: number } = {}) {
-  const res = await fetch(`${BASE}/chat/completions`, {
-    method: "POST",
-    headers: headers(),
-    body: JSON.stringify({ model, messages, temperature: opts.temperature ?? 0.4 }),
-  });
-  if (!res.ok) await fail(res);
+  const res = await ask("chat", "chat/completions", { model, messages, temperature: opts.temperature ?? 0.4 });
   const data = await res.json();
   return (data.choices?.[0]?.message?.content ?? "") as string;
 }
@@ -68,17 +107,12 @@ export async function chatJSON<T>(
   schemaName: string,
   schema: Record<string, unknown>,
 ): Promise<T> {
-  const res = await fetch(`${BASE}/chat/completions`, {
-    method: "POST",
-    headers: headers(),
-    body: JSON.stringify({
-      model,
-      messages,
-      temperature: 0.3,
-      response_format: { type: "json_schema", json_schema: { name: schemaName, strict: true, schema } },
-    }),
+  const res = await ask("chat", "chat/completions", {
+    model,
+    messages,
+    temperature: 0.3,
+    response_format: { type: "json_schema", json_schema: { name: schemaName, strict: true, schema } },
   });
-  if (!res.ok) await fail(res);
   const data = await res.json();
   const content: string = data.choices?.[0]?.message?.content ?? "";
   // Some models wrap JSON in code fences despite the schema; strip them.
@@ -92,12 +126,7 @@ export async function chatJSON<T>(
 
 /** Generates one image and returns it as a Blob. */
 export async function generateImage(model: string, prompt: string): Promise<Blob> {
-  const res = await fetch(`${BASE}/images`, {
-    method: "POST",
-    headers: headers(),
-    body: JSON.stringify({ model, prompt, aspect_ratio: "1:1", n: 1 }),
-  });
-  if (!res.ok) await fail(res);
+  const res = await ask("image", "images", { model, prompt, aspect_ratio: "1:1", n: 1 });
   const data = await res.json();
   const img = data.data?.[0];
   if (!img) throw new Error(tr("err.answer"));
@@ -112,30 +141,37 @@ export async function generateImage(model: string, prompt: string): Promise<Blob
   throw new Error(tr("err.answer"));
 }
 
-/** Text-to-speech, returned as an MP3 blob. */
-export async function textToSpeech(model: string, voice: string, input: string): Promise<Blob> {
-  const res = await fetch(`${BASE}/audio/speech`, {
-    method: "POST",
-    headers: headers(),
-    body: JSON.stringify({ model, input, voice: voice || undefined, response_format: "mp3" }),
+export type Speaker = { model: string; voice: string };
+
+/** Says something in a language, ready to keep. */
+export async function textToSpeech({ model, voice }: Speaker, input: string, lang: string): Promise<{ blob: Blob; ext: string }> {
+  // Google only sends bare samples, and a lone word gives it no clue of its language: "man" could be English.
+  const google = model.startsWith("google/");
+  const { english } = language(lang);
+  const res = await ask("speech", "audio/speech", {
+    model,
+    input,
+    voice: voice || undefined,
+    response_format: google ? "pcm" : "mp3",
+    ...(google && { instructions: `Speak in ${english} (${lang}), clearly, as a native ${english} speaker.` }),
   });
-  if (!res.ok) await fail(res);
-  const type = res.headers.get("content-type") ?? "audio/mpeg";
-  if (type.includes("json")) {
-    const data = await res.json();
-    if (data.url) return await (await fetch(data.url)).blob();
-    if (data.audio) {
-      const bytes = Uint8Array.from(atob(data.audio), (c) => c.charCodeAt(0));
-      return new Blob([bytes], { type: data.media_type ?? "audio/mpeg" });
-    }
-    throw new Error(tr("err.answer"));
-  }
-  return new Blob([await res.arrayBuffer()], { type: "audio/mpeg" });
+  const type = res.headers.get("content-type") ?? "";
+  if (!type.includes("json")) return ready(await res.arrayBuffer(), google);
+  const data = await res.json();
+  if (data.url) return ready(await (await fetch(data.url)).arrayBuffer(), google);
+  if (data.audio) return ready(Uint8Array.from(atob(data.audio), (c) => c.charCodeAt(0)).buffer, google);
+  throw new Error(tr("err.answer"));
+}
+
+async function ready(sound: ArrayBuffer, bare: boolean): Promise<{ blob: Blob; ext: string }> {
+  if (sound.byteLength < 100) throw new Error(tr("err.answer"));
+  return bare ? compress(tidy(fromPcm(sound))) : { blob: new Blob([sound], { type: "audio/mpeg" }), ext: "mp3" };
 }
 
 export type Transcription = {
   text: string;
   segments?: { start: number; end: number; text: string }[];
+  words?: { start: number; end: number; word: string }[];
 };
 
 /** In pieces: a long recording has more bytes than a function takes as arguments. */
@@ -153,19 +189,14 @@ export async function transcribe(
   filename: string,
   opts: { language?: string; withSegments?: boolean } = {},
 ): Promise<Transcription> {
-  const res = await fetch(`${BASE}/audio/transcriptions`, {
-    method: "POST",
-    headers: headers(),
-    body: JSON.stringify({
-      model,
-      input_audio: { data: await base64(audio), format: filename.split(".").pop() },
-      ...(opts.language && { language: opts.language }),
-      ...(opts.withSegments && { response_format: "verbose_json", timestamp_granularities: ["segment"] }),
-      // Together accepts the request for timestamps and then leaves them out.
-      provider: { ignore: ["together"] },
-    }),
+  const res = await ask("listen", "audio/transcriptions", {
+    model,
+    input_audio: { data: await base64(audio), format: filename.split(".").pop() },
+    ...(opts.language && { language: opts.language }),
+    ...(opts.withSegments && { response_format: "verbose_json", timestamp_granularities: ["segment", "word"] }),
+    // Together accepts the request for timestamps and then leaves them out.
+    provider: { ignore: ["together"] },
   });
-  if (!res.ok) await fail(res);
   const data = await res.json();
   return {
     text: (data.text ?? "").trim(),
@@ -176,6 +207,7 @@ export async function transcribe(
           text: String(s.text).trim(),
         }))
       : undefined,
+    words: Array.isArray(data.words) ? data.words : undefined,
   };
 }
 
@@ -193,4 +225,14 @@ export async function listModels(kind: "speech" | "transcription" | "image"): Pr
     id: m.id,
     voices: m.output_modalities?.[0]?.supported_parameters?.voice?.values ?? [],
   }));
+}
+
+/** What the key has spent, and its limit, in dollars. */
+export async function keyStatus(): Promise<{ spent: number; limit: number | null } | null> {
+  const key = getApiKey();
+  if (!key) return null;
+  const res = await fetch(`${BASE}/key`, { headers: { Authorization: `Bearer ${key}` } });
+  if (!res.ok) await fail(res);
+  const { data } = await res.json();
+  return { spent: data.usage ?? 0, limit: data.limit ?? null };
 }

@@ -7,13 +7,24 @@ person can change theirs in Settings. Prices and results are from 26 December
 | For | Model | Price | Before |
 | --- | --- | --- | --- |
 | Corrections, translation, "why?", coach, reading photos | `openai/gpt-6-luna` | ≈ $0.0004 each time | `google/gemini-3.8-flash`, ≈ $0.0046 |
-| Voice | `microsoft/mai-voice-2.1-flash` | $15 per million characters | `elevenlabs/eleven-flash-v2.5`, $40 |
+| Voices, of the Danish path and of your own texts | `google/gemini-3.8-flash-tts` and `-flash-lite-tts` | ≈ $16 and $11 per million characters | `microsoft/mai-voice-2.1-flash`, $15 |
 | Transcription | `openai/whisper-large-v3` | ≈ $0.03 an hour | `openai/whisper-1`, $0.36 |
 | Pictures | `meta/muse-image-2` | $0.01 each | `google/gemini-3.1-flash-lite-image`, $0.034 |
 
-Someone who practises often would spend about $0.20 a month (60 questions, 10
-pictures, 15 minutes of recordings and a few texts of their own). It is an
-estimate, not a measurement.
+**What a normal day costs**, measured on 27 December with real requests:
+
+| | |
+| --- | --- |
+| Correcting something you wrote | $0.0003 |
+| A "why?" | $0.0002 |
+| Checking one thing you say | $0.00003 |
+| Reading a photo | $0.0001 |
+| A new text of your own: translation, cards and two voices | ≈ $0.01 |
+| A drawing | $0.01 |
+
+A day of practice with a couple of questions and a correction stays under half a
+cent. Someone who brings two texts a week and draws ten cards a month would spend
+some $0.20 a month.
 
 ## Text
 
@@ -34,12 +45,61 @@ Claude Sonnet 5.6 9/9 (these two at 10–20 times the price of Luna).
 
 ## Voice
 
-Eight sentences and twelve lone words, transcribed by another model. It says
-whether the voice is understood, not whether it sounds Danish.
+There are two different jobs here.
+
+### The Danish path: two readers
+
+Everything is read by two voices, a woman and a man, which take turns in the app.
+
+| Reader | Model | Price | Right words, of 32 |
+| --- | --- | --- | --- |
+| **Kore** (woman) | `google/gemini-3.8-flash-tts` | ≈ $16 per million characters | 31 |
+| **Puck** (man) | `google/gemini-3.8-flash-lite-tts` | ≈ $11 | 28 |
+| Kore | `google/gemini-3.8-flash-lite-tts` | ≈ $11 | 27 |
+| Puck | `google/gemini-3.8-flash-tts` | ≈ $16 | 26 |
+| Charon (man) | `google/gemini-3.8-flash-lite-tts` | ≈ $11 | 26 |
+| Grant (man), the first one we used | `microsoft/mai-voice-2.1-flash` | $15 | 25 |
+| Sara (woman) | the Mac's own voice | free | 25 |
+
+**Why we changed.** Pol noticed that Grant didn't say "goddag" the way Danes do.
+Nothing had warned us, because clips were only checked by transcribing them, and
+that says whether a word is understood, not whether it is well pronounced.
+
+**How they are compared now.** The same 32 words are read by the seven voices, and
+the sound of each word is compared with all the words of the others. A word is
+right when what it resembles most is that same word. Grant's "goddag" came 31st of
+32: thirty other words sounded more like it. The other six voices came first. He
+also failed "godmorgen", "godnat", "døde" and "stadig".
+
+`catalog:voice` now does this with every card and short phrase
+(`scripts/catalog/ear.mts`). It costs nothing, because it runs on the computer.
+
+**What it doesn't prove.** They are all synthetic voices, and both readers are
+Google's, so a mistake they share would go unnoticed. It takes a Dane to be sure.
+
+- Google lets a new account make some 20 requests a minute to each model, so
+  recording everything takes about an hour and a half.
+- Google's voices only come as raw sound (`pcm`), about 7 dB louder than Grant.
+  The script levels them, trims the silence and saves them as mp3.
+- No voice gives word timings. They come from transcribing each sentence.
+
+### Your own texts: the same two readers
+
+The app makes them on the spot with the learner's key (`src/lib/voicing.ts`). The
+browser does what the script does with ffmpeg: it trims the silence, levels the
+volume and compresses, to AAC in Safari and to Opus in the others, about 5 kB a
+sentence (`src/lib/speech.ts`). They speak every language Gentag offers.
+
+OpenRouter sets money aside for each request until it ends, so with little credit
+it refuses several at once ("402, in flight"). There are never more than three
+going, and the app waits and tries again.
+
+This is the older comparison, which only measures whether the voice is understood:
+eight sentences and twelve lone words, transcribed by another model.
 
 | Voice | Sentences | Lone words | All the Danish path |
 | --- | --- | --- | --- |
-| **Microsoft MAI 2.1 Flash, Grant** | 1.00 | 0.94 | $0.87 |
+| Microsoft MAI 2.1 Flash, Grant | 1.00 | 0.94 | $0.87 |
 | Microsoft MAI 2.1 Flash, Harper | 0.92 | 0.87 | $0.87 |
 | Microsoft MAI 2.1, Harper | 0.99 | 0.87 | $1.28 |
 | Gemini 3.8 Flash Lite, Kore | 1.00 | 0.94 | ≈ $0.61 |
@@ -49,14 +109,8 @@ whether the voice is understood, not whether it sounds Danish.
 
 Chatterbox is almost free, but its Danish can't be understood.
 
-- The 1,800 clips of the Danish path (62 minutes) really cost about $1.50, with
-  the repeated ones and the transcription that checks them.
 - Each Microsoft voice speaks one language, and there are none for Japanese, Catalan, Greek,
-  Ukrainian, Arabic, Hebrew, Persian, Icelandic or Cantonese. Those use
-  `elevenlabs/eleven-v4-turbo`.
-- It leaves up to a second of silence at the end; the catalog script trims it.
-  The clips the app makes for your own texts keep it for now.
-- It gives no word timings. They come from the transcription that checks each clip.
+  Ukrainian, Arabic, Hebrew, Persian, Icelandic or Cantonese.
 
 ## Transcription
 

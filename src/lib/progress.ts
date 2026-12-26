@@ -1,6 +1,21 @@
 /** Days, weeks and streaks. Everything counts in the learner's own local days. */
 
-export type PracticeDay = { day: string; seconds: number; points: number };
+export type PracticeDay = {
+  day: string;
+  /** Of real practice. */
+  seconds: number;
+  points: number;
+  /** Cards and exercises answered, and how many exercises were right the first time. */
+  answers: number;
+  right: number;
+  /** Steps of a text finished, and how many of them without a mistake. */
+  steps: number;
+  perfect: number;
+  /** Words written and corrected. */
+  words: number;
+  /** Different ways of practising. */
+  kinds: number;
+};
 
 /** A day counts for the streak from one real minute of practice. */
 export const MIN_DAY_SECONDS = 60;
