@@ -15,6 +15,10 @@ describe("splitSentences", () => {
     expect(contents("Toget går kl. 8 i morgen. Vi ses.", "da")).toEqual(["Toget går kl. 8 i morgen.", "Vi ses."]);
     expect(contents("Hr. Jensen køber f.eks. Mælk og brød.", "da")).toHaveLength(1);
   });
+  it("an abbreviation in one language is a word in another", () => {
+    expect(contents("Han skammede sig. Så gik han ud. Det regnede.", "da")).toEqual(["Han skammede sig.", "Så gik han ud.", "Det regnede."]);
+    expect(contents("Il sig. Rossi arriva domani.", "it")).toHaveLength(1);
+  });
   it("keeps a quote with who said it", () => {
     expect(contents("”Kom nu!” sagde hun. Han løb.", "da")).toEqual(["”Kom nu!” sagde hun.", "Han løb."]);
   });

@@ -1,0 +1,45 @@
+{
+  "slug": "gsn-0087",
+  "kind": "story",
+  "level": 1,
+  "title": "Jeg kan lide at læse!",
+  "titles": {
+    "en": "I like to read!",
+    "es": "¡Me gusta leer!"
+  },
+  "cover": "0087/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/da/0087/",
+  "license": "CC BY 3.0",
+  "credits": {
+    "author": "Letta Machoga",
+    "illustrator": "Wiehan de Jager",
+    "translator": "Kim Sandvad West",
+    "translator_es": "Espen Stranger-Johannessen",
+    "changes": "Split into sentences; small spelling and translation corrections by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"Jeg kan lide at læse.","en":"I like to read.","es":"Me gusta leer.","image":"0087/02"},
+    {"page":3,"text":"Hvem kan jeg læse for?","en":"Who can I read to?","es":"¿Para quién puedo leer?","image":"0087/03"},
+    {"page":4,"text":"Min søster sover.","en":"My sister is asleep.","es":"Mi hermana está durmiendo.","image":"0087/04"},
+    {"page":5,"text":"Hvem kan jeg læse for?","en":"Who can I read to?","es":"¿Para quién puedo leer?","image":"0087/05"},
+    {"page":6,"text":"Min mor og min bedstemor har travlt.","en":"My mother and grandmother are busy.","es":"Mi madre y mi abuela están ocupadas.","image":"0087/06"},
+    {"page":7,"text":"Hvem kan jeg læse for?","en":"Who can I read to?","es":"¿Para quién puedo leer?","image":"0087/07"},
+    {"page":8,"text":"Min far og min bedstefar har travlt.","en":"My father and grandfather are busy.","es":"Mi padre y mi abuelo están ocupados.","image":"0087/08"},
+    {"page":9,"text":"Hvem kan jeg læse for?","en":"Who can I read to?","es":"¿Para quién puedo leer?","image":"0087/09"},
+    {"page":9,"text":"Jeg kan læse for mig selv!","en":"I can read to myself!","es":"¡Puedo leer para mí mismo!","image":"0087/09"}
+  ],
+  "items": [
+    {"s":0,"text":"jeg kan lide","kind":"phrase","en":"I like","es":"me gusta"},
+    {"s":0,"text":"læse","kind":"word","en":"read","es":"leer"},
+    {"s":1,"text":"hvem","kind":"word","en":"who","es":"quién"},
+    {"s":2,"text":"min søster","kind":"phrase","en":"my sister","es":"mi hermana"},
+    {"s":2,"text":"sover","kind":"word","en":"is sleeping","es":"duerme"},
+    {"s":4,"text":"min mor","kind":"phrase","en":"my mother","es":"mi madre"},
+    {"s":4,"text":"min bedstemor","kind":"phrase","en":"my grandmother","es":"mi abuela"},
+    {"s":4,"text":"har travlt","kind":"phrase","en":"is busy","es":"está ocupado"},
+    {"s":6,"text":"min far","kind":"phrase","en":"my father","es":"mi padre"},
+    {"s":6,"text":"min bedstefar","kind":"phrase","en":"my grandfather","es":"mi abuelo"},
+    {"s":8,"text":"for mig selv","kind":"phrase","en":"to myself","es":"para mí mismo"}
+  ]
+}

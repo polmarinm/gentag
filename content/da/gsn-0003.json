@@ -1,0 +1,43 @@
+{
+  "slug": "gsn-0003",
+  "kind": "story",
+  "level": 1,
+  "title": "Skoletøj",
+  "titles": {
+    "en": "School clothes",
+    "es": "Ropa de escuela"
+  },
+  "cover": "0003/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/da/0003/",
+  "license": "CC BY-NC 3.0",
+  "credits": {
+    "author": "Clare Verbeek, Thembani Dladla, Zanele Buthelezi",
+    "illustrator": "Mlungisi Dlamini, Ingrid Schechter",
+    "translator": "Kim Sandvad West",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; small spelling and translation corrections by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"Denne kjole er lang.","en":"This dress is long.","es":"Este vestido es largo.","image":"0003/02"},
+    {"page":3,"text":"Denne trøje er stor.","en":"This jersey is big.","es":"Este suéter es grande.","image":"0003/03"},
+    {"page":4,"text":"Denne taske er stor.","en":"This bag is big.","es":"Este bolso es grande.","image":"0003/04"},
+    {"page":5,"text":"Dette bælte er …","en":"This belt is…","es":"Este cinturón es…","image":"0003/05"},
+    {"page":6,"text":"Denne hat er lille.","en":"This hat is small.","es":"Este sombrero es pequeño.","image":"0003/06"},
+    {"page":7,"text":"Sokkerne er korte.","en":"The socks are short.","es":"Los calcetines son cortos.","image":"0003/07"},
+    {"page":8,"text":"Men disse sko er nye.","en":"But these shoes are new.","es":"Pero estos zapatos son nuevos.","image":"0003/08"},
+    {"page":9,"text":"… de passer godt.","en":"… they fit well.","es":"… me quedan bien.","image":"0003/09"}
+  ],
+  "items": [
+    {"s":0,"text":"denne kjole","kind":"phrase","en":"this dress","es":"este vestido"},
+    {"s":0,"text":"lang","kind":"word","en":"long","es":"largo"},
+    {"s":1,"text":"stor","kind":"word","en":"big","es":"grande"},
+    {"s":2,"text":"taske","kind":"word","en":"bag","es":"bolso"},
+    {"s":3,"text":"dette bælte","kind":"phrase","en":"this belt","es":"este cinturón"},
+    {"s":4,"text":"lille","kind":"word","en":"small","es":"pequeño"},
+    {"s":5,"text":"korte","kind":"word","en":"short (several)","es":"cortos"},
+    {"s":6,"text":"disse sko","kind":"phrase","en":"these shoes","es":"estos zapatos"},
+    {"s":6,"text":"nye","kind":"word","en":"new (several)","es":"nuevos"},
+    {"s":7,"text":"de passer godt","kind":"clause","en":"they fit well","es":"me quedan bien"}
+  ]
+}

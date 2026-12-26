@@ -51,6 +51,9 @@ npm test                    # logic: reviews, practice time, streaks, sentences,
 npm run test:db             # database functions and permissions, against the local Supabase
 ```
 
+The stories and phrases everyone learns with live in [content/](content/README.md).
+To put them in the local database, without voice: `npm run catalog:publish -- da --silent`.
+
 The database tests refuse to run against anything but your own computer. They create
 their own learners and delete them at the end.
 
@@ -59,7 +62,7 @@ their own learners and delete them at the end.
 - The **first account** created on an instance becomes its **owner** and needs no code.
 - Everyone after that needs an **invite code**. The owner creates codes in
   **Settings → Invite codes** (each with a number of uses) and shares them with friends.
-- Every user brings their **own OpenRouter key** (asked on first setup), so friends using
+- Every user brings their **own OpenRouter key** (optional, only for the AI features), so friends using
   your instance don't spend your AI credits. They do share your Supabase storage.
 
 ## Deploy (Supabase cloud + Vercel, free tiers)

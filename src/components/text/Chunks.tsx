@@ -78,7 +78,7 @@ export default function Chunks({ text }: Pick<TextProps, "text">) {
       const chunks = linkToSentences(list, text.sentences);
       setBusy("Creating cards…");
       const { failed } = await createItems(userId, text.id, chunks, settings, (d, t) => setBusy(`Creating audio… ${d}/${t}`));
-      if (failed) setErr(`Tarjetas creadas, pero ${failed} se han quedado sin voz.`);
+      if (failed) setErr(`Cards created, but ${failed} have no audio yet.`);
       await load();
       return true;
     } catch (e) {
@@ -94,7 +94,7 @@ export default function Chunks({ text }: Pick<TextProps, "text">) {
     setErr(null);
     setBusy("Creating audio…");
     const failed = await voiceItems(userId, silent, settings, (d, t) => setBusy(`Creating audio… ${d}/${t}`));
-    if (failed) setErr(`${failed} tarjetas siguen sin voz. Revisa la conexión o la clave de OpenRouter.`);
+    if (failed) setErr(`${failed} cards still have no audio. Check your connection or your OpenRouter key.`);
     await load();
     setBusy(null);
   }

@@ -12,6 +12,7 @@ Abres Gentag en el móvil, pulsas **Empezar**, y en unos minutos has escuchado, 
 |---|---|
 | Para quién | Pol, que aprende danés desde cero, y varias personas más, cada una con su idioma y su nivel. |
 | Idiomas | Con nuestro alfabeto, y japonés, chino o coreano. |
+| Idioma de la app | Inglés, y español como segunda opción. Lo principal se entiende sin leer. |
 | Textos | Reales, nunca inventados por la IA. Gentag propone cuentos infantiles y frases de cada día; el usuario añade textos, audios, fotos o vídeos cuando quiera. |
 | Mnemotecnia | Se pide cuando una tarjeta se te resiste. El botón para crearla está siempre. |
 | Motivación | Juego completo al estilo de Duolingo, pero individual: sin ligas ni clasificación. |
@@ -21,16 +22,29 @@ Abres Gentag en el móvil, pulsas **Empezar**, y en unos minutos has escuchado, 
 
 Lo que sigue igual: los textos son la raíz, la gramática solo se explica si la pides, el coach propone y tú apruebas, y se puede ir por libre además de seguir el camino.
 
+### Que se entienda sin leer
+
+Criterio de Pol: cualquiera tiene que poder moverse por la app aunque estuviera en mandarín. Cada pantalla nueva se comprueba así:
+
+- **Una acción principal por pantalla**, con el botón más grande y siempre en el mismo sitio.
+- **Icono o dibujo en todo lo que se toca.** El texto acompaña al icono, no lo sustituye.
+- **Los estados se ven**: hecho, ahora y bloqueado se distinguen por color, forma y posición, no solo por una palabra.
+- **Interruptores, tarjetas y barras** antes que párrafos y listas desplegables. Las cosas se explican haciéndolas.
+- **Tres pesos de texto**: lo que estudias, muy grande; la ayuda, pequeña; lo demás, fuera.
+- **La prueba:** con todos los textos de la app cambiados a caracteres chinos, se puede empezar y terminar una sesión.
+
+Referencias: Duolingo (el camino y la celebración), Mimo (lecciones cortas en tarjetas, con el progreso arriba) y Numo (tono cercano, color y listas ligeras). Sin estudio de animación: ilustraciones fijas y movimiento sencillo.
+
 ## De dónde sale el contenido
 
 Comprobado el 26 de diciembre:
 
-1. **Cuentos.** [Global Storybooks](https://www.globalstorybooks.net/) publica 40 cuentos ilustrados en cinco niveles. Los he descargado en danés y en español: coinciden página a página en los 40. El nivel 1 tiene unas 36 palabras por cuento y frases de 5 palabras («Hvor er min kat?»). Entre todos suman unas 1.700 palabras distintas.
-2. **Frases de cada día.** Los cuentos no enseñan a presentarse ni a pedir un café. Eso sale de las [guías de frases de Wikivoyage](https://en.wikivoyage.org/wiki/Danish_phrasebook), escritas por personas. Tienen errores y expresiones poco usadas, así que se revisan una a una antes de entrar.
+1. **Cuentos.** [Global Storybooks](https://www.globalstorybooks.net/) publica 40 cuentos ilustrados en cinco niveles. Los he descargado en danés, inglés y español: coinciden página a página en los 40. El nivel 1 tiene unas 36 palabras por cuento y frases de 5 palabras («Hvor er min kat?»). Entre todos suman unas 1.700 palabras distintas.
+2. **Frases de cada día.** Los cuentos no enseñan a presentarse ni a pedir un café. Eso sale de las [guías de frases de Wikivoyage](https://en.wikivoyage.org/wiki/Danish_phrasebook) y de [Tatoeba](https://tatoeba.org/), una colección de frases escritas por hablantes. Tienen errores y expresiones poco usadas, así que se revisan una a una antes de entrar.
 
 Lo que hay que saber:
 
-- **Voz.** La web de los cuentos anuncia audio en danés, pero no lo hay. Lo ponemos nosotros una sola vez y sirve para todos. Son unos 49.000 caracteres: unos 2 dólares, si el precio que publica OpenRouter es por carácter, como parece.
+- **Voz.** La web de los cuentos anuncia audio en danés, pero no lo hay. Lo ponemos nosotros una sola vez y sirve para todos. Son unos 58.000 caracteres con las frases y las tarjetas: costó 1,50 dólares, con las repeticiones y la comprobación. Las pruebas y los motivos de cada modelo están en [MODELS.md](MODELS.md).
 - **Licencia.** Se pueden usar citando a los autores. 11 de los 40 cuentos no permiten uso comercial: si algún día cobraras por Gentag, habría que quitarlos.
 - **Idiomas.** Están los 40 en inglés, francés, alemán, italiano, portugués, noruego, sueco, danés, polaco, ucraniano, griego, turco, árabe, persa, hindi, vietnamita, japonés, coreano, chino y cantonés. Hay 27 en ruso, 20 en neerlandés y 7 en catalán. No he encontrado finés, checo, islandés, hebreo, tailandés ni indonesio: ahí se empieza con frases y textos propios.
 - **Techo.** Con esto se llega a leer cuentos sencillos. Para seguir hasta un nivel alto hacen falta tus propios textos, y la app te irá animando a meterlos.
@@ -94,24 +108,28 @@ Cada fase acaba con algo que puedes abrir y probar, y con un commit. No se empie
 
 **Hecha cuando:** se corta la red en mitad de un repaso y de un escrito y no se pierde nada.
 
-### Fase 2. Contenido en danés
-- [ ] Importar los 40 cuentos con dibujos, niveles y autores.
-- [ ] Unas 10 paradas de frases de cada día, revisadas.
-- [ ] Traducción frase a frase, tarjetas preparadas y voz con la palabra marcada mientras suena.
-- [ ] Comprobar la voz: transcribir cada audio y compararlo con el texto.
+### Fase 2. Contenido en danés (hecha el 26 de diciembre)
+- [x] Importar los 40 cuentos con dibujos, niveles y autores.
+- [x] 11 paradas de frases de cada día, con su fuente.
+- [x] Traducción frase a frase al inglés y al español, y 747 tarjetas elegidas a mano.
+- [x] La palabra se marca mientras suena.
+- [x] Grabar las voces: 1.800 audios, 62 minutos.
+- [x] Comprobar la voz: cada audio se transcribe y se compara con el texto. Quedan 7 dudosos por escuchar.
+- [ ] Que alguien que sepa danés escuche cinco minutos y repase las frases.
 
 **Hecha cuando:** todo el camino en danés está completo, con voz, y añadir otro idioma es repetir un comando y revisar.
 
-**Necesito de ti:** una clave de OpenRouter con límite de gasto (la pones tú, yo no la veo) y, si puede ser, alguien que sepa danés y escuche cinco minutos.
+**Necesito de ti:** la clave de OpenRouter (puesta, con un límite de 5 dólares) y, si puede ser, alguien que sepa danés y escuche cinco minutos.
 
 ### Fase 3. La app nueva
 - [ ] Barra inferior, pantalla Hoy, camino y botón Empezar.
 - [ ] Los cinco pasos y sus ejercicios.
 - [ ] Repaso con botones grandes, audio que suena solo y deshacer.
-- [ ] Todo en español, sin jerga, con los textos de la app en un solo sitio para poder traducirla.
+- [ ] Que se entienda sin leer: iconos, dibujos y estados visibles en cada pantalla.
+- [ ] Todo en inglés y en español, sin jerga, con los textos de la app en un solo sitio.
 - [ ] Icono y modo app en la pantalla de inicio.
 
-**Hecha cuando:** se hace una sesión entera con el pulgar, en el simulador de iPhone y de principio a fin.
+**Hecha cuando:** se hace una sesión entera con el pulgar, en el simulador de iPhone, de principio a fin y con los textos de la app cambiados a caracteres chinos.
 
 ### Fase 4. De la manita
 - [ ] Bienvenida, nivel, objetivo, aviso de datos y primera lección guiada.
@@ -164,7 +182,6 @@ Desde aquí ya puedes empezar con el danés.
 
 ## Lo que he decidido yo (dime si algo no te cuadra)
 
-- La app, solo en español al principio, preparada para traducirla.
 - Cada persona paga su propia IA, salvo que tú le incluyas una clave con límite.
 - Las grabaciones de voz no entran en los análisis.
 - Sin vidas ni penalizaciones por fallar, aunque Duolingo las tenga.

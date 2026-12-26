@@ -1,0 +1,37 @@
+{
+  "slug": "phrases-shopping",
+  "kind": "phrases",
+  "level": 1,
+  "title": "Hvad koster det?",
+  "titles": {
+    "en": "How much is it?",
+    "es": "¿Cuánto cuesta?"
+  },
+  "emoji": "🛍️",
+  "source": "Wikivoyage and Tatoeba",
+  "source_url": "https://en.wikivoyage.org/wiki/Danish_phrasebook",
+  "license": "CC BY-SA 4.0 (Wikivoyage), CC BY 2.0 FR (Tatoeba)",
+  "credits": {
+    "author": "Wikivoyage and Tatoeba contributors"
+  },
+  "sentences": [
+    {"page":1,"text":"En, to, tre, fire, fem.","en":"One, two, three, four, five.","es":"Uno, dos, tres, cuatro, cinco.","emoji":"🖐️","from":"wikivoyage"},
+    {"page":2,"text":"Seks, syv, otte, ni, ti.","en":"Six, seven, eight, nine, ten.","es":"Seis, siete, ocho, nueve, diez.","emoji":"🔟","from":"wikivoyage"},
+    {"page":3,"text":"Hvad koster det?","en":"How much is it?","es":"¿Cuánto cuesta?","emoji":"💰","from":"tatoeba:618744"},
+    {"page":4,"text":"Det er for dyrt.","en":"That is too expensive.","es":"Es demasiado caro.","emoji":"💸","from":"tatoeba:7274421"},
+    {"page":5,"text":"Har I den i min størrelse?","en":"Do you have it in my size?","es":"¿Lo tienen en mi talla?","emoji":"📏","from":"wikivoyage"},
+    {"page":6,"text":"Kan jeg prøve det?","en":"Can I try it on?","es":"¿Puedo probármelo?","emoji":"👕","from":"tatoeba:8638529"},
+    {"page":7,"text":"Tak, men jeg kigger bare.","en":"Thank you, but I'm just looking.","es":"Gracias, pero solo estoy mirando.","emoji":"👀","from":"tatoeba:3380848"},
+    {"page":8,"text":"OK, jeg tager den.","en":"OK, I'll take it.","es":"OK, me lo llevo.","emoji":"✅","from":"wikivoyage"},
+    {"page":9,"text":"Kan jeg få en pose?","en":"Can I have a bag?","es":"¿Me da una bolsa?","emoji":"🛍️","from":"wikivoyage"}
+  ],
+  "items": [
+    {"s":2,"text":"Hvad koster det?","kind":"clause","en":"How much is it?","es":"¿Cuánto cuesta?"},
+    {"s":3,"text":"Det er for dyrt","kind":"clause","en":"That is too expensive","es":"Es demasiado caro"},
+    {"s":4,"text":"i min størrelse","kind":"phrase","en":"in my size","es":"en mi talla"},
+    {"s":5,"text":"Kan jeg prøve det?","kind":"clause","en":"Can I try it on?","es":"¿Puedo probármelo?"},
+    {"s":6,"text":"jeg kigger bare","kind":"clause","en":"I'm just looking","es":"solo estoy mirando"},
+    {"s":7,"text":"jeg tager den","kind":"clause","en":"I'll take it","es":"me lo llevo"},
+    {"s":8,"text":"en pose","kind":"phrase","en":"a bag","es":"una bolsa"}
+  ]
+}

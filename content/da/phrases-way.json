@@ -1,0 +1,40 @@
+{
+  "slug": "phrases-way",
+  "kind": "phrases",
+  "level": 1,
+  "title": "Hvor er stationen?",
+  "titles": {
+    "en": "Where is the station?",
+    "es": "¿Dónde está la estación?"
+  },
+  "emoji": "🧭",
+  "source": "Wikivoyage and Tatoeba",
+  "source_url": "https://en.wikivoyage.org/wiki/Danish_phrasebook",
+  "license": "CC BY-SA 4.0 (Wikivoyage), CC BY 2.0 FR (Tatoeba)",
+  "credits": {
+    "author": "Wikivoyage and Tatoeba contributors"
+  },
+  "sentences": [
+    {"page":1,"text":"Undskyld, hvor er toilettet?","en":"Excuse me, where is the toilet?","es":"Perdón, ¿dónde está el baño?","emoji":"🚻","from":"tatoeba:12561909"},
+    {"page":2,"text":"Hvor er stationen?","en":"Where is the station?","es":"¿Dónde está la estación?","emoji":"🚉","from":"tatoeba:10696784"},
+    {"page":3,"text":"Drej til venstre.","en":"Turn left.","es":"Gira a la izquierda.","emoji":"⬅️","from":"tatoeba:2659695"},
+    {"page":4,"text":"Gå ligeud og så til højre.","en":"Go straight ahead and then right.","es":"Sigue recto y luego a la derecha.","emoji":"↪️","from":"tatoeba:4482895"},
+    {"page":5,"text":"Hvor langt er der til stranden?","en":"How far is it to the beach?","es":"¿A qué distancia está la playa?","emoji":"🏖️","from":"tatoeba:11213035"},
+    {"page":6,"text":"Hvornår kører bussen?","en":"When does the bus leave?","es":"¿Cuándo sale el autobús?","emoji":"🚌","from":"tatoeba:8356369"},
+    {"page":7,"text":"En billet til Aarhus, tak.","en":"One ticket to Aarhus, please.","es":"Un billete a Aarhus, por favor.","emoji":"🎫","from":"wikivoyage"},
+    {"page":8,"text":"Hvornår kører det sidste tog?","en":"When does the last train leave?","es":"¿Cuándo sale el último tren?","emoji":"🚆","from":"tatoeba:3660042"},
+    {"page":9,"text":"Jeg er faret vild.","en":"I am lost.","es":"Me he perdido.","emoji":"🗺️","from":"wikivoyage"}
+  ],
+  "items": [
+    {"s":0,"text":"toilettet","kind":"word","en":"the toilet","es":"el baño"},
+    {"s":1,"text":"stationen","kind":"word","en":"the station","es":"la estación"},
+    {"s":2,"text":"til venstre","kind":"phrase","en":"to the left","es":"a la izquierda"},
+    {"s":3,"text":"ligeud","kind":"word","en":"straight ahead","es":"recto"},
+    {"s":3,"text":"til højre","kind":"phrase","en":"to the right","es":"a la derecha"},
+    {"s":4,"text":"hvor langt er der til","kind":"phrase","en":"how far is it to","es":"a qué distancia está"},
+    {"s":5,"text":"Hvornår kører bussen?","kind":"clause","en":"When does the bus leave?","es":"¿Cuándo sale el autobús?"},
+    {"s":6,"text":"en billet til","kind":"phrase","en":"a ticket to","es":"un billete a"},
+    {"s":7,"text":"det sidste tog","kind":"phrase","en":"the last train","es":"el último tren"},
+    {"s":8,"text":"Jeg er faret vild","kind":"clause","en":"I am lost","es":"Me he perdido"}
+  ]
+}

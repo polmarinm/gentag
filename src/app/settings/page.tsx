@@ -6,7 +6,7 @@ import { ErrorNote, errText } from "@/components/ui";
 import { hasDrafts } from "@/lib/drafts";
 import { LANGUAGES, language } from "@/lib/languages";
 import { getApiKey, listModels, setApiKey } from "@/lib/openrouter";
-import { DEFAULT_SETTINGS, type Settings } from "@/lib/settings";
+import { resolveSettings, type Settings } from "@/lib/settings";
 import { supabase, must } from "@/lib/supabase";
 
 type Invite = { code: string; uses_left: number; created_at: string };
@@ -25,7 +25,7 @@ export default function SettingsPage() {
   const { settings, saveSettings, profile, refreshProfile } = useApp();
   const [s, setS] = useState<Settings>(settings);
   const [key, setKey] = useState(getApiKey() ?? "");
-  const [base, setBase] = useState(profile.base_language ?? "es");
+  const [base, setBase] = useState(profile.base_language ?? "en");
   const [speech, setSpeech] = useState<{ id: string; voices: string[] }[]>([]);
   const [stt, setStt] = useState<string[]>([]);
   const [images, setImages] = useState<string[]>([]);
@@ -64,7 +64,7 @@ export default function SettingsPage() {
   }
 
   function leave() {
-    if (hasDrafts() && !confirm("Tienes algo a medio escribir en este dispositivo y se borrará. ¿Cerrar sesión igualmente?")) return;
+    if (hasDrafts() && !confirm("You have unfinished writing on this device and it will be deleted. Sign out anyway?")) return;
     void signOut();
   }
 
@@ -91,11 +91,11 @@ export default function SettingsPage() {
         <div className="grid gap-4 md:grid-cols-2">
           <Field label="Your language">
             <select className="input" value={base} onChange={(e) => setBase(e.target.value)}>
-              {LANGUAGES.map((l) => <option key={l.code} value={l.code}>{l.es}</option>)}
+              {LANGUAGES.map((l) => <option key={l.code} value={l.code}>{l.native}</option>)}
             </select>
           </Field>
           <Field label="Learning" hint="One target language per account.">
-            <input className="input" value={language(profile.target_language).es} disabled />
+            <input className="input" value={language(profile.target_language).native} disabled />
           </Field>
         </div>
       </section>
@@ -162,7 +162,7 @@ export default function SettingsPage() {
             )}
           </Field>
         </div>
-        <button className="text-xs text-muted hover:text-foreground" onClick={() => setS({ ...s, models: DEFAULT_SETTINGS.models })}>
+        <button className="text-xs text-muted hover:text-foreground" onClick={() => setS({ ...s, models: resolveSettings(null, profile.target_language ?? "").models })}>
           Reset models to defaults
         </button>
       </section>

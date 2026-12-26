@@ -5,8 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { forgetDrafts, useOnline } from "@/lib/drafts";
 import { language, langsOf, type Langs } from "@/lib/languages";
-import { getApiKey } from "@/lib/openrouter";
-import { resolveSettings, type Settings } from "@/lib/settings";
+import { resolveSettings, settingsToSave, type Settings } from "@/lib/settings";
 import { supabase } from "@/lib/supabase";
 import { openOutbox, outbox, retryNow } from "@/lib/sync";
 import { setTracking } from "@/lib/track";
@@ -112,7 +111,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   // Only trust a profile that belongs to the current session.
   const profile = rawProfile && rawProfile.id === userId ? rawProfile : null;
   const isPublic = PUBLIC_ROUTES.includes(pathname);
-  const needsSetup = !!profile && (!profile.base_language || !profile.target_language || !getApiKey());
+  const needsSetup = !!profile && (!profile.base_language || !profile.target_language);
 
   useEffect(() => setTracking(!!profile?.consent_at), [profile?.consent_at]);
 
@@ -128,11 +127,11 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     return {
       userId,
       profile,
-      settings: resolveSettings(profile.settings),
+      settings: resolveSettings(profile.settings, profile.target_language ?? ""),
       langs: langsOf(profile.base_language, profile.target_language),
       refreshProfile: () => loadProfile(userId),
       saveSettings: async (s: Settings) => {
-        const { error } = await supabase.from("profiles").update({ settings: s }).eq("id", userId);
+        const { error } = await supabase.from("profiles").update({ settings: settingsToSave(s, profile.target_language ?? "") }).eq("id", userId);
         if (error) throw new Error(error.message);
         await loadProfile(userId);
       },
@@ -143,12 +142,12 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   if (!value)
     return failed && userId ? (
       <div className="mx-auto max-w-sm space-y-3 p-8 text-center">
-        <p>No hay conexión con Gentag.</p>
-        <button className="btn btn-primary w-full" onClick={() => void loadProfile(userId)}>Reintentar</button>
-        <button className="btn btn-ghost w-full text-muted" onClick={() => void signOut()}>Cerrar sesión</button>
+        <p>Can&apos;t reach Gentag.</p>
+        <button className="btn btn-primary w-full" onClick={() => void loadProfile(userId)}>Try again</button>
+        <button className="btn btn-ghost w-full text-muted" onClick={() => void signOut()}>Sign out</button>
       </div>
     ) : (
-      <div className="p-8 text-sm text-muted">Cargando…</div>
+      <div className="p-8 text-sm text-muted">Loading…</div>
     );
 
   return (
@@ -158,7 +157,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           <Link href="/" className="mr-4 text-lg font-semibold tracking-tight">
             Gentag
             {profile?.target_language && (
-              <span className="ml-2 text-sm font-normal text-muted">{language(profile.target_language).es}</span>
+              <span className="ml-2 text-sm font-normal text-muted">{language(profile.target_language).native}</span>
             )}
           </Link>
           <nav className="flex flex-wrap gap-1">
@@ -201,8 +200,8 @@ function SyncNotice() {
   if (online && !(work && stuck)) return null;
   return (
     <p role="status" className="bg-warn/10 px-4 py-2 text-center text-sm text-warn">
-      {online ? "Conectando… " : "Sin conexión. "}
-      {work ? "Lo que has hecho está guardado aquí y se enviará solo." : "Puedes seguir con lo que tienes abierto."}
+      {online ? "Reconnecting… " : "Offline. "}
+      {work ? "Your work is saved here and will be sent by itself." : "You can carry on with what you have open."}
     </p>
   );
 }

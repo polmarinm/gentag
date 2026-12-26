@@ -1,0 +1,47 @@
+{
+  "slug": "gsn-0327",
+  "kind": "story",
+  "level": 1,
+  "title": "At tælle dyr",
+  "titles": {
+    "en": "Counting animals",
+    "es": "Contando animales"
+  },
+  "cover": "0327/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/da/0327/",
+  "license": "CC BY 3.0",
+  "credits": {
+    "author": "Zanele Buthelezi, Thembani Dladla, Clare Verbeek",
+    "illustrator": "Rob Owen",
+    "translator": "Kim Sandvad West",
+    "translator_es": "Espen Stranger-Johannessen",
+    "changes": "Split into sentences; small spelling and translation corrections by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"En elefant går ned for at drikke vand.","en":"One elephant is going to drink water.","es":"Un elefante va a beber agua.","image":"0327/02"},
+    {"page":3,"text":"To giraffer går ned for at drikke vand.","en":"Two giraffes are going to drink water.","es":"Dos jirafas van a beber agua.","image":"0327/03"},
+    {"page":4,"text":"Tre bøfler og fire fugle går også ned for at drikke vand.","en":"Three buffaloes and four birds are also going to drink water.","es":"Tres búfalos y cuatro pájaros también van a beber agua.","image":"0327/04"},
+    {"page":5,"text":"Fem impalaer og seks vortesvin går ned til vandet.","en":"Five impalas and six warthogs are walking to the water.","es":"Cinco impalas y seis jabalíes están caminando hacia el agua.","image":"0327/05"},
+    {"page":6,"text":"Syv zebraer løber ned til vandet.","en":"Seven zebras are running to the water.","es":"Siete cebras están corriendo hacia el agua.","image":"0327/06"},
+    {"page":7,"text":"Otte frøer og ni fisk svømmer i vandet.","en":"Eight frogs and nine fish are swimming in the water.","es":"Ocho ranas y nueve peces están nadando en el agua.","image":"0327/07"},
+    {"page":8,"text":"En løve brøler.","en":"One lion roars.","es":"Un león ruge.","image":"0327/08"},
+    {"page":8,"text":"Han vil også drikke.","en":"He also wants to drink.","es":"También quiere beber.","image":"0327/08"},
+    {"page":8,"text":"Hvem er bange for løven?","en":"Who is afraid of the lion?","es":"¿Quién le tiene miedo al león?","image":"0327/08"},
+    {"page":9,"text":"En elefant drikker vand sammen med løven.","en":"One elephant is drinking water with the lion.","es":"Un elefante está bebiendo agua con el león.","image":"0327/09"}
+  ],
+  "items": [
+    {"s":0,"text":"drikke vand","kind":"phrase","en":"drink water","es":"beber agua"},
+    {"s":2,"text":"tre","kind":"word","en":"three","es":"tres"},
+    {"s":2,"text":"fire fugle","kind":"phrase","en":"four birds","es":"cuatro pájaros"},
+    {"s":2,"text":"også","kind":"word","en":"also","es":"también"},
+    {"s":3,"text":"fem","kind":"word","en":"five","es":"cinco"},
+    {"s":3,"text":"seks","kind":"word","en":"six","es":"seis"},
+    {"s":4,"text":"syv","kind":"word","en":"seven","es":"siete"},
+    {"s":5,"text":"otte","kind":"word","en":"eight","es":"ocho"},
+    {"s":5,"text":"ni fisk","kind":"phrase","en":"nine fish","es":"nueve peces"},
+    {"s":7,"text":"Han vil også drikke","kind":"clause","en":"He also wants to drink","es":"También quiere beber"},
+    {"s":8,"text":"bange for","kind":"phrase","en":"afraid of","es":"con miedo de"},
+    {"s":9,"text":"sammen med","kind":"phrase","en":"together with","es":"junto con"}
+  ]
+}

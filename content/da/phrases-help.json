@@ -1,0 +1,40 @@
+{
+  "slug": "phrases-help",
+  "kind": "phrases",
+  "level": 1,
+  "title": "Jeg forstår ikke",
+  "titles": {
+    "en": "I don't understand",
+    "es": "No entiendo"
+  },
+  "emoji": "🤷",
+  "source": "Wikivoyage and Tatoeba",
+  "source_url": "https://en.wikivoyage.org/wiki/Danish_phrasebook",
+  "license": "CC BY-SA 4.0 (Wikivoyage), CC BY 2.0 FR (Tatoeba)",
+  "credits": {
+    "author": "Wikivoyage and Tatoeba contributors"
+  },
+  "sentences": [
+    {"page":1,"text":"Undskyld!","en":"Excuse me!","es":"¡Perdón!","emoji":"🙇","from":"wikivoyage"},
+    {"page":2,"text":"Jeg forstår ikke.","en":"I don't understand.","es":"No entiendo.","emoji":"🤷","from":"tatoeba:606659"},
+    {"page":3,"text":"Jeg taler ikke godt dansk.","en":"I don't speak Danish well.","es":"No hablo bien danés.","emoji":"💬","from":"wikivoyage"},
+    {"page":4,"text":"Taler du engelsk?","en":"Do you speak English?","es":"¿Hablas inglés?","emoji":"🇬🇧","from":"tatoeba:615849"},
+    {"page":5,"text":"Vær venlig at tale langsommere.","en":"Please speak more slowly.","es":"Habla más despacio, por favor.","emoji":"🐢","from":"tatoeba:1981107"},
+    {"page":6,"text":"Kan du gentage det?","en":"Can you repeat that?","es":"¿Puedes repetirlo?","emoji":"🔁","from":"tatoeba:8459687"},
+    {"page":7,"text":"Hvad betyder det?","en":"What does that mean?","es":"¿Qué significa eso?","emoji":"❓","from":"tatoeba:623380"},
+    {"page":8,"text":"Kan du hjælpe mig?","en":"Can you help me?","es":"¿Puedes ayudarme?","emoji":"🆘","from":"tatoeba:13025521"},
+    {"page":9,"text":"Tak for hjælpen!","en":"Thanks for the help!","es":"¡Gracias por la ayuda!","emoji":"🙏","from":"tatoeba:13093853"},
+    {"page":10,"text":"Selv tak!","en":"You're welcome!","es":"¡De nada!","emoji":"😊","from":"tatoeba:6120478"}
+  ],
+  "items": [
+    {"s":0,"text":"Undskyld!","kind":"clause","en":"Excuse me! / Sorry!","es":"¡Perdón!"},
+    {"s":1,"text":"Jeg forstår ikke","kind":"clause","en":"I don't understand","es":"No entiendo"},
+    {"s":3,"text":"Taler du engelsk?","kind":"clause","en":"Do you speak English?","es":"¿Hablas inglés?"},
+    {"s":4,"text":"langsommere","kind":"word","en":"more slowly","es":"más despacio"},
+    {"s":5,"text":"Kan du gentage det?","kind":"clause","en":"Can you repeat that?","es":"¿Puedes repetirlo?"},
+    {"s":6,"text":"Hvad betyder det?","kind":"clause","en":"What does that mean?","es":"¿Qué significa eso?"},
+    {"s":7,"text":"Kan du hjælpe mig?","kind":"clause","en":"Can you help me?","es":"¿Puedes ayudarme?"},
+    {"s":8,"text":"Tak for hjælpen!","kind":"clause","en":"Thanks for the help!","es":"¡Gracias por la ayuda!"},
+    {"s":9,"text":"Selv tak!","kind":"clause","en":"You're welcome!","es":"¡De nada!"}
+  ]
+}

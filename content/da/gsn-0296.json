@@ -1,0 +1,59 @@
+{
+  "slug": "gsn-0296",
+  "kind": "story",
+  "level": 2,
+  "title": "Banansælgeren Tom",
+  "titles": {
+    "en": "Tom the banana seller",
+    "es": "Tom, el vendedor de plátanos"
+  },
+  "cover": "0296/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/da/0296/",
+  "license": "CC BY 4.0",
+  "credits": {
+    "author": "Humphreys Odunga",
+    "illustrator": "Zablon Alex Nguku",
+    "translator": "Kim Sandvad West",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; small spelling and translation corrections by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"Tom bærer en kasse med modne bananer.","en":"Tom carries a box of ripe bananas.","es":"Tom lleva una caja de plátanos maduros.","image":"0296/02"},
+    {"page":3,"text":"Tom går til markedet for at sælge bananerne.","en":"Tom goes to the market to sell bananas.","es":"Tom va al mercado a vender plátanos.","image":"0296/03"},
+    {"page":4,"text":"Folk på markedet køber frugt.","en":"People at the market are buying fruit.","es":"La gente compra fruta en el mercado.","image":"0296/04"},
+    {"page":5,"text":"Men ingen køber Toms bananer.","en":"But no one is buying Tom’s bananas.","es":"Pero nadie compra los plátanos de Tom.","image":"0296/05"},
+    {"page":5,"text":"De vil hellere købe frugt fra kvinder.","en":"They prefer to buy fruit from women.","es":"Prefieren comprarle a las mujeres.","image":"0296/05"},
+    {"page":6,"text":"“Her i området er det kun kvinder, der sælger frugt,” siger folk.","en":"“Around here, only women sell fruit,” people say.","es":"“Aquí en la zona sólo las mujeres venden fruta,” dice la gente.","image":"0296/06"},
+    {"page":6,"text":"“Hvad er det her for en mand?” spørger folk.","en":"“What kind of a man is this?” people ask.","es":"“¿Qué clase de hombre es éste?” se pregunta la gente.","image":"0296/06"},
+    {"page":7,"text":"Men Tom giver ikke op.","en":"But Tom does not give up.","es":"Pero Tom no se rinde.","image":"0296/07"},
+    {"page":7,"text":"Han råber: “Køb mine bananer!","en":"He calls, “Buy my bananas!","es":"Grita: “¡Compren mis plátanos!","image":"0296/07"},
+    {"page":7,"text":"Køb mine søde, modne bananer!”","en":"Buy my sweet ripe bananas!”","es":"¡Compren mis dulces plátanos maduros!”","image":"0296/07"},
+    {"page":8,"text":"En kvinde tager en klase bananer fra kassen.","en":"One woman picks up a bunch of bananas from the box.","es":"Una mujer coge un racimo de plátanos de la caja.","image":"0296/08"},
+    {"page":8,"text":"Hun ser omhyggeligt på bananerne.","en":"She looks at the bananas carefully.","es":"Mira los plátanos con cuidado.","image":"0296/08"},
+    {"page":9,"text":"Kvinden køber bananerne.","en":"The woman buys the bananas.","es":"La mujer compra los plátanos.","image":"0296/09"},
+    {"page":10,"text":"Flere mennesker kommer til boden.","en":"More people come to the stall.","es":"Más gente viene al puesto.","image":"0296/10"},
+    {"page":10,"text":"De køber Toms bananer og spiser dem.","en":"They buy Tom’s bananas and eat them.","es":"Compran los plátanos de Tom y se los comen.","image":"0296/10"},
+    {"page":11,"text":"Snart er kassen tom.","en":"Soon, the box is empty.","es":"Al poco rato, la caja está vacía.","image":"0296/11"},
+    {"page":11,"text":"Tom tæller de penge, han har tjent.","en":"Tom counts the money he earned.","es":"Tom cuenta el dinero que ganó.","image":"0296/11"},
+    {"page":12,"text":"Så køber Tom sæbe, sukker og brød.","en":"Then Tom buys soap, sugar, and bread.","es":"Luego, Tom compra jabón, azúcar y pan.","image":"0296/12"},
+    {"page":12,"text":"Han lægger tingene i sin kasse.","en":"He puts the things in his box.","es":"Pone las cosas en su caja.","image":"0296/12"},
+    {"page":13,"text":"Tom balancerer kassen på hovedet og går hjem.","en":"Tom balances the box on his head and goes home.","es":"Tom lleva la caja en equilibrio sobre la cabeza y se va a casa.","image":"0296/13"}
+  ],
+  "items": [
+    {"s":0,"text":"modne bananer","kind":"phrase","en":"ripe bananas","es":"plátanos maduros"},
+    {"s":1,"text":"går til markedet","kind":"phrase","en":"goes to the market","es":"va al mercado"},
+    {"s":1,"text":"for at sælge","kind":"phrase","en":"to sell","es":"para vender"},
+    {"s":2,"text":"køber","kind":"word","en":"buys","es":"compra"},
+    {"s":3,"text":"ingen","kind":"word","en":"nobody","es":"nadie"},
+    {"s":4,"text":"vil hellere","kind":"phrase","en":"would rather","es":"prefiere"},
+    {"s":5,"text":"kun kvinder","kind":"phrase","en":"only women","es":"sólo mujeres"},
+    {"s":7,"text":"giver ikke op","kind":"phrase","en":"does not give up","es":"no se rinde"},
+    {"s":11,"text":"omhyggeligt","kind":"word","en":"carefully","es":"con cuidado"},
+    {"s":13,"text":"flere mennesker","kind":"phrase","en":"more people","es":"más gente"},
+    {"s":15,"text":"tom","kind":"word","en":"empty","es":"vacío"},
+    {"s":16,"text":"tæller","kind":"word","en":"counts","es":"cuenta (contar)"},
+    {"s":17,"text":"sæbe, sukker og brød","kind":"phrase","en":"soap, sugar and bread","es":"jabón, azúcar y pan"},
+    {"s":19,"text":"går hjem","kind":"phrase","en":"goes home","es":"se va a casa"}
+  ]
+}

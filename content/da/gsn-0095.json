@@ -1,0 +1,54 @@
+{
+  "slug": "gsn-0095",
+  "kind": "story",
+  "level": 2,
+  "title": "Zama er dygtig!",
+  "titles": {
+    "en": "Zama is great!",
+    "es": "¡Zama es genial!"
+  },
+  "cover": "0095/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/da/0095/",
+  "license": "CC BY 3.0",
+  "credits": {
+    "author": "Michael Oguttu",
+    "illustrator": "Vusi Malindi",
+    "translator": "Kim Sandvad West",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; small spelling and translation corrections by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"Min lillebror sover længe.","en":"My little brother sleeps very late.","es":"Mi hermano pequeño duerme hasta tarde.","image":"0095/02"},
+    {"page":2,"text":"Jeg vågner tidligt, for jeg er dygtig!","en":"I wake early, because I am great!","es":"Yo despierto temprano, ¡porque soy genial!","image":"0095/02"},
+    {"page":3,"text":"Det er mig, der lukker solen ind.","en":"I am the one who lets in the sun.","es":"Soy yo quien deja entrar el sol.","image":"0095/03"},
+    {"page":4,"text":"“Du er min morgenstjerne,” siger mor.","en":"“You’re my morning star,” says Ma.","es":"“Eres mi estrella mañanera,” dice mamá.","image":"0095/04"},
+    {"page":5,"text":"Jeg vasker mig selv, jeg behøver ingen hjælp.","en":"I wash myself, I don’t need any help.","es":"Me lavo sola, no necesito ayuda.","image":"0095/05"},
+    {"page":6,"text":"Jeg kan klare koldt vand og blå, ildelugtende sæbe.","en":"I can cope with cold water and blue smelly soap.","es":"Puedo soportar el agua fría y el jabón azul apestoso.","image":"0095/06"},
+    {"page":7,"text":"Mor minder mig om at børste tænder: “Glem ikke tænderne.”","en":"Ma reminds me to brush my teeth, “Don’t forget your teeth.”","es":"Mamá me recuerda que me cepille los dientes: “No te olvides de los dientes.”","image":"0095/07"},
+    {"page":7,"text":"Jeg svarer: “Aldrig, ikke mig!”","en":"I reply, “Never, not me!”","es":"Yo respondo: “¡Nunca, yo no!”","image":"0095/07"},
+    {"page":8,"text":"Efter vaskningen hilser jeg på min bedstefar og tante og ønsker dem en god dag.","en":"After washing, I greet Grandpa and Auntie, and wish them a good day.","es":"Después de mi aseo, saludo a mi abuelo y a mi tía, y les deseo que tengan un buen día.","image":"0095/08"},
+    {"page":9,"text":"Så tager jeg selv tøj på: “Jeg er stor nu, mor,” siger jeg.","en":"Then I dress myself, “I’m big now Ma,” I say.","es":"Luego me visto yo sola: “Ya soy grande, mamá,” digo.","image":"0095/09"},
+    {"page":10,"text":"Jeg kan knappe mine knapper og binde mine sko.","en":"I can do up my buttons and tie my shoes.","es":"Puedo abrocharme los botones y atarme los zapatos.","image":"0095/10"},
+    {"page":11,"text":"Og jeg sørger for, at lillebror får alt nyt fra skolen at vide.","en":"And I make sure little brother knows all the school news.","es":"Y me aseguro que mi hermano pequeño sepa todas las noticias de la escuela.","image":"0095/11"},
+    {"page":12,"text":"I timerne gør jeg altid mit bedste.","en":"In class I do my best in every way.","es":"En clases, doy lo mejor de mí en todos los sentidos.","image":"0095/12"},
+    {"page":13,"text":"Jeg gør alle disse gode ting hver dag.","en":"I do all these good things every day.","es":"Todos los días hago estas cosas buenas.","image":"0095/13"},
+    {"page":13,"text":"Men det, jeg bedst kan lide, er at lege og lege!","en":"But the thing I like most, is to play and play!","es":"¡Pero lo que más me gusta es jugar y jugar!","image":"0095/13"}
+  ],
+  "items": [
+    {"s":0,"text":"min lillebror","kind":"phrase","en":"my little brother","es":"mi hermano pequeño"},
+    {"s":1,"text":"vågner tidligt","kind":"phrase","en":"wake up early","es":"me despierto temprano"},
+    {"s":1,"text":"dygtig","kind":"word","en":"good at things, clever","es":"capaz, hábil"},
+    {"s":4,"text":"jeg behøver ingen hjælp","kind":"clause","en":"I don't need any help","es":"no necesito ayuda"},
+    {"s":5,"text":"koldt vand","kind":"phrase","en":"cold water","es":"agua fría"},
+    {"s":6,"text":"børste tænder","kind":"phrase","en":"brush (your) teeth","es":"cepillarse los dientes"},
+    {"s":6,"text":"glem ikke","kind":"phrase","en":"don't forget","es":"no olvides"},
+    {"s":8,"text":"en god dag","kind":"phrase","en":"a good day","es":"un buen día"},
+    {"s":9,"text":"tøj","kind":"word","en":"clothes","es":"ropa"},
+    {"s":9,"text":"Jeg er stor nu","kind":"clause","en":"I am big now","es":"Ya soy grande"},
+    {"s":10,"text":"binde mine sko","kind":"phrase","en":"tie my shoes","es":"atarme los zapatos"},
+    {"s":12,"text":"gør jeg altid mit bedste","kind":"clause","en":"I always do my best","es":"siempre doy lo mejor de mí"},
+    {"s":13,"text":"hver dag","kind":"phrase","en":"every day","es":"todos los días"},
+    {"s":14,"text":"det, jeg bedst kan lide","kind":"phrase","en":"what I like best","es":"lo que más me gusta"}
+  ]
+}

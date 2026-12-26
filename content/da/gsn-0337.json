@@ -1,0 +1,55 @@
+{
+  "slug": "gsn-0337",
+  "kind": "story",
+  "level": 2,
+  "title": "Voksbørn",
+  "titles": {
+    "en": "Children of wax",
+    "es": "Niños de cera"
+  },
+  "cover": "0337/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/da/0337/",
+  "license": "CC BY 3.0",
+  "credits": {
+    "author": "Southern African Folktale",
+    "illustrator": "Wiehan de Jager",
+    "translator": "Kim Sandvad West",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; small spelling and translation corrections by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"Der var engang en lykkelig familie.","en":"Once upon a time, there lived a happy family.","es":"Había una vez una familia que vivía muy feliz.","image":"0337/02"},
+    {"page":3,"text":"De skændtes aldrig med hinanden.","en":"They never fought with each other.","es":"Nunca se peleaban entre ellos.","image":"0337/03"},
+    {"page":3,"text":"De hjalp deres forældre derhjemme og i markerne.","en":"They helped their parents at home and in the fields.","es":"Ayudaban a sus padres en casa y en los campos.","image":"0337/03"},
+    {"page":4,"text":"Men de måtte ikke gå i nærheden af ilden.","en":"But they were not allowed to go near a fire.","es":"Pero tenían prohibido acercarse al fuego.","image":"0337/04"},
+    {"page":5,"text":"De måtte arbejde om natten.","en":"They had to work at night.","es":"Tenían que trabajar de noche.","image":"0337/05"},
+    {"page":5,"text":"For de var lavet af voks!","en":"Because they were made of wax!","es":"¡Porque eran niños de cera!","image":"0337/05"},
+    {"page":6,"text":"Men en af drengene længtes efter at gå ud i sollyset.","en":"But one of the boys longed to go out in the sunlight.","es":"Pero uno de los chicos sentía un fuerte deseo por salir a la luz del sol.","image":"0337/06"},
+    {"page":7,"text":"En dag blev længslen for stor.","en":"One day the longing was too strong.","es":"Un día el deseo fue demasiado fuerte.","image":"0337/07"},
+    {"page":7,"text":"Hans brødre advarede ham …","en":"His brothers warned him…","es":"Sus hermanos le advirtieron…","image":"0337/07"},
+    {"page":8,"text":"Men det var for sent!","en":"But it was too late!","es":"¡Pero ya era tarde!","image":"0337/08"},
+    {"page":8,"text":"Han smeltede i den varme sol.","en":"He melted in the hot sun.","es":"Se derritió bajo el sol caliente.","image":"0337/08"},
+    {"page":9,"text":"Voksbørnene var så kede af at se deres bror smelte bort.","en":"The wax children were so sad to see their brother melting away.","es":"Los niños de cera se entristecieron de ver a su hermano derritiéndose.","image":"0337/09"},
+    {"page":10,"text":"Men de lagde en plan.","en":"But they made a plan.","es":"Pero hicieron un plan.","image":"0337/10"},
+    {"page":10,"text":"De formede en fugl af voksklumpen.","en":"They shaped the lump of wax into a bird.","es":"Con el trozo de cera hicieron un pájaro.","image":"0337/10"},
+    {"page":11,"text":"De tog deres fuglebror op på et højt bjerg.","en":"They took their bird brother up to a high mountain.","es":"Llevaron a su hermano pájaro a lo alto de una montaña.","image":"0337/11"},
+    {"page":12,"text":"Og da solen stod op, fløj han syngende ud i morgenlyset.","en":"And as the sun rose, he flew away singing into the morning light.","es":"Y cuando salió el sol, se fue volando y cantando hacia la luz de la mañana.","image":"0337/12"}
+  ],
+  "items": [
+    {"s":0,"text":"en lykkelig familie","kind":"phrase","en":"a happy family","es":"una familia feliz"},
+    {"s":1,"text":"med hinanden","kind":"phrase","en":"with each other","es":"entre ellos"},
+    {"s":2,"text":"deres forældre","kind":"phrase","en":"their parents","es":"sus padres"},
+    {"s":2,"text":"derhjemme","kind":"word","en":"at home","es":"en casa"},
+    {"s":3,"text":"måtte ikke","kind":"phrase","en":"were not allowed to","es":"no tenían permiso de"},
+    {"s":3,"text":"i nærheden af","kind":"phrase","en":"near","es":"cerca de"},
+    {"s":4,"text":"om natten","kind":"phrase","en":"at night","es":"por la noche"},
+    {"s":5,"text":"lavet af","kind":"phrase","en":"made of","es":"hecho de"},
+    {"s":6,"text":"længtes efter","kind":"phrase","en":"longed for","es":"anhelaba"},
+    {"s":9,"text":"det var for sent","kind":"clause","en":"it was too late","es":"era demasiado tarde"},
+    {"s":10,"text":"smeltede","kind":"word","en":"melted","es":"se derritió"},
+    {"s":12,"text":"lagde en plan","kind":"phrase","en":"made a plan","es":"hicieron un plan"},
+    {"s":14,"text":"et højt bjerg","kind":"phrase","en":"a high mountain","es":"una montaña alta"},
+    {"s":15,"text":"da solen stod op","kind":"clause","en":"when the sun rose","es":"cuando salió el sol"}
+  ]
+}

@@ -1,46 +1,47 @@
 /**
- * Languages, by ISO code. Profiles store the code; prompts use `english`, the
- * interface uses `es`. `whisper` is the transcription hint when it differs.
+ * Languages, by ISO code. Profiles store the code; prompts use `english`. The
+ * interface shows `native`: everyone recognises their own language in its own
+ * words. `whisper` is the transcription hint when it differs.
  */
-export type Language = { code: string; english: string; es: string; whisper?: string; rtl?: boolean; noSpaces?: boolean };
+export type Language = { code: string; english: string; native: string; whisper?: string; rtl?: boolean; noSpaces?: boolean };
 
 export const LANGUAGES: Language[] = [
-  { code: "en", english: "English", es: "Inglés" },
-  { code: "es", english: "Spanish", es: "Español" },
-  { code: "ca", english: "Catalan", es: "Catalán" },
-  { code: "fr", english: "French", es: "Francés" },
-  { code: "de", english: "German", es: "Alemán" },
-  { code: "it", english: "Italian", es: "Italiano" },
-  { code: "pt", english: "Portuguese", es: "Portugués" },
-  { code: "nl", english: "Dutch", es: "Neerlandés" },
-  { code: "nb", english: "Norwegian", es: "Noruego", whisper: "no" },
-  { code: "sv", english: "Swedish", es: "Sueco" },
-  { code: "da", english: "Danish", es: "Danés" },
-  { code: "fi", english: "Finnish", es: "Finés" },
-  { code: "is", english: "Icelandic", es: "Islandés" },
-  { code: "pl", english: "Polish", es: "Polaco" },
-  { code: "cs", english: "Czech", es: "Checo" },
-  { code: "ru", english: "Russian", es: "Ruso" },
-  { code: "uk", english: "Ukrainian", es: "Ucraniano" },
-  { code: "el", english: "Greek", es: "Griego" },
-  { code: "tr", english: "Turkish", es: "Turco" },
-  { code: "ar", english: "Arabic", es: "Árabe", rtl: true },
-  { code: "he", english: "Hebrew", es: "Hebreo", rtl: true },
-  { code: "fa", english: "Persian", es: "Persa", rtl: true },
-  { code: "hi", english: "Hindi", es: "Hindi" },
-  { code: "ja", english: "Japanese", es: "Japonés", noSpaces: true },
-  { code: "ko", english: "Korean", es: "Coreano" },
-  { code: "zh", english: "Mandarin Chinese", es: "Chino mandarín", noSpaces: true },
-  { code: "yue", english: "Cantonese", es: "Cantonés", whisper: "zh", noSpaces: true },
-  { code: "vi", english: "Vietnamese", es: "Vietnamita" },
-  { code: "th", english: "Thai", es: "Tailandés", noSpaces: true },
-  { code: "id", english: "Indonesian", es: "Indonesio" },
+  { code: "en", english: "English", native: "English" },
+  { code: "es", english: "Spanish", native: "Español" },
+  { code: "ca", english: "Catalan", native: "Català" },
+  { code: "fr", english: "French", native: "Français" },
+  { code: "de", english: "German", native: "Deutsch" },
+  { code: "it", english: "Italian", native: "Italiano" },
+  { code: "pt", english: "Portuguese", native: "Português" },
+  { code: "nl", english: "Dutch", native: "Nederlands" },
+  { code: "nb", english: "Norwegian", native: "Norsk", whisper: "no" },
+  { code: "sv", english: "Swedish", native: "Svenska" },
+  { code: "da", english: "Danish", native: "Dansk" },
+  { code: "fi", english: "Finnish", native: "Suomi" },
+  { code: "is", english: "Icelandic", native: "Íslenska" },
+  { code: "pl", english: "Polish", native: "Polski" },
+  { code: "cs", english: "Czech", native: "Čeština" },
+  { code: "ru", english: "Russian", native: "Русский" },
+  { code: "uk", english: "Ukrainian", native: "Українська" },
+  { code: "el", english: "Greek", native: "Ελληνικά" },
+  { code: "tr", english: "Turkish", native: "Türkçe" },
+  { code: "ar", english: "Arabic", native: "العربية", rtl: true },
+  { code: "he", english: "Hebrew", native: "עברית", rtl: true },
+  { code: "fa", english: "Persian", native: "فارسی", rtl: true },
+  { code: "hi", english: "Hindi", native: "हिन्दी" },
+  { code: "ja", english: "Japanese", native: "日本語", noSpaces: true },
+  { code: "ko", english: "Korean", native: "한국어" },
+  { code: "zh", english: "Mandarin Chinese", native: "中文", noSpaces: true },
+  { code: "yue", english: "Cantonese", native: "廣東話", whisper: "zh", noSpaces: true },
+  { code: "vi", english: "Vietnamese", native: "Tiếng Việt" },
+  { code: "th", english: "Thai", native: "ไทย", noSpaces: true },
+  { code: "id", english: "Indonesian", native: "Bahasa Indonesia" },
 ];
 
 const byCode = new Map(LANGUAGES.map((l) => [l.code, l]));
 
 export function language(code: string | null | undefined): Language {
-  return byCode.get(code ?? "") ?? { code: code ?? "", english: code ?? "", es: code ?? "" };
+  return byCode.get(code ?? "") ?? { code: code ?? "", english: code ?? "", native: code ?? "" };
 }
 
 /** Names for prompts plus codes for everything else. */
@@ -48,9 +49,9 @@ export type Langs = { base: string; target: string; baseCode: string; targetCode
 
 export function langsOf(baseCode: string | null, targetCode: string | null): Langs {
   return {
-    base: language(baseCode ?? "es").english,
+    base: language(baseCode ?? "en").english,
     target: language(targetCode).english,
-    baseCode: baseCode ?? "es",
+    baseCode: baseCode ?? "en",
     targetCode: targetCode ?? "",
   };
 }

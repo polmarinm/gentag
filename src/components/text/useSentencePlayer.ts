@@ -5,6 +5,9 @@ import { mediaUrl } from "@/lib/media";
 import { hasSound } from "@/lib/texts";
 import type { Sentence } from "@/lib/types";
 
+/** Room to take in a sentence before the next one starts. */
+const BREATH_MS = 450;
+
 /**
  * Plays sentences one by one or in a row, through a single audio element (on
  * iPhone, an element that has played once after a tap can play again by itself).
@@ -17,6 +20,8 @@ export function useSentencePlayer(
   const audio = useRef<HTMLAudioElement | null>(null);
   const run = useRef(0); // a new play or stop makes the previous one give up
   const [playing, setPlaying] = useState<number | null>(null);
+  // Kept with its sentence, so the next one never lights up a word of this one.
+  const [spoken, setSpoken] = useState<{ sentence: number; word: number } | null>(null);
   const latest = useRef({ sentences, mediaPath, rate, onPlaying });
   useEffect(() => {
     latest.current = { sentences, mediaPath, rate, onPlaying };
@@ -41,6 +46,8 @@ export function useSentencePlayer(
       for (let i = from; i <= to && mine === run.current; i++) {
         const s = latest.current.sentences[i];
         if (!s || !hasSound(s)) continue;
+        if (i > from && s.audio_path) await new Promise((r) => setTimeout(r, BREATH_MS / latest.current.rate));
+        if (mine !== run.current) return;
         const path = s.audio_path ?? latest.current.mediaPath;
         if (!path) continue;
         const url = await mediaUrl(path);
@@ -62,6 +69,21 @@ export function useSentencePlayer(
     }
   }, []);
 
+  // Which word is sounding, in the sentences that know when each one starts.
+  const words = playing === null ? null : (sentences[playing]?.words ?? null);
+  useEffect(() => {
+    if (!words || playing === null) return;
+    let frame = 0;
+    const follow = () => {
+      const t = audio.current?.currentTime ?? 0;
+      const i = words.findLastIndex((w) => w.s <= t);
+      setSpoken((old) => (i < 0 ? null : old?.sentence === playing && old.word === i ? old : { sentence: playing, word: i }));
+      frame = requestAnimationFrame(follow);
+    };
+    frame = requestAnimationFrame(follow);
+    return () => cancelAnimationFrame(frame);
+  }, [words, playing]);
+
   useEffect(
     () => () => {
       run.current++;
@@ -69,7 +91,7 @@ export function useSentencePlayer(
     },
     [],
   );
-  return { play, stop, playing };
+  return { play, stop, playing, word: spoken && spoken.sentence === playing ? spoken.word : null };
 }
 
 function finished(a: HTMLAudioElement, end: number | null, cancelled: () => boolean): Promise<void> {
@@ -78,7 +100,7 @@ function finished(a: HTMLAudioElement, end: number | null, cancelled: () => bool
     const check = (e: Event) => {
       if (e.type === "timeupdate" && !(end !== null && a.currentTime >= end) && !cancelled()) return;
       events.forEach((name) => a.removeEventListener(name, check));
-      if (e.type === "error") reject(new Error("No se ha podido reproducir el audio."));
+      if (e.type === "error") reject(new Error("The audio could not be played."));
       else resolve();
     };
     events.forEach((name) => a.addEventListener(name, check));

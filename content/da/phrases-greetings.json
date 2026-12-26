@@ -1,0 +1,37 @@
+{
+  "slug": "phrases-greetings",
+  "kind": "phrases",
+  "level": 1,
+  "title": "Hej!",
+  "titles": {
+    "en": "Hi!",
+    "es": "¡Hola!"
+  },
+  "emoji": "👋",
+  "source": "Wikivoyage and Tatoeba",
+  "source_url": "https://en.wikivoyage.org/wiki/Danish_phrasebook",
+  "license": "CC BY-SA 4.0 (Wikivoyage), CC BY 2.0 FR (Tatoeba)",
+  "credits": {
+    "author": "Wikivoyage and Tatoeba contributors"
+  },
+  "sentences": [
+    {"page":1,"text":"Hej!","en":"Hi!","es":"¡Hola!","emoji":"👋","from":"wikivoyage"},
+    {"page":2,"text":"Godmorgen!","en":"Good morning!","es":"¡Buenos días!","emoji":"🌅","from":"wikivoyage"},
+    {"page":3,"text":"Goddag!","en":"Good day!","es":"¡Buenas!","emoji":"☀️","from":"tatoeba:3490187"},
+    {"page":4,"text":"Godaften!","en":"Good evening!","es":"¡Buenas noches! (al llegar)","emoji":"🌆","from":"wikivoyage"},
+    {"page":5,"text":"Hvordan går det?","en":"How are you?","es":"¿Qué tal?","emoji":"🙂","from":"tatoeba:481760"},
+    {"page":6,"text":"Godt, tak.","en":"Fine, thank you.","es":"Bien, gracias.","emoji":"👍","from":"wikivoyage"},
+    {"page":7,"text":"Vi ses!","en":"See you!","es":"¡Nos vemos!","emoji":"🚶","from":"tatoeba:763048"},
+    {"page":8,"text":"Hej hej!","en":"Bye!","es":"¡Adiós!","emoji":"🖐️","from":"wikivoyage"},
+    {"page":9,"text":"Godnat!","en":"Good night!","es":"¡Buenas noches! (al irse a dormir)","emoji":"🌙","from":"wikivoyage"}
+  ],
+  "items": [
+    {"s":1,"text":"Godmorgen!","kind":"clause","en":"Good morning!","es":"¡Buenos días!"},
+    {"s":3,"text":"Godaften!","kind":"clause","en":"Good evening!","es":"¡Buenas noches! (al llegar)"},
+    {"s":4,"text":"Hvordan går det?","kind":"clause","en":"How are you?","es":"¿Qué tal?"},
+    {"s":5,"text":"Godt, tak","kind":"clause","en":"Fine, thank you","es":"Bien, gracias"},
+    {"s":6,"text":"Vi ses!","kind":"clause","en":"See you!","es":"¡Nos vemos!"},
+    {"s":7,"text":"Hej hej!","kind":"clause","en":"Bye!","es":"¡Adiós!"},
+    {"s":8,"text":"Godnat!","kind":"clause","en":"Good night!","es":"¡Buenas noches! (al irse a dormir)"}
+  ]
+}

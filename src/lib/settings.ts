@@ -17,7 +17,23 @@ export type Settings = {
   };
 };
 
-export const DEFAULT_SETTINGS: Settings = {
+/** Microsoft's voices are made for one language each; Grant exists in most of ours. */
+const MAI = "microsoft/mai-voice-2.1-flash";
+const MAI_VOICES: Record<string, string> = {
+  cs: "cs-CZ-Grant", da: "da-DK-Grant", de: "de-DE-Grant", en: "en-US-Grant", es: "es-ES-Marta", fi: "fi-FI-Grant",
+  fr: "fr-FR-Grant", hi: "hi-IN-Grant", id: "id-ID-Grant", it: "it-IT-Grant", ko: "ko-KR-Grant", nb: "nb-NO-Grant",
+  nl: "nl-NL-Grant", pl: "pl-PL-Grant", pt: "pt-PT-Grant", ru: "ru-RU-Grant", sv: "sv-SE-Grant", th: "th-TH-Grant",
+  tr: "tr-TR-Grant", vi: "vi-VN-Grant", zh: "zh-CN-Grant",
+};
+
+/** The voice of a language. The ones Microsoft lacks (Japanese, Greek…) use one that speaks them all. */
+export function defaultVoice(lang: string): Pick<Settings["models"], "tts" | "ttsVoice"> {
+  const voice = MAI_VOICES[lang];
+  return voice ? { tts: MAI, ttsVoice: `${voice}:MAI-Voice-2.1-Flash` } : { tts: "elevenlabs/eleven-v4-turbo", ttsVoice: "sarah" };
+}
+
+/** Chosen by comparing prices and results in Danish: see docs/MODELS.md. */
+const DEFAULT_SETTINGS: Omit<Settings, "models"> & { models: Omit<Settings["models"], "tts" | "ttsVoice"> } = {
   newCardsPerDay: 15,
   mnemonicMode: "leeches",
   imageStylePrompt:
@@ -26,21 +42,29 @@ export const DEFAULT_SETTINGS: Settings = {
   coachEverySessions: 10,
   coachEveryReviews: 200,
   models: {
-    chat: "google/gemini-3.8-flash",
-    vision: "google/gemini-3.8-flash",
-    image: "google/gemini-3.1-flash-lite-image",
-    tts: "elevenlabs/eleven-flash-v2.5",
-    ttsVoice: "sarah",
-    stt: "openai/whisper-1",
+    chat: "openai/gpt-6-luna",
+    vision: "openai/gpt-6-luna",
+    image: "meta/muse-image-2",
+    stt: "openai/whisper-large-v3",
   },
 };
 
-export function resolveSettings(partial: Partial<Settings> | null | undefined): Settings {
+/** What a learner has changed; it is all their profile stores. */
+export type SavedSettings = Partial<Omit<Settings, "models">> & { models?: Partial<Settings["models"]> };
+
+export function resolveSettings(saved: SavedSettings | null | undefined, targetCode: string): Settings {
   return {
     ...DEFAULT_SETTINGS,
-    ...(partial ?? {}),
-    models: { ...DEFAULT_SETTINGS.models, ...(partial?.models ?? {}) },
+    ...(saved ?? {}),
+    models: { ...DEFAULT_SETTINGS.models, ...defaultVoice(targetCode), ...(saved?.models ?? {}) },
   };
+}
+
+/** Leaves out the models nobody touched, so that a better default reaches everyone. */
+export function settingsToSave(s: Settings, targetCode: string): SavedSettings {
+  const defaults = resolveSettings(null, targetCode).models;
+  const changed = Object.entries(s.models).filter(([k, v]) => v !== defaults[k as keyof Settings["models"]]);
+  return { ...s, models: Object.fromEntries(changed) };
 }
 
 /**

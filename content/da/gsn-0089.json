@@ -1,0 +1,61 @@
+{
+  "slug": "gsn-0089",
+  "kind": "story",
+  "level": 2,
+  "title": "Khalai taler med planter",
+  "titles": {
+    "en": "Khalai talks to plants",
+    "es": "Khalai le habla a las plantas"
+  },
+  "cover": "0089/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/da/0089/",
+  "license": "CC BY 4.0",
+  "credits": {
+    "author": "Ursula Nafula",
+    "illustrator": "Jesse Pietersen",
+    "translator": "Kim Sandvad West",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; small spelling and translation corrections by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"Dette er Khalai.","en":"This is Khalai.","es":"Ella es Khalai.","image":"0089/02"},
+    {"page":2,"text":"Hun er syv år gammel.","en":"She is seven years old.","es":"Tiene siete años.","image":"0089/02"},
+    {"page":2,"text":"Hendes navn betyder ‘den gode’ på hendes sprog lubukusu.","en":"Her name means ‘the good one’ in her language, Lubukusu.","es":"Su nombre significa “bondadosa” en su idioma llamado Lubukusu.","image":"0089/02"},
+    {"page":3,"text":"Khalai står op og taler til appelsintræet.","en":"Khalai wakes up and talks to the orange tree.","es":"Khalai se levanta y le habla al naranjo.","image":"0089/03"},
+    {"page":3,"text":"“Kære appelsintræ, voks dig stor og giv os masser af modne appelsiner.”","en":"“Dear orange tree, grow big and give us lots of ripe oranges.”","es":"“Querido naranjo, crece mucho y danos muchísimas naranjas maduras.”","image":"0089/03"},
+    {"page":4,"text":"Khalai går til skole.","en":"Khalai walks to school.","es":"Khalai va caminando a la escuela.","image":"0089/04"},
+    {"page":4,"text":"På vejen taler hun til græsset.","en":"On the way she talks to the grass.","es":"En el camino le habla a la hierba.","image":"0089/04"},
+    {"page":4,"text":"“Kære græs, voks dig grønnere og tør ikke ud.”","en":"“Dear grass, grow greener and don’t dry up.”","es":"“Querida hierba, crece más verde y no te seques.”","image":"0089/04"},
+    {"page":5,"text":"Khalai går forbi vilde blomster.","en":"Khalai passes wild flowers.","es":"Khalai pasa junto a unas flores silvestres.","image":"0089/05"},
+    {"page":5,"text":"“Kære blomster, bliv ved med at blomstre, så jeg kan sætte jer i mit hår.”","en":"“Dear flowers, keep blooming so I can put you in my hair.”","es":"“Queridas flores, sigan floreciendo para que pueda ponerlas en mi pelo.”","image":"0089/05"},
+    {"page":6,"text":"I skolen taler Khalai til træet midt i skolegården.","en":"At school, Khalai talks to the tree in the middle of the compound.","es":"En la escuela, Khalai le habla al árbol que está en medio del patio.","image":"0089/06"},
+    {"page":6,"text":"“Kære træ, voks store grene ud, så vi kan læse i din skygge.”","en":"“Dear tree, put out big branches so we can read in your shade.”","es":"“Querido árbol, echa ramas grandes para que podamos leer a tu sombra.”","image":"0089/06"},
+    {"page":7,"text":"Khalai taler til hækken rundt om sin skole.","en":"Khalai talks to the hedge around her school.","es":"Khalai le habla a la cerca de arbustos que rodea su escuela.","image":"0089/07"},
+    {"page":7,"text":"“Vær venlig at vokse dig stærk, så onde mennesker ikke kan komme ind.”","en":"“Please grow strong and stop bad people from coming in.”","es":"“Por favor, crece muy fuerte para que detengas a la gente mala que quiera entrar.”","image":"0089/07"},
+    {"page":8,"text":"Da Khalai kommer hjem fra skole, besøger hun appelsintræet.","en":"When Khalai returns home from school, she visits the orange tree.","es":"Cuando Khalai vuelve a casa de la escuela, visita al naranjo.","image":"0089/08"},
+    {"page":8,"text":"“Er dine appelsiner modne endnu?” spørger hun.","en":"“Are your oranges ripe yet?” she asks.","es":"“¿Ya están maduras tus naranjas?” pregunta.","image":"0089/08"},
+    {"page":9,"text":"“Appelsinerne er stadig grønne,” sukker Khalai.","en":"“The oranges are still green,” sighs Khalai.","es":"“Las naranjas todavía están verdes,” suspira Khalai.","image":"0089/09"},
+    {"page":9,"text":"“Jeg kommer tilbage i morgen, appelsintræ,” siger Khalai.","en":"“I will come back tomorrow, orange tree,” says Khalai.","es":"“Volveré mañana, naranjo,” dice Khalai.","image":"0089/09"},
+    {"page":9,"text":"“Så har du måske en moden appelsin til mig!”","en":"“Perhaps then you will have a ripe orange for me!”","es":"“¡Quizás entonces tengas una naranja madura para mí!”","image":"0089/09"}
+  ],
+  "items": [
+    {"s":0,"text":"dette er","kind":"phrase","en":"this is","es":"esta es"},
+    {"s":1,"text":"syv år gammel","kind":"phrase","en":"seven years old","es":"de siete años"},
+    {"s":2,"text":"betyder","kind":"word","en":"means","es":"significa"},
+    {"s":2,"text":"sprog","kind":"word","en":"language","es":"idioma"},
+    {"s":3,"text":"taler til","kind":"phrase","en":"talks to","es":"le habla a"},
+    {"s":4,"text":"kære","kind":"word","en":"dear","es":"querido"},
+    {"s":4,"text":"giv os","kind":"phrase","en":"give us","es":"danos"},
+    {"s":6,"text":"på vejen","kind":"phrase","en":"on the way","es":"en el camino"},
+    {"s":8,"text":"går forbi","kind":"phrase","en":"walks past","es":"pasa junto a"},
+    {"s":9,"text":"bliv ved med at","kind":"phrase","en":"keep on","es":"sigan"},
+    {"s":10,"text":"midt i","kind":"phrase","en":"in the middle of","es":"en medio de"},
+    {"s":11,"text":"så vi kan","kind":"phrase","en":"so we can","es":"para que podamos"},
+    {"s":12,"text":"rundt om","kind":"phrase","en":"around","es":"alrededor de"},
+    {"s":14,"text":"kommer hjem","kind":"phrase","en":"comes home","es":"vuelve a casa"},
+    {"s":16,"text":"stadig","kind":"word","en":"still","es":"todavía"},
+    {"s":17,"text":"i morgen","kind":"phrase","en":"tomorrow","es":"mañana"},
+    {"s":18,"text":"måske","kind":"word","en":"maybe","es":"quizás"}
+  ]
+}

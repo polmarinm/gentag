@@ -1,0 +1,41 @@
+{
+  "slug": "gsn-0002",
+  "kind": "story",
+  "level": 1,
+  "title": "Se på dyrene",
+  "titles": {
+    "en": "Look at the animals",
+    "es": "Mira a los animales"
+  },
+  "cover": "0002/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/da/0002/",
+  "license": "CC BY-NC 3.0",
+  "credits": {
+    "author": "Jenny Katz",
+    "illustrator": "Sandy Campbell",
+    "translator": "Kim Sandvad West",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; small spelling and translation corrections by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"Se på dyrene.","en":"Look at the animals.","es":"Mira a los animales.","image":"0002/02"},
+    {"page":3,"text":"Koen siger “muh”.","en":"The cow says, “Moo.”","es":"La vaca dice, “Muu.”","image":"0002/03"},
+    {"page":4,"text":"Geden siger “bæh, bæh”.","en":"The goat says, “Meh, meh.”","es":"La cabra dice, “Be, be.”","image":"0002/04"},
+    {"page":5,"text":"Hesten siger “pruh”.","en":"The horse says, “Neigh.”","es":"El caballo dice, “Hin.”","image":"0002/05"},
+    {"page":6,"text":"Grisen siger “øf”.","en":"The pig says, “Grunt.”","es":"El cerdo dice, “Oink-oink.”","image":"0002/06"},
+    {"page":7,"text":"Hønen siger “gok”.","en":"The chicken says, “Cluck.”","es":"La gallina dice, “Cló-cló.”","image":"0002/07"},
+    {"page":8,"text":"Hunden siger “vov”.","en":"The dog says, “Woof.”","es":"El perro dice, “Guau.”","image":"0002/08"},
+    {"page":9,"text":"Landmanden siger “ssh!”","en":"The farmer says, “Shhh!”","es":"El granjero dice, “¡Chsss!”","image":"0002/09"}
+  ],
+  "items": [
+    {"s":0,"text":"Se på dyrene","kind":"clause","en":"Look at the animals","es":"Mira a los animales"},
+    {"s":1,"text":"koen","kind":"word","en":"the cow","es":"la vaca"},
+    {"s":1,"text":"siger","kind":"word","en":"says","es":"dice"},
+    {"s":2,"text":"geden","kind":"word","en":"the goat","es":"la cabra"},
+    {"s":3,"text":"hesten","kind":"word","en":"the horse","es":"el caballo"},
+    {"s":4,"text":"grisen","kind":"word","en":"the pig","es":"el cerdo"},
+    {"s":5,"text":"hønen","kind":"word","en":"the hen","es":"la gallina"},
+    {"s":6,"text":"hunden","kind":"word","en":"the dog","es":"el perro"}
+  ]
+}

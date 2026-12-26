@@ -1,0 +1,61 @@
+{
+  "slug": "gsn-0234",
+  "kind": "story",
+  "level": 2,
+  "title": "Fodboldstjernen Andiswa",
+  "titles": {
+    "en": "Andiswa Soccer Star",
+    "es": "Andiswa, la estrella de fútbol"
+  },
+  "cover": "0234/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/da/0234/",
+  "license": "CC BY-NC 3.0",
+  "credits": {
+    "author": "Eden Daniels",
+    "illustrator": "Eden Daniels",
+    "translator": "Kim Sandvad West",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; small spelling and translation corrections by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"Andiswa så på, at drengene spillede fodbold.","en":"Andiswa watched the boys play soccer.","es":"Andiswa miraba a los chicos jugar fútbol.","image":"0234/02"},
+    {"page":2,"text":"Hun ville ønske, at hun kunne være med på holdet.","en":"She wished that she could be on the team.","es":"Ella deseaba ser parte del equipo.","image":"0234/02"},
+    {"page":2,"text":"Hun spurgte træneren, om hun måtte træne sammen med dem.","en":"She asked the coach if she can practise with them.","es":"Le preguntó al entrenador si podía entrenar con ellos.","image":"0234/02"},
+    {"page":3,"text":"Træneren satte hænderne i siden.","en":"The coach put his hands on his hips.","es":"El entrenador puso las manos en la cintura.","image":"0234/03"},
+    {"page":3,"text":"“På denne skole er det kun drenge, der må spille fodbold,” sagde han.","en":"“At this school, only boys are allowed to play soccer,” he said.","es":"“En esta escuela sólo los chicos pueden jugar al fútbol,” dijo.","image":"0234/03"},
+    {"page":4,"text":"Drengene sagde til hende, at hun kunne spille netbold.","en":"The boys told her to go play netball.","es":"Los chicos le dijeron que fuera a jugar nétbol.","image":"0234/04"},
+    {"page":4,"text":"De sagde, at netbold var for piger, og fodbold var for drenge.","en":"They said that netball is for girls and soccer is for boys.","es":"Le dijeron que el nétbol es para chicas y el fútbol para chicos.","image":"0234/04"},
+    {"page":4,"text":"Andiswa blev ked af det.","en":"Andiswa was upset.","es":"Andiswa se puso triste.","image":"0234/04"},
+    {"page":5,"text":"Næste dag var der en stor fodboldkamp på skolen.","en":"The next day, the school had a big soccer match.","es":"Al día siguiente, la escuela tenía un partido de fútbol muy importante.","image":"0234/05"},
+    {"page":5,"text":"Træneren var nervøs, fordi hans bedste spiller var syg og ikke kunne spille.","en":"The coach was worried because his best player was sick and could not play.","es":"El entrenador estaba preocupado porque su mejor jugador se enfermó y no podía jugar.","image":"0234/05"},
+    {"page":6,"text":"Andiswa løb hen til træneren og bad om at få lov til at spille.","en":"Andiswa ran to the coach and begged him to let her to play.","es":"Andiswa corrió hacia el entrenador y le suplicó que la dejara jugar.","image":"0234/06"},
+    {"page":6,"text":"Træneren vidste ikke, hvad han skulle gøre.","en":"The coach was not sure what to do.","es":"El entrenador no estaba seguro de qué hacer.","image":"0234/06"},
+    {"page":6,"text":"Han besluttede sig for, at Andiswa kunne være med på holdet.","en":"He decided that Andiswa could be on the team.","es":"Decidió que Andiswa podía estar en el equipo.","image":"0234/06"},
+    {"page":7,"text":"Kampen var hård.","en":"The game was tough.","es":"Fue un juego difícil.","image":"0234/07"},
+    {"page":7,"text":"Ingen havde scoret mål ved halvlegen.","en":"Nobody had scored a goal by half time.","es":"Para el medio tiempo, ninguno de los equipos había anotado un gol.","image":"0234/07"},
+    {"page":8,"text":"I løbet af anden halvleg spillede en af drengene bolden til Andiswa.","en":"During the second half of the match one of the boys passed the ball to Andiswa.","es":"Durante la segunda mitad del partido, uno de los chicos le dio un pase a Andiswa.","image":"0234/08"},
+    {"page":8,"text":"Hun løb hurtigt mod målet.","en":"She ran fast towards the goal.","es":"Corrió rápido hacia la portería.","image":"0234/08"},
+    {"page":8,"text":"Hun sparkede hårdt til bolden og scorede et mål.","en":"She kicked the ball hard and scored a goal.","es":"Pateó el balón con fuerza y anotó un gol.","image":"0234/08"},
+    {"page":9,"text":"Publikum blev ellevilde af glæde.","en":"The crowd went wild with joy.","es":"El público gritaba de alegría.","image":"0234/09"},
+    {"page":9,"text":"Siden den dag havde piger også lov til at spille fodbold på skolen.","en":"Since that day, girls were also allowed to play soccer at the school.","es":"Desde ese día, a las chicas se les permitió jugar fútbol en la escuela.","image":"0234/09"}
+  ],
+  "items": [
+    {"s":0,"text":"spillede fodbold","kind":"phrase","en":"played football","es":"jugaban al fútbol"},
+    {"s":1,"text":"være med på holdet","kind":"phrase","en":"be on the team","es":"estar en el equipo"},
+    {"s":2,"text":"hun spurgte","kind":"phrase","en":"she asked","es":"ella preguntó"},
+    {"s":2,"text":"om hun måtte","kind":"phrase","en":"if she was allowed to","es":"si la dejaban"},
+    {"s":6,"text":"for piger","kind":"phrase","en":"for girls","es":"para chicas"},
+    {"s":7,"text":"blev ked af det","kind":"phrase","en":"became sad","es":"se puso triste"},
+    {"s":8,"text":"næste dag","kind":"phrase","en":"the next day","es":"al día siguiente"},
+    {"s":9,"text":"syg","kind":"word","en":"sick","es":"enfermo"},
+    {"s":10,"text":"få lov til at","kind":"phrase","en":"be allowed to","es":"tener permiso para"},
+    {"s":11,"text":"hvad han skulle gøre","kind":"phrase","en":"what to do","es":"qué hacer"},
+    {"s":12,"text":"besluttede sig for","kind":"phrase","en":"decided","es":"decidió"},
+    {"s":13,"text":"kampen var hård","kind":"clause","en":"the match was tough","es":"el partido fue duro"},
+    {"s":15,"text":"en af drengene","kind":"phrase","en":"one of the boys","es":"uno de los chicos"},
+    {"s":16,"text":"hurtigt","kind":"word","en":"fast","es":"rápido"},
+    {"s":17,"text":"scorede et mål","kind":"phrase","en":"scored a goal","es":"anotó un gol"},
+    {"s":19,"text":"siden den dag","kind":"phrase","en":"since that day","es":"desde ese día"}
+  ]
+}

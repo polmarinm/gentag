@@ -1,0 +1,41 @@
+{
+  "slug": "gsn-0156",
+  "kind": "story",
+  "level": 1,
+  "title": "Den sultne krokodille",
+  "titles": {
+    "en": "The hungry crocodile",
+    "es": "El cocodrilo hambriento"
+  },
+  "cover": "0156/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/da/0156/",
+  "license": "CC BY 3.0",
+  "credits": {
+    "author": "Christian G.",
+    "illustrator": "Wiehan de Jager",
+    "translator": "Kim Sandvad West",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; small spelling and translation corrections by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"Der var engang en meget sulten krokodille.","en":"Once there was a very hungry crocodile.","es":"Había una vez un cocodrilo que tenía mucha hambre.","image":"0156/02"},
+    {"page":3,"text":"Han ledte efter mad langsomt og stille.","en":"He searched for food slowly and quietly.","es":"Buscaba comida muy lenta y silenciosamente.","image":"0156/03"},
+    {"page":3,"text":"Og så …","en":"And then…","es":"Hasta que…","image":"0156/03"},
+    {"page":4,"text":"Bang!","en":"POW!!!","es":"¡¡¡Zas!!!","image":"0156/04"},
+    {"page":4,"text":"Krokodillen slår til!","en":"The crocodile strikes!","es":"¡El cocodrilo ataca!","image":"0156/04"},
+    {"page":5,"text":"Derefter er han ikke længere sulten, og han er glad.","en":"After that he is no longer hungry, and he is happy.","es":"Después de eso ya no tiene hambre, y está contento.","image":"0156/05"},
+    {"page":6,"text":"Indtil han bliver sulten igen.","en":"Until he gets hungry again.","es":"Hasta que le vuelve a dar hambre otra vez.","image":"0156/06"}
+  ],
+  "items": [
+    {"s":0,"text":"der var engang","kind":"phrase","en":"once upon a time there was","es":"había una vez"},
+    {"s":0,"text":"meget sulten","kind":"phrase","en":"very hungry","es":"con mucha hambre"},
+    {"s":1,"text":"ledte efter","kind":"phrase","en":"looked for","es":"buscaba"},
+    {"s":1,"text":"langsomt","kind":"word","en":"slowly","es":"lentamente"},
+    {"s":2,"text":"og så","kind":"phrase","en":"and then","es":"y entonces"},
+    {"s":5,"text":"derefter","kind":"word","en":"after that","es":"después de eso"},
+    {"s":5,"text":"ikke længere","kind":"phrase","en":"no longer","es":"ya no"},
+    {"s":6,"text":"indtil","kind":"word","en":"until","es":"hasta que"},
+    {"s":6,"text":"igen","kind":"word","en":"again","es":"otra vez"}
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "slug": "gsn-0008",
+  "kind": "story",
+  "level": 1,
+  "title": "Hvad laver du?",
+  "titles": {
+    "en": "What are you doing?",
+    "es": "¿Qué estás haciendo?"
+  },
+  "cover": "0008/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/da/0008/",
+  "license": "CC BY 3.0",
+  "credits": {
+    "author": "Nina Orange",
+    "illustrator": "Wiehan de Jager",
+    "translator": "Kim Sandvad West",
+    "translator_es": "dohliam",
+    "changes": "Split into sentences; small spelling and translation corrections by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"Jeg synger.","en":"I am singing.","es":"Estoy cantando.","image":"0008/02"},
+    {"page":3,"text":"Hun vinker.","en":"She is waving.","es":"Está saludando con la mano.","image":"0008/03"},
+    {"page":4,"text":"Jeg klapper.","en":"I am clapping.","es":"Estoy aplaudiendo.","image":"0008/04"},
+    {"page":5,"text":"Hun strækker sig.","en":"She is stretching.","es":"Está estirándose.","image":"0008/05"},
+    {"page":6,"text":"Han kalder.","en":"He is calling.","es":"Está llamando.","image":"0008/06"},
+    {"page":7,"text":"Jeg svarer.","en":"I am answering.","es":"Estoy respondiendo.","image":"0008/07"},
+    {"page":8,"text":"Hun lytter.","en":"She is listening.","es":"Está escuchando.","image":"0008/08"},
+    {"page":9,"text":"Hvad laver du?","en":"What are you doing?","es":"¿Qué estás haciendo?","image":"0008/09"}
+  ],
+  "items": [
+    {"s":0,"text":"Jeg synger","kind":"clause","en":"I am singing","es":"Estoy cantando"},
+    {"s":1,"text":"Hun vinker","kind":"clause","en":"She is waving","es":"Está saludando con la mano"},
+    {"s":2,"text":"Jeg klapper","kind":"clause","en":"I am clapping","es":"Estoy aplaudiendo"},
+    {"s":4,"text":"Han kalder","kind":"clause","en":"He is calling","es":"Está llamando"},
+    {"s":5,"text":"Jeg svarer","kind":"clause","en":"I am answering","es":"Estoy respondiendo"},
+    {"s":6,"text":"Hun lytter","kind":"clause","en":"She is listening","es":"Está escuchando"},
+    {"s":7,"text":"Hvad laver du?","kind":"clause","en":"What are you doing?","es":"¿Qué estás haciendo?"}
+  ]
+}

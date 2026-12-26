@@ -1,0 +1,58 @@
+{
+  "slug": "gsn-0027",
+  "kind": "story",
+  "level": 2,
+  "title": "Beslutning",
+  "titles": {
+    "en": "Decision",
+    "es": "La decisión"
+  },
+  "cover": "0027/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/da/0027/",
+  "license": "CC BY 4.0",
+  "credits": {
+    "author": "Ursula Nafula",
+    "illustrator": "Vusi Malindi",
+    "translator": "Kim Sandvad West",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; small spelling and translation corrections by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"Min landsby havde mange problemer.","en":"My village had many problems.","es":"Mi pueblo tenía muchos problemas.","image":"0027/02"},
+    {"page":2,"text":"Vi stillede os i en lang række for at hente vand fra én pumpe.","en":"We made a long line to fetch water from one pump.","es":"Hacíamos una larga fila para sacar agua de una sola bomba.","image":"0027/02"},
+    {"page":3,"text":"Vi ventede på mad, som andre havde givet os.","en":"We waited for food donated by others.","es":"Esperábamos la comida que otros donaban.","image":"0027/03"},
+    {"page":4,"text":"Vi låste vores døre tidligt på grund af tyve.","en":"We locked our houses early because of thieves.","es":"Cerrábamos con llave nuestras casas temprano por los ladrones.","image":"0027/04"},
+    {"page":5,"text":"Mange børn droppede ud af skolen.","en":"Many children dropped out of school.","es":"Muchos niños abandonaban la escuela.","image":"0027/05"},
+    {"page":6,"text":"Unge piger arbejdede som hushjælp i andre landsbyer.","en":"Young girls worked as maids in other villages.","es":"Las chicas jóvenes trabajaban como sirvientas en otros pueblos.","image":"0027/06"},
+    {"page":7,"text":"Unge drenge drev rundt i landsbyen, mens andre arbejdede på folks gårde.","en":"Young boys roamed around the village while others worked on people’s farms.","es":"Los chicos jóvenes daban vueltas en el pueblo mientras otros trabajaban en granjas.","image":"0027/07"},
+    {"page":8,"text":"Når det blæste, blev papirstykker hængende i træer og på hegn.","en":"When the wind blew, waste paper hung on trees and fences.","es":"Cuando el viento soplaba, residuos de papel quedaban colgando en los árboles y cercas.","image":"0027/08"},
+    {"page":9,"text":"Folk skar sig på glasskår, som folk havde smidt fra sig.","en":"People were cut by broken glass that was thrown carelessly.","es":"La gente se cortaba con vidrios rotos que habían sido tirados descuidadamente.","image":"0027/09"},
+    {"page":10,"text":"Så en dag tørrede brønden ud, og vores beholdere var tomme.","en":"Then one day, the well dried up and our containers were empty.","es":"Hasta que un día el pozo se secó y nuestros recipientes quedaron vacíos.","image":"0027/10"},
+    {"page":11,"text":"Min far gik fra hus til hus for at bede folk om at deltage i et landsbymøde.","en":"My father walked from house to house asking people to attend a village meeting.","es":"Mi padre recorrió todas las casas pidiéndole a la gente que asistiera a una reunión en la villa.","image":"0027/11"},
+    {"page":12,"text":"Folk samledes under et stort træ og lyttede.","en":"People gathered under a big tree and listened.","es":"La gente se reunió debajo de un árbol grande para escuchar.","image":"0027/12"},
+    {"page":13,"text":"Min far rejste sig og sagde: “Vi må arbejde sammen for at løse vores problemer.”","en":"My father stood up and said, “We need to work together to solve our problems.”","es":"Mi padre se puso de pie y dijo, “Necesitamos trabajar juntos para resolver nuestros problemas.”","image":"0027/13"},
+    {"page":14,"text":"Otte år gamle Juma, der sad på en gren, råbte: “Jeg kan hjælpe med at rydde op.”","en":"Eight-year-old Juma, sitting on a branch, shouted, “I can help with cleaning up.”","es":"Juma, que tenía ocho años y estaba sentado en una rama, gritó: “Yo puedo ayudar a limpiar.”","image":"0027/14"},
+    {"page":15,"text":"En kvinde sagde: “Kvinderne kan hjælpe mig med at dyrke mad.”","en":"One woman said, “The women can join me to grow food.”","es":"Una mujer dijo, “Las mujeres pueden reunirse conmigo para cultivar alimentos.”","image":"0027/15"},
+    {"page":16,"text":"En anden mand rejste sig op og sagde: “Mændene kan grave en brønd.”","en":"Another man stood up and said, “The men can dig a well.”","es":"Otro hombre se puso de pie y dijo: “Los hombres podemos cavar un pozo.”","image":"0027/16"},
+    {"page":17,"text":"Vi råbte alle med én stemme: “Vi må ændre vores liv.”","en":"We all shouted with one voice, “We must change our lives.”","es":"Todos juntos gritamos a una voz, “Nosotros debemos cambiar nuestras vidas.”","image":"0027/17"},
+    {"page":17,"text":"Fra og med den dag arbejdede vi sammen for at løse vores problemer.","en":"From that day we worked together to solve our problems.","es":"Y desde ese día, todos trabajamos juntos para solucionar nuestros problemas.","image":"0027/17"}
+  ],
+  "items": [
+    {"s":0,"text":"mange problemer","kind":"phrase","en":"many problems","es":"muchos problemas"},
+    {"s":1,"text":"hente vand","kind":"phrase","en":"fetch water","es":"ir por agua"},
+    {"s":2,"text":"vi ventede på","kind":"phrase","en":"we waited for","es":"esperábamos"},
+    {"s":3,"text":"på grund af","kind":"phrase","en":"because of","es":"a causa de"},
+    {"s":4,"text":"droppede ud af skolen","kind":"phrase","en":"dropped out of school","es":"dejaron la escuela"},
+    {"s":5,"text":"andre landsbyer","kind":"phrase","en":"other villages","es":"otros pueblos"},
+    {"s":10,"text":"fra hus til hus","kind":"phrase","en":"from house to house","es":"de casa en casa"},
+    {"s":10,"text":"deltage i","kind":"phrase","en":"take part in","es":"participar en"},
+    {"s":11,"text":"under et stort træ","kind":"phrase","en":"under a big tree","es":"debajo de un árbol grande"},
+    {"s":12,"text":"rejste sig","kind":"phrase","en":"stood up","es":"se puso de pie"},
+    {"s":12,"text":"arbejde sammen","kind":"phrase","en":"work together","es":"trabajar juntos"},
+    {"s":12,"text":"løse vores problemer","kind":"phrase","en":"solve our problems","es":"resolver nuestros problemas"},
+    {"s":13,"text":"hjælpe med at","kind":"phrase","en":"help to","es":"ayudar a"},
+    {"s":14,"text":"dyrke mad","kind":"phrase","en":"grow food","es":"cultivar alimentos"},
+    {"s":16,"text":"vi må ændre vores liv","kind":"clause","en":"we must change our lives","es":"debemos cambiar nuestras vidas"}
+  ]
+}

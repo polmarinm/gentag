@@ -1,0 +1,39 @@
+{
+  "slug": "phrases-family",
+  "kind": "phrases",
+  "level": 1,
+  "title": "Har du børn?",
+  "titles": {
+    "en": "Do you have children?",
+    "es": "¿Tienes hijos?"
+  },
+  "emoji": "👪",
+  "source": "Wikivoyage and Tatoeba",
+  "source_url": "https://en.wikivoyage.org/wiki/Danish_phrasebook",
+  "license": "CC BY-SA 4.0 (Wikivoyage), CC BY 2.0 FR (Tatoeba)",
+  "credits": {
+    "author": "Wikivoyage and Tatoeba contributors"
+  },
+  "sentences": [
+    {"page":1,"text":"Har du børn?","en":"Do you have children?","es":"¿Tienes hijos?","emoji":"👶","from":"tatoeba:8487361"},
+    {"page":2,"text":"Jeg er gift og har to børn.","en":"I am married and have two children.","es":"Estoy casado y tengo dos hijos.","emoji":"💍","from":"tatoeba:690013"},
+    {"page":3,"text":"Jeg har en bror.","en":"I have a brother.","es":"Tengo un hermano.","emoji":"👦","from":"tatoeba:1129078"},
+    {"page":4,"text":"Jeg har to søstre.","en":"I have two sisters.","es":"Tengo dos hermanas.","emoji":"👭","from":"tatoeba:10184547"},
+    {"page":5,"text":"Jeg arbejder i Danmark.","en":"I work in Denmark.","es":"Trabajo en Dinamarca.","emoji":"💼","from":"tatoeba:13399956"},
+    {"page":6,"text":"Jeg kan godt lide appelsiner.","en":"I like oranges.","es":"Me gustan las naranjas.","emoji":"🍊","from":"tatoeba:12063598"},
+    {"page":7,"text":"Tillykke med fødselsdagen!","en":"Happy birthday!","es":"¡Feliz cumpleaños!","emoji":"🎂","from":"tatoeba:654968"},
+    {"page":8,"text":"Skal vi danse?","en":"Shall we dance?","es":"¿Bailamos?","emoji":"💃","from":"tatoeba:1102058"},
+    {"page":9,"text":"Jeg elsker dig.","en":"I love you.","es":"Te quiero.","emoji":"❤️","from":"tatoeba:476657"}
+  ],
+  "items": [
+    {"s":0,"text":"Har du børn?","kind":"clause","en":"Do you have children?","es":"¿Tienes hijos?"},
+    {"s":1,"text":"jeg er gift","kind":"clause","en":"I am married","es":"estoy casado"},
+    {"s":2,"text":"en bror","kind":"phrase","en":"a brother","es":"un hermano"},
+    {"s":3,"text":"to søstre","kind":"phrase","en":"two sisters","es":"dos hermanas"},
+    {"s":4,"text":"jeg arbejder i","kind":"phrase","en":"I work in","es":"trabajo en"},
+    {"s":5,"text":"jeg kan godt lide","kind":"phrase","en":"I like","es":"me gusta"},
+    {"s":6,"text":"Tillykke med fødselsdagen!","kind":"clause","en":"Happy birthday!","es":"¡Feliz cumpleaños!"},
+    {"s":7,"text":"skal vi","kind":"phrase","en":"shall we","es":"qué tal si"},
+    {"s":8,"text":"Jeg elsker dig","kind":"clause","en":"I love you","es":"Te quiero"}
+  ]
+}

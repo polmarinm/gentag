@@ -4,18 +4,27 @@ import type { Sentence } from "./types";
 
 export type SplitSentence = { content: string; paragraph: number };
 
-/** Abbreviations that end in a dot without ending the sentence. */
-const ABBREVIATIONS = [
-  "kl", "ca", "dvs", "bl.a", "f.eks", "hr", "fr", "nr", "dr", "osv", // Danish / Norwegian
-  "t.ex", "bl", "z.b", "d.h", "usw", "bzw", "str", // Swedish, German
-  "mr", "mrs", "ms", "st", "vs", "e.g", "i.e", // English
-  "sr", "sra", "srta", "ud", "uds", "p.ej", "etc", // Spanish
-  "m", "mme", "mlle", "sig", "dott", // French, Italian
-];
+/**
+ * Abbreviations that end in a dot without ending the sentence, by language:
+ * "sig." is an abbreviation in Italian and the end of a sentence in Danish.
+ */
+const ABBREVIATIONS: Record<string, string[]> = {
+  da: ["kl", "ca", "dvs", "bl.a", "f.eks", "hr", "nr", "dr", "osv"],
+  nb: ["kl", "ca", "dvs", "bl.a", "f.eks", "hr", "nr", "dr", "osv"],
+  sv: ["kl", "ca", "dvs", "bl.a", "t.ex", "nr", "dr", "osv"],
+  de: ["ca", "bzw", "z.b", "d.h", "usw", "hr", "fr", "nr", "dr", "str"],
+  nl: ["ca", "bijv", "d.w.z", "enz", "dhr", "mevr", "nr", "dr"],
+  en: ["mr", "mrs", "ms", "dr", "st", "vs", "e.g", "i.e", "etc"],
+  es: ["sr", "sra", "srta", "dr", "dra", "ud", "uds", "p.ej", "etc"],
+  ca: ["sr", "sra", "dr", "dra", "p.ex", "etc"],
+  fr: ["m", "mme", "mlle", "dr", "etc"],
+  it: ["sig", "dott", "dr", "ecc"],
+  pt: ["sr", "sra", "dr", "dra", "etc"],
+};
 
-const endsInAbbreviation = (s: string) => {
+const endsInAbbreviation = (s: string, lang: string) => {
   const m = /(?:^|[\s(“"«])([\p{L}.]+)\.\s*$/u.exec(s);
-  return !!m && ABBREVIATIONS.includes(m[1].toLocaleLowerCase());
+  return !!m && !!ABBREVIATIONS[lang]?.includes(m[1].toLocaleLowerCase());
 };
 /** «“Kom!” sagde hun.» is one sentence: what follows the quote is lower case. */
 const continues = (s: string) => /^[\s"“”„'’«»)\]]*\p{Ll}/u.test(s);
@@ -32,7 +41,7 @@ export function splitSentences(text: string, lang: string): SplitSentence[] {
       const parts: string[] = [];
       for (const { segment } of segmenter.segment(line)) {
         const previous = parts[parts.length - 1];
-        if (previous !== undefined && (continues(segment) || endsInAbbreviation(previous)))
+        if (previous !== undefined && (continues(segment) || endsInAbbreviation(previous, lang)))
           parts[parts.length - 1] = previous + segment;
         else parts.push(segment);
       }
@@ -62,6 +71,7 @@ export function newSentence(textId: string, s: SplitSentence, extra: Partial<Sen
     reading: null,
     audio_path: null,
     image_path: null,
+    emoji: null,
     start_s: null,
     end_s: null,
     words: null,

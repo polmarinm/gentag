@@ -181,7 +181,7 @@ export function ErrorNote({ message, onRetry }: { message: string | null; onRetr
   return (
     <div role="alert" className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-danger/10 px-3 py-2 text-sm text-danger">
       <p>{message}</p>
-      {onRetry && <button type="button" className="btn" onClick={onRetry}>Reintentar</button>}
+      {onRetry && <button type="button" className="btn" onClick={onRetry}>Try again</button>}
     </div>
   );
 }
@@ -191,6 +191,6 @@ export function errText(e: unknown) {
   const text = e instanceof Error ? e.message : String((e as { message?: string } | null)?.message ?? e);
   // Each browser has its own words for "no connection".
   if (/load failed|failed to fetch|networkerror|network request failed|connection was lost|timed out|timeout|aborted/i.test(text))
-    return "No hay conexión. No se ha perdido nada: inténtalo otra vez en un momento.";
+    return "No connection. Nothing was lost: try again in a moment.";
   return text;
 }

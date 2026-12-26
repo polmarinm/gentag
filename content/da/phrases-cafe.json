@@ -1,0 +1,39 @@
+{
+  "slug": "phrases-cafe",
+  "kind": "phrases",
+  "level": 1,
+  "title": "En kop kaffe",
+  "titles": {
+    "en": "A cup of coffee",
+    "es": "Una taza de café"
+  },
+  "emoji": "☕",
+  "source": "Wikivoyage and Tatoeba",
+  "source_url": "https://en.wikivoyage.org/wiki/Danish_phrasebook",
+  "license": "CC BY-SA 4.0 (Wikivoyage), CC BY 2.0 FR (Tatoeba)",
+  "credits": {
+    "author": "Wikivoyage and Tatoeba contributors"
+  },
+  "sentences": [
+    {"page":1,"text":"Kan jeg se menuen?","en":"Can I see the menu?","es":"¿Puedo ver la carta?","emoji":"📖","from":"wikivoyage"},
+    {"page":2,"text":"Kan jeg få en kop kaffe?","en":"Can I have a cup of coffee?","es":"¿Me trae una taza de café?","emoji":"☕","from":"wikivoyage"},
+    {"page":3,"text":"Kan jeg få et glas vand?","en":"Can I have a glass of water?","es":"¿Me trae un vaso de agua?","emoji":"🥛","from":"wikivoyage"},
+    {"page":4,"text":"Jeg vil gerne have kyllingesuppe.","en":"I would like chicken soup.","es":"Quiero sopa de pollo, por favor.","emoji":"🍲","from":"tatoeba:464065"},
+    {"page":5,"text":"Jeg er vegetar.","en":"I am a vegetarian.","es":"Soy vegetariano.","emoji":"🥦","from":"wikivoyage"},
+    {"page":6,"text":"Værsgo.","en":"Here you are.","es":"Aquí tienes.","emoji":"🤲","from":"tatoeba:3589647"},
+    {"page":7,"text":"Det var lækkert.","en":"It was delicious.","es":"Estaba riquísimo.","emoji":"😋","from":"wikivoyage"},
+    {"page":8,"text":"En til, tak.","en":"One more, please.","es":"Otro más, por favor.","emoji":"☝️","from":"wikivoyage"},
+    {"page":9,"text":"Kan jeg få regningen?","en":"Can I have the bill?","es":"¿Me trae la cuenta?","emoji":"🧾","from":"tatoeba:13047099"}
+  ],
+  "items": [
+    {"s":0,"text":"Kan jeg se menuen?","kind":"clause","en":"Can I see the menu?","es":"¿Puedo ver la carta?"},
+    {"s":1,"text":"Kan jeg få","kind":"phrase","en":"can I have","es":"me trae"},
+    {"s":1,"text":"en kop kaffe","kind":"phrase","en":"a cup of coffee","es":"una taza de café"},
+    {"s":2,"text":"et glas vand","kind":"phrase","en":"a glass of water","es":"un vaso de agua"},
+    {"s":3,"text":"jeg vil gerne have","kind":"phrase","en":"I would like","es":"quiero (con educación)"},
+    {"s":5,"text":"Værsgo","kind":"clause","en":"Here you are","es":"Aquí tienes"},
+    {"s":6,"text":"Det var lækkert","kind":"clause","en":"It was delicious","es":"Estaba riquísimo"},
+    {"s":7,"text":"En til, tak","kind":"clause","en":"One more, please","es":"Otro más, por favor"},
+    {"s":8,"text":"regningen","kind":"word","en":"the bill","es":"la cuenta"}
+  ]
+}

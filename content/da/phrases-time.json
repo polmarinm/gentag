@@ -1,0 +1,37 @@
+{
+  "slug": "phrases-time",
+  "kind": "phrases",
+  "level": 1,
+  "title": "Hvad er klokken?",
+  "titles": {
+    "en": "What time is it?",
+    "es": "¿Qué hora es?"
+  },
+  "emoji": "🕒",
+  "source": "Wikivoyage and Tatoeba",
+  "source_url": "https://en.wikivoyage.org/wiki/Danish_phrasebook",
+  "license": "CC BY-SA 4.0 (Wikivoyage), CC BY 2.0 FR (Tatoeba)",
+  "credits": {
+    "author": "Wikivoyage and Tatoeba contributors"
+  },
+  "sentences": [
+    {"page":1,"text":"Hvad er klokken?","en":"What time is it?","es":"¿Qué hora es?","emoji":"🕒","from":"tatoeba:618962"},
+    {"page":2,"text":"Klokken er ti.","en":"It is ten o'clock.","es":"Son las diez.","emoji":"🕙","from":"tatoeba:10567199"},
+    {"page":3,"text":"Klokken er halv et.","en":"It is half past twelve.","es":"Son las doce y media.","emoji":"🕧","from":"tatoeba:13388428"},
+    {"page":4,"text":"Undskyld, at jeg kommer for sent.","en":"I'm sorry I'm late.","es":"Perdón por llegar tarde.","emoji":"🏃","from":"tatoeba:13845982"},
+    {"page":5,"text":"Hvornår kan vi mødes igen?","en":"When can we meet again?","es":"¿Cuándo podemos vernos otra vez?","emoji":"📅","from":"tatoeba:2029664"},
+    {"page":6,"text":"Vi ses i eftermiddag.","en":"See you this afternoon.","es":"Nos vemos esta tarde.","emoji":"🌤️","from":"tatoeba:6902658"},
+    {"page":7,"text":"Vi ses på onsdag!","en":"See you on Wednesday!","es":"¡Nos vemos el miércoles!","emoji":"🗓️","from":"tatoeba:4360455"},
+    {"page":8,"text":"God weekend!","en":"Have a good weekend!","es":"¡Buen fin de semana!","emoji":"🎉","from":"tatoeba:1877875"}
+  ],
+  "items": [
+    {"s":0,"text":"Hvad er klokken?","kind":"clause","en":"What time is it?","es":"¿Qué hora es?"},
+    {"s":1,"text":"klokken er ti","kind":"clause","en":"it is ten o'clock","es":"son las diez"},
+    {"s":2,"text":"halv et","kind":"phrase","en":"half past twelve (half of one)","es":"las doce y media (media hacia la una)"},
+    {"s":3,"text":"for sent","kind":"phrase","en":"too late","es":"demasiado tarde"},
+    {"s":4,"text":"hvornår kan vi mødes","kind":"clause","en":"when can we meet","es":"cuándo podemos vernos"},
+    {"s":5,"text":"i eftermiddag","kind":"phrase","en":"this afternoon","es":"esta tarde"},
+    {"s":6,"text":"på onsdag","kind":"phrase","en":"on Wednesday","es":"el miércoles"},
+    {"s":7,"text":"God weekend!","kind":"clause","en":"Have a good weekend!","es":"¡Buen fin de semana!"}
+  ]
+}

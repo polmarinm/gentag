@@ -40,7 +40,7 @@ export async function createText(
   lang: string,
 ): Promise<TextWithSentences> {
   const split = splitSentences(t.content, lang);
-  if (!split.length) throw new Error("Escribe o pega algo de texto.");
+  if (!split.length) throw new Error("Write or paste some text.");
   // Recordings keep one sentence per subtitle line, so each knows when it sounds.
   const timed: Sentence[] = (t.segments ?? []).map((s, i) =>
     newSentence(t.id, { content: s.text.trim(), paragraph: i }, { start_s: s.start, end_s: s.end, position: i }),
@@ -72,8 +72,8 @@ function applyEditedLines(textId: string, old: Sentence[], content: string, lang
 
 export async function editText(text: TextWithSentences, title: string, content: string, lang: string): Promise<TextWithSentences> {
   const sentences = applyEditedLines(text.id, text.sentences, content, lang);
-  if (!title.trim()) throw new Error("Ponle un título.");
-  if (!sentences.length) throw new Error("El texto no puede quedarse vacío.");
+  if (!title.trim()) throw new Error("Give it a title.");
+  if (!sentences.length) throw new Error("The text can't be empty.");
   await save({ id: text.id, title: title.trim(), source_type: text.source_type }, sentences, lang);
   const kept = new Set(sentences.map((s) => s.audio_path));
   await removeMedia(text.sentences.map((s) => s.audio_path).filter((p) => !kept.has(p)));
@@ -122,7 +122,7 @@ export async function translateSentences(sentences: Sentence[], settings: Settin
   const missing = sentences.filter((s) => !s.translation);
   if (!missing.length) return sentences;
   const out = await translateSegments(settings.models.chat, missing.map((s) => s.content), langs);
-  if (out.length !== missing.length) throw new Error("La traducción ha llegado incompleta. Inténtalo otra vez.");
+  if (out.length !== missing.length) throw new Error("The translation arrived incomplete. Try again.");
   const byId = new Map(missing.map((s, i) => [s.id, out[i]]));
   for (const [id, translation] of byId) must(await supabase.from("sentences").update({ translation }).eq("id", id));
   return sentences.map((s) => (byId.has(s.id) ? { ...s, translation: byId.get(s.id)! } : s));

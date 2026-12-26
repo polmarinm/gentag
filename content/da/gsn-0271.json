@@ -1,0 +1,38 @@
+{
+  "slug": "gsn-0271",
+  "kind": "story",
+  "level": 1,
+  "title": "To",
+  "titles": {
+    "en": "Two",
+    "es": "Dos"
+  },
+  "cover": "0271/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/da/0271/",
+  "license": "CC BY-NC 3.0",
+  "credits": {
+    "author": "Carole Bloch",
+    "illustrator": "Richard MacIntosh",
+    "translator": "Kim Sandvad West",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; small spelling and translation corrections by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"To små hænder til at holde med.","en":"Two little hands to hold.","es":"Dos pequeñas manos para sostener.","image":"0271/02"},
+    {"page":3,"text":"To små fødder til at sparke med.","en":"Two little feet to kick.","es":"Dos pequeños pies para patear.","image":"0271/03"},
+    {"page":4,"text":"To små øjne til at se med.","en":"Two little eyes to see.","es":"Dos pequeños ojos para ver.","image":"0271/04"},
+    {"page":5,"text":"To små ører til at lytte med.","en":"Two little ears to hear.","es":"Dos pequeños oídos para escuchar.","image":"0271/05"},
+    {"page":6,"text":"Og to kærlige arme til at kramme med!","en":"And two loving arms to hug!","es":"¡Y dos brazos cariñosos para abrazar!","image":"0271/06"}
+  ],
+  "items": [
+    {"s":0,"text":"små","kind":"word","en":"small (several)","es":"pequeños"},
+    {"s":0,"text":"hænder","kind":"word","en":"hands","es":"manos"},
+    {"s":1,"text":"fødder","kind":"word","en":"feet","es":"pies"},
+    {"s":2,"text":"øjne","kind":"word","en":"eyes","es":"ojos"},
+    {"s":3,"text":"ører","kind":"word","en":"ears","es":"orejas"},
+    {"s":3,"text":"til at lytte med","kind":"phrase","en":"to listen with","es":"para escuchar"},
+    {"s":4,"text":"arme","kind":"word","en":"arms","es":"brazos"},
+    {"s":4,"text":"kramme","kind":"word","en":"hug","es":"abrazar"}
+  ]
+}

@@ -24,15 +24,10 @@ export function setApiKey(key: string | null) {
   }
 }
 
-function headers(json = true): HeadersInit {
+function headers(): HeadersInit {
   const key = getApiKey();
   if (!key) throw new Error("No OpenRouter API key set. Add it in Settings.");
-  const h: Record<string, string> = {
-    Authorization: `Bearer ${key}`,
-    "X-Title": "Gentag",
-  };
-  if (json) h["Content-Type"] = "application/json";
-  return h;
+  return { Authorization: `Bearer ${key}`, "X-Title": "Gentag", "Content-Type": "application/json" };
 }
 
 async function fail(res: Response): Promise<never> {
@@ -141,6 +136,14 @@ export type Transcription = {
   segments?: { start: number; end: number; text: string }[];
 };
 
+/** In pieces: a long recording has more bytes than a function takes as arguments. */
+async function base64(blob: Blob): Promise<string> {
+  const bytes = new Uint8Array(await blob.arrayBuffer());
+  let binary = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(binary);
+}
+
 /** Speech-to-text. `withSegments` asks for timestamps (Whisper's verbose_json). */
 export async function transcribe(
   model: string,
@@ -148,15 +151,18 @@ export async function transcribe(
   filename: string,
   opts: { language?: string; withSegments?: boolean } = {},
 ): Promise<Transcription> {
-  const form = new FormData();
-  form.append("file", audio, filename);
-  form.append("model", model);
-  if (opts.language) form.append("language", opts.language);
-  if (opts.withSegments) {
-    form.append("response_format", "verbose_json");
-    form.append("timestamp_granularities[]", "segment");
-  }
-  const res = await fetch(`${BASE}/audio/transcriptions`, { method: "POST", headers: headers(false), body: form });
+  const res = await fetch(`${BASE}/audio/transcriptions`, {
+    method: "POST",
+    headers: headers(),
+    body: JSON.stringify({
+      model,
+      input_audio: { data: await base64(audio), format: filename.split(".").pop() },
+      ...(opts.language && { language: opts.language }),
+      ...(opts.withSegments && { response_format: "verbose_json", timestamp_granularities: ["segment"] }),
+      // Together accepts the request for timestamps and then leaves them out.
+      provider: { ignore: ["together"] },
+    }),
+  });
   if (!res.ok) await fail(res);
   const data = await res.json();
   return {

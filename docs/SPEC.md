@@ -43,7 +43,7 @@ The goal is not the perfect method for everyone, but a simple tool that implemen
   - Chat / JSON: `POST /api/v1/chat/completions` (structured output via `response_format: json_schema`).
   - Images: `POST /api/v1/images` (`b64_json`).
   - Text-to-speech: `POST /api/v1/audio/speech` (`response_format: "mp3"`, raw bytes back).
-  - Transcription: `POST /api/v1/audio/transcriptions` (multipart, `openai/whisper-1`, `verbose_json` for segments).
+  - Transcription: `POST /api/v1/audio/transcriptions` (base64 JSON, `openai/whisper-large-v3`, `verbose_json` for segments).
 - **Scheduling**: FSRS via `ts-fsrs` (MIT). No Anki code (Anki is AGPL).
 - **Media**: images converted to WebP in the browser, audio as MP3/WebM, stored in a
   private Supabase Storage bucket under `<user_id>/…`.
@@ -90,7 +90,7 @@ stored under the learner's **local** day, which is what streaks and weekly goals
 | `writings` | Your writing (saved before it is corrected), its correction, mistakes found. |
 | `coach_messages` | Coach chat history, including proposals and whether you accepted them. |
 | `events` | Usage log, only with the learner's consent. Can be added to, never changed. |
-| `catalog_texts`, `catalog_sentences`, `catalog_items` | Real texts shared by everyone, with source, licence and authors. Learners read what is published; starting one copies it into their own `texts`. Their media lives in the public `catalog` bucket, with paths that start with `catalog/`. |
+| `catalog_texts`, `catalog_sentences`, `catalog_items` | Real texts shared by everyone, with source, licence and authors. Learners read what is published; starting one copies it into their own `texts`. Their media lives in the public `catalog` bucket, with paths that start with `catalog/`. They are written in `content/` and published from there: see `content/README.md`. Phrases carry an emoji instead of a picture. |
 
 Anything that touches several rows is one database function, so it is saved whole or not
 at all: `record_review`, `undo_review`, `record_practice`, `complete_step`, `save_text`,

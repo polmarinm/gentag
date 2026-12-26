@@ -1,0 +1,38 @@
+{
+  "slug": "phrases-feelings",
+  "kind": "phrases",
+  "level": 1,
+  "title": "Hvordan har du det?",
+  "titles": {
+    "en": "How are you feeling?",
+    "es": "¿Cómo te encuentras?"
+  },
+  "emoji": "🤒",
+  "source": "Wikivoyage and Tatoeba",
+  "source_url": "https://en.wikivoyage.org/wiki/Danish_phrasebook",
+  "license": "CC BY-SA 4.0 (Wikivoyage), CC BY 2.0 FR (Tatoeba)",
+  "credits": {
+    "author": "Wikivoyage and Tatoeba contributors"
+  },
+  "sentences": [
+    {"page":1,"text":"Hvordan har du det?","en":"How are you feeling?","es":"¿Cómo te encuentras?","emoji":"💛","from":"tatoeba:400931"},
+    {"page":2,"text":"Jeg har det godt.","en":"I'm fine.","es":"Estoy bien.","emoji":"😀","from":"tatoeba:618707"},
+    {"page":3,"text":"Jeg er træt.","en":"I'm tired.","es":"Estoy cansado.","emoji":"😴","from":"tatoeba:618876"},
+    {"page":4,"text":"Jeg er sulten.","en":"I'm hungry.","es":"Tengo hambre.","emoji":"🍽️","from":"tatoeba:654742"},
+    {"page":5,"text":"Jeg er tørstig.","en":"I'm thirsty.","es":"Tengo sed.","emoji":"💧","from":"tatoeba:618833"},
+    {"page":6,"text":"Jeg har hovedpine.","en":"I have a headache.","es":"Me duele la cabeza.","emoji":"🤕","from":"tatoeba:539140"},
+    {"page":7,"text":"Jeg har ondt i halsen, og jeg har feber.","en":"I have a sore throat and a fever.","es":"Me duele la garganta y tengo fiebre.","emoji":"🤒","from":"tatoeba:6441916"},
+    {"page":8,"text":"Jeg har brug for en læge.","en":"I need a doctor.","es":"Necesito un médico.","emoji":"🩺","from":"tatoeba:2474161"}
+  ],
+  "items": [
+    {"s":0,"text":"Hvordan har du det?","kind":"clause","en":"How are you feeling?","es":"¿Cómo te encuentras?"},
+    {"s":1,"text":"Jeg har det godt","kind":"clause","en":"I'm fine","es":"Estoy bien"},
+    {"s":2,"text":"træt","kind":"word","en":"tired","es":"cansado"},
+    {"s":3,"text":"Jeg er sulten","kind":"clause","en":"I'm hungry","es":"Tengo hambre"},
+    {"s":4,"text":"tørstig","kind":"word","en":"thirsty","es":"con sed"},
+    {"s":5,"text":"hovedpine","kind":"word","en":"headache","es":"dolor de cabeza"},
+    {"s":6,"text":"jeg har ondt i halsen","kind":"clause","en":"I have a sore throat","es":"me duele la garganta"},
+    {"s":6,"text":"feber","kind":"word","en":"fever","es":"fiebre"},
+    {"s":7,"text":"en læge","kind":"phrase","en":"a doctor","es":"un médico"}
+  ]
+}

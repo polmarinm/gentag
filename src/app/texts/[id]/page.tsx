@@ -11,6 +11,7 @@ import Dictation from "@/components/text/Dictation";
 import EditText from "@/components/text/EditText";
 import Recite from "@/components/text/Recite";
 import Chunks from "@/components/text/Chunks";
+import Credits from "@/components/text/Credits";
 import { removeMedia } from "@/lib/media";
 import { supabase, must } from "@/lib/supabase";
 import { loadText } from "@/lib/texts";
@@ -116,6 +117,7 @@ export default function TextPage() {
           {tab === "dictation" && <Dictation text={text} update={update} />}
           {tab === "recite" && <Recite text={text} update={update} />}
           {tab === "chunks" && <Chunks text={text} />}
+          {text.catalog_text_id && <Credits id={text.catalog_text_id} />}
         </>
       )}
     </div>

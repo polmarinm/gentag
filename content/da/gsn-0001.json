@@ -1,0 +1,51 @@
+{
+  "slug": "gsn-0001",
+  "kind": "story",
+  "level": 2,
+  "title": "En meget høj mand",
+  "titles": {
+    "en": "A very tall man",
+    "es": "Un hombre muy alto"
+  },
+  "cover": "0001/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/da/0001/",
+  "license": "CC BY 3.0",
+  "credits": {
+    "author": "Cornelius Gulere",
+    "illustrator": "Catherine Groenewald",
+    "translator": "Kim Sandvad West",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; small spelling and translation corrections by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"Hans hakke var for kort.","en":"His hoe was too short.","es":"Su azadón era demasiado corto.","image":"0001/02"},
+    {"page":3,"text":"Hans dør var for lav.","en":"His doorway was too low.","es":"Su puerta era demasiado baja.","image":"0001/03"},
+    {"page":4,"text":"Hans seng var for kort.","en":"His bed was too short.","es":"Su cama era demasiado corta.","image":"0001/04"},
+    {"page":5,"text":"Hans cykel var for lav.","en":"His bicycle was too low.","es":"Su bicicleta era demasiado baja.","image":"0001/05"},
+    {"page":6,"text":"Denne mand var for høj!","en":"This man was too tall!","es":"¡Este hombre era demasiado alto!","image":"0001/06"},
+    {"page":7,"text":"Han lavede et meget langt hakkeskaft.","en":"He made a very long hoe handle.","es":"Hizo un palo muy largo para el azadón.","image":"0001/07"},
+    {"page":8,"text":"Han lavede en meget høj dørkarm.","en":"He made a very high door frame.","es":"Hizo un marco de puerta muy alto.","image":"0001/08"},
+    {"page":9,"text":"Han lavede en meget lang seng.","en":"He made a very long bed.","es":"Hizo una cama muy larga.","image":"0001/09"},
+    {"page":10,"text":"Han købte en meget høj cykel.","en":"He bought a very high bicycle.","es":"Compró una bicicleta muy alta.","image":"0001/10"},
+    {"page":11,"text":"Han sad på en meget høj stol.","en":"He sat on a very high chair.","es":"Se sentó en una silla muy alta.","image":"0001/11"},
+    {"page":11,"text":"Han spiste med en meget lang gaffel.","en":"He ate with a very long fork.","es":"Comió con un tenedor muy largo.","image":"0001/11"},
+    {"page":12,"text":"Han forlod sit hus og boede i en stor skov.","en":"He left his house and lived in a big forest.","es":"Se fue de su casa y vivió en un gran bosque.","image":"0001/12"},
+    {"page":12,"text":"Han levede i mange år.","en":"He lived for many years.","es":"Vivió muchos años.","image":"0001/12"}
+  ],
+  "items": [
+    {"s":0,"text":"for kort","kind":"phrase","en":"too short","es":"demasiado corto"},
+    {"s":1,"text":"for lav","kind":"phrase","en":"too low","es":"demasiado bajo"},
+    {"s":2,"text":"hans seng","kind":"phrase","en":"his bed","es":"su cama"},
+    {"s":3,"text":"hans cykel","kind":"phrase","en":"his bicycle","es":"su bicicleta"},
+    {"s":4,"text":"denne mand","kind":"phrase","en":"this man","es":"este hombre"},
+    {"s":5,"text":"han lavede","kind":"phrase","en":"he made","es":"hizo"},
+    {"s":6,"text":"meget høj","kind":"phrase","en":"very high, very tall","es":"muy alto"},
+    {"s":8,"text":"han købte","kind":"phrase","en":"he bought","es":"compró"},
+    {"s":9,"text":"sad på","kind":"phrase","en":"sat on","es":"se sentó en"},
+    {"s":10,"text":"en meget lang gaffel","kind":"phrase","en":"a very long fork","es":"un tenedor muy largo"},
+    {"s":11,"text":"forlod","kind":"word","en":"left","es":"dejó"},
+    {"s":11,"text":"en stor skov","kind":"phrase","en":"a big forest","es":"un gran bosque"},
+    {"s":12,"text":"i mange år","kind":"phrase","en":"for many years","es":"durante muchos años"}
+  ]
+}

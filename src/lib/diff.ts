@@ -49,12 +49,3 @@ export function wordDiff(reference: string, attempt: string): { tokens: DiffToke
   const accuracy = a.length === 0 ? 0 : Math.max(0, (matched - extra * 0.5) / a.length);
   return { tokens, accuracy };
 }
-
-/** Splits text into sentences for dictation. */
-export function splitSentences(text: string): string[] {
-  return text
-    .replace(/\s+/g, " ")
-    .split(/(?<=[.!?…。！？])\s+/)
-    .map((s) => s.trim())
-    .filter(Boolean);
-}

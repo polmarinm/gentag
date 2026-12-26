@@ -1,0 +1,48 @@
+{
+  "slug": "gsn-0210",
+  "kind": "story",
+  "level": 2,
+  "title": "Tingi og køerne",
+  "titles": {
+    "en": "Tingi and the cows",
+    "es": "Tingi y las vacas"
+  },
+  "cover": "0210/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/da/0210/",
+  "license": "CC BY 3.0",
+  "credits": {
+    "author": "Ingrid Schechter",
+    "illustrator": "Ingrid Schechter",
+    "translator": "Kim Sandvad West",
+    "translator_es": "Espen Stranger-Johannessen",
+    "changes": "Split into sentences; small spelling and translation corrections by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"Tingi boede sammen med sin bedstemor.","en":"Tingi lived with his grandmother.","es":"Tingi vivía con su abuela.","image":"0210/02"},
+    {"page":3,"text":"Han plejede at passe køerne sammen med hende.","en":"He used to look after the cows with her.","es":"Solía cuidar las vacas con ella.","image":"0210/03"},
+    {"page":4,"text":"En dag kom soldaterne.","en":"One day the soldiers came.","es":"Un día llegaron los soldados.","image":"0210/04"},
+    {"page":5,"text":"De tog køerne.","en":"They took the cows away.","es":"Se llevaron las vacas.","image":"0210/05"},
+    {"page":6,"text":"Tingi og hans bedstemor løb væk og gemte sig.","en":"Tingi and his grandmother ran away and hid.","es":"Tingi y su abuela huyeron para esconderse.","image":"0210/06"},
+    {"page":7,"text":"De gemte sig i skoven, indtil natten kom.","en":"They hid in the forest until night came.","es":"Se escondieron en el bosque hasta que llegó la noche.","image":"0210/07"},
+    {"page":8,"text":"Så kom soldaterne tilbage.","en":"Then the soldiers came back.","es":"Entonces volvieron los soldados.","image":"0210/08"},
+    {"page":9,"text":"Bedstemor gemte Tingi under bladene.","en":"Grandmother hid Tingi under the leaves.","es":"La abuela escondió a Tingi debajo de las hojas.","image":"0210/09"},
+    {"page":10,"text":"En af soldaterne satte sin højre fod på ham, men han sagde ikke noget.","en":"One of the soldiers put his right foot on him, but he did not say anything.","es":"Uno de los soldados puso su pie derecho sobre él, pero él no dijo nada.","image":"0210/10"},
+    {"page":11,"text":"Da det var sikkert, kom Tingi og hans bedstemor ud.","en":"When it was safe, Tingi and his grandmother came out.","es":"Cuando estuvieron a salvo, Tingi y su abuela salieron.","image":"0210/11"},
+    {"page":12,"text":"De sneg sig stille hjem.","en":"They crept home very quietly.","es":"Volvieron a casa a escondidas y en silencio.","image":"0210/12"}
+  ],
+  "items": [
+    {"s":0,"text":"boede sammen med","kind":"phrase","en":"lived with","es":"vivía con"},
+    {"s":0,"text":"sin bedstemor","kind":"phrase","en":"his own grandmother","es":"su abuela"},
+    {"s":1,"text":"plejede at","kind":"phrase","en":"used to","es":"solía"},
+    {"s":1,"text":"passe","kind":"word","en":"look after","es":"cuidar"},
+    {"s":2,"text":"en dag","kind":"phrase","en":"one day","es":"un día"},
+    {"s":3,"text":"de tog","kind":"phrase","en":"they took","es":"se llevaron"},
+    {"s":4,"text":"løb væk","kind":"phrase","en":"ran away","es":"huyó corriendo"},
+    {"s":4,"text":"gemte sig","kind":"phrase","en":"hid","es":"se escondió"},
+    {"s":6,"text":"kom soldaterne tilbage","kind":"clause","en":"the soldiers came back","es":"volvieron los soldados"},
+    {"s":7,"text":"under bladene","kind":"phrase","en":"under the leaves","es":"debajo de las hojas"},
+    {"s":8,"text":"sagde ikke noget","kind":"phrase","en":"did not say anything","es":"no dijo nada"},
+    {"s":9,"text":"sikkert","kind":"word","en":"safe","es":"seguro"}
+  ]
+}

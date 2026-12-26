@@ -100,7 +100,7 @@ export default function WritingPage() {
   function reopen(p: Past) {
     setErr(null);
     if (p.feedback) return show(p.id, p.feedback, p.text_id);
-    if (draft.trim() && draft !== p.original && !confirm("Se cambiará lo que tienes escrito ahora. ¿Seguir?")) return;
+    if (draft.trim() && draft !== p.original && !confirm("This replaces what you are writing now. Continue?")) return;
     setDraft(p.original);
     setPrompt(p.prompt ?? PROMPTS[0]);
     setDraftId(p.id);
@@ -129,7 +129,7 @@ export default function WritingPage() {
       );
       const cards = await createItems(userId, text.id, linkToSentences(chunks, text.sentences), settings, (d, t) => setBusy(`Creating cards… ${d}/${t}`));
       const voice = await voiceSentences(userId, text.sentences, settings, (_, d, t) => setBusy(`Creating audio… ${d}/${t}`));
-      if (cards.failed || voice.failed) setErr("Guardado, pero falta parte del audio. Puedes generarlo desde el texto.");
+      if (cards.failed || voice.failed) setErr("Saved, but some audio is missing. You can generate it from the text.");
       setSavedTextId(text.id);
     } catch (e) {
       setErr(errText(e));
@@ -224,7 +224,7 @@ export default function WritingPage() {
             {past.map((p) => (
               <li key={p.id} className="flex justify-between gap-3 text-muted">
                 <button className="truncate text-start hover:text-foreground" onClick={() => reopen(p)}>{p.original}</button>
-                <span className="shrink-0">{p.feedback ? new Date(p.created_at).toLocaleDateString() : "sin corregir"}</span>
+                <span className="shrink-0">{p.feedback ? new Date(p.created_at).toLocaleDateString() : "not corrected"}</span>
               </li>
             ))}
           </ul>

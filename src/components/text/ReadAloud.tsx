@@ -37,7 +37,7 @@ export default function ReadAloud({ text }: Pick<TextProps, "text">) {
         <BlobAudio blob={rec.blob} />
       </div>
       <ErrorNote message={rec.error ?? err} />
-      <TextBody sentences={text.sentences} lang={langs.targetCode} playing={player.playing} onPick={rec.recording ? undefined : (i) => play(i)} />
+      <TextBody sentences={text.sentences} lang={langs.targetCode} playing={player.playing} word={player.word} onPick={rec.recording ? undefined : (i) => play(i)} />
     </div>
   );
 }

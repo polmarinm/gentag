@@ -1,0 +1,37 @@
+{
+  "slug": "phrases-names",
+  "kind": "phrases",
+  "level": 1,
+  "title": "Hvad hedder du?",
+  "titles": {
+    "en": "What is your name?",
+    "es": "¿Cómo te llamas?"
+  },
+  "emoji": "🙋",
+  "source": "Wikivoyage and Tatoeba",
+  "source_url": "https://en.wikivoyage.org/wiki/Danish_phrasebook",
+  "license": "CC BY-SA 4.0 (Wikivoyage), CC BY 2.0 FR (Tatoeba)",
+  "credits": {
+    "author": "Wikivoyage and Tatoeba contributors"
+  },
+  "sentences": [
+    {"page":1,"text":"Hvad hedder du?","en":"What is your name?","es":"¿Cómo te llamas?","emoji":"🙋","from":"tatoeba:628420"},
+    {"page":2,"text":"Jeg hedder Anna.","en":"My name is Anna.","es":"Me llamo Anna.","emoji":"📛","from":"wikivoyage"},
+    {"page":3,"text":"Hvor kommer du fra?","en":"Where are you from?","es":"¿De dónde eres?","emoji":"🌍","from":"tatoeba:513043"},
+    {"page":4,"text":"Jeg kommer fra Norge.","en":"I am from Norway.","es":"Soy de Noruega.","emoji":"🇳🇴","from":"tatoeba:1945103"},
+    {"page":5,"text":"Hvor bor du?","en":"Where do you live?","es":"¿Dónde vives?","emoji":"🏠","from":"tatoeba:476032"},
+    {"page":6,"text":"Jeg bor i Danmark.","en":"I live in Denmark.","es":"Vivo en Dinamarca.","emoji":"🇩🇰","from":"tatoeba:12096088"},
+    {"page":7,"text":"Hvor gammel er du?","en":"How old are you?","es":"¿Cuántos años tienes?","emoji":"🎂","from":"tatoeba:683798"},
+    {"page":8,"text":"Det var hyggeligt at møde dig.","en":"It was nice to meet you.","es":"Ha sido un placer conocerte.","emoji":"🤝","from":"wikivoyage"}
+  ],
+  "items": [
+    {"s":0,"text":"Hvad hedder du?","kind":"clause","en":"What is your name?","es":"¿Cómo te llamas?"},
+    {"s":1,"text":"jeg hedder","kind":"phrase","en":"my name is","es":"me llamo"},
+    {"s":2,"text":"Hvor kommer du fra?","kind":"clause","en":"Where are you from?","es":"¿De dónde eres?"},
+    {"s":3,"text":"jeg kommer fra","kind":"phrase","en":"I am from","es":"soy de"},
+    {"s":4,"text":"Hvor bor du?","kind":"clause","en":"Where do you live?","es":"¿Dónde vives?"},
+    {"s":5,"text":"jeg bor i","kind":"phrase","en":"I live in","es":"vivo en"},
+    {"s":6,"text":"Hvor gammel er du?","kind":"clause","en":"How old are you?","es":"¿Cuántos años tienes?"},
+    {"s":7,"text":"Det var hyggeligt at møde dig","kind":"clause","en":"It was nice to meet you","es":"Ha sido un placer conocerte"}
+  ]
+}

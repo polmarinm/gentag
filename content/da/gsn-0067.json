@@ -1,0 +1,43 @@
+{
+  "slug": "gsn-0067",
+  "kind": "story",
+  "level": 1,
+  "title": "At lave mad",
+  "titles": {
+    "en": "Cooking",
+    "es": "Cocinando"
+  },
+  "cover": "0067/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/da/0067/",
+  "license": "CC BY-NC 3.0",
+  "credits": {
+    "author": "Clare Verbeek, Thembani Dladla, Zanele Buthelezi",
+    "illustrator": "Kathy Arbuckle, Ingrid Schechter",
+    "translator": "Kim Sandvad West",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; small spelling and translation corrections by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"Jeg skræller kartoflerne.","en":"I peel the potatoes.","es":"Pelo las papas.","image":"0067/02"},
+    {"page":3,"text":"Jeg hakker et kålhoved.","en":"I chop a cabbage.","es":"Pico un repollo.","image":"0067/03"},
+    {"page":4,"text":"Jeg river gulerødderne.","en":"I grate the carrots.","es":"Rallo las zanahorias.","image":"0067/04"},
+    {"page":5,"text":"Jeg vasker bønnerne.","en":"I wash the beans.","es":"Lavo los frijoles.","image":"0067/05"},
+    {"page":6,"text":"Jeg skærer græskarret i stykker.","en":"I cut the pumpkin into pieces.","es":"Corto la calabaza en trozos.","image":"0067/06"},
+    {"page":7,"text":"Jeg hakker spinaten.","en":"I chop the spinach.","es":"Pico la espinaca.","image":"0067/07"},
+    {"page":8,"text":"Min mor hakker løgene.","en":"My mom chops the onions.","es":"Mi mamá trocea las cebollas.","image":"0067/08"},
+    {"page":9,"text":"Løg får mig til at græde, når de bliver hakket.","en":"Onions make me cry when they are chopped.","es":"Las cebollas me hacen llorar cuando las cortan.","image":"0067/09"}
+  ],
+  "items": [
+    {"s":0,"text":"skræller","kind":"word","en":"peel","es":"pelo (pelar)"},
+    {"s":0,"text":"kartoflerne","kind":"word","en":"the potatoes","es":"las papas"},
+    {"s":1,"text":"hakker","kind":"word","en":"chop","es":"pico (picar)"},
+    {"s":2,"text":"gulerødderne","kind":"word","en":"the carrots","es":"las zanahorias"},
+    {"s":3,"text":"vasker","kind":"word","en":"wash","es":"lavo (lavar)"},
+    {"s":3,"text":"bønnerne","kind":"word","en":"the beans","es":"los frijoles"},
+    {"s":4,"text":"skærer","kind":"word","en":"cut","es":"corto (cortar)"},
+    {"s":4,"text":"i stykker","kind":"phrase","en":"into pieces","es":"en trozos"},
+    {"s":6,"text":"løgene","kind":"word","en":"the onions","es":"las cebollas"},
+    {"s":7,"text":"græde","kind":"word","en":"cry","es":"llorar"}
+  ]
+}

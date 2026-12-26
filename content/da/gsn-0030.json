@@ -1,0 +1,41 @@
+{
+  "slug": "gsn-0030",
+  "kind": "story",
+  "level": 1,
+  "title": "Følelser",
+  "titles": {
+    "en": "Feelings",
+    "es": "Sentimientos"
+  },
+  "cover": "0030/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/da/0030/",
+  "license": "CC BY-NC 3.0",
+  "credits": {
+    "author": "Clare Verbeek, Thembani Dladla, Zanele Buthelezi",
+    "illustrator": "Kathy Arbuckle, Ingrid Schechter",
+    "translator": "Kim Sandvad West",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; small spelling and translation corrections by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"Mit hjerte føler en masse ting.","en":"My heart feels a lot of things.","es":"Mi corazón siente muchas cosas.","image":"0030/02"},
+    {"page":3,"text":"Jeg føler mig glad, når min bedstemor fortæller os historier om aftenen.","en":"I feel happy when my granny tells us stories in the evening.","es":"Me siento feliz cuando mi abuela nos cuenta cuentos por la noche.","image":"0030/03"},
+    {"page":4,"text":"Jeg føler mig fjollet, når jeg leger med min ven.","en":"I feel silly when I play with my friend.","es":"Me siento boba cuando juego con mi amigo.","image":"0030/04"},
+    {"page":5,"text":"Jeg føler mig trist, når min far siger, at han ikke har nogen penge.","en":"I feel sad when my dad says he does not have any money.","es":"Me siento triste cuando mi papá dice que no tiene dinero.","image":"0030/05"},
+    {"page":6,"text":"Jeg føler mig elsket, når min mor giver mig et knus.","en":"I feel loved when my mom gives me a hug.","es":"Me siento querida cuando mi mamá me da un abrazo.","image":"0030/06"}
+  ],
+  "items": [
+    {"s":0,"text":"mit hjerte","kind":"phrase","en":"my heart","es":"mi corazón"},
+    {"s":0,"text":"en masse ting","kind":"phrase","en":"a lot of things","es":"un montón de cosas"},
+    {"s":1,"text":"jeg føler mig glad","kind":"clause","en":"I feel happy","es":"me siento feliz"},
+    {"s":1,"text":"når","kind":"word","en":"when","es":"cuando"},
+    {"s":1,"text":"fortæller os historier","kind":"phrase","en":"tells us stories","es":"nos cuenta cuentos"},
+    {"s":1,"text":"om aftenen","kind":"phrase","en":"in the evening","es":"por la noche"},
+    {"s":2,"text":"min ven","kind":"phrase","en":"my friend","es":"mi amigo"},
+    {"s":3,"text":"trist","kind":"word","en":"sad","es":"triste"},
+    {"s":3,"text":"ikke har nogen penge","kind":"phrase","en":"does not have any money","es":"no tiene dinero"},
+    {"s":4,"text":"elsket","kind":"word","en":"loved","es":"querido"},
+    {"s":4,"text":"giver mig et knus","kind":"phrase","en":"gives me a hug","es":"me da un abrazo"}
+  ]
+}

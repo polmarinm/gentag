@@ -1,4 +1,4 @@
-import type { Settings } from "./settings";
+import type { SavedSettings } from "./settings";
 
 export type Profile = {
   id: string;
@@ -6,7 +6,7 @@ export type Profile = {
   base_language: string | null;
   target_language: string | null;
   is_owner: boolean;
-  settings: Partial<Settings>;
+  settings: SavedSettings;
   /** 0 = from zero, 5 = reads long stories. */
   level: number;
   path_start: number;
@@ -43,9 +43,26 @@ export type Sentence = {
   reading: string | null;
   audio_path: string | null;
   image_path: string | null;
+  /** Stands in for the picture in the phrases of the catalog. */
+  emoji: string | null;
   start_s: number | null;
   end_s: number | null;
   words: { t: string; s: number; e: number }[] | null;
+};
+
+/** A text everyone is offered, in the order of the path. */
+export type CatalogText = {
+  id: string;
+  title: string;
+  /** Title by base language. */
+  titles: Record<string, string>;
+  level: number;
+  cover_path: string | null;
+  emoji: string | null;
+  source: string;
+  source_url: string | null;
+  license: string;
+  credits: { author?: string; illustrator?: string; translator?: string; translator_es?: string; changes?: string };
 };
 
 export type TextSource = "paste" | "photo" | "video" | "audio" | "writing" | "catalog";

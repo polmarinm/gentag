@@ -1,0 +1,41 @@
+{
+  "slug": "gsn-0231",
+  "kind": "story",
+  "level": 1,
+  "title": "Vejrbogen",
+  "titles": {
+    "en": "Weather book",
+    "es": "El libro del clima"
+  },
+  "cover": "0231/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/da/0231/",
+  "license": "CC BY-NC 3.0",
+  "credits": {
+    "author": "Clare Verbeek, Thembani Dladla, Zanele Buthelezi",
+    "illustrator": "Sandra McDougall, Ingrid Schechter",
+    "translator": "Kim Sandvad West",
+    "translator_es": "Espen Stranger-Johannessen",
+    "changes": "Split into sentences; small spelling and translation corrections by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"Det er tørt.","en":"It is dry.","es":"Está seco.","image":"0231/02"},
+    {"page":3,"text":"Solen er varm.","en":"The sun is hot.","es":"El sol está caliente.","image":"0231/03"},
+    {"page":4,"text":"Det blæser.","en":"It is windy.","es":"Hay viento.","image":"0231/04"},
+    {"page":5,"text":"Det er overskyet.","en":"It is cloudy.","es":"Está nublado.","image":"0231/05"},
+    {"page":6,"text":"Det er koldt.","en":"It is cold.","es":"Hace frío.","image":"0231/06"},
+    {"page":7,"text":"Det regner.","en":"It is raining.","es":"Está lloviendo.","image":"0231/07"},
+    {"page":8,"text":"Det tordner.","en":"It is thundering.","es":"Está tronando.","image":"0231/08"},
+    {"page":9,"text":"Jeg ser en regnbue.","en":"I see a rainbow.","es":"Veo un arco iris.","image":"0231/09"}
+  ],
+  "items": [
+    {"s":0,"text":"tørt","kind":"word","en":"dry","es":"seco"},
+    {"s":1,"text":"Solen er varm","kind":"clause","en":"The sun is hot","es":"El sol está caliente"},
+    {"s":2,"text":"Det blæser","kind":"clause","en":"It is windy","es":"Hace viento"},
+    {"s":3,"text":"overskyet","kind":"word","en":"cloudy","es":"nublado"},
+    {"s":4,"text":"Det er koldt","kind":"clause","en":"It is cold","es":"Hace frío"},
+    {"s":5,"text":"Det regner","kind":"clause","en":"It is raining","es":"Está lloviendo"},
+    {"s":6,"text":"Det tordner","kind":"clause","en":"It is thundering","es":"Está tronando"},
+    {"s":7,"text":"en regnbue","kind":"phrase","en":"a rainbow","es":"un arcoíris"}
+  ]
+}

@@ -42,11 +42,11 @@ export default function EditText({ text, onSaved, onClose }: {
   return (
     <div className="panel space-y-3">
       <label className="block">
-        <span className="label">Título</span>
+        <span className="label">Title</span>
         <input className="input" value={title} onChange={(e) => setTitle(e.target.value)} />
       </label>
       <label className="block">
-        <span className="label">Texto</span>
+        <span className="label">Text</span>
         <textarea
           className="input min-h-60 leading-7"
           dir={textDir(langs.targetCode)}
@@ -58,11 +58,11 @@ export default function EditText({ text, onSaved, onClose }: {
           onChange={(e) => setContent(e.target.value)}
         />
       </label>
-      <p className="text-xs text-muted">Las frases que cambies perderán su voz y su traducción. Las demás se quedan como están.</p>
+      <p className="text-xs text-muted">Sentences you change lose their audio and translation. The rest stay as they are.</p>
       <ErrorNote message={err} />
       <div className="flex gap-2">
-        <button className="btn btn-primary" onClick={save} disabled={busy || !title.trim() || !content.trim()}>{busy ? "Guardando…" : "Guardar"}</button>
-        <button className="btn btn-ghost" onClick={close} disabled={busy}>Cancelar</button>
+        <button className="btn btn-primary" onClick={save} disabled={busy || !title.trim() || !content.trim()}>{busy ? "Saving…" : "Save"}</button>
+        <button className="btn btn-ghost" onClick={close} disabled={busy}>Cancel</button>
       </div>
     </div>
   );

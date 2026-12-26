@@ -1,0 +1,52 @@
+{
+  "slug": "gsn-0004",
+  "kind": "story",
+  "level": 2,
+  "title": "Ged, Hund og Ko",
+  "titles": {
+    "en": "Goat, Dog, and Cow",
+    "es": "La Cabra, el Perro y la Vaca"
+  },
+  "cover": "0004/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/da/0004/",
+  "license": "CC BY 3.0",
+  "credits": {
+    "author": "Fabian Wakholi",
+    "illustrator": "Marleen Visser, Ingrid Schechter",
+    "translator": "Kim Sandvad West",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; small spelling and translation corrections by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"Ged, Hund og Ko var gode venner.","en":"Goat, Dog, and Cow were great friends.","es":"La Cabra, el Perro y la Vaca eran muy buenos amigos.","image":"0004/02"},
+    {"page":2,"text":"En dag tog de på tur i en taxa.","en":"One day they went on a journey in a taxi.","es":"Un día se fueron de viaje en un taxi.","image":"0004/02"},
+    {"page":3,"text":"Da de nåede frem, bad chaufføren dem om at betale for turen.","en":"When they reached the end of their journey, the driver asked them to pay their fares.","es":"Al finalizar el viaje, el chofer les pidió que pagaran sus pasajes.","image":"0004/03"},
+    {"page":3,"text":"Ko betalte for sin billet.","en":"Cow paid her fare.","es":"La Vaca pagó su pasaje.","image":"0004/03"},
+    {"page":4,"text":"Hund betalte lidt ekstra, for han havde ikke lige penge.","en":"Dog paid a bit extra, because he did not have the correct money.","es":"El Perro pagó un poco más, porque no tenía la cantidad de dinero exacta.","image":"0004/04"},
+    {"page":5,"text":"Chaufføren skulle lige til at give Hund penge tilbage, da Ged løb væk uden at betale.","en":"The driver was about to give Dog his change when Goat ran away without paying anything.","es":"El chofer estaba a punto de darle el vuelto al Perro, cuando la Cabra se arrancó sin pagar nada.","image":"0004/05"},
+    {"page":6,"text":"Chaufføren blev meget sur.","en":"The driver was very annoyed.","es":"El chofer estaba muy enojado.","image":"0004/06"},
+    {"page":6,"text":"Han kørte væk uden at give Hund penge tilbage.","en":"He drove away without giving Dog his change.","es":"Se fue sin darle el cambio al Perro.","image":"0004/06"},
+    {"page":7,"text":"Det er derfor, at Hund selv i dag løber efter biler og kigger ind i dem for at finde den chauffør, der skylder ham penge.","en":"That is why, even today, Dog runs towards a car to peep inside and find the driver who owes him his change.","es":"Debido a esto, hasta el día de hoy, el Perro corre detrás del carro para mirar adentro y encontrar al chofer que le debe su vuelto.","image":"0004/07"},
+    {"page":8,"text":"Ged løber væk, når hun hører lyden af en bil.","en":"Goat runs away from the sound of a car.","es":"La cabra huye cuando escucha el sonido de un carro.","image":"0004/08"},
+    {"page":8,"text":"Hun er bange for at blive arresteret, fordi hun ikke har betalt sin billet.","en":"She is afraid she will be arrested for not paying her fare.","es":"Ella tiene miedo de ser arrestada por no haber pagado su pasaje.","image":"0004/08"},
+    {"page":9,"text":"Og Ko er ligeglad, når der kommer en bil.","en":"And Cow is not bothered when a car is coming.","es":"Y a la Vaca le da igual que venga un carro.","image":"0004/09"},
+    {"page":9,"text":"Ko giver sig god tid, når hun går over vejen, fordi hun ved, at hun har betalt for hele sin billet.","en":"Cow takes her time crossing the road because she knows she paid her fare in full.","es":"La Vaca se toma su tiempo para cruzar la calle, porque sabe que pagó su pasaje completo.","image":"0004/09"}
+  ],
+  "items": [
+    {"s":0,"text":"gode venner","kind":"phrase","en":"good friends","es":"buenos amigos"},
+    {"s":2,"text":"nåede frem","kind":"phrase","en":"arrived","es":"llegaron"},
+    {"s":2,"text":"betale for","kind":"phrase","en":"pay for","es":"pagar"},
+    {"s":3,"text":"sin billet","kind":"phrase","en":"her own ticket","es":"su pasaje"},
+    {"s":4,"text":"lidt ekstra","kind":"phrase","en":"a bit extra","es":"un poco más"},
+    {"s":5,"text":"uden at betale","kind":"phrase","en":"without paying","es":"sin pagar"},
+    {"s":6,"text":"blev meget sur","kind":"phrase","en":"got very angry","es":"se enojó mucho"},
+    {"s":8,"text":"det er derfor","kind":"phrase","en":"that is why","es":"por eso"},
+    {"s":8,"text":"løber efter","kind":"phrase","en":"runs after","es":"corre detrás de"},
+    {"s":8,"text":"skylder","kind":"word","en":"owes","es":"debe (dinero)"},
+    {"s":9,"text":"lyden af","kind":"phrase","en":"the sound of","es":"el sonido de"},
+    {"s":11,"text":"er ligeglad","kind":"phrase","en":"does not care","es":"le da igual"},
+    {"s":12,"text":"giver sig god tid","kind":"phrase","en":"takes her time","es":"se toma su tiempo"},
+    {"s":12,"text":"går over vejen","kind":"phrase","en":"crosses the road","es":"cruza la calle"}
+  ]
+}

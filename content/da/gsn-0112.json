@@ -1,0 +1,42 @@
+{
+  "slug": "gsn-0112",
+  "kind": "story",
+  "level": 1,
+  "title": "Min krop",
+  "titles": {
+    "en": "My body",
+    "es": "Mi cuerpo"
+  },
+  "cover": "0112/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/da/0112/",
+  "license": "CC BY-NC 3.0",
+  "credits": {
+    "author": "Clare Verbeek, Thembani Dladla, Zanele Buthelezi",
+    "illustrator": "Mlungisi Dlamini, Ingrid Schechter",
+    "translator": "Kim Sandvad West",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; small spelling and translation corrections by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"Jeg kan løbe med den.","en":"I can run with it.","es":"Con él puedo correr.","image":"0112/02"},
+    {"page":3,"text":"Jeg kan hoppe med den.","en":"I can jump with it.","es":"Con él puedo brincar.","image":"0112/03"},
+    {"page":4,"text":"Jeg kan danse med den.","en":"I can dance with it.","es":"Con él puedo bailar.","image":"0112/04"},
+    {"page":5,"text":"Jeg kan svømme med den.","en":"I can swim with it.","es":"Con él puedo nadar.","image":"0112/05"},
+    {"page":6,"text":"Jeg kan sjippe med den.","en":"I can skip with it.","es":"Con él puedo saltar.","image":"0112/06"},
+    {"page":7,"text":"Jeg kan sparke med den.","en":"I can kick with it.","es":"Con él puedo patear.","image":"0112/07"},
+    {"page":8,"text":"Jeg kan stikke af med den.","en":"I can escape with it.","es":"Con él puedo escapar.","image":"0112/08"},
+    {"page":9,"text":"Men jeg kan aldrig flyve med den.","en":"But I can never fly with it.","es":"Pero con él, nunca podré volar.","image":"0112/09"}
+  ],
+  "items": [
+    {"s":0,"text":"jeg kan","kind":"phrase","en":"I can","es":"puedo"},
+    {"s":0,"text":"løbe","kind":"word","en":"run","es":"correr"},
+    {"s":1,"text":"hoppe","kind":"word","en":"jump","es":"saltar"},
+    {"s":2,"text":"danse","kind":"word","en":"dance","es":"bailar"},
+    {"s":3,"text":"svømme","kind":"word","en":"swim","es":"nadar"},
+    {"s":5,"text":"sparke","kind":"word","en":"kick","es":"dar patadas"},
+    {"s":6,"text":"stikke af","kind":"phrase","en":"escape, run off","es":"escaparse"},
+    {"s":7,"text":"aldrig","kind":"word","en":"never","es":"nunca"},
+    {"s":7,"text":"flyve","kind":"word","en":"fly","es":"volar"}
+  ]
+}

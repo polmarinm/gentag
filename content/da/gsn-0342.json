@@ -1,0 +1,58 @@
+{
+  "slug": "gsn-0342",
+  "kind": "story",
+  "level": 2,
+  "title": "Straf",
+  "titles": {
+    "en": "Punishment",
+    "es": "Castigo"
+  },
+  "cover": "0342/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/da/0342/",
+  "license": "CC BY 3.0",
+  "credits": {
+    "author": "Adelheid Marie Bwire",
+    "illustrator": "Melany Pietersen",
+    "translator": "Kim Sandvad West",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; small spelling and translation corrections by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"En dag fik mor en masse frugt.","en":"One day, mama got a lot of fruit.","es":"Un día, mamá recibió mucha fruta.","image":"0342/02"},
+    {"page":3,"text":"“Hvornår må vi få noget frugt?” spørger vi.","en":"“When can we have some fruit?” we ask.","es":"“¿Cuándo podemos comer fruta?” le preguntamos.","image":"0342/03"},
+    {"page":3,"text":"“Vi spiser frugten i aften,” siger mor.","en":"“We will have the fruit tonight,” says mama.","es":"“Esta noche comeremos fruta,” dice mamá.","image":"0342/03"},
+    {"page":4,"text":"Min bror Rahim er grådig.","en":"My brother Rahim is greedy.","es":"Mi hermano Rahim es glotón.","image":"0342/04"},
+    {"page":4,"text":"Han smager på al frugten.","en":"He tastes all the fruit.","es":"Prueba toda la fruta.","image":"0342/04"},
+    {"page":4,"text":"Han spiser en masse af den.","en":"He eats a lot of it.","es":"Come mucha.","image":"0342/04"},
+    {"page":5,"text":"“Se, hvad Rahim har gjort!” råber min lillebror.","en":"“Look at what Rahim did!” shouts my little brother.","es":"“¡Mira lo que hizo Rahim!” grita mi hermano pequeño.","image":"0342/05"},
+    {"page":5,"text":"“Rahim er slem og egoistisk,” siger jeg.","en":"“Rahim is naughty and selfish,” I say.","es":"“Rahim es travieso y egoísta,” le respondo.","image":"0342/05"},
+    {"page":6,"text":"Mor er sur på Rahim.","en":"Mother is angry with Rahim.","es":"Mamá se enoja con Rahim.","image":"0342/06"},
+    {"page":7,"text":"Vi er også sure på Rahim.","en":"We are also angry with Rahim.","es":"Nosotros también nos enojamos con Rahim.","image":"0342/07"},
+    {"page":7,"text":"Men Rahim er ikke ked af det.","en":"But Rahim is not sorry.","es":"Pero Rahim no está arrepentido.","image":"0342/07"},
+    {"page":8,"text":"“Skal du ikke straffe Rahim?” spørger lillebror.","en":"“Aren’t you going to punish Rahim?” asks little brother.","es":"“¿No vas a castigar a Rahim?” pregunta mi hermano pequeño.","image":"0342/08"},
+    {"page":9,"text":"“Rahim, du fortryder det snart,” advarer mor.","en":"“Rahim, soon you will be sorry,” warns mama.","es":"“Rahim, pronto te arrepentirás,” le advierte mamá.","image":"0342/09"},
+    {"page":10,"text":"Rahim begynder at få det dårligt.","en":"Rahim starts to feel sick.","es":"Rahim empieza a sentir náuseas.","image":"0342/10"},
+    {"page":11,"text":"“Jeg har ondt i maven,” hvisker Rahim.","en":"“My tummy is so sore,” whispers Rahim.","es":"“Me duele mucho el estómago,” susurra Rahim.","image":"0342/11"},
+    {"page":12,"text":"Mor vidste, at dette ville ske.","en":"Mama knew this would happen.","es":"Mamá sabía que esto pasaría.","image":"0342/12"},
+    {"page":12,"text":"Frugten straffer Rahim.","en":"The fruit is punishing Rahim!","es":"¡La fruta está castigando a Rahim!","image":"0342/12"},
+    {"page":13,"text":"Senere siger Rahim undskyld til os.","en":"Later, Rahim says sorry to us.","es":"Más tarde, Rahim nos pide disculpas.","image":"0342/13"},
+    {"page":13,"text":"“Jeg skal aldrig være så grådig igen,” lover han.","en":"“I will never be so greedy again,” he promises.","es":"“No volveré a ser tan glotón,” promete.","image":"0342/13"},
+    {"page":13,"text":"Og vi tror alle på ham.","en":"And we all believe him.","es":"Y todos le creemos.","image":"0342/13"}
+  ],
+  "items": [
+    {"s":0,"text":"en masse frugt","kind":"phrase","en":"a lot of fruit","es":"mucha fruta"},
+    {"s":1,"text":"hvornår","kind":"word","en":"when (in questions)","es":"cuándo"},
+    {"s":2,"text":"i aften","kind":"phrase","en":"tonight","es":"esta noche"},
+    {"s":3,"text":"grådig","kind":"word","en":"greedy","es":"glotón"},
+    {"s":4,"text":"smager på","kind":"phrase","en":"tastes","es":"prueba"},
+    {"s":8,"text":"er sur på","kind":"phrase","en":"is angry with","es":"está enojado con"},
+    {"s":10,"text":"ked af det","kind":"phrase","en":"sorry, sad","es":"arrepentido, triste"},
+    {"s":12,"text":"snart","kind":"word","en":"soon","es":"pronto"},
+    {"s":13,"text":"begynder at","kind":"phrase","en":"starts to","es":"empieza a"},
+    {"s":14,"text":"Jeg har ondt i maven","kind":"clause","en":"My stomach hurts","es":"Me duele el estómago"},
+    {"s":15,"text":"vidste","kind":"word","en":"knew","es":"sabía"},
+    {"s":17,"text":"siger Rahim undskyld","kind":"clause","en":"Rahim says sorry","es":"Rahim pide perdón"},
+    {"s":19,"text":"vi tror alle på ham","kind":"clause","en":"we all believe him","es":"todos le creemos"}
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "slug": "gsn-0120",
+  "kind": "story",
+  "level": 1,
+  "title": "Hår",
+  "titles": {
+    "en": "Hair",
+    "es": "El pelo"
+  },
+  "cover": "0120/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/da/0120/",
+  "license": "CC BY-NC 3.0",
+  "credits": {
+    "author": "Clare Verbeek, Thembani Dladla, Zanele Buthelezi",
+    "illustrator": "Bronwen Heath, Ingrid Schechter",
+    "translator": "Kim Sandvad West",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; small spelling and translation corrections by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"Thuli har kort hår.","en":"Thuli has short hair.","es":"Thuli tiene el pelo corto.","image":"0120/02"},
+    {"page":3,"text":"Anna har langt hår.","en":"Anna has long hair.","es":"Anna tiene el pelo largo.","image":"0120/03"},
+    {"page":4,"text":"Cathy har det længste hår.","en":"Cathy has the longest hair.","es":"Cathy es la que tiene el pelo más largo.","image":"0120/04"},
+    {"page":5,"text":"Zama har flettet sit hår.","en":"Zama has plaited her hair.","es":"Zama se ha trenzado el pelo.","image":"0120/05"},
+    {"page":6,"text":"Baba har skæg.","en":"Baba has a beard.","es":"Baba tiene barba.","image":"0120/06"},
+    {"page":7,"text":"Zanele har redt sit hår.","en":"Zanele has combed her hair.","es":"Zanele se ha peinado el pelo.","image":"0120/07"},
+    {"page":8,"text":"Thabo har klippet sit hår.","en":"Thabo has cut his hair.","es":"Thabo se ha cortado el pelo.","image":"0120/08"},
+    {"page":9,"text":"Themba har barberet sit hår.","en":"Themba has shaved his hair.","es":"Themba se ha rapado el pelo.","image":"0120/09"}
+  ],
+  "items": [
+    {"s":0,"text":"kort hår","kind":"phrase","en":"short hair","es":"pelo corto"},
+    {"s":1,"text":"langt hår","kind":"phrase","en":"long hair","es":"pelo largo"},
+    {"s":2,"text":"det længste","kind":"phrase","en":"the longest","es":"el más largo"},
+    {"s":3,"text":"sit hår","kind":"phrase","en":"his or her own hair","es":"su propio pelo"},
+    {"s":4,"text":"skæg","kind":"word","en":"beard","es":"barba"},
+    {"s":5,"text":"har redt","kind":"phrase","en":"has combed","es":"ha peinado"},
+    {"s":6,"text":"har klippet","kind":"phrase","en":"has cut (with scissors)","es":"ha cortado (con tijeras)"}
+  ]
+}

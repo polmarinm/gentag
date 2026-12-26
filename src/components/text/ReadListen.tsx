@@ -55,7 +55,7 @@ export default function ReadListen({ text, update, patch, onStudied }: TextProps
       update({ sentences: [...sentences] });
       setBusy(`Generating audio… ${done}/${total}`);
     });
-    if (failed) setErr(`Faltan ${failed} frases por tener voz. ${errText(error)}`);
+    if (failed) setErr(`${failed} sentences still have no audio. ${errText(error)}`);
     setBusy(null);
   }
 
@@ -97,7 +97,7 @@ export default function ReadListen({ text, update, patch, onStudied }: TextProps
       </div>
       <ErrorNote message={err} />
 
-      <TextBody sentences={text.sentences} lang={langs.targetCode} playing={player.playing} showTranslation={showTranslation} onPick={(i) => play(i)} />
+      <TextBody sentences={text.sentences} lang={langs.targetCode} playing={player.playing} word={player.word} showTranslation={showTranslation} onPick={(i) => play(i)} />
 
       <div>
         <label className="label">Pronunciation & study notes</label>

@@ -1,0 +1,40 @@
+{
+  "slug": "gsn-0302",
+  "kind": "story",
+  "level": 1,
+  "title": "Ild",
+  "titles": {
+    "en": "Fire",
+    "es": "El fuego"
+  },
+  "cover": "0302/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/da/0302/",
+  "license": "CC BY 3.0",
+  "credits": {
+    "author": "Deborah Namugosa, Beatrice Nabune, Alison Tukei, Rose Sabano",
+    "illustrator": "Rob Owen",
+    "translator": "Kim Sandvad West",
+    "translator_es": "Espen Stranger-Johannessen",
+    "changes": "Split into sentences; small spelling and translation corrections by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"Se, ild!","en":"Look, fire!","es":"¡Mira, fuego!","image":"0302/02"},
+    {"page":3,"text":"Ild brænder.","en":"Fire burns.","es":"El fuego quema.","image":"0302/03"},
+    {"page":4,"text":"Ild laver mad.","en":"Fire cooks.","es":"El fuego cocina.","image":"0302/04"},
+    {"page":5,"text":"Ild giver varme.","en":"Fire gives warmth.","es":"El fuego calienta.","image":"0302/05"},
+    {"page":6,"text":"Ild giver lys.","en":"Fire gives light.","es":"El fuego ilumina.","image":"0302/06"},
+    {"page":7,"text":"Se, ild!","en":"Look, fire!","es":"¡Mira, fuego!","image":"0302/07"},
+    {"page":8,"text":"Ild er fantastisk.","en":"Fire is wonderful.","es":"El fuego es maravilloso.","image":"0302/08"},
+    {"page":9,"text":"Og den er mægtig.","en":"And it is powerful.","es":"Y es poderoso.","image":"0302/09"}
+  ],
+  "items": [
+    {"s":0,"text":"Se, ild!","kind":"clause","en":"Look, fire!","es":"¡Mira, fuego!"},
+    {"s":1,"text":"brænder","kind":"word","en":"burns","es":"quema"},
+    {"s":2,"text":"laver mad","kind":"phrase","en":"cooks (makes food)","es":"cocina (hace comida)"},
+    {"s":3,"text":"giver varme","kind":"phrase","en":"gives warmth","es":"da calor"},
+    {"s":4,"text":"giver lys","kind":"phrase","en":"gives light","es":"da luz"},
+    {"s":6,"text":"fantastisk","kind":"word","en":"wonderful","es":"maravilloso"},
+    {"s":7,"text":"mægtig","kind":"word","en":"powerful","es":"poderoso"}
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "slug": "phrases-emergency",
+  "kind": "phrases",
+  "level": 2,
+  "title": "Hjælp!",
+  "titles": {
+    "en": "Help!",
+    "es": "¡Socorro!"
+  },
+  "emoji": "🚨",
+  "source": "Wikivoyage and Tatoeba",
+  "source_url": "https://en.wikivoyage.org/wiki/Danish_phrasebook",
+  "license": "CC BY-SA 4.0 (Wikivoyage), CC BY 2.0 FR (Tatoeba)",
+  "credits": {
+    "author": "Wikivoyage and Tatoeba contributors"
+  },
+  "sentences": [
+    {"page":1,"text":"Hjælp!","en":"Help!","es":"¡Socorro!","emoji":"🚨","from":"wikivoyage"},
+    {"page":2,"text":"Pas på!","en":"Look out!","es":"¡Cuidado!","emoji":"⚠️","from":"wikivoyage"},
+    {"page":3,"text":"Ring efter hjælp.","en":"Call for help.","es":"Pide ayuda por teléfono.","emoji":"📞","from":"tatoeba:3622693"},
+    {"page":4,"text":"Skal jeg ringe efter en ambulance?","en":"Should I call an ambulance?","es":"¿Llamo a una ambulancia?","emoji":"🚑","from":"tatoeba:3564150"},
+    {"page":5,"text":"Det er et nødstilfælde.","en":"It is an emergency.","es":"Es una emergencia.","emoji":"🆘","from":"wikivoyage"},
+    {"page":6,"text":"Må jeg låne din telefon?","en":"May I borrow your phone?","es":"¿Me dejas tu teléfono?","emoji":"📱","from":"wikivoyage"},
+    {"page":7,"text":"Jeg har mistet min taske.","en":"I have lost my bag.","es":"He perdido mi bolso.","emoji":"👜","from":"wikivoyage"},
+    {"page":8,"text":"Jeg ringer efter politiet.","en":"I'm calling the police.","es":"Voy a llamar a la policía.","emoji":"🚓","from":"wikivoyage"},
+    {"page":9,"text":"Lad mig være i fred.","en":"Leave me alone.","es":"Déjame en paz.","emoji":"✋","from":"wikivoyage"}
+  ],
+  "items": [
+    {"s":1,"text":"Pas på!","kind":"clause","en":"Look out!","es":"¡Cuidado!"},
+    {"s":2,"text":"Ring efter hjælp","kind":"clause","en":"Call for help","es":"Pide ayuda por teléfono"},
+    {"s":3,"text":"skal jeg","kind":"phrase","en":"should I","es":"quieres que"},
+    {"s":4,"text":"et nødstilfælde","kind":"phrase","en":"an emergency","es":"una emergencia"},
+    {"s":5,"text":"Må jeg låne din telefon?","kind":"clause","en":"May I borrow your phone?","es":"¿Me dejas tu teléfono?"},
+    {"s":6,"text":"jeg har mistet","kind":"phrase","en":"I have lost","es":"he perdido"},
+    {"s":7,"text":"politiet","kind":"word","en":"the police","es":"la policía"},
+    {"s":8,"text":"Lad mig være i fred","kind":"clause","en":"Leave me alone","es":"Déjame en paz"}
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "slug": "phrases-weather",
+  "kind": "phrases",
+  "level": 2,
+  "title": "Hvordan er vejret i dag?",
+  "titles": {
+    "en": "How is the weather today?",
+    "es": "¿Qué tiempo hace hoy?"
+  },
+  "emoji": "⛅",
+  "source": "Wikivoyage and Tatoeba",
+  "source_url": "https://en.wikivoyage.org/wiki/Danish_phrasebook",
+  "license": "CC BY-SA 4.0 (Wikivoyage), CC BY 2.0 FR (Tatoeba)",
+  "credits": {
+    "author": "Wikivoyage and Tatoeba contributors"
+  },
+  "sentences": [
+    {"page":1,"text":"Hvordan er vejret i dag?","en":"How is the weather today?","es":"¿Qué tiempo hace hoy?","emoji":"⛅","from":"tatoeba:3120261"},
+    {"page":2,"text":"Det er koldt i dag.","en":"It is cold today.","es":"Hoy hace frío.","emoji":"🥶","from":"tatoeba:1881753"},
+    {"page":3,"text":"Kom indenfor.","en":"Come inside.","es":"Pasa adentro.","emoji":"🚪","from":"tatoeba:1959305"},
+    {"page":4,"text":"Jeg trænger til en kop kaffe.","en":"I could do with a cup of coffee.","es":"Me hace falta una taza de café.","emoji":"☕","from":"tatoeba:12305004"},
+    {"page":5,"text":"Jeg synes, det er en god idé.","en":"I think it's a good idea.","es":"Creo que es una buena idea.","emoji":"💡","from":"tatoeba:1630460"},
+    {"page":6,"text":"Jeg ved det ikke.","en":"I don't know.","es":"No lo sé.","emoji":"🤔","from":"tatoeba:1129125"},
+    {"page":7,"text":"Det gør ikke noget.","en":"It doesn't matter.","es":"No importa.","emoji":"😌","from":"tatoeba:8021580"},
+    {"page":8,"text":"Hav en god dag!","en":"Have a nice day!","es":"¡Que tengas un buen día!","emoji":"🌞","from":"tatoeba:4407896"}
+  ],
+  "items": [
+    {"s":0,"text":"vejret","kind":"word","en":"the weather","es":"el tiempo (que hace)"},
+    {"s":2,"text":"Kom indenfor","kind":"clause","en":"Come inside","es":"Pasa adentro"},
+    {"s":3,"text":"jeg trænger til","kind":"phrase","en":"I could do with","es":"me hace falta"},
+    {"s":4,"text":"jeg synes","kind":"phrase","en":"I think (in my opinion)","es":"creo (en mi opinión)"},
+    {"s":4,"text":"en god idé","kind":"phrase","en":"a good idea","es":"una buena idea"},
+    {"s":5,"text":"Jeg ved det ikke","kind":"clause","en":"I don't know","es":"No lo sé"},
+    {"s":6,"text":"Det gør ikke noget","kind":"clause","en":"It doesn't matter","es":"No importa"},
+    {"s":7,"text":"Hav en god dag!","kind":"clause","en":"Have a nice day!","es":"¡Que tengas un buen día!"}
+  ]
+}

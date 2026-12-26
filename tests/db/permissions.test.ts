@@ -99,7 +99,7 @@ describe("catalog", () => {
     const [first, second] = [uuid(), uuid()];
     ok(await admin.from("catalog_sentences").insert([
       { id: first, text_id: id, position: 0, content: "Hej Mia.", translations: { es: "Hola, Mia." }, audio_path: "catalog/da/1.mp3" },
-      { id: second, text_id: id, position: 1, content: "Farvel.", translations: { es: "Adiós." } },
+      { id: second, text_id: id, position: 1, content: "Farvel.", translations: { es: "Adiós.", en: "Goodbye." }, emoji: "👋" },
     ]));
     ok(await admin.from("catalog_items").insert([
       { text_id: id, sentence_id: first, position: 0, target: "hej", meanings: { es: "hola", en: "hi" } },
@@ -131,7 +131,16 @@ describe("catalog", () => {
     const hej = text.items.find((i: { target: string }) => i.target === "hej");
     expect(hej).toMatchObject({ meaning: "hola", context: "Hej Mia." });
     expect(hej.cards).toHaveLength(1);
+    expect(text.sentences.find((s: { position: number }) => s.position === 1).emoji).toBe("👋");
     expect(hej.sentence_id).toBe(text.sentences.find((s: { position: number }) => s.position === 0).id);
+  });
+
+  it("shows English to whoever learns from a language without translations", async () => {
+    const copy = ok(await ana.db.rpc("start_catalog_text", { p_catalog_text_id: await add(true), p_base: "ca" }));
+    const sentences = ok(await ana.db.from("sentences").select("translation").eq("text_id", copy).order("position"));
+    expect(sentences.map((s) => s.translation)).toEqual([null, "Goodbye."]);
+    const items = ok(await ana.db.from("items").select("meaning").eq("text_id", copy).order("position"));
+    expect(items.map((i) => i.meaning)).toEqual(["hi", ""]);
   });
 });
 

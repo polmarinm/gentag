@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import PathGrid from "@/components/PathGrid";
 import { ErrorNote, errText } from "@/components/ui";
 import { supabase, must } from "@/lib/supabase";
 import type { Collection } from "@/lib/types";
@@ -55,6 +56,7 @@ export default function LibraryPage() {
         </p>
       </div>
       <ErrorNote message={err} />
+      <PathGrid />
       <div className="grid gap-3">
         {rows?.map((c, i) => {
           const studied = c.texts.filter((t) => t.status !== "new").length;
