@@ -1,61 +1,43 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useState } from "react";
 import { useApp } from "@/components/AppShell";
-import { DiffLegend, DiffView, ErrorNote, errText, useMediaUrl } from "@/components/ui";
-import { splitSentences, wordDiff } from "@/lib/diff";
-import { textToSpeech } from "@/lib/openrouter";
-import type { TextRow } from "@/lib/types";
+import { DiffLegend, DiffView, ErrorNote, errText } from "@/components/ui";
+import { wordDiff } from "@/lib/diff";
+import { usePractice } from "@/lib/practice";
+import { hasSound, voiceSentences } from "@/lib/texts";
+import type { TextProps } from "./props";
+import { useSentencePlayer } from "./useSentencePlayer";
 
 /** Hear a line, type it, see the differences. */
-export default function Dictation({ text }: { text: TextRow }) {
-  const { settings } = useApp();
-  const isVideo = text.source_type === "video" && !!text.segments?.length;
-  const lines = useMemo(
-    () => (isVideo ? text.segments!.map((s) => s.text) : splitSentences(text.content)),
-    [isVideo, text],
-  );
-  const videoUrl = useMediaUrl(isVideo ? text.media_path : null);
-  const media = useRef<HTMLVideoElement>(null);
-  const cache = useRef(new Map<number, string>());
+export default function Dictation({ text, update }: TextProps) {
+  const { settings, userId, langs } = useApp();
+  const practice = usePractice("dictation", text.id);
+  const player = useSentencePlayer(text.sentences, text.media_path, { onPlaying: practice.handsFree });
   const [i, setI] = useState(0);
   const [answer, setAnswer] = useState("");
   const [checked, setChecked] = useState(false);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [scores, setScores] = useState<number[]>([]);
-
-  useEffect(
-    () => () => {
-      cache.current.forEach((u) => URL.revokeObjectURL(u));
-    },
-    [],
-  );
+  const lines = text.sentences;
+  const line = lines[i];
 
   async function play() {
     setErr(null);
-    if (isVideo && media.current) {
-      const seg = text.segments![i];
-      const v = media.current;
-      v.currentTime = seg.start;
-      void v.play();
-      const stopAt = () => {
-        if (v.currentTime >= seg.end) {
-          v.pause();
-          v.removeEventListener("timeupdate", stopAt);
-        }
-      };
-      v.addEventListener("timeupdate", stopAt);
-      return;
-    }
     try {
-      let url = cache.current.get(i);
-      if (!url) {
+      if (!hasSound(line)) {
+        // Generated once and kept: next time it is already there.
         setBusy(true);
-        url = URL.createObjectURL(await textToSpeech(settings.models.tts, settings.models.ttsVoice, lines[i]));
-        cache.current.set(i, url);
+        const { failed, error } = await voiceSentences(userId, [line], settings, (voiced) =>
+          update({ sentences: lines.map((s) => (s.id === voiced.id ? voiced : s)) }),
+        );
+        setBusy(false);
+        if (failed) throw error;
+        // Let the player see the new audio before asking for it.
+        await new Promise((r) => setTimeout(r));
       }
-      void new Audio(url).play();
+      await player.play(i);
     } catch (e) {
       setErr(errText(e));
     } finally {
@@ -63,9 +45,10 @@ export default function Dictation({ text }: { text: TextRow }) {
     }
   }
 
-  const result = checked ? wordDiff(lines[i], answer) : null;
+  const result = checked ? wordDiff(line.content, answer) : null;
 
   function next() {
+    player.stop();
     if (result) setScores((s) => [...s, result.accuracy]);
     setI((x) => x + 1);
     setAnswer("");
@@ -84,13 +67,14 @@ export default function Dictation({ text }: { text: TextRow }) {
 
   return (
     <div className="space-y-4">
-      {isVideo && videoUrl && <video ref={media} src={videoUrl} className="hidden" />}
       <p className="text-sm text-muted">Line {i + 1} of {lines.length}. Play it as many times as you need, then type what you hear.</p>
-      <div className="flex gap-2">
-        <button className="btn btn-primary" onClick={play} disabled={busy}>{busy ? "…" : "▶ Play line"}</button>
-      </div>
+      <button className="btn btn-primary" onClick={play} disabled={busy}>{busy ? "…" : "▶ Play line"}</button>
       <textarea
         className="input min-h-20 text-lg"
+        lang={langs.targetCode}
+        autoCorrect="off"
+        autoCapitalize="off"
+        spellCheck={false}
         value={answer}
         onChange={(e) => setAnswer(e.target.value)}
         disabled={checked}

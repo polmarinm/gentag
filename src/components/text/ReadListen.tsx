@@ -3,52 +3,42 @@
 import { useState } from "react";
 import { useApp } from "@/components/AppShell";
 import { ErrorNote, errText, useMediaUrl } from "@/components/ui";
-import { translateText } from "@/lib/ai";
-import { uploadMedia } from "@/lib/media";
-import { textToSpeech } from "@/lib/openrouter";
+import { useDraft } from "@/lib/drafts";
+import { usePractice } from "@/lib/practice";
+import { completeStep, hasSound, translateSentences, voiceSentences } from "@/lib/texts";
 import type { TextRow } from "@/lib/types";
+import type { TextProps } from "./props";
 import TextBody from "./TextBody";
+import { useSentencePlayer } from "./useSentencePlayer";
 
-export default function ReadListen({
-  text,
-  langs,
-  patch,
-  onStudied,
-}: {
-  text: TextRow;
-  langs: { base: string; target: string };
+export default function ReadListen({ text, update, patch, onStudied }: TextProps & {
   patch: (f: Partial<TextRow>) => Promise<void>;
   onStudied: () => void;
 }) {
-  const { settings, userId } = useApp();
-  const audioUrl = useMediaUrl(text.audio_path ?? (text.source_type === "video" ? text.media_path : null));
+  const { settings, userId, langs } = useApp();
+  const practice = usePractice("listen", text.id);
+  const videoUrl = useMediaUrl(text.source_type === "video" ? text.media_path : null);
   const [showTranslation, setShowTranslation] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
-  const [notes, setNotes] = useState(text.notes ?? "");
+  const [notes, setNotes, notesSaved] = useDraft(`notes.${text.id}`, text.notes ?? "");
   const [rate, setRate] = useState(1);
   const [err, setErr] = useState<string | null>(null);
+  const player = useSentencePlayer(text.sentences, text.media_path, { rate, onPlaying: practice.handsFree });
+  const last = text.sentences.length - 1;
+  const silent = text.sentences.filter((s) => !hasSound(s)).length;
+
+  const play = (from: number, to?: number) => {
+    setErr(null);
+    player.play(from, to).catch((e) => setErr(errText(e)));
+  };
 
   async function toggleTranslation() {
     if (showTranslation) return setShowTranslation(false);
-    if (!text.translation) {
-      setBusy("Translating…");
-      try {
-        await patch({ translation: await translateText(settings.models.chat, text.content, langs) });
-      } catch (e) {
-        setErr(errText(e));
-        return setBusy(null);
-      }
-      setBusy(null);
-    }
-    setShowTranslation(true);
-  }
-
-  async function regenerateAudio() {
-    setBusy("Generating audio…");
     setErr(null);
+    setBusy("Translating…");
     try {
-      const mp3 = await textToSpeech(settings.models.tts, settings.models.ttsVoice, text.content);
-      await patch({ audio_path: await uploadMedia(userId, "audio", mp3, "mp3") });
+      update({ sentences: await translateSentences(text.sentences, settings, langs) });
+      setShowTranslation(true);
     } catch (e) {
       setErr(errText(e));
     } finally {
@@ -56,29 +46,48 @@ export default function ReadListen({
     }
   }
 
-  async function markStudied() {
-    await patch({ status: "studied", first_studied_at: new Date().toISOString() });
-    onStudied();
+  async function addVoice() {
+    setErr(null);
+    setBusy("Generating audio…");
+    const sentences = [...text.sentences];
+    const { failed, error } = await voiceSentences(userId, sentences, settings, (s, done, total) => {
+      sentences[sentences.findIndex((x) => x.id === s.id)] = s;
+      update({ sentences: [...sentences] });
+      setBusy(`Generating audio… ${done}/${total}`);
+    });
+    if (failed) setErr(`Faltan ${failed} frases por tener voz. ${errText(error)}`);
+    setBusy(null);
+  }
+
+  async function saveNotes() {
+    if (notes === (text.notes ?? "")) return;
+    try {
+      await patch({ notes });
+      notesSaved(notes);
+    } catch {
+      // Still in the draft; it is saved next time you leave the box.
+    }
   }
 
   return (
     <div className="space-y-5">
       <div className="panel flex flex-wrap items-center gap-3">
-        {audioUrl ? (
-          text.source_type === "video" ? (
-            <video src={audioUrl} controls className="max-h-64 w-full rounded-lg" ref={(v) => { if (v) v.playbackRate = rate; }} />
-          ) : (
-            <audio src={audioUrl} controls className="h-10 w-full max-w-md" ref={(a) => { if (a) a.playbackRate = rate; }} />
-          )
-        ) : (
-          <span className="text-sm text-muted">No audio yet.</span>
+        {videoUrl && (
+          <video src={videoUrl} controls playsInline className="max-h-64 w-full rounded-lg" ref={(v) => { if (v) v.playbackRate = rate; }}
+            onPlay={() => practice.handsFree(true)} onPause={() => practice.handsFree(false)} />
         )}
+        {silent <= last &&
+          (player.playing === null ? (
+            <button className="btn btn-primary" onClick={() => play(0, last)}>▶ Play all</button>
+          ) : (
+            <button className="btn btn-primary" onClick={player.stop}>■ Stop</button>
+          ))}
         <select className="input w-auto" value={rate} onChange={(e) => setRate(Number(e.target.value))} aria-label="Speed">
           {[0.6, 0.75, 0.9, 1, 1.15].map((r) => <option key={r} value={r}>{r}×</option>)}
         </select>
-        {text.source_type !== "video" && (
-          <button className="btn btn-ghost text-muted" onClick={regenerateAudio} disabled={!!busy}>
-            {text.audio_path ? "Regenerate audio" : "Generate audio"}
+        {silent > 0 && (
+          <button className="btn" onClick={addVoice} disabled={!!busy}>
+            {silent > last ? "Generate audio" : `Generate the ${silent} missing`}
           </button>
         )}
         <button className="btn" onClick={toggleTranslation} disabled={!!busy}>
@@ -88,12 +97,7 @@ export default function ReadListen({
       </div>
       <ErrorNote message={err} />
 
-      <div className={`grid gap-6 ${showTranslation ? "md:grid-cols-2" : ""}`}>
-        <TextBody content={text.content} language={langs.target} />
-        {showTranslation && text.translation && (
-          <div className="whitespace-pre-wrap text-lg leading-9 text-muted">{text.translation}</div>
-        )}
-      </div>
+      <TextBody sentences={text.sentences} lang={langs.targetCode} playing={player.playing} showTranslation={showTranslation} onPick={(i) => play(i)} />
 
       <div>
         <label className="label">Pronunciation & study notes</label>
@@ -102,7 +106,7 @@ export default function ReadListen({
           placeholder="Respell tricky words the way they sound, mark stress and melody (↗ ↘ ~), note anything you noticed."
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
-          onBlur={() => notes !== (text.notes ?? "") && patch({ notes })}
+          onBlur={saveNotes}
         />
       </div>
 
@@ -111,7 +115,16 @@ export default function ReadListen({
           <p className="text-sm">
             Listened and read along until you understand every word? Mark it studied to unlock its cards.
           </p>
-          <button className="btn btn-primary" onClick={markStudied}>Mark as studied</button>
+          <button
+            className="btn btn-primary"
+            onClick={() => {
+              completeStep(text.id, "listen");
+              update({ status: "studied", first_studied_at: new Date().toISOString() });
+              onStudied();
+            }}
+          >
+            Mark as studied
+          </button>
         </div>
       )}
     </div>

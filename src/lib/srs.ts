@@ -1,5 +1,6 @@
-import { createEmptyCard, fsrs, generatorParameters, Rating, State, type Card, type Grade } from "ts-fsrs";
+import { fsrs, generatorParameters, Rating, State, type Card, type Grade } from "ts-fsrs";
 import { supabase, must } from "./supabase";
+import { outbox } from "./sync";
 import type { CardRow, Item } from "./types";
 import type { Settings } from "./settings";
 
@@ -36,10 +37,6 @@ function fromCard(card: Card) {
   };
 }
 
-export function newCardFields() {
-  return fromCard(createEmptyCard(new Date()));
-}
-
 /** Human interval label for each grade, e.g. { 1: "10m", 3: "3d" }. */
 export function previewIntervals(row: CardRow): Record<number, string> {
   const now = new Date();
@@ -62,46 +59,45 @@ export function formatInterval(ms: number): string {
   return mo < 12 ? `${mo}mo` : `${(d / 365).toFixed(1)}y`;
 }
 
+/** What an answer does to a card. Nothing is saved here. */
+export function gradeCard(row: CardRow, grade: Grade, now: Date, settings: Pick<Settings, "productionUnlockDays">) {
+  const fields = fromCard(scheduler.next(toCard(row), now, grade).card);
+  const next: CardRow = { ...row, ...fields };
+  // Once you understand it reliably, you start having to say it.
+  const unlocksProduction =
+    row.direction === "recognition" && next.state === State.Review && next.stability >= settings.productionUnlockDays;
+  return { fields, next, unlocksProduction };
+}
+
 /**
- * Applies a review: updates the card, logs it, and spawns the production card
- * once a recognition card is stable enough.
+ * Records an answer without waiting for the network: it goes to the outbox,
+ * which saves the card and its log together. Returns the card as it is now.
  */
-export async function reviewCard(
-  row: CardRow,
-  grade: Grade,
-  durationMs: number,
-  settings: Settings,
-): Promise<CardRow> {
-  const result = scheduler.next(toCard(row), new Date(), grade);
-  const updated = must(
-    await supabase.from("cards").update(fromCard(result.card)).eq("id", row.id).select().single(),
-  ) as CardRow;
+export function submitReview(row: CardRow, grade: Grade, durationMs: number, settings: Settings) {
+  const now = new Date();
+  const { fields, next, unlocksProduction } = gradeCard(row, grade, now, settings);
+  const reviewId = crypto.randomUUID();
+  outbox().add({
+    id: reviewId,
+    type: "review",
+    args: {
+      p_id: reviewId,
+      p_card_id: row.id,
+      p_prev_reps: row.reps,
+      p_rating: grade,
+      p_next: fields,
+      p_duration_ms: Math.round(Math.min(durationMs, 5 * 60_000)),
+      p_reviewed_at: now.toISOString(),
+      p_unlock_production: unlocksProduction,
+    },
+  });
+  return { reviewId, next };
+}
 
-  must(
-    await supabase.from("review_logs").insert({
-      card_id: row.id,
-      rating: grade,
-      state: row.state,
-      stability: result.card.stability,
-      difficulty: result.card.difficulty,
-      scheduled_days: result.card.scheduled_days,
-      duration_ms: Math.min(durationMs, 5 * 60 * 1000),
-    }),
-  );
-
-  if (
-    row.direction === "recognition" &&
-    updated.state === State.Review &&
-    updated.stability >= settings.productionUnlockDays
-  ) {
-    await supabase
-      .from("cards")
-      .upsert({ item_id: row.item_id, direction: "production", ...newCardFields() }, {
-        onConflict: "item_id,direction",
-        ignoreDuplicates: true,
-      });
-  }
-  return updated;
+export function undoReview(reviewId: string) {
+  // Still on the device: it never happened. Otherwise the database takes it back.
+  if (outbox().cancel(reviewId)) return;
+  outbox().add({ id: reviewId, type: "undo", args: { p_id: reviewId } });
 }
 
 export type QueueCard = CardRow & { item: Item };
@@ -124,47 +120,31 @@ export async function newCardsDoneToday(): Promise<number> {
 
 /**
  * Builds the review queue: due learning/review cards first, then new cards
- * (within today's limit, only from texts studied at least once, in collection order).
+ * (within today's limit, only from texts studied at least once, in the order studied).
  */
 export async function buildQueue(settings: Settings): Promise<{ due: QueueCard[]; fresh: QueueCard[] }> {
-  const now = new Date().toISOString();
+  // Answers still on the device would make their cards look unanswered: send them
+  // first, without waiting forever. The ones that don't make it are left out below.
+  await Promise.race([outbox().flush(), new Promise((r) => setTimeout(r, 4000))]);
+  const waiting = new Set(outbox().pending().filter((o) => o.type === "review").map((o) => o.args.p_card_id));
+
   const due = must(
     await supabase
       .from("cards")
       .select("*, item:items(*)")
       .neq("state", State.New)
       .eq("suspended", false)
-      .lte("due", now)
+      .lte("due", new Date().toISOString())
       .order("due")
       .limit(500),
   ) as QueueCard[];
 
   const remaining = Math.max(0, settings.newCardsPerDay - (await newCardsDoneToday()));
-  let fresh: QueueCard[] = [];
-  if (remaining > 0) {
-    const candidates = must(
-      await supabase
-        .from("cards")
-        .select(
-          "*, item:items!inner(*, text:texts!inner(position, status, first_studied_at, collection:collections!inner(position)))",
-        )
-        .eq("state", State.New)
-        .eq("suspended", false)
-        .not("item.text.first_studied_at", "is", null)
-        .limit(1000),
-    ) as Array<QueueCard & { item: Item & { text: { position: number; collection: { position: number } } } }>;
-
-    candidates.sort(
-      (a, b) =>
-        a.item.text.collection.position - b.item.text.collection.position ||
-        a.item.text.position - b.item.text.position ||
-        // Recognition before production for the same item; then creation order.
-        (a.direction === b.direction ? 0 : a.direction === "recognition" ? -1 : 1) ||
-        a.created_at.localeCompare(b.created_at),
-    );
-    fresh = candidates.slice(0, remaining);
-  }
-  return { due, fresh };
+  const fresh = remaining
+    ? (must(await supabase.rpc("next_new_cards", { p_limit: remaining }).select("*, item:items(*)")) as unknown as QueueCard[])
+    : [];
+  const unanswered = (c: QueueCard) => !waiting.has(c.id);
+  return { due: due.filter(unanswered), fresh: fresh.filter(unanswered) };
 }
 
 export function isLeech(card: Pick<CardRow, "lapses">) {

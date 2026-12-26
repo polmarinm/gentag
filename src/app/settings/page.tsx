@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useApp } from "@/components/AppShell";
+import { signOut, useApp } from "@/components/AppShell";
 import { ErrorNote, errText } from "@/components/ui";
+import { hasDrafts } from "@/lib/drafts";
+import { LANGUAGES, language } from "@/lib/languages";
 import { getApiKey, listModels, setApiKey } from "@/lib/openrouter";
-import { DEFAULT_SETTINGS, LANGUAGES, type Settings } from "@/lib/settings";
+import { DEFAULT_SETTINGS, type Settings } from "@/lib/settings";
 import { supabase, must } from "@/lib/supabase";
 
 type Invite = { code: string; uses_left: number; created_at: string };
@@ -23,7 +25,7 @@ export default function SettingsPage() {
   const { settings, saveSettings, profile, refreshProfile } = useApp();
   const [s, setS] = useState<Settings>(settings);
   const [key, setKey] = useState(getApiKey() ?? "");
-  const [base, setBase] = useState(profile.base_language ?? "English");
+  const [base, setBase] = useState(profile.base_language ?? "es");
   const [speech, setSpeech] = useState<{ id: string; voices: string[] }[]>([]);
   const [stt, setStt] = useState<string[]>([]);
   const [images, setImages] = useState<string[]>([]);
@@ -61,6 +63,11 @@ export default function SettingsPage() {
     }
   }
 
+  function leave() {
+    if (hasDrafts() && !confirm("Tienes algo a medio escribir en este dispositivo y se borrará. ¿Cerrar sesión igualmente?")) return;
+    void signOut();
+  }
+
   async function newInvite() {
     const code = Array.from(crypto.getRandomValues(new Uint8Array(6)), (b) => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[b % 32]).join("");
     const uses = Number(prompt("How many people can use this code?", "1") ?? "0");
@@ -84,11 +91,11 @@ export default function SettingsPage() {
         <div className="grid gap-4 md:grid-cols-2">
           <Field label="Your language">
             <select className="input" value={base} onChange={(e) => setBase(e.target.value)}>
-              {LANGUAGES.map((l) => <option key={l}>{l}</option>)}
+              {LANGUAGES.map((l) => <option key={l.code} value={l.code}>{l.es}</option>)}
             </select>
           </Field>
-          <Field label="Learning" hint="One target language per account in v1.">
-            <input className="input" value={profile.target_language ?? ""} disabled />
+          <Field label="Learning" hint="One target language per account.">
+            <input className="input" value={language(profile.target_language).es} disabled />
           </Field>
         </div>
       </section>
@@ -183,7 +190,7 @@ export default function SettingsPage() {
       )}
 
       <section>
-        <button className="btn" onClick={() => supabase.auth.signOut()}>Sign out</button>
+        <button className="btn" onClick={leave}>Sign out</button>
       </section>
     </div>
   );

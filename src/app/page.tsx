@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useApp } from "@/components/AppShell";
 import { ErrorNote, errText } from "@/components/ui";
 import { coachCheckinDue } from "@/lib/metrics";
@@ -20,8 +20,8 @@ export default function TodayPage() {
   const [coachDue, setCoachDue] = useState(false);
   const [err, setErr] = useState<string | null>(null);
 
-  useEffect(() => {
-    (async () => {
+  const load = useCallback(async () => {
+      setErr(null);
       try {
         const q = await buildQueue(settings);
         setDue(q.due.length);
@@ -33,12 +33,12 @@ export default function TodayPage() {
           .select("id, title, status, position, collection:collections(position, kind)")
           .neq("status", "memorized")
           .limit(500);
-        const sorted = ((texts ?? []) as unknown as (CurrentText & { position: number; collection: { position: number; kind: string } })[])
-          .filter((t) => t.collection.kind !== "writing")
+        const sorted = ((texts ?? []) as unknown as (CurrentText & { position: number; collection: { position: number; kind: string } | null })[])
+          .filter((t) => t.collection?.kind !== "writing")
           .sort(
             (a, b) =>
               (a.status === "studied" ? 0 : 1) - (b.status === "studied" ? 0 : 1) ||
-              a.collection.position - b.collection.position ||
+              (a.collection?.position ?? 0) - (b.collection?.position ?? 0) ||
               a.position - b.position,
           );
         setCurrent(sorted[0] ?? null);
@@ -52,8 +52,10 @@ export default function TodayPage() {
       } catch (e) {
         setErr(errText(e));
       }
-    })();
   }, [settings, profile.last_coach_checkin_at]);
+  useEffect(() => {
+    void load();
+  }, [load]);
 
   const steps = [
     {
@@ -98,7 +100,7 @@ export default function TodayPage() {
         <h1 className="h1">Today</h1>
         <p className="text-sm text-muted">A suggested path. Everything is also in the menu — do it in any order.</p>
       </div>
-      <ErrorNote message={err} />
+      <ErrorNote message={err} onRetry={load} />
 
       {coachDue && (
         <Link href="/coach" className="panel flex items-center justify-between gap-3 border-accent/40 bg-accent-soft/40">

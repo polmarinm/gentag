@@ -2,18 +2,21 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import type { Session } from "@supabase/supabase-js";
-import { supabase } from "@/lib/supabase";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { forgetDrafts, useOnline } from "@/lib/drafts";
+import { language, langsOf, type Langs } from "@/lib/languages";
 import { getApiKey } from "@/lib/openrouter";
 import { resolveSettings, type Settings } from "@/lib/settings";
+import { supabase } from "@/lib/supabase";
+import { openOutbox, outbox, retryNow } from "@/lib/sync";
+import { setTracking } from "@/lib/track";
 import type { Profile } from "@/lib/types";
 
 type AppCtx = {
   userId: string;
   profile: Profile;
   settings: Settings;
-  langs: { base: string; target: string };
+  langs: Langs;
   refreshProfile: () => Promise<void>;
   saveSettings: (s: Settings) => Promise<void>;
 };
@@ -39,58 +42,114 @@ const NAV = [
   { href: "/settings", label: "Settings" },
 ];
 
+/** The last known profile, so the app opens (and stays open) without a connection. */
+const profileKey = (uid: string) => `gentag.profile.${uid}`;
+function cachedProfile(uid: string): Profile | null {
+  try {
+    const p = JSON.parse(localStorage.getItem(profileKey(uid)) ?? "null");
+    return p?.id === uid ? p : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function signOut() {
+  forgetDrafts();
+  await supabase.auth.signOut({ scope: "local" });
+}
+
 export default function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
-  const [session, setSession] = useState<Session | null | undefined>(undefined);
+  // undefined = still finding out, null = nobody signed in.
+  const [userId, setUserId] = useState<string | null | undefined>(undefined);
   const [rawProfile, setProfile] = useState<Profile | null>(null);
+  const [failed, setFailed] = useState(false);
 
+  // Coming back to the app or renewing the session repeats these events with the
+  // same person: that must change nothing on screen.
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => setSession(data.session));
-    const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => setSession(s));
+    supabase.auth.getSession().then(({ data }) => setUserId(data.session?.user.id ?? null));
+    const { data: sub } = supabase.auth.onAuthStateChange((event, s) => {
+      if (s) setUserId(s.user.id);
+      else if (event === "SIGNED_OUT") setUserId(null);
+    });
     return () => sub.subscription.unsubscribe();
   }, []);
 
   const loadProfile = useCallback(async (uid: string) => {
-    const { data } = await supabase.from("profiles").select("*").eq("id", uid).single();
-    setProfile((data as Profile) ?? null);
+    setFailed(false);
+    const { data, error } = await supabase.from("profiles").select("*").eq("id", uid).maybeSingle();
+    if (error) return setFailed(true); // keep whatever we had
+    // The account no longer exists, or the session is no longer valid: sign in
+    // again. Drafts stay on the device, in case it was only the session.
+    if (!data) return void supabase.auth.signOut({ scope: "local" });
+    setProfile(data as Profile);
+    try {
+      localStorage.setItem(profileKey(uid), JSON.stringify(data));
+    } catch {}
   }, []);
 
   useEffect(() => {
-    if (session?.user) void loadProfile(session.user.id);
-  }, [session, loadProfile]);
+    if (!userId) return;
+    openOutbox(userId);
+    setProfile((p) => (p?.id === userId ? p : cachedProfile(userId)));
+    void loadProfile(userId);
+  }, [userId, loadProfile]);
+
+  useEffect(() => {
+    const back = () => {
+      if (document.visibilityState === "visible") retryNow();
+    };
+    window.addEventListener("online", retryNow);
+    document.addEventListener("visibilitychange", back);
+    return () => {
+      window.removeEventListener("online", retryNow);
+      document.removeEventListener("visibilitychange", back);
+    };
+  }, []);
 
   // Only trust a profile that belongs to the current session.
-  const profile = rawProfile && session && rawProfile.id === session.user.id ? rawProfile : null;
+  const profile = rawProfile && rawProfile.id === userId ? rawProfile : null;
   const isPublic = PUBLIC_ROUTES.includes(pathname);
   const needsSetup = !!profile && (!profile.base_language || !profile.target_language || !getApiKey());
 
+  useEffect(() => setTracking(!!profile?.consent_at), [profile?.consent_at]);
+
   useEffect(() => {
-    if (session === undefined) return;
-    if (!session && !isPublic) router.replace("/login");
-    else if (session && isPublic) router.replace("/");
+    if (userId === undefined) return;
+    if (!userId && !isPublic) router.replace("/login");
+    else if (userId && isPublic) router.replace("/");
     else if (needsSetup && !SETUP_ROUTES.includes(pathname)) router.replace("/setup");
-  }, [session, isPublic, needsSetup, pathname, router]);
+  }, [userId, isPublic, needsSetup, pathname, router]);
 
   const value = useMemo<AppCtx | null>(() => {
-    if (!session || !profile) return null;
-    const settings = resolveSettings(profile.settings);
+    if (!userId || !profile) return null;
     return {
-      userId: session.user.id,
+      userId,
       profile,
-      settings,
-      langs: { base: profile.base_language ?? "English", target: profile.target_language ?? "" },
-      refreshProfile: () => loadProfile(session.user.id),
+      settings: resolveSettings(profile.settings),
+      langs: langsOf(profile.base_language, profile.target_language),
+      refreshProfile: () => loadProfile(userId),
       saveSettings: async (s: Settings) => {
-        const { error } = await supabase.from("profiles").update({ settings: s }).eq("id", session.user.id);
+        const { error } = await supabase.from("profiles").update({ settings: s }).eq("id", userId);
         if (error) throw new Error(error.message);
-        await loadProfile(session.user.id);
+        await loadProfile(userId);
       },
     };
-  }, [session, profile, loadProfile]);
+  }, [userId, profile, loadProfile]);
 
   if (isPublic) return <>{children}</>;
-  if (!value) return <div className="p-8 text-sm text-muted">Loading…</div>;
+  if (!value)
+    return failed && userId ? (
+      <div className="mx-auto max-w-sm space-y-3 p-8 text-center">
+        <p>No hay conexión con Gentag.</p>
+        <button className="btn btn-primary w-full" onClick={() => void loadProfile(userId)}>Reintentar</button>
+        <button className="btn btn-ghost w-full text-muted" onClick={() => void signOut()}>Cerrar sesión</button>
+      </div>
+    ) : (
+      <div className="p-8 text-sm text-muted">Cargando…</div>
+    );
 
   return (
     <Ctx.Provider value={value}>
@@ -98,7 +157,9 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         <header className="flex flex-wrap items-center gap-x-1 gap-y-2 border-b border-border px-4 py-3">
           <Link href="/" className="mr-4 text-lg font-semibold tracking-tight">
             Gentag
-            {value.langs.target && <span className="ml-2 text-sm font-normal text-muted">{value.langs.target}</span>}
+            {profile?.target_language && (
+              <span className="ml-2 text-sm font-normal text-muted">{language(profile.target_language).es}</span>
+            )}
           </Link>
           <nav className="flex flex-wrap gap-1">
             {NAV.map((n) => {
@@ -115,8 +176,33 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             })}
           </nav>
         </header>
+        <SyncNotice />
         <main className="flex-1 px-4 py-6">{children}</main>
       </div>
     </Ctx.Provider>
+  );
+}
+
+const NOTHING = [] as const;
+
+/** Says that work is safe while there is no connection. Silent otherwise. */
+function SyncNotice() {
+  const online = useOnline();
+  const box = outbox();
+  const pending = useSyncExternalStore(box.subscribe, () => box.pending(), () => NOTHING);
+  const work = pending.filter((o) => o.type !== "event").length;
+  // A moment of waiting is normal; only mention it when it lasts.
+  const [stuck, setStuck] = useState(false);
+  useEffect(() => {
+    if (!work) return setStuck(false);
+    const t = setTimeout(() => setStuck(true), 4000);
+    return () => clearTimeout(t);
+  }, [work]);
+  if (online && !(work && stuck)) return null;
+  return (
+    <p role="status" className="bg-warn/10 px-4 py-2 text-center text-sm text-warn">
+      {online ? "Conectando… " : "Sin conexión. "}
+      {work ? "Lo que has hecho está guardado aquí y se enviará solo." : "Puedes seguir con lo que tienes abierto."}
+    </p>
   );
 }

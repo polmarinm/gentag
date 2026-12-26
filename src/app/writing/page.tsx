@@ -5,11 +5,11 @@ import { useEffect, useState } from "react";
 import { useApp } from "@/components/AppShell";
 import { ErrorNote, WhyButton, errText } from "@/components/ui";
 import { correctWriting, type WritingFeedback } from "@/lib/ai";
-import { createItems } from "@/lib/items";
-import { uploadMedia } from "@/lib/media";
-import { startSession } from "@/lib/metrics";
-import { textToSpeech } from "@/lib/openrouter";
+import { useDraft } from "@/lib/drafts";
+import { createItems, linkToSentences } from "@/lib/items";
+import { usePractice } from "@/lib/practice";
 import { supabase, must } from "@/lib/supabase";
+import { createText, voiceSentences } from "@/lib/texts";
 
 const PROMPTS = [
   "What did you do today?",
@@ -20,7 +20,15 @@ const PROMPTS = [
   "Describe a scene from a series or film you watched.",
 ];
 
-type Past = { id: string; prompt: string | null; original: string; created_at: string; text_id: string | null };
+type Past = {
+  id: string;
+  prompt: string | null;
+  original: string;
+  feedback: WritingFeedback | null;
+  created_at: string;
+  text_id: string | null;
+};
+type Kept = { id: string; keep: boolean };
 
 async function writingCollectionId(): Promise<string> {
   const existing = await supabase.from("collections").select("id").eq("kind", "writing").maybeSingle();
@@ -34,12 +42,17 @@ async function writingCollectionId(): Promise<string> {
 
 export default function WritingPage() {
   const { userId, settings, langs } = useApp();
-  const [prompt, setPrompt] = useState(PROMPTS[0]);
-  const [draft, setDraft] = useState("");
+  const { note } = usePractice("writing");
+  // Everything you type stays on this device until it is safely saved.
+  const [draft, setDraft, clearDraft] = useDraft("writing");
+  const [prompt, setPrompt, clearPrompt] = useDraft("writing-prompt", PROMPTS[0]);
+  /** Which row this draft is saved as: correcting it again updates the same one. */
+  const [draftId, setDraftId, clearDraftId] = useDraft("writing-id");
   const [feedback, setFeedback] = useState<WritingFeedback | null>(null);
   const [writingId, setWritingId] = useState<string | null>(null);
   const [savedTextId, setSavedTextId] = useState<string | null>(null);
-  const [keep, setKeep] = useState<boolean[]>([]);
+  const [newTextId, setNewTextId] = useState(() => crypto.randomUUID());
+  const [kept, setKept] = useState<Kept[]>([]);
   const [busy, setBusy] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [past, setPast] = useState<Past[]>([]);
@@ -47,31 +60,50 @@ export default function WritingPage() {
   useEffect(() => {
     supabase
       .from("writings")
-      .select("id, prompt, original, created_at, text_id")
+      .select("id, prompt, original, feedback, created_at, text_id")
       .order("created_at", { ascending: false })
       .limit(10)
-      .then(({ data }) => setPast(data ?? []));
-  }, [writingId]);
+      .then(({ data }) => setPast((data ?? []) as Past[]));
+  }, [writingId, savedTextId]);
+
+  function show(id: string, fb: WritingFeedback, textId: string | null) {
+    setWritingId(id);
+    setFeedback(fb);
+    setKept(fb.chunks.map(() => ({ id: crypto.randomUUID(), keep: true })));
+    setSavedTextId(textId);
+    setNewTextId(crypto.randomUUID());
+  }
 
   async function correct() {
-    setBusy("Correcting…");
     setErr(null);
-    const close = await startSession("writing");
+    setBusy("Saving…");
     try {
+      // Your words first: if the correction fails, they are already safe.
+      const id = draftId || crypto.randomUUID();
+      setDraftId(id);
+      must(await supabase.from("writings").upsert({ id, prompt, original: draft }));
+      setBusy("Correcting…");
       const fb = await correctWriting(settings.models.chat, draft, langs);
-      setFeedback(fb);
-      setKeep(fb.chunks.map(() => true));
-      const row = must(
-        await supabase.from("writings").insert({ prompt, original: draft, corrected: fb.corrected, feedback: fb }).select("id").single(),
-      ) as { id: string };
-      setWritingId(row.id);
-      await close({ mistakes: fb.mistakes.length, words: draft.split(/\s+/).length });
+      must(await supabase.from("writings").update({ corrected: fb.corrected, feedback: fb }).eq("id", id));
+      note({ mistakes: fb.mistakes.length, words: draft.trim().split(/\s+/).length });
+      show(id, fb, null);
+      clearDraft();
+      clearDraftId();
     } catch (e) {
       setErr(errText(e));
-      await close({ error: true });
     } finally {
       setBusy(null);
     }
+  }
+
+  /** Reopens a correction, or puts an uncorrected writing back in the box. */
+  function reopen(p: Past) {
+    setErr(null);
+    if (p.feedback) return show(p.id, p.feedback, p.text_id);
+    if (draft.trim() && draft !== p.original && !confirm("Se cambiará lo que tienes escrito ahora. ¿Seguir?")) return;
+    setDraft(p.original);
+    setPrompt(p.prompt ?? PROMPTS[0]);
+    setDraftId(p.id);
   }
 
   /** Saves the corrected text into "My writing" (already studied) and adds the ticked chunks as cards. */
@@ -80,33 +112,24 @@ export default function WritingPage() {
     setErr(null);
     try {
       setBusy("Saving text…");
-      const collection_id = await writingCollectionId();
-      let audio_path: string | null = null;
-      try {
-        audio_path = await uploadMedia(userId, "audio", await textToSpeech(settings.models.tts, settings.models.ttsVoice, feedback.corrected), "mp3");
-      } catch (e) {
-        console.warn("TTS failed", e);
-      }
-      const { count } = await supabase.from("texts").select("id", { count: "exact", head: true }).eq("collection_id", collection_id);
-      const text = must(
-        await supabase
-          .from("texts")
-          .insert({
-            collection_id,
-            title: `${new Date().toLocaleDateString()} — ${prompt}`,
-            content: feedback.corrected,
-            source_type: "writing",
-            audio_path,
-            status: "studied",
-            first_studied_at: new Date().toISOString(),
-            position: count ?? 0,
-          })
-          .select("id")
-          .single(),
-      ) as { id: string };
-      await supabase.from("writings").update({ text_id: text.id }).eq("id", writingId);
-      const chunks = feedback.chunks.filter((_, i) => keep[i]).map((c) => ({ ...c, context: null, kind: "phrase" }));
-      await createItems(userId, text.id, chunks, settings, (d, t) => setBusy(`Creating cards… ${d}/${t}`));
+      const text = await createText(
+        {
+          id: newTextId,
+          title: `${new Date().toLocaleDateString()} — ${prompt}`,
+          content: feedback.corrected,
+          collectionId: await writingCollectionId(),
+          source: "writing",
+          studied: true,
+        },
+        langs.targetCode,
+      );
+      must(await supabase.from("writings").update({ text_id: text.id }).eq("id", writingId));
+      const chunks = feedback.chunks.flatMap((c, i) =>
+        kept[i]?.keep ? [{ id: kept[i].id, target: c.target, meaning: c.meaning, context: null, kind: "phrase" }] : [],
+      );
+      const cards = await createItems(userId, text.id, linkToSentences(chunks, text.sentences), settings, (d, t) => setBusy(`Creating cards… ${d}/${t}`));
+      const voice = await voiceSentences(userId, text.sentences, settings, (_, d, t) => setBusy(`Creating audio… ${d}/${t}`));
+      if (cards.failed || voice.failed) setErr("Guardado, pero falta parte del audio. Puedes generarlo desde el texto.");
       setSavedTextId(text.id);
     } catch (e) {
       setErr(errText(e));
@@ -116,11 +139,11 @@ export default function WritingPage() {
   }
 
   function reset() {
-    setDraft("");
+    clearPrompt(PROMPTS[Math.floor(Math.random() * PROMPTS.length)]);
     setFeedback(null);
     setWritingId(null);
     setSavedTextId(null);
-    setPrompt(PROMPTS[Math.floor(Math.random() * PROMPTS.length)]);
+    setErr(null);
   }
 
   return (
@@ -140,7 +163,7 @@ export default function WritingPage() {
               another prompt
             </button>
           </div>
-          <textarea className="input min-h-48 text-lg leading-8" value={draft} onChange={(e) => setDraft(e.target.value)} />
+          <textarea className="input min-h-48 text-lg leading-8" lang={langs.targetCode} disabled={!!busy} value={draft} onChange={(e) => setDraft(e.target.value)} />
           <button className="btn btn-primary" disabled={!draft.trim() || !!busy} onClick={correct}>
             {busy ?? "Correct it"}
           </button>
@@ -175,7 +198,7 @@ export default function WritingPage() {
               </p>
               {feedback.chunks.map((c, i) => (
                 <label key={i} className="flex items-center gap-2 text-sm">
-                  <input type="checkbox" checked={keep[i] ?? false} onChange={(e) => setKeep((k) => k.map((v, j) => (j === i ? e.target.checked : v)))} />
+                  <input type="checkbox" checked={kept[i]?.keep ?? false} onChange={(e) => setKept((k) => k.map((v, j) => (j === i ? { ...v, keep: e.target.checked } : v)))} />
                   <span className="font-medium">{c.target}</span> <span className="text-muted">— {c.meaning}</span>
                 </label>
               ))}
@@ -200,8 +223,8 @@ export default function WritingPage() {
           <ul className="space-y-1 text-sm">
             {past.map((p) => (
               <li key={p.id} className="flex justify-between gap-3 text-muted">
-                <span className="truncate">{p.original}</span>
-                {p.text_id ? <Link href={`/texts/${p.text_id}`} className="shrink-0 hover:text-foreground">open</Link> : <span className="shrink-0">{new Date(p.created_at).toLocaleDateString()}</span>}
+                <button className="truncate text-start hover:text-foreground" onClick={() => reopen(p)}>{p.original}</button>
+                <span className="shrink-0">{p.feedback ? new Date(p.created_at).toLocaleDateString() : "sin corregir"}</span>
               </li>
             ))}
           </ul>

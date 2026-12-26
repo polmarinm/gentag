@@ -1,0 +1,119 @@
+/** Splitting texts into sentences, and editing them without losing their audio. */
+import { language } from "./languages";
+import type { Sentence } from "./types";
+
+export type SplitSentence = { content: string; paragraph: number };
+
+/** Abbreviations that end in a dot without ending the sentence. */
+const ABBREVIATIONS = [
+  "kl", "ca", "dvs", "bl.a", "f.eks", "hr", "fr", "nr", "dr", "osv", // Danish / Norwegian
+  "t.ex", "bl", "z.b", "d.h", "usw", "bzw", "str", // Swedish, German
+  "mr", "mrs", "ms", "st", "vs", "e.g", "i.e", // English
+  "sr", "sra", "srta", "ud", "uds", "p.ej", "etc", // Spanish
+  "m", "mme", "mlle", "sig", "dott", // French, Italian
+];
+
+const endsInAbbreviation = (s: string) => {
+  const m = /(?:^|[\s(“"«])([\p{L}.]+)\.\s*$/u.exec(s);
+  return !!m && ABBREVIATIONS.includes(m[1].toLocaleLowerCase());
+};
+/** «“Kom!” sagde hun.» is one sentence: what follows the quote is lower case. */
+const continues = (s: string) => /^[\s"“”„'’«»)\]]*\p{Ll}/u.test(s);
+
+/** Every line is a paragraph (or a line of dialogue); each is split into sentences. */
+export function splitSentences(text: string, lang: string): SplitSentence[] {
+  const segmenter = new Intl.Segmenter(lang || "en", { granularity: "sentence" });
+  const out: SplitSentence[] = [];
+  text
+    .split(/[\r\n]+/)
+    .map((line) => line.replace(/\s+/g, " ").trim())
+    .filter(Boolean)
+    .forEach((line, paragraph) => {
+      const parts: string[] = [];
+      for (const { segment } of segmenter.segment(line)) {
+        const previous = parts[parts.length - 1];
+        if (previous !== undefined && (continues(segment) || endsInAbbreviation(previous)))
+          parts[parts.length - 1] = previous + segment;
+        else parts.push(segment);
+      }
+      for (const p of parts) if (/[\p{L}\p{N}]/u.test(p)) out.push({ content: p.trim(), paragraph });
+    });
+  return out;
+}
+
+export function joinSentences(sentences: SplitSentence[], lang: string): string {
+  const glue = language(lang).noSpaces ? "" : " ";
+  let out = "";
+  sentences.forEach((s, i) => {
+    if (i > 0) out += s.paragraph !== sentences[i - 1].paragraph ? "\n" : glue;
+    out += s.content;
+  });
+  return out;
+}
+
+export function newSentence(textId: string, s: SplitSentence, extra: Partial<Sentence> = {}): Sentence {
+  return {
+    id: crypto.randomUUID(),
+    text_id: textId,
+    position: 0,
+    paragraph: s.paragraph,
+    content: s.content,
+    translation: null,
+    reading: null,
+    audio_path: null,
+    image_path: null,
+    start_s: null,
+    end_s: null,
+    words: null,
+    ...extra,
+  };
+}
+
+/**
+ * Applies an edited text to its sentences. Untouched ones keep everything.
+ * Reworded ones keep their id, picture and place in the video, but lose the
+ * translation and voice that no longer match.
+ */
+export function reconcileSentences(textId: string, old: Sentence[], next: SplitSentence[]): Sentence[] {
+  const n = old.length;
+  const m = next.length;
+  const lcs = Array.from({ length: n + 1 }, () => new Array<number>(m + 1).fill(0));
+  for (let i = n - 1; i >= 0; i--)
+    for (let j = m - 1; j >= 0; j--)
+      lcs[i][j] = old[i].content === next[j].content ? lcs[i + 1][j + 1] + 1 : Math.max(lcs[i + 1][j], lcs[i][j + 1]);
+
+  const out: Sentence[] = [];
+  let goneRun: Sentence[] = [];
+  let newRun: SplitSentence[] = [];
+  const settle = () => {
+    // Same number of lines before and after: they were reworded one by one.
+    const sameCount = goneRun.length === newRun.length;
+    newRun.forEach((s, k) => {
+      const was = goneRun[k];
+      out.push(
+        was
+          ? {
+              ...newSentence(textId, s),
+              id: was.id,
+              image_path: was.image_path,
+              start_s: sameCount ? was.start_s : null,
+              end_s: sameCount ? was.end_s : null,
+            }
+          : newSentence(textId, s),
+      );
+    });
+    goneRun = [];
+    newRun = [];
+  };
+  let i = 0;
+  let j = 0;
+  while (i < n || j < m) {
+    if (i < n && j < m && old[i].content === next[j].content) {
+      settle();
+      out.push({ ...old[i++], paragraph: next[j++].paragraph });
+    } else if (j >= m || (i < n && lcs[i + 1][j] >= lcs[i][j + 1])) goneRun.push(old[i++]);
+    else newRun.push(next[j++]);
+  }
+  settle();
+  return out.map((s, position) => ({ ...s, position }));
+}

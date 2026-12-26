@@ -163,7 +163,7 @@ export function WhyButton({ chunk, context }: { chunk: string; context?: string 
           try {
             setText(await explainWhy(settings.models.chat, chunk, context ?? null, langs));
           } catch (e) {
-            setErr(e instanceof Error ? e.message : String(e));
+            setErr(errText(e));
           } finally {
             setBusy(false);
           }
@@ -176,11 +176,21 @@ export function WhyButton({ chunk, context }: { chunk: string; context?: string 
   );
 }
 
-export function ErrorNote({ message }: { message: string | null }) {
+export function ErrorNote({ message, onRetry }: { message: string | null; onRetry?: () => void }) {
   if (!message) return null;
-  return <p className="mt-2 rounded-lg bg-danger/10 px-3 py-2 text-sm text-danger">{message}</p>;
+  return (
+    <div role="alert" className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-danger/10 px-3 py-2 text-sm text-danger">
+      <p>{message}</p>
+      {onRetry && <button type="button" className="btn" onClick={onRetry}>Reintentar</button>}
+    </div>
+  );
 }
 
+/** What went wrong, in words anyone can act on. */
 export function errText(e: unknown) {
-  return e instanceof Error ? e.message : String(e);
+  const text = e instanceof Error ? e.message : String((e as { message?: string } | null)?.message ?? e);
+  // Each browser has its own words for "no connection".
+  if (/load failed|failed to fetch|networkerror|network request failed|connection was lost|timed out|timeout|aborted/i.test(text))
+    return "No hay conexión. No se ha perdido nada: inténtalo otra vez en un momento.";
+  return text;
 }

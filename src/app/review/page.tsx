@@ -5,9 +5,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useApp } from "@/components/AppShell";
 import ItemEditor from "@/components/ItemEditor";
 import { AudioButton, ErrorNote, MediaImage, WhyButton, errText } from "@/components/ui";
-import { startSession } from "@/lib/metrics";
-import { buildQueue, isLeech, previewIntervals, Rating, reviewCard, type QueueCard } from "@/lib/srs";
-import { RTL_LANGUAGES } from "@/lib/settings";
+import { textDir } from "@/lib/languages";
+import { usePractice } from "@/lib/practice";
+import { buildQueue, isLeech, previewIntervals, Rating, submitReview, undoReview, type QueueCard } from "@/lib/srs";
 import type { Item } from "@/lib/types";
 
 const GRADES = [
@@ -16,80 +16,107 @@ const GRADES = [
   { g: Rating.Good, label: "Good", key: "3", cls: "text-accent" },
   { g: Rating.Easy, label: "Easy", key: "4", cls: "" },
 ] as const;
+type Grade = (typeof GRADES)[number]["g"];
 
 /** Learning cards due within this window come back in the same session. */
 const LEARN_AHEAD_MS = 20 * 60 * 1000;
+/** The second half of a double tap lands on whatever has just appeared. */
+const DOUBLE_TAP_MS = 350;
 
 export default function ReviewPage() {
   const { settings, langs } = useApp();
+  const { note } = usePractice("review");
   const [queue, setQueue] = useState<QueueCard[] | null>(null);
   // Reveal/edit state belongs to one showing of one card, so it resets by itself.
   const [revealedFor, setRevealedFor] = useState<string | null>(null);
   const [editingFor, setEditingFor] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
-  const [done, setDone] = useState(0);
+  const [answers, setAnswers] = useState<{ reviewId: string; card: QueueCard; grade: Grade }[]>([]);
   const shownAt = useRef(0);
-  const session = useRef<{ close: (s: Record<string, unknown>) => Promise<void>; counts: Record<number, number> } | null>(null);
+  const changedAt = useRef(0);
+  const answered = useRef<string | null>(null);
 
-  useEffect(() => {
+  const load = useCallback(() => {
+    setErr(null);
     buildQueue(settings)
       .then(({ due, fresh }) => setQueue([...due, ...fresh]))
       .catch((e) => setErr(errText(e)));
-    return () => {
-      const s = session.current;
-      if (s) void s.close({ reviews: Object.values(s.counts).reduce((a, b) => a + b, 0), ratings: s.counts });
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [settings]);
+  const loaded = useRef(false);
+  useEffect(() => {
+    // Changing a setting half-way must not reshuffle the session.
+    if (loaded.current) return;
+    loaded.current = true;
+    load();
+  }, [load]);
 
   const card = queue?.[0];
-  const showing = card ? `${card.id}:${card.reps}` : null;
+  const showing = card ? `${card.id}:${card.reps}:${answers.length}` : null;
   const revealed = !!showing && revealedFor === showing;
   const editing = !!showing && editingFor === showing;
-  const setRevealed = useCallback(() => setRevealedFor(showing), [showing]);
-  const setEditing = (fn: (v: boolean) => boolean) => setEditingFor(fn(editing) ? showing : null);
 
   useEffect(() => {
     shownAt.current = Date.now();
+    changedAt.current = Date.now();
+  }, [showing]);
+
+  const reveal = useCallback(() => {
+    if (!showing || Date.now() - changedAt.current < DOUBLE_TAP_MS) return;
+    changedAt.current = Date.now();
+    setRevealedFor(showing);
   }, [showing]);
 
   const grade = useCallback(
-    async (g: (typeof GRADES)[number]["g"]) => {
-      if (!card || !revealed) return;
-      try {
-        if (!session.current) session.current = { close: await startSession("review"), counts: {} };
-        session.current.counts[g] = (session.current.counts[g] ?? 0) + 1;
-        const updated = await reviewCard(card, g, Date.now() - shownAt.current, settings);
-        setDone((d) => d + 1);
-        setQueue((q) => {
-          const rest = (q ?? []).slice(1);
-          return new Date(updated.due).getTime() - Date.now() < LEARN_AHEAD_MS
-            ? [...rest, { ...updated, item: card.item }]
-            : rest;
-        });
-      } catch (e) {
-        setErr(errText(e));
-      }
+    (g: Grade) => {
+      // One answer per showing, however many taps arrive.
+      if (!card || !revealed || answered.current === showing || Date.now() - changedAt.current < DOUBLE_TAP_MS) return;
+      answered.current = showing;
+      const { reviewId, next } = submitReview(card, g, Date.now() - shownAt.current, settings);
+      setAnswers((a) => [...a, { reviewId, card, grade: g }]);
+      setQueue((q) => {
+        const rest = (q ?? []).slice(1);
+        const soon = new Date(next.due).getTime() - Date.now() < LEARN_AHEAD_MS;
+        return soon ? [...rest, { ...next, item: card.item }] : rest;
+      });
     },
-    [card, revealed, settings],
+    [card, revealed, showing, settings],
   );
+
+  function undo() {
+    const last = answers[answers.length - 1];
+    if (!last) return;
+    undoReview(last.reviewId);
+    answered.current = null;
+    setAnswers((a) => a.slice(0, -1));
+    setQueue((q) => [last.card, ...(q ?? []).filter((c) => c.id !== last.card.id)]);
+  }
+
+  useEffect(() => {
+    const ratings: Record<number, number> = {};
+    for (const a of answers) ratings[a.grade] = (ratings[a.grade] ?? 0) + 1;
+    note({ reviews: answers.length, ratings });
+  }, [answers, note]);
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
-      if (editing || (e.target as HTMLElement)?.closest("input, textarea")) return;
+      if (editing || e.repeat || (e.target as HTMLElement)?.closest("input, textarea")) return;
       if (e.code === "Space") {
         e.preventDefault();
-        setRevealed();
+        reveal();
       }
       const hit = GRADES.find((x) => x.key === e.key);
-      if (hit) void grade(hit.g);
+      if (hit) grade(hit.g);
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [grade, editing, setRevealed]);
+  }, [grade, editing, reveal]);
 
-  if (err) return <ErrorNote message={err} />;
-  if (!queue) return <p className="text-sm text-muted">Building your queue…</p>;
+  const done = answers.length;
+  const undoButton = done > 0 && (
+    <button className="btn btn-ghost text-muted" onClick={undo}>↶ Undo last</button>
+  );
+
+  if (!queue) return err ? <ErrorNote message={err} onRetry={load} /> : <p className="text-sm text-muted">Building your queue…</p>;
   if (!card)
     return (
       <div className="mx-auto max-w-md space-y-3 py-12 text-center">
@@ -101,15 +128,18 @@ export default function ReviewPage() {
           <Link className="btn" href="/library">Library</Link>
           <Link className="btn btn-primary" href="/">Today</Link>
         </div>
+        {undoButton}
       </div>
     );
 
   const item = card.item;
-  const dir = RTL_LANGUAGES.has(langs.target) ? "rtl" : "ltr";
+  const dir = textDir(langs.targetCode);
   const production = card.direction === "production";
   const intervals = previewIntervals(card);
   const leech = isLeech(card);
-  const askMnemonic = !item.mnemonic && (settings.mnemonicMode === "full" || (settings.mnemonicMode === "leeches" && leech));
+  // Always offered; asked for only when the card keeps slipping (or on every card, if you prefer).
+  const canAddMnemonic = !item.mnemonic && settings.mnemonicMode !== "off";
+  const askMnemonic = canAddMnemonic && (leech || settings.mnemonicMode === "full");
   const setItem = (i: Item) => setQueue((q) => q && q.map((c) => (c.item_id === i.id ? { ...c, item: i } : c)));
 
   return (
@@ -134,8 +164,8 @@ export default function ReviewPage() {
           </>
         ) : (
           <>
-            <p className="text-3xl font-medium" dir={dir} lang={langs.target}>{item.target}</p>
-            <AudioButton key={card.id} path={item.audio_path} autoPlay label="▶" className="btn btn-ghost" />
+            <p className="text-3xl font-medium" dir={dir} lang={langs.targetCode}>{item.target}</p>
+            <AudioButton key={showing} path={item.audio_path} autoPlay label="▶" className="btn btn-ghost" />
           </>
         )}
 
@@ -143,8 +173,8 @@ export default function ReviewPage() {
           <div className="space-y-4 border-t border-border pt-4">
             {production ? (
               <>
-                <p className="text-3xl font-medium" dir={dir} lang={langs.target}>{item.target}</p>
-                <AudioButton key={`${card.id}-back`} path={item.audio_path} autoPlay label="▶" className="btn btn-ghost" />
+                <p className="text-3xl font-medium" dir={dir} lang={langs.targetCode}>{item.target}</p>
+                <AudioButton key={`${showing}-back`} path={item.audio_path} autoPlay label="▶" className="btn btn-ghost" />
               </>
             ) : (
               <>
@@ -158,14 +188,14 @@ export default function ReviewPage() {
                 <MediaImage path={item.mnemonic_image_path} alt="mnemonic" className="mx-auto mt-2 h-40 w-40" />
               </div>
             )}
-            {item.context && <p className="text-sm italic text-muted" dir={dir}>{item.context}</p>}
+            {item.context && <p className="text-sm italic text-muted" dir={dir} lang={langs.targetCode}>{item.context}</p>}
             <WhyButton key={card.id} chunk={item.target} context={item.context} />
           </div>
         )}
       </div>
 
       {!revealed ? (
-        <button className="btn btn-primary w-full py-3" onClick={setRevealed}>
+        <button className="btn btn-primary w-full py-3" onClick={reveal}>
           Reveal <span className="opacity-60">(space)</span>
         </button>
       ) : (
@@ -179,17 +209,18 @@ export default function ReviewPage() {
         </div>
       )}
 
-      {revealed && (
-        <div className="text-center">
-          {askMnemonic && !editing && (
-            <p className="mb-2 text-sm text-muted">
-              {leech ? "This one keeps slipping. " : ""}No mnemonic yet.
-            </p>
-          )}
-          <button className="btn btn-ghost text-muted" onClick={() => setEditing((v) => !v)}>
-            {editing ? "Close editor" : askMnemonic ? "Write a mnemonic" : "Edit card"}
+      <div className="flex flex-wrap items-center justify-center gap-2 text-center">
+        {undoButton}
+        {revealed && (
+          <button className="btn btn-ghost text-muted" onClick={() => setEditingFor(editing ? null : showing)}>
+            {editing ? "Close editor" : canAddMnemonic ? "Write a mnemonic" : "Edit card"}
           </button>
-        </div>
+        )}
+      </div>
+      {revealed && askMnemonic && !editing && (
+        <p className="text-center text-sm text-muted">
+          {leech ? "This one keeps slipping: a mnemonic may help." : "No mnemonic yet."}
+        </p>
       )}
       {editing && (
         <div className="panel">

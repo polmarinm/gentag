@@ -3,8 +3,9 @@
 import { useRef, useState } from "react";
 import { useApp } from "@/components/AppShell";
 import { ErrorNote, errText, useMediaUrl } from "@/components/ui";
-import { translateSegments, translateText } from "@/lib/ai";
-import type { TextRow } from "@/lib/types";
+import { usePractice } from "@/lib/practice";
+import { translateSentences } from "@/lib/texts";
+import type { TextProps } from "./props";
 
 const PASSES = [
   { n: 1, label: "1 · No subtitles", subs: "none" },
@@ -14,16 +15,9 @@ const PASSES = [
 ] as const;
 
 /** Ilis's 4-pass scene routine: none → target → base → target. */
-export default function ScenePasses({
-  text,
-  langs,
-  patch,
-}: {
-  text: TextRow;
-  langs: { base: string; target: string };
-  patch: (f: Partial<TextRow>) => Promise<void>;
-}) {
-  const { settings } = useApp();
+export default function ScenePasses({ text, update }: TextProps) {
+  const { settings, langs } = useApp();
+  const { handsFree } = usePractice("listen", text.id);
   const url = useMediaUrl(text.media_path);
   const video = useRef<HTMLVideoElement>(null);
   const [pass, setPass] = useState<(typeof PASSES)[number]>(PASSES[0]);
@@ -31,20 +25,16 @@ export default function ScenePasses({
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
 
-  const segments = text.segments ?? [];
-  const idx = segments.findIndex((s) => time >= s.start && time <= s.end);
+  const current = text.sentences.find((x) => x.start_s !== null && time >= x.start_s && time <= (x.end_s ?? 0));
 
   async function choose(p: (typeof PASSES)[number]) {
     setPass(p);
     if (video.current) video.current.currentTime = 0;
-    const missing = segments.length ? !text.segment_translations : !text.translation;
-    if (p.subs !== "base" || !missing) return;
+    if (p.subs !== "base") return;
     setBusy(true);
     setErr(null);
     try {
-      if (segments.length)
-        await patch({ segment_translations: await translateSegments(settings.models.chat, segments.map((s) => s.text), langs) });
-      else await patch({ translation: await translateText(settings.models.chat, text.content, langs) });
+      update({ sentences: await translateSentences(text.sentences, settings, langs) });
     } catch (e) {
       setErr(errText(e));
     } finally {
@@ -52,9 +42,7 @@ export default function ScenePasses({
     }
   }
 
-  let subtitle: string | null = null;
-  if (pass.subs === "target" && idx >= 0) subtitle = segments[idx].text;
-  if (pass.subs === "base" && idx >= 0) subtitle = text.segment_translations?.[idx] ?? null;
+  const subtitle = pass.subs === "target" ? current?.content : pass.subs === "base" ? current?.translation : null;
 
   return (
     <div className="space-y-4">
@@ -78,7 +66,10 @@ export default function ScenePasses({
             ref={video}
             src={url}
             controls
+            playsInline
             className="max-h-[60vh] w-full"
+            onPlay={() => handsFree(true)}
+            onPause={() => handsFree(false)}
             onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
           />
         )}
@@ -90,11 +81,6 @@ export default function ScenePasses({
       </div>
       {busy && <p className="text-sm text-muted">Translating subtitles…</p>}
       <ErrorNote message={err} />
-      {!segments.length && pass.subs !== "none" && (
-        <div className="panel whitespace-pre-wrap leading-8">
-          {pass.subs === "base" ? text.translation : text.content}
-        </div>
-      )}
     </div>
   );
 }

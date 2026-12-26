@@ -5,13 +5,13 @@ import { useState } from "react";
 import { useApp } from "@/components/AppShell";
 import { ErrorNote, errText } from "@/components/ui";
 import { getApiKey, setApiKey } from "@/lib/openrouter";
-import { LANGUAGES } from "@/lib/settings";
+import { LANGUAGES } from "@/lib/languages";
 import { supabase } from "@/lib/supabase";
 
 export default function SetupPage() {
   const { profile, refreshProfile } = useApp();
   const router = useRouter();
-  const [base, setBase] = useState(profile.base_language ?? "English");
+  const [base, setBase] = useState(profile.base_language ?? "es");
   const [target, setTarget] = useState(profile.target_language ?? "");
   const [key, setKey] = useState(getApiKey() ?? "");
   const [busy, setBusy] = useState(false);
@@ -51,16 +51,16 @@ export default function SetupPage() {
       <div>
         <label className="label">I speak (explanations and card fronts)</label>
         <select className="input" value={base} onChange={(e) => setBase(e.target.value)}>
-          {LANGUAGES.map((l) => <option key={l}>{l}</option>)}
+          {LANGUAGES.map((l) => <option key={l.code} value={l.code}>{l.es}</option>)}
         </select>
       </div>
       <div>
         <label className="label">I&apos;m learning</label>
         <select className="input" value={target} onChange={(e) => setTarget(e.target.value)} disabled={!!profile.target_language}>
           <option value="">Choose…</option>
-          {LANGUAGES.map((l) => <option key={l}>{l}</option>)}
+          {LANGUAGES.map((l) => <option key={l.code} value={l.code}>{l.es}</option>)}
         </select>
-        {profile.target_language && <p className="mt-1 text-xs text-muted">One target language per account in v1.</p>}
+        {profile.target_language && <p className="mt-1 text-xs text-muted">One target language per account.</p>}
       </div>
       <div>
         <label className="label">OpenRouter API key</label>

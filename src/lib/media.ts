@@ -1,6 +1,8 @@
 import { supabase } from "./supabase";
 
 const BUCKET = "media";
+/** Paths like "catalog/da/…" point to the shared, public pictures and voices. */
+const CATALOG = "catalog/";
 
 /** Uploads a blob under the user's folder and returns its storage path. */
 export async function uploadMedia(userId: string, folder: string, blob: Blob, ext: string): Promise<string> {
@@ -14,19 +16,21 @@ export async function uploadMedia(userId: string, folder: string, blob: Blob, ex
 }
 
 export async function removeMedia(paths: (string | null | undefined)[]) {
-  const list = paths.filter((p): p is string => !!p);
+  const list = paths.filter((p): p is string => !!p && !p.startsWith(CATALOG));
   if (list.length) await supabase.storage.from(BUCKET).remove(list);
 }
 
 const urlCache = new Map<string, { url: string; expires: number }>();
+const URL_HOURS = 12;
 
-/** Signed URL for a private media path, cached for ~50 minutes. */
+/** URL for a media path. Private ones are signed, and last longer than any study session. */
 export async function mediaUrl(path: string): Promise<string> {
+  if (path.startsWith(CATALOG)) return supabase.storage.from("catalog").getPublicUrl(path.slice(CATALOG.length)).data.publicUrl;
   const hit = urlCache.get(path);
   if (hit && hit.expires > Date.now()) return hit.url;
-  const { data, error } = await supabase.storage.from(BUCKET).createSignedUrl(path, 3600);
+  const { data, error } = await supabase.storage.from(BUCKET).createSignedUrl(path, URL_HOURS * 3600);
   if (error || !data) throw new Error(error?.message ?? "No signed URL");
-  urlCache.set(path, { url: data.signedUrl, expires: Date.now() + 50 * 60 * 1000 });
+  urlCache.set(path, { url: data.signedUrl, expires: Date.now() + (URL_HOURS - 1) * 3600 * 1000 });
   return data.signedUrl;
 }
 

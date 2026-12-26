@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useApp } from "@/components/AppShell";
 import { ErrorNote, errText } from "@/components/ui";
 import { coachTurn, parseProposalValue } from "@/lib/ai";
+import { useDraft } from "@/lib/drafts";
 import { computeMetrics, summarizeMetrics } from "@/lib/metrics";
 import { applySettingChange } from "@/lib/settings";
 import { supabase, must } from "@/lib/supabase";
@@ -12,38 +13,62 @@ import type { CoachMessage, Proposal } from "@/lib/types";
 export default function CoachPage() {
   const { settings, langs, saveSettings, profile, refreshProfile } = useApp();
   const [messages, setMessages] = useState<CoachMessage[]>([]);
-  const [input, setInput] = useState("");
+  const [input, setInput, clearInput] = useDraft("coach");
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
+  /** What to do again after a failure. */
+  const [retry, setRetry] = useState<(() => void) | null>(null);
   const bottom = useRef<HTMLDivElement>(null);
+  const opened = useRef(false);
 
-  async function load() {
-    setMessages(must(await supabase.from("coach_messages").select("*").order("created_at").limit(200)) as CoachMessage[]);
-  }
-  useEffect(() => {
-    void load();
+  const load = useCallback(async () => {
+    setErr(null);
+    try {
+      const newest = must(
+        await supabase.from("coach_messages").select("*").order("created_at", { ascending: false }).limit(200),
+      ) as CoachMessage[];
+      setMessages(newest.reverse());
+    } catch (e) {
+      setErr(errText(e));
+      setRetry(() => load);
+    }
   }, []);
   useEffect(() => {
-    bottom.current?.scrollIntoView({ behavior: "smooth" });
+    void load();
+  }, [load]);
+  useEffect(() => {
+    if (!messages.length) return;
+    // Opens at the latest message, then follows the conversation.
+    bottom.current?.scrollIntoView({ behavior: opened.current ? "smooth" : "instant", block: "end" });
+    opened.current = true;
   }, [messages.length]);
 
-  async function ask(mode: "checkin" | "chat", userText?: string) {
+  async function say(content: string) {
     setBusy(true);
     setErr(null);
     try {
-      if (userText) {
-        const saved = must(
-          await supabase.from("coach_messages").insert({ role: "user", content: userText }).select().single(),
-        ) as CoachMessage;
-        setMessages((m) => [...m, saved]);
-      }
+      const saved = must(await supabase.from("coach_messages").insert({ role: "user", content }).select().single()) as CoachMessage;
+      clearInput();
+      const history = [...messages, saved];
+      setMessages(history);
+      await reply("chat", history);
+    } catch (e) {
+      setErr(errText(e));
+      setRetry(null); // still in the box: send it again
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  /** Asks the coach to answer. If it fails, what you said is already saved. */
+  async function reply(mode: "checkin" | "chat", history: CoachMessage[]) {
+    setBusy(true);
+    setErr(null);
+    try {
       const metrics = summarizeMetrics(await computeMetrics());
-      const history = [...messages, ...(userText ? [{ role: "user" as const, content: userText }] : [])].map((m) => ({
-        role: m.role,
-        content: m.content,
-      }));
-      const reply = await coachTurn(settings.models.chat, langs, settings, metrics, history, mode);
-      const proposals: Proposal[] = reply.proposals.map((p) => ({
+      const turns = history.map((m) => ({ role: m.role, content: m.content }));
+      const answer = await coachTurn(settings.models.chat, langs, settings, metrics, turns, mode);
+      const proposals: Proposal[] = answer.proposals.map((p) => ({
         key: p.key,
         value: parseProposalValue(p.key, p.value),
         reason: p.reason,
@@ -52,7 +77,7 @@ export default function CoachPage() {
       const saved = must(
         await supabase
           .from("coach_messages")
-          .insert({ role: "assistant", content: reply.message, kind: mode, proposals: proposals.length ? proposals : null })
+          .insert({ role: "assistant", content: answer.message, kind: mode, proposals: proposals.length ? proposals : null })
           .select()
           .single(),
       ) as CoachMessage;
@@ -63,6 +88,7 @@ export default function CoachPage() {
       }
     } catch (e) {
       setErr(errText(e));
+      setRetry(() => () => void reply(mode, history));
     } finally {
       setBusy(false);
     }
@@ -74,10 +100,11 @@ export default function CoachPage() {
       const p = msg.proposals![index];
       if (accept) await saveSettings(applySettingChange(settings, p.key, p.value));
       const proposals = msg.proposals!.map((x, i) => (i === index ? { ...x, status: accept ? "accepted" : "rejected" } : x));
-      await supabase.from("coach_messages").update({ proposals }).eq("id", msg.id);
+      must(await supabase.from("coach_messages").update({ proposals }).eq("id", msg.id));
       setMessages((m) => m.map((x) => (x.id === msg.id ? { ...x, proposals: proposals as Proposal[] } : x)));
     } catch (e) {
       setErr(errText(e));
+      setRetry(null);
     }
   }
 
@@ -90,7 +117,7 @@ export default function CoachPage() {
             Looks at your real numbers, asks what isn&apos;t working, and proposes changes. Nothing changes unless you accept.
           </p>
         </div>
-        <button className="btn" onClick={() => ask("checkin")} disabled={busy}>Run a check-in</button>
+        <button className="btn" onClick={() => reply("checkin", messages)} disabled={busy}>Run a check-in</button>
       </div>
 
       <div className="space-y-3">
@@ -123,23 +150,20 @@ export default function CoachPage() {
           <p className="text-sm text-muted">No conversation yet. Run a check-in, or ask anything about how you&apos;re learning.</p>
         )}
         {busy && <p className="text-sm text-muted">Coach is thinking…</p>}
-        <div ref={bottom} />
       </div>
-      <ErrorNote message={err} />
+      <ErrorNote message={err} onRetry={retry ?? undefined} />
 
       <form
         className="flex gap-2"
         onSubmit={(e) => {
           e.preventDefault();
-          if (!input.trim() || busy) return;
-          const t = input.trim();
-          setInput("");
-          void ask("chat", t);
+          if (input.trim() && !busy) void say(input.trim());
         }}
       >
         <input className="input" placeholder="e.g. “Mnemonics take me too long” or “I want images in a pixel-art style”" value={input} onChange={(e) => setInput(e.target.value)} />
         <button className="btn btn-primary shrink-0" disabled={busy}>Send</button>
       </form>
+      <div ref={bottom} />
     </div>
   );
 }

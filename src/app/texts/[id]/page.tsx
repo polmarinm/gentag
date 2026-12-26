@@ -3,18 +3,18 @@
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
-import { useApp } from "@/components/AppShell";
 import { ErrorNote, errText } from "@/components/ui";
 import ReadListen from "@/components/text/ReadListen";
 import ScenePasses from "@/components/text/ScenePasses";
 import ReadAloud from "@/components/text/ReadAloud";
 import Dictation from "@/components/text/Dictation";
+import EditText from "@/components/text/EditText";
 import Recite from "@/components/text/Recite";
 import Chunks from "@/components/text/Chunks";
 import { removeMedia } from "@/lib/media";
-import { startSession } from "@/lib/metrics";
 import { supabase, must } from "@/lib/supabase";
-import type { TextRow } from "@/lib/types";
+import { loadText } from "@/lib/texts";
+import type { TextRow, TextWithSentences } from "@/lib/types";
 
 const TABS = [
   { id: "read", label: "Read & listen" },
@@ -29,14 +29,15 @@ type Tab = (typeof TABS)[number]["id"];
 export default function TextPage() {
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
-  const { langs } = useApp();
-  const [text, setText] = useState<TextRow | null>(null);
+  const [text, setText] = useState<TextWithSentences | null>(null);
   const [tab, setTab] = useState<Tab>("read");
+  const [editing, setEditing] = useState(false);
   const [err, setErr] = useState<string | null>(null);
 
   const load = useCallback(async () => {
+    setErr(null);
     try {
-      setText(must(await supabase.from("texts").select("*").eq("id", id).single()) as TextRow);
+      setText(await loadText(id));
     } catch (e) {
       setErr(errText(e));
     }
@@ -46,54 +47,38 @@ export default function TextPage() {
     void load();
   }, [load]);
 
-  // A visit counts as a study session once you've spent a minute on the text.
-  useEffect(() => {
-    let close: ((s?: Record<string, unknown>) => Promise<void>) | null = null;
-    const started = Date.now();
-    const t = setTimeout(async () => {
-      close = await startSession("text", id);
-    }, 60_000);
-    return () => {
-      clearTimeout(t);
-      void close?.({ seconds: Math.round((Date.now() - started) / 1000) });
-    };
-  }, [id]);
+  const update = useCallback((fields: Partial<TextWithSentences>) => setText((t) => t && { ...t, ...fields }), []);
 
   async function patch(fields: Partial<TextRow>) {
-    const updated = must(await supabase.from("texts").update(fields).eq("id", id).select().single()) as TextRow;
-    setText(updated);
-  }
-
-  async function edit() {
-    if (!text) return;
-    const title = prompt("Title", text.title);
-    if (title === null) return;
-    const content = prompt("Text (edit carefully — audio is not regenerated automatically)", text.content);
-    if (content === null) return;
-    await patch({ title, content, translation: null });
+    must(await supabase.from("texts").update(fields).eq("id", id));
+    update(fields);
   }
 
   async function remove() {
     if (!text || !confirm(`Delete “${text.title}”, its chunks, cards and their history? This can't be undone.`)) return;
-    const { data: items } = await supabase.from("items").select("audio_path, image_path, mnemonic_image_path").eq("text_id", id);
-    const { error } = await supabase.from("texts").delete().eq("id", id);
-    if (error) return setErr(error.message);
-    await removeMedia([
-      text.media_path,
-      text.audio_path,
-      ...(items ?? []).flatMap((i) => [i.audio_path, i.image_path, i.mnemonic_image_path]),
-    ]);
-    router.replace(`/library/${text.collection_id}`);
+    try {
+      const items = must(await supabase.from("items").select("audio_path, image_path, mnemonic_image_path").eq("text_id", id));
+      must(await supabase.from("texts").delete().eq("id", id));
+      await removeMedia([
+        text.media_path,
+        ...text.sentences.flatMap((s) => [s.audio_path, s.image_path]),
+        ...(items ?? []).flatMap((i) => [i.audio_path, i.image_path, i.mnemonic_image_path]),
+      ]);
+      router.replace(back);
+    } catch (e) {
+      setErr(errText(e));
+    }
   }
 
-  if (!text) return <ErrorNote message={err} />;
+  const back = text?.collection_id ? `/library/${text.collection_id}` : "/library";
+  if (!text) return err ? <ErrorNote message={err} onRetry={load} /> : <p className="text-sm text-muted">Loading…</p>;
   const tabs = TABS.filter((t) => !("videoOnly" in t) || text.source_type === "video");
 
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <Link href={`/library/${text.collection_id}`} className="text-sm text-muted hover:text-foreground">← Collection</Link>
+          <Link href={back} className="text-sm text-muted hover:text-foreground">← {text.collection_id ? "Collection" : "Library"}</Link>
           <h1 className="h1">{text.title}</h1>
           <p className="text-sm text-muted">
             {text.status === "new" && "Not studied yet — read & listen first, then its cards unlock."}
@@ -101,31 +86,38 @@ export default function TextPage() {
             {text.status === "memorized" && "★ Known by heart — an anchor text."}
           </p>
         </div>
-        <div className="flex gap-2">
-          <button className="btn" onClick={edit}>Edit</button>
-          <button className="btn btn-danger" onClick={remove}>Delete</button>
-        </div>
+        {!editing && (
+          <div className="flex gap-2">
+            <button className="btn" onClick={() => setEditing(true)}>Edit</button>
+            <button className="btn btn-danger" onClick={remove}>Delete</button>
+          </div>
+        )}
       </div>
-
-      <div className="flex flex-wrap gap-1 border-b border-border">
-        {tabs.map((t) => (
-          <button
-            key={t.id}
-            onClick={() => setTab(t.id)}
-            className={`-mb-px border-b-2 px-3 py-2 text-sm ${tab === t.id ? "border-accent font-medium text-accent" : "border-transparent text-muted hover:text-foreground"}`}
-          >
-            {t.label}
-          </button>
-        ))}
-      </div>
-
       <ErrorNote message={err} />
-      {tab === "read" && <ReadListen text={text} langs={langs} patch={patch} onStudied={() => setTab("chunks")} />}
-      {tab === "scene" && <ScenePasses text={text} langs={langs} patch={patch} />}
-      {tab === "aloud" && <ReadAloud text={text} />}
-      {tab === "dictation" && <Dictation text={text} />}
-      {tab === "recite" && <Recite text={text} patch={patch} />}
-      {tab === "chunks" && <Chunks text={text} />}
+
+      {editing ? (
+        <EditText text={text} onSaved={setText} onClose={() => setEditing(false)} />
+      ) : (
+        <>
+          <div className="flex flex-wrap gap-1 border-b border-border">
+            {tabs.map((t) => (
+              <button
+                key={t.id}
+                onClick={() => setTab(t.id)}
+                className={`-mb-px border-b-2 px-3 py-2 text-sm ${tab === t.id ? "border-accent font-medium text-accent" : "border-transparent text-muted hover:text-foreground"}`}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+          {tab === "read" && <ReadListen text={text} update={update} patch={patch} onStudied={() => setTab("chunks")} />}
+          {tab === "scene" && <ScenePasses text={text} update={update} />}
+          {tab === "aloud" && <ReadAloud text={text} />}
+          {tab === "dictation" && <Dictation text={text} update={update} />}
+          {tab === "recite" && <Recite text={text} update={update} />}
+          {tab === "chunks" && <Chunks text={text} />}
+        </>
+      )}
     </div>
   );
 }

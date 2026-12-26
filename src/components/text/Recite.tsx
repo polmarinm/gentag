@@ -5,18 +5,21 @@ import { useApp } from "@/components/AppShell";
 import { BlobAudio, DiffLegend, DiffView, ErrorNote, errText, useRecorder } from "@/components/ui";
 import { wordDiff, type DiffToken } from "@/lib/diff";
 import { audioExt } from "@/lib/media";
-import { startSession } from "@/lib/metrics";
+import { whisperCode } from "@/lib/languages";
 import { transcribe } from "@/lib/openrouter";
-import { LANGUAGE_CODES } from "@/lib/settings";
+import { usePractice } from "@/lib/practice";
 import { supabase } from "@/lib/supabase";
-import type { TextRow } from "@/lib/types";
+import { completeStep } from "@/lib/texts";
+import type { TextProps } from "./props";
 
 const MEMORIZED_THRESHOLD = 0.95;
 
 /** Recite from memory → Whisper transcribes → word diff against the text. */
-export default function Recite({ text, patch }: { text: TextRow; patch: (f: Partial<TextRow>) => Promise<void> }) {
+export default function Recite({ text, update }: TextProps) {
   const { settings, langs } = useApp();
   const rec = useRecorder();
+  const { handsFree } = usePractice("recite", text.id);
+  useEffect(() => handsFree(rec.recording), [rec.recording, handsFree]);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [result, setResult] = useState<{ tokens: DiffToken[]; accuracy: number; transcript: string } | null>(null);
@@ -36,10 +39,9 @@ export default function Recite({ text, patch }: { text: TextRow; patch: (f: Part
     if (!rec.blob) return;
     setBusy(true);
     setErr(null);
-    const close = await startSession("recite", text.id);
     try {
       const t = await transcribe(settings.models.stt, rec.blob, `recital.${audioExt(rec.blob)}`, {
-        language: LANGUAGE_CODES[langs.target],
+        language: whisperCode(langs.targetCode),
       });
       const d = wordDiff(text.content, t.text);
       setResult({ ...d, transcript: t.text });
@@ -49,10 +51,8 @@ export default function Recite({ text, patch }: { text: TextRow; patch: (f: Part
         accuracy: d.accuracy,
         diff: d.tokens,
       });
-      await close({ accuracy: d.accuracy });
     } catch (e) {
       setErr(errText(e));
-      await close({ error: true });
     } finally {
       setBusy(false);
     }
@@ -89,7 +89,11 @@ export default function Recite({ text, patch }: { text: TextRow; patch: (f: Part
           {result.accuracy >= MEMORIZED_THRESHOLD && text.status !== "memorized" && (
             <button
               className="btn btn-primary"
-              onClick={() => patch({ status: "memorized", memorized_at: new Date().toISOString(), first_studied_at: text.first_studied_at ?? new Date().toISOString() })}
+              onClick={() => {
+                const now = new Date().toISOString();
+                completeStep(text.id, "recite", result.accuracy);
+                update({ status: "memorized", memorized_at: now, first_studied_at: text.first_studied_at ?? now });
+              }}
             >
               ★ Mark as known by heart
             </button>

@@ -1,0 +1,61 @@
+import { describe, expect, it } from "vitest";
+import { joinSentences, newSentence, reconcileSentences, splitSentences } from "@/lib/sentences";
+
+const contents = (text: string, lang: string) => splitSentences(text, lang).map((s) => s.content);
+
+describe("splitSentences", () => {
+  it("splits and keeps paragraphs", () => {
+    expect(splitSentences("Jeg hedder Mia. Jeg bor i Aarhus.\n\nHvad hedder du?", "da")).toEqual([
+      { content: "Jeg hedder Mia.", paragraph: 0 },
+      { content: "Jeg bor i Aarhus.", paragraph: 0 },
+      { content: "Hvad hedder du?", paragraph: 1 },
+    ]);
+  });
+  it("does not split at abbreviations", () => {
+    expect(contents("Toget går kl. 8 i morgen. Vi ses.", "da")).toEqual(["Toget går kl. 8 i morgen.", "Vi ses."]);
+    expect(contents("Hr. Jensen køber f.eks. Mælk og brød.", "da")).toHaveLength(1);
+  });
+  it("keeps a quote with who said it", () => {
+    expect(contents("”Kom nu!” sagde hun. Han løb.", "da")).toEqual(["”Kom nu!” sagde hun.", "Han løb."]);
+  });
+  it("splits languages without spaces", () => {
+    expect(contents("私は学生です。東京に住んでいます。", "ja")).toEqual(["私は学生です。", "東京に住んでいます。"]);
+    expect(joinSentences(splitSentences("你好。我叫小明。", "zh"), "zh")).toBe("你好。我叫小明。");
+  });
+  it("ignores lines without words", () => {
+    expect(contents("***\n\nHej.\n - \n", "da")).toEqual(["Hej."]);
+  });
+  it("joining and splitting gives the same text back", () => {
+    const text = "Et hus. En have.\nEn hund!";
+    expect(joinSentences(splitSentences(text, "da"), "da")).toBe(text);
+  });
+});
+
+describe("reconcileSentences", () => {
+  const old = ["Et.", "To.", "Tre."].map((content, i) =>
+    newSentence("t", { content, paragraph: 0 }, { position: i, audio_path: `a${i}`, translation: `t${i}`, start_s: i, end_s: i + 1 }),
+  );
+  const next = (...c: string[]) => c.map((content) => ({ content, paragraph: 0 }));
+
+  it("keeps untouched sentences whole", () => {
+    expect(reconcileSentences("t", old, next("Et.", "To.", "Tre."))).toEqual(old);
+  });
+  it("a reworded sentence keeps its id and timing but not its voice", () => {
+    const out = reconcileSentences("t", old, next("Et.", "To to.", "Tre."));
+    expect(out[1]).toMatchObject({ id: old[1].id, content: "To to.", audio_path: null, translation: null, start_s: 1, end_s: 2 });
+    expect([out[0], out[2]]).toEqual([old[0], old[2]]);
+  });
+  it("inserting and deleting leaves the others alone and renumbers", () => {
+    const inserted = reconcileSentences("t", old, next("Et.", "Ny.", "To.", "Tre."));
+    expect(inserted.map((s) => s.audio_path)).toEqual(["a0", null, "a1", "a2"]);
+    expect(inserted.map((s) => s.position)).toEqual([0, 1, 2, 3]);
+    expect(new Set(inserted.map((s) => s.id)).size).toBe(4);
+    expect(reconcileSentences("t", old, next("Et.", "Tre.")).map((s) => s.id)).toEqual([old[0].id, old[2].id]);
+  });
+  it("splitting one line in two does not invent timings", () => {
+    const out = reconcileSentences("t", old, next("Et.", "To", "to.", "Tre."));
+    expect(out[1].start_s).toBeNull();
+    expect(out[2].start_s).toBeNull();
+    expect(out[3].start_s).toBe(2);
+  });
+});

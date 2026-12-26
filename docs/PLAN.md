@@ -1,0 +1,175 @@
+# Gentag: plan para tenerlo al 100 %
+
+Escrito el 26 de diciembre de 2026, a partir de la auditoría y de las respuestas de Pol. `SPEC.md` cuenta cómo funciona Gentag hoy; este plan, hacia dónde va.
+
+## La idea en una frase
+
+Abres Gentag en el móvil, pulsas **Empezar**, y en unos minutos has escuchado, entendido y dicho algo real en tu idioma. Sin decidir nada y sin saber cómo funciona la app.
+
+## Lo que está decidido
+
+| Tema | Decisión |
+|---|---|
+| Para quién | Pol, que aprende danés desde cero, y varias personas más, cada una con su idioma y su nivel. |
+| Idiomas | Con nuestro alfabeto, y japonés, chino o coreano. |
+| Textos | Reales, nunca inventados por la IA. Gentag propone cuentos infantiles y frases de cada día; el usuario añade textos, audios, fotos o vídeos cuando quiera. |
+| Mnemotecnia | Se pide cuando una tarjeta se te resiste. El botón para crearla está siempre. |
+| Motivación | Juego completo al estilo de Duolingo, pero individual: sin ligas ni clasificación. |
+| Objetivo semanal | Minutos de práctica real. |
+| Datos | Se registra todo lo razonable, con aviso y aceptación. Nadie lo revisa a mano: sirve para sacar patrones y para que un agente sugiera mejoras. |
+| Pantalla | Pensada para el móvil. En el ordenador, la misma columna centrada. |
+
+Lo que sigue igual: los textos son la raíz, la gramática solo se explica si la pides, el coach propone y tú apruebas, y se puede ir por libre además de seguir el camino.
+
+## De dónde sale el contenido
+
+Comprobado el 26 de diciembre:
+
+1. **Cuentos.** [Global Storybooks](https://www.globalstorybooks.net/) publica 40 cuentos ilustrados en cinco niveles. Los he descargado en danés y en español: coinciden página a página en los 40. El nivel 1 tiene unas 36 palabras por cuento y frases de 5 palabras («Hvor er min kat?»). Entre todos suman unas 1.700 palabras distintas.
+2. **Frases de cada día.** Los cuentos no enseñan a presentarse ni a pedir un café. Eso sale de las [guías de frases de Wikivoyage](https://en.wikivoyage.org/wiki/Danish_phrasebook), escritas por personas. Tienen errores y expresiones poco usadas, así que se revisan una a una antes de entrar.
+
+Lo que hay que saber:
+
+- **Voz.** La web de los cuentos anuncia audio en danés, pero no lo hay. Lo ponemos nosotros una sola vez y sirve para todos. Son unos 49.000 caracteres: unos 2 dólares, si el precio que publica OpenRouter es por carácter, como parece.
+- **Licencia.** Se pueden usar citando a los autores. 11 de los 40 cuentos no permiten uso comercial: si algún día cobraras por Gentag, habría que quitarlos.
+- **Idiomas.** Están los 40 en inglés, francés, alemán, italiano, portugués, noruego, sueco, danés, polaco, ucraniano, griego, turco, árabe, persa, hindi, vietnamita, japonés, coreano, chino y cantonés. Hay 27 en ruso, 20 en neerlandés y 7 en catalán. No he encontrado finés, checo, islandés, hebreo, tailandés ni indonesio: ahí se empieza con frases y textos propios.
+- **Techo.** Con esto se llega a leer cuentos sencillos. Para seguir hasta un nivel alto hacen falta tus propios textos, y la app te irá animando a meterlos.
+
+## Cómo será
+
+### Cuatro secciones, en una barra abajo
+- **Hoy.** El camino, el botón Empezar, tu racha y tu semana.
+- **Textos.** Los de Gentag y los tuyos, con un botón para añadir.
+- **Práctica.** Para ir por libre: repasar, escuchar, escribir, recitar.
+- **Yo.** Progreso, logros, objetivo, coach y ajustes.
+
+### El camino
+Una fila de paradas, como en Duolingo. Cada parada es un texto corto con cinco pasos de 2 a 4 minutos:
+
+1. **Escucha:** el dibujo, la frase y su voz. Tocas una palabra o una frase y ves qué significa.
+2. **Entiende:** oyes una frase y eliges el dibujo o el significado.
+3. **Construye:** ordenas las palabras o completas la que falta.
+4. **Escribe y dilo:** dictado y repetir en voz alta. Hay un botón «Ahora no puedo hablar».
+5. **De memoria:** lo recitas entero. Este paso se puede dejar para más tarde sin bloquear el camino.
+
+Las tarjetas de repaso salen de los textos que ya has hecho. Tus propios textos entran en el camino con un botón y siguen los mismos pasos.
+
+### Una sesión
+Pulsas Empezar y Gentag mezcla repaso y paso siguiente hasta llenar tu rato del día. Al acabar, celebración y «por hoy ya está». Cuántas tarjetas nuevas tocan lo calcula la app según tu objetivo; no es un ajuste.
+
+### El juego
+- **Racha** con protectores: ganas uno cada siete días y salva un día perdido.
+- **Puntos y niveles**, tres **misiones** diarias y **logros** («Primer cuento de memoria»).
+- **Semana:** un anillo que se llena con tus minutos. Eliges 45, 90 o 150 y se puede cambiar.
+- **Mascota:** un loro, porque repite, que es lo que significa *gentag*.
+- **Avisos** a la hora que elijas.
+- **Sin vidas ni castigos por fallar.** En las tarjetas te puntúas tú: si fallar restara, saldría a cuenta mentir, y el repaso dejaría de funcionar. Da los mismos puntos decir «no me acordaba» que «fácil».
+
+**Qué es un minuto real.** Cuenta mientras oyes, hablas, escribes o respondes. Si paras, deja de contar a los 30 segundos. Lo aprendido (frases que sabes decir, textos de memoria) se ve aparte: el objetivo mide el esfuerzo, que es igual de justo para todos, y el progreso mide el resultado.
+
+### De la manita al empezar
+1. Qué idioma y para qué.
+2. Cuánto sabes: nada, algo, me defiendo, bastante. Si no es «nada», una prueba de 2 minutos con frases de los cinco niveles.
+3. Tu semana: 45, 90 o 150 minutos.
+4. Aviso de datos y aceptación.
+5. **Primera lección al momento**, con el loro explicando cada cosa la primera vez que sale.
+
+La primera lección no necesita OpenRouter ni pagar nada, porque su contenido ya está preparado. La IA se conecta más tarde, cuando haga falta por primera vez, con el botón [«Conectar con OpenRouter»](https://openrouter.ai/docs/guides/overview/auth/oauth) en vez de copiar una clave. Quien invita podrá incluir en la invitación una clave con límite de gasto.
+
+### Los datos
+- **Se registra:** sesiones, minutos, cada respuesta y lo que tarda, dónde se abandona, qué funciones se usan, errores de la app, y también escritos, correcciones y charlas con el coach.
+- **No entra en los análisis:** nombre, correo, clave de OpenRouter, fotos, vídeos ni grabaciones de voz. De la voz solo se analiza la transcripción y el acierto.
+- **El análisis:** un comando prepara los datos sin nombres y un agente escribe un informe con patrones y mejoras propuestas. No cambia nada solo.
+- **Cada persona:** lee qué se recoge en lenguaje normal, acepta, y puede descargar sus datos o borrar su cuenta. Mínimo 14 años.
+
+## Fases
+
+Cada fase acaba con algo que puedes abrir y probar, y con un commit. No se empieza la siguiente sin tu visto bueno.
+
+### Fase 1. Cimientos (hecha el 26 de diciembre)
+- [x] Base de datos nueva: textos por frases, catálogo común, camino, minutos, puntos y registro de actividad.
+- [x] Los fallos que pierden trabajo: doble toque, «Loading…» sin salida, borradores, cortes de red y edición de textos.
+- [x] Los que dan datos equivocados: el tope de 1.000, el historial del coach y los días en tu hora local.
+- [x] Pruebas automáticas de repasos, minutos, racha y permisos.
+
+**Hecha cuando:** se corta la red en mitad de un repaso y de un escrito y no se pierde nada.
+
+### Fase 2. Contenido en danés
+- [ ] Importar los 40 cuentos con dibujos, niveles y autores.
+- [ ] Unas 10 paradas de frases de cada día, revisadas.
+- [ ] Traducción frase a frase, tarjetas preparadas y voz con la palabra marcada mientras suena.
+- [ ] Comprobar la voz: transcribir cada audio y compararlo con el texto.
+
+**Hecha cuando:** todo el camino en danés está completo, con voz, y añadir otro idioma es repetir un comando y revisar.
+
+**Necesito de ti:** una clave de OpenRouter con límite de gasto (la pones tú, yo no la veo) y, si puede ser, alguien que sepa danés y escuche cinco minutos.
+
+### Fase 3. La app nueva
+- [ ] Barra inferior, pantalla Hoy, camino y botón Empezar.
+- [ ] Los cinco pasos y sus ejercicios.
+- [ ] Repaso con botones grandes, audio que suena solo y deshacer.
+- [ ] Todo en español, sin jerga, con los textos de la app en un solo sitio para poder traducirla.
+- [ ] Icono y modo app en la pantalla de inicio.
+
+**Hecha cuando:** se hace una sesión entera con el pulgar, en el simulador de iPhone y de principio a fin.
+
+### Fase 4. De la manita
+- [ ] Bienvenida, nivel, objetivo, aviso de datos y primera lección guiada.
+- [ ] Explicaciones la primera vez que sale cada cosa, y ayuda a un toque.
+- [ ] Prueba de nivel para quien no empieza de cero.
+
+**Hecha cuando:** se llega de crear la cuenta a terminar la primera lección en menos de cinco minutos, sin clave y sin leer instrucciones aparte.
+
+### Fase 5. El juego
+- [ ] Racha, puntos, niveles, misiones, logros, anillo semanal, loro, sonidos y celebraciones.
+- [ ] Pantalla de progreso con lo que de verdad sabes.
+
+**Hecha cuando:** los minutos cuadran con un cronómetro y no se puede ganar nada dejando la app abierta.
+
+### Fase 6. Tus textos y la IA
+- [ ] Añadir texto, audio, foto y vídeo, y que sigan los mismos pasos que los de Gentag.
+- [ ] Escribir con corrección, «¿Por qué?», coach, mnemotecnia con imagen, hablar y recitar.
+- [ ] Los fallos de iPhone: vídeo, imágenes pesadas, micrófono y corrector del teclado.
+- [ ] Recitar: aceptar a mano los errores de transcripción.
+- [ ] Avisar siempre que algo falle, con botón de reintentar.
+- [ ] Probar cada función con una clave real y anotar lo que cuesta un día normal.
+
+**Hecha cuando:** cada función de IA ha pasado una prueba real, no solo compila.
+
+### Fase 7. En internet
+- [ ] Copia del código en GitHub, base de datos en Supabase (en la UE) y web en Vercel.
+- [ ] Recuperar contraseña, invitaciones, copias de seguridad, descargar datos y borrar cuenta.
+- [ ] Avisos diarios. En iPhone solo llegan si la app está en la pantalla de inicio; la app explicará cómo ponerla.
+- [ ] Comando de análisis y primer informe del agente.
+- [ ] Página de créditos de los cuentos y las frases.
+
+**Hecha cuando:** haces una sesión desde tu móvil, fuera de casa.
+
+**Necesito de ti:** entrar en GitHub, Supabase y Vercel cuando te lo pida.
+
+Desde aquí ya puedes empezar con el danés.
+
+### Fase 8. Más idiomas
+- [ ] Preparar los idiomas concretos de las otras personas.
+- [ ] Japonés, chino y coreano: aprender a leer desde cero, ayuda de lectura encima del texto, y dictado y recitado que cuenten bien.
+
+**Hecha cuando:** alguien que no sabe leer japonés termina su primera parada.
+
+**Necesito de ti:** la lista de personas, idioma y nivel.
+
+### Fase 9. Prueba final
+- [ ] Una semana de uso tuyo, con las mejoras que salgan.
+- [ ] Una persona que no conozca la app la estrena delante de ti, sin ayuda.
+- [ ] Repaso final de seguridad y de todos los puntos de la auditoría.
+
+## Lo que he decidido yo (dime si algo no te cuadra)
+
+- La app, solo en español al principio, preparada para traducirla.
+- Cada persona paga su propia IA, salvo que tú le incluyas una clave con límite.
+- Las grabaciones de voz no entran en los análisis.
+- Sin vidas ni penalizaciones por fallar, aunque Duolingo las tenga.
+- El japonés, el chino y el coreano van al final, para que tú empieces antes.
+
+## Fuera de este plan
+
+App en las tiendas, ligas, varios idiomas en la misma cuenta, importar de Anki y lecciones de gramática.

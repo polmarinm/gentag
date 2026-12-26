@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { ErrorNote, errText } from "@/components/ui";
 import { computeMetrics, type Metrics } from "@/lib/metrics";
 
@@ -19,10 +19,12 @@ function Stat({ label, value, hint }: { label: string; value: string | number; h
 export default function StatsPage() {
   const [m, setM] = useState<Metrics | null>(null);
   const [err, setErr] = useState<string | null>(null);
-  useEffect(() => {
+  const load = useCallback(() => {
+    setErr(null);
     computeMetrics().then(setM).catch((e) => setErr(errText(e)));
   }, []);
-  if (err) return <ErrorNote message={err} />;
+  useEffect(load, [load]);
+  if (err) return <ErrorNote message={err} onRetry={load} />;
   if (!m) return <p className="text-sm text-muted">Counting…</p>;
   const max = Math.max(1, ...m.reviews.perDay.map((d) => d.count));
   const activeDays = m.reviews.perDay.filter((d) => d.count > 0).length;
@@ -37,7 +39,7 @@ export default function StatsPage() {
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         <Stat label="Retention (30d)" value={pct(m.reviews.retention30)} hint="answers not “Again” on review cards" />
         <Stat label="Reviews (30d)" value={m.reviews.last30} hint={`${activeDays}/30 active days`} />
-        <Stat label="Time in reviews" value={`${m.reviews.minutesStudied30} min`} hint="last 30 days" />
+        <Stat label="Practice (30d)" value={`${m.minutesPractised30} min`} hint="real practice, not app open" />
         <Stat label="Sessions (30d)" value={m.sessions30} />
       </div>
 

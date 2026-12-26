@@ -2,9 +2,8 @@
  * Every LLM task in Gentag lives here, so prompts are easy to find and tweak.
  */
 import { chat, chatJSON, type ChatMessage } from "./openrouter";
+import type { Langs } from "./languages";
 import { COACH_EDITABLE, type Settings } from "./settings";
-
-type Langs = { base: string; target: string };
 
 // ───────────── content in ─────────────
 
@@ -25,29 +24,17 @@ export async function transcribePhoto(model: string, dataUrl: string, langs: Lan
   ).trim();
 }
 
-export async function translateText(model: string, text: string, langs: Langs): Promise<string> {
-  return (
-    await chat(model, [
-      {
-        role: "system",
-        content: `Translate ${langs.target} into natural ${langs.base}. Keep line breaks and paragraph structure. Output only the translation.`,
-      },
-      { role: "user", content: text },
-    ], { temperature: 0.2 })
-  ).trim();
-}
-
 export async function translateSegments(model: string, segments: string[], langs: Langs): Promise<string[]> {
   const out = await chatJSON<{ translations: string[] }>(
     model,
     [
       {
         role: "system",
-        content: `Translate each ${langs.target} subtitle line into natural ${langs.base}. Return exactly one translation per input line, same order, same count (${segments.length}).`,
+        content: `Translate each ${langs.target} line into natural ${langs.base}. The lines are consecutive sentences of one text: use the others as context. Return exactly one translation per input line, same order, same count (${segments.length}).`,
       },
       { role: "user", content: JSON.stringify(segments) },
     ],
-    "subtitle_translations",
+    "translations",
     {
       type: "object",
       properties: { translations: { type: "array", items: { type: "string" } } },
@@ -87,7 +74,7 @@ Rules:
 - "context" is the full sentence from the text where the chunk appears.
 - Order chunks as they appear in the text.`,
       },
-      { role: "user", content: `KNOWN: ${JSON.stringify(known.slice(0, 400))}\n\nTEXT:\n${text}` },
+      { role: "user", content: `KNOWN: ${JSON.stringify(known)}\n\nTEXT:\n${text}` },
     ],
     "chunks",
     {

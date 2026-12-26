@@ -6,10 +6,11 @@ import { useState } from "react";
 import { useApp } from "@/components/AppShell";
 import { ErrorNote, errText } from "@/components/ui";
 import { transcribePhoto } from "@/lib/ai";
+import { useDraft } from "@/lib/drafts";
+import { textDir, whisperCode } from "@/lib/languages";
 import { blobToDataUrl, extractAudioWav, toWebp, uploadMedia } from "@/lib/media";
-import { textToSpeech, transcribe } from "@/lib/openrouter";
-import { LANGUAGE_CODES } from "@/lib/settings";
-import { supabase, must } from "@/lib/supabase";
+import { transcribe } from "@/lib/openrouter";
+import { createText, voiceSentences } from "@/lib/texts";
 import type { Segment } from "@/lib/types";
 
 type Source = "paste" | "photo" | "video";
@@ -20,8 +21,11 @@ export default function NewTextPage() {
   const router = useRouter();
   const { userId, settings, langs } = useApp();
   const [source, setSource] = useState<Source>("paste");
-  const [title, setTitle] = useState("");
-  const [content, setContent] = useState("");
+  const [title, setTitle, clearTitle] = useDraft(`new-title.${collectionId}`);
+  const [content, setContent, clearContent] = useDraft(`new.${collectionId}`);
+  /** The same through every retry, so a text is never saved twice. */
+  const [textId] = useState(() => crypto.randomUUID());
+  const [uploaded, setUploaded] = useState<string | null>(null);
   const [file, setFile] = useState<File | null>(null);
   const [segments, setSegments] = useState<Segment[] | null>(null);
   const [step, setStep] = useState<string | null>(null);
@@ -41,11 +45,12 @@ export default function NewTextPage() {
         const wav = await extractAudioWav(file);
         setStep("Transcribing with Whisper…");
         const t = await transcribe(settings.models.stt, wav, "scene.wav", {
-          language: LANGUAGE_CODES[langs.target],
+          language: whisperCode(langs.targetCode),
           withSegments: true,
         });
-        setContent(t.text);
-        setSegments(t.segments ?? null);
+        const lines = (t.segments ?? []).filter((x) => x.text.trim());
+        setContent(lines.length ? lines.map((x) => x.text.trim()).join("\n") : t.text);
+        setSegments(lines.length ? lines : null);
       }
     } catch (e) {
       setErr(errText(e));
@@ -58,47 +63,27 @@ export default function NewTextPage() {
     if (!title.trim() || !content.trim()) return setErr("Give the text a title and some content.");
     setErr(null);
     try {
-      let media_path: string | null = null;
-      if (file && source === "video") {
-        setStep("Uploading video…");
-        media_path = await uploadMedia(userId, "videos", file, file.name.split(".").pop() || "mp4");
-      } else if (file && source === "photo") {
-        setStep("Saving photo…");
-        media_path = await uploadMedia(userId, "photos", await toWebp(file, 1600, 0.8), "webp");
-      }
-      // Videos carry their own native audio; everything else gets TTS.
-      let audio_path: string | null = null;
-      if (source !== "video") {
-        setStep("Generating audio…");
-        try {
-          const mp3 = await textToSpeech(settings.models.tts, settings.models.ttsVoice, content);
-          audio_path = await uploadMedia(userId, "audio", mp3, "mp3");
-        } catch (e) {
-          console.warn("TTS failed; text saved without audio", e);
-        }
+      let mediaPath = uploaded;
+      if (file && source !== "paste" && !mediaPath) {
+        setStep(source === "video" ? "Uploading video…" : "Saving photo…");
+        mediaPath =
+          source === "video"
+            ? await uploadMedia(userId, "videos", file, file.name.split(".").pop() || "mp4")
+            : await uploadMedia(userId, "photos", await toWebp(file, 1600, 0.8), "webp");
+        setUploaded(mediaPath);
       }
       setStep("Saving…");
-      const { count } = await supabase
-        .from("texts")
-        .select("id", { count: "exact", head: true })
-        .eq("collection_id", collectionId);
-      const row = must(
-        await supabase
-          .from("texts")
-          .insert({
-            collection_id: collectionId,
-            title: title.trim(),
-            content: content.trim(),
-            source_type: source,
-            media_path,
-            audio_path,
-            segments,
-            position: count ?? 0,
-          })
-          .select("id")
-          .single(),
-      ) as { id: string };
-      router.replace(`/texts/${row.id}`);
+      const isAudio = source === "video" && !!file?.type.startsWith("audio");
+      const text = await createText(
+        { id: textId, title, content, collectionId, source: isAudio ? "audio" : source, mediaPath, segments },
+        langs.targetCode,
+      );
+      clearTitle();
+      clearContent();
+      // The text is safe. Recordings bring their own voice; the rest get one now,
+      // and whatever fails can be completed from the text itself.
+      await voiceSentences(userId, text.sentences, settings, (_, d, t) => setStep(`Generating audio… ${d}/${t}`));
+      router.replace(`/texts/${text.id}`);
     } catch (e) {
       setErr(errText(e));
       setStep(null);
@@ -123,6 +108,7 @@ export default function NewTextPage() {
             onClick={() => {
               setSource(s);
               setFile(null);
+              setUploaded(null);
               setSegments(null);
             }}
           >
@@ -143,6 +129,7 @@ export default function NewTextPage() {
             accept={source === "photo" ? "image/*" : "video/*,audio/*"}
             onChange={(e) => {
               setFile(e.target.files?.[0] ?? null);
+              setUploaded(null);
               setSegments(null);
             }}
           />
@@ -159,8 +146,8 @@ export default function NewTextPage() {
 
       <div>
         <label className="label">Text ({langs.target})</label>
-        <textarea className="input min-h-60 font-[inherit] leading-7" value={content} onChange={(e) => setContent(e.target.value)} />
-        {segments && <p className="mt-1 text-xs text-muted">{segments.length} timed subtitle lines kept for scene passes.</p>}
+        <textarea className="input min-h-60 font-[inherit] leading-7" dir={textDir(langs.targetCode)} lang={langs.targetCode} value={content} onChange={(e) => setContent(e.target.value)} />
+        {segments && <p className="mt-1 text-xs text-muted">{segments.length} timed subtitle lines. Keep one subtitle per line.</p>}
       </div>
 
       <ErrorNote message={err} />

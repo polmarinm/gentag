@@ -19,7 +19,7 @@ export type Settings = {
 
 export const DEFAULT_SETTINGS: Settings = {
   newCardsPerDay: 15,
-  mnemonicMode: "full",
+  mnemonicMode: "leeches",
   imageStylePrompt:
     "Simple, vivid, slightly exaggerated cartoon illustration, bold colors, plain background, no text or letters.",
   productionUnlockDays: 3,
@@ -79,22 +79,3 @@ export function applySettingChange(current: Settings, key: string, value: unknow
   if (!spec || !spec.validate(value)) throw new Error(`Invalid change for ${key}`);
   return { ...current, [key]: value } as Settings;
 }
-
-export const LANGUAGES = [
-  "English", "Spanish", "Catalan", "French", "German", "Italian", "Portuguese", "Dutch",
-  "Norwegian", "Swedish", "Danish", "Finnish", "Icelandic", "Polish", "Czech", "Russian",
-  "Ukrainian", "Greek", "Turkish", "Arabic", "Hebrew", "Persian", "Hindi", "Japanese",
-  "Korean", "Mandarin Chinese", "Cantonese", "Vietnamese", "Thai", "Indonesian",
-];
-
-/** ISO-639-1 codes for Whisper's optional `language` hint. */
-export const LANGUAGE_CODES: Record<string, string> = {
-  English: "en", Spanish: "es", Catalan: "ca", French: "fr", German: "de", Italian: "it",
-  Portuguese: "pt", Dutch: "nl", Norwegian: "no", Swedish: "sv", Danish: "da", Finnish: "fi",
-  Icelandic: "is", Polish: "pl", Czech: "cs", Russian: "ru", Ukrainian: "uk", Greek: "el",
-  Turkish: "tr", Arabic: "ar", Hebrew: "he", Persian: "fa", Hindi: "hi", Japanese: "ja",
-  Korean: "ko", "Mandarin Chinese": "zh", Cantonese: "zh", Vietnamese: "vi", Thai: "th",
-  Indonesian: "id",
-};
-
-export const RTL_LANGUAGES = new Set(["Arabic", "Hebrew", "Persian"]);

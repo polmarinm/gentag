@@ -7,6 +7,12 @@ export type Profile = {
   target_language: string | null;
   is_owner: boolean;
   settings: Partial<Settings>;
+  /** 0 = from zero, 5 = reads long stories. */
+  level: number;
+  path_start: number;
+  weekly_goal_minutes: number;
+  consent_version: string | null;
+  consent_at: string | null;
   last_coach_checkin_at: string | null;
   created_at: string;
 };
@@ -20,20 +26,43 @@ export type Collection = {
   created_at: string;
 };
 
+/** Subtitle line with its place in the recording, in seconds. */
 export type Segment = { start: number; end: number; text: string };
+
+/**
+ * The unit of every text. It sounds like its own `audio_path` or, in videos and
+ * audio files, like the start_s–end_s stretch of the text's `media_path`.
+ */
+export type Sentence = {
+  id: string;
+  text_id: string;
+  position: number;
+  paragraph: number;
+  content: string;
+  translation: string | null;
+  reading: string | null;
+  audio_path: string | null;
+  image_path: string | null;
+  start_s: number | null;
+  end_s: number | null;
+  words: { t: string; s: number; e: number }[] | null;
+};
+
+export type TextSource = "paste" | "photo" | "video" | "audio" | "writing" | "catalog";
+export type TextStep = "listen" | "understand" | "build" | "produce" | "recite";
 
 export type TextRow = {
   id: string;
-  collection_id: string;
+  collection_id: string | null;
+  catalog_text_id: string | null;
   title: string;
   position: number;
+  level: number | null;
+  path_position: number | null;
+  /** The sentences joined; kept by save_text. */
   content: string;
-  source_type: "paste" | "photo" | "video" | "writing";
+  source_type: TextSource;
   media_path: string | null;
-  audio_path: string | null;
-  segments: Segment[] | null;
-  translation: string | null;
-  segment_translations: string[] | null;
   notes: string | null;
   status: "new" | "studied" | "memorized";
   first_studied_at: string | null;
@@ -41,9 +70,14 @@ export type TextRow = {
   created_at: string;
 };
 
+export type TextWithSentences = TextRow & { sentences: Sentence[] };
+
 export type Item = {
   id: string;
   text_id: string | null;
+  sentence_id: string | null;
+  position: number;
+  reading: string | null;
   target: string;
   meaning: string;
   context: string | null;
@@ -84,14 +118,8 @@ export type ReviewLog = {
   reviewed_at: string;
 };
 
-export type StudySession = {
-  id: string;
-  kind: "review" | "text" | "writing" | "recite";
-  text_id: string | null;
-  started_at: string;
-  ended_at: string | null;
-  stats: Record<string, unknown>;
-};
+export type PracticeKind =
+  | "review" | "text" | "listen" | "understand" | "build" | "dictation" | "speak" | "recite" | "writing";
 
 export type Proposal = {
   key: string;

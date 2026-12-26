@@ -9,7 +9,8 @@ yourself (audio, image, mnemonic). An LLM corrects your writing, explains the "w
 on demand, and a **coach** reads your real numbers and proposes setting changes you
 approve.
 
-Read [docs/SPEC.md](docs/SPEC.md) for the method and the full v1 design.
+Read [docs/SPEC.md](docs/SPEC.md) for the method and how it works, and
+[docs/PLAN.md](docs/PLAN.md) (in Spanish) for what is coming and in what order.
 
 - **Stack:** Next.js (App Router) + Tailwind, Supabase (Postgres + RLS, Auth, Storage), FSRS via [`ts-fsrs`](https://github.com/open-spaced-repetition/ts-fsrs).
 - **AI:** [OpenRouter](https://openrouter.ai), called straight from the browser with each
@@ -43,6 +44,16 @@ npm run dev                 # http://localhost:3000
 Supabase Studio (to browse the database) is at http://127.0.0.1:54323.
 `npx supabase db reset` wipes the local database and re-applies the migrations.
 
+## Tests
+
+```bash
+npm test                    # logic: reviews, practice time, streaks, sentences, offline queue
+npm run test:db             # database functions and permissions, against the local Supabase
+```
+
+The database tests refuse to run against anything but your own computer. They create
+their own learners and delete them at the end.
+
 ## Accounts and invite codes
 
 - The **first account** created on an instance becomes its **owner** and needs no code.
@@ -68,11 +79,13 @@ Supabase Studio (to browse the database) is at http://127.0.0.1:54323.
 ## Project layout
 
 ```
-docs/SPEC.md                 the method and v1 spec
+docs/SPEC.md                 the method and how it works today
+docs/PLAN.md                 the phases ahead (in Spanish)
 supabase/migrations/         database schema, RLS policies, storage bucket, auth triggers
-src/lib/                     supabase client, OpenRouter calls, prompts (ai.ts), FSRS (srs.ts), metrics, media helpers
+src/lib/                     supabase client, OpenRouter calls, prompts (ai.ts), FSRS (srs.ts), offline queue (outbox.ts), practice time, texts, media
 src/components/              app shell, shared UI, item editor, text study modes
 src/app/                     pages: today, library, texts, items, review, writing, coach, stats, settings
+tests/                       unit tests and database tests
 ```
 
 All LLM prompts live in `src/lib/ai.ts`. Default models and settings live in `src/lib/settings.ts`.

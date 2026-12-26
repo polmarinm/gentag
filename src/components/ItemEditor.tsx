@@ -3,7 +3,9 @@
 import { useState } from "react";
 import { useApp } from "@/components/AppShell";
 import { AudioButton, ErrorNote, MediaImage, WhyButton, errText } from "@/components/ui";
+import { useDraft } from "@/lib/drafts";
 import { generateItemAudio, generateItemImage } from "@/lib/items";
+import { removeMedia } from "@/lib/media";
 import { supabase, must } from "@/lib/supabase";
 import type { Item } from "@/lib/types";
 
@@ -13,7 +15,9 @@ import type { Item } from "@/lib/types";
  */
 export default function ItemEditor({ item, onChange, compact = false }: { item: Item; onChange: (i: Item) => void; compact?: boolean }) {
   const { userId, settings, langs } = useApp();
-  const [draft, setDraft] = useState({ target: item.target, meaning: item.meaning, context: item.context ?? "", mnemonic: item.mnemonic ?? "" });
+  const [draft, setDraft] = useState({ target: item.target, meaning: item.meaning, context: item.context ?? "" });
+  // The mnemonic is the part that takes effort: it survives closing the app.
+  const [mnemonic, setMnemonic, mnemonicSaved] = useDraft(`mnemonic.${item.id}`, item.mnemonic ?? "");
   const [busy, setBusy] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
 
@@ -21,22 +25,32 @@ export default function ItemEditor({ item, onChange, compact = false }: { item: 
     draft.target !== item.target ||
     draft.meaning !== item.meaning ||
     draft.context !== (item.context ?? "") ||
-    draft.mnemonic !== (item.mnemonic ?? "");
+    mnemonic !== (item.mnemonic ?? "");
 
   async function reload() {
     onChange(must(await supabase.from("items").select("*").eq("id", item.id).single()) as Item);
   }
 
   async function save(): Promise<Item> {
+    // The old recording no longer says what the card says.
+    const reworded = draft.target.trim() !== item.target;
     const updated = must(
       await supabase
         .from("items")
-        .update({ target: draft.target.trim(), meaning: draft.meaning.trim(), context: draft.context.trim() || null, mnemonic: draft.mnemonic.trim() || null })
+        .update({
+          target: draft.target.trim(),
+          meaning: draft.meaning.trim(),
+          context: draft.context.trim() || null,
+          mnemonic: mnemonic.trim() || null,
+          ...(reworded ? { audio_path: null } : {}),
+        })
         .eq("id", item.id)
         .select()
         .single(),
     ) as Item;
+    mnemonicSaved(updated.mnemonic ?? "");
     onChange(updated);
+    if (reworded) await removeMedia([item.audio_path]);
     return updated;
   }
 
@@ -87,13 +101,13 @@ export default function ItemEditor({ item, onChange, compact = false }: { item: 
             <textarea
               className="input min-h-20"
               placeholder={`A vivid scene with something that SOUNDS like the start of “${draft.target}” doing something that MEANS “${draft.meaning}”. Funny, absurd, emotional or violent works best.`}
-              value={draft.mnemonic}
-              onChange={(e) => setDraft({ ...draft, mnemonic: e.target.value })}
+              value={mnemonic}
+              onChange={(e) => setMnemonic(e.target.value)}
             />
           </div>
           <button
             className="btn"
-            disabled={!!busy || !draft.mnemonic.trim()}
+            disabled={!!busy || !mnemonic.trim()}
             onClick={() => run("Rendering mnemonic…", (i) => generateItemImage(userId, i, settings, "mnemonic"))}
           >
             {item.mnemonic_image_path ? "Re-render mnemonic image" : "Render mnemonic image"}
@@ -110,7 +124,7 @@ export default function ItemEditor({ item, onChange, compact = false }: { item: 
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
-        <button className="btn btn-primary" disabled={!dirty || !!busy} onClick={() => run("Saving…", async () => {})}>
+        <button className="btn btn-primary" disabled={!dirty || !!busy} onClick={() => run("Saving…", async (i) => { if (!i.audio_path) await generateItemAudio(userId, i, settings); })}>
           Save
         </button>
         {busy && <span className="text-sm text-muted">{busy}</span>}
