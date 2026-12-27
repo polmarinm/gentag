@@ -1,0 +1,52 @@
+{
+  "slug": "gsn-0004",
+  "kind": "story",
+  "level": 2,
+  "title": "Goat, Dog, and Cow",
+  "titles": {
+    "en": "Goat, Dog, and Cow",
+    "es": "La Cabra, el Perro y la Vaca"
+  },
+  "cover": "0004/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/en/0004/",
+  "license": "CC BY 3.0",
+  "credits": {
+    "author": "Fabian Wakholi",
+    "illustrator": "Marleen Visser, Ingrid Schechter",
+    "translator": "",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"Goat, Dog, and Cow were great friends.","en":"Goat, Dog, and Cow were great friends.","es":"La cabra, el perro y la vaca eran muy buenos amigos.","image":"0004/02"},
+    {"page":2,"text":"One day they went on a journey in a taxi.","en":"One day they went on a journey in a taxi.","es":"Un día hicieron un viaje en taxi.","image":"0004/02"},
+    {"page":3,"text":"When they reached the end of their journey, the driver asked them to pay their fares.","en":"When they reached the end of their journey, the driver asked them to pay their fares.","es":"Cuando llegaron al final del viaje, el conductor les pidió que pagaran lo que costaba el viaje.","image":"0004/03"},
+    {"page":3,"text":"Cow paid her fare.","en":"Cow paid her fare.","es":"La vaca pagó su parte del viaje.","image":"0004/03"},
+    {"page":4,"text":"Dog paid a bit extra, because he did not have the correct money.","en":"Dog paid a bit extra, because he did not have the correct money.","es":"El perro pagó un poco de más porque no llevaba el dinero exacto.","image":"0004/04"},
+    {"page":5,"text":"The driver was about to give Dog his change when Goat ran away without paying anything.","en":"The driver was about to give Dog his change when Goat ran away without paying anything.","es":"El conductor estaba a punto de darle el cambio al perro cuando la cabra salió corriendo sin pagar nada.","image":"0004/05"},
+    {"page":6,"text":"The driver was very annoyed.","en":"The driver was very annoyed.","es":"El conductor estaba muy molesto.","image":"0004/06"},
+    {"page":6,"text":"He drove away without giving Dog his change.","en":"He drove away without giving Dog his change.","es":"Se marchó conduciendo sin darle al perro el cambio.","image":"0004/06"},
+    {"page":7,"text":"That is why, even today, Dog runs towards a car to peep inside and find the driver who owes him his change.","en":"That is why, even today, Dog runs towards a car to peep inside and find the driver who owes him his change.","es":"Por eso, incluso hoy, el perro corre hacia un coche para mirar dentro y encontrar al conductor que le debe el cambio.","image":"0004/07"},
+    {"page":8,"text":"Goat runs away from the sound of a car.","en":"Goat runs away from the sound of a car.","es":"La cabra huye al oír el sonido de un coche.","image":"0004/08"},
+    {"page":8,"text":"She is afraid she will be arrested for not paying her fare.","en":"She is afraid she will be arrested for not paying her fare.","es":"Tiene miedo de que la arresten por no haber pagado su viaje.","image":"0004/08"},
+    {"page":9,"text":"And Cow is not bothered when a car is coming.","en":"And Cow is not bothered when a car is coming.","es":"Y a la vaca no le preocupa que se acerque un coche.","image":"0004/09"},
+    {"page":9,"text":"Cow takes her time crossing the road because she knows she paid her fare in full.","en":"Cow takes her time crossing the road because she knows she paid her fare in full.","es":"La vaca cruza la carretera sin prisa porque sabe que pagó el importe completo del viaje.","image":"0004/09"}
+  ],
+  "items": [
+    {"s":0,"text":"great friends","kind":"phrase","en":"very close friends","es":"muy buenos amigos"},
+    {"s":1,"text":"in a taxi","kind":"phrase","en":"inside a taxi","es":"en un taxi"},
+    {"s":2,"text":"the end","kind":"phrase","en":"the final part","es":"el final"},
+    {"s":2,"text":"pay their fares","kind":"phrase","en":"give money for their rides","es":"pagar lo que cuesta el viaje"},
+    {"s":3,"text":"paid her fare","kind":"phrase","en":"paid for her ride","es":"pagó su viaje"},
+    {"s":4,"text":"a bit extra","kind":"phrase","en":"a little more","es":"un poco de más"},
+    {"s":4,"text":"the correct money","kind":"phrase","en":"the exact amount needed","es":"el dinero exacto"},
+    {"s":5,"text":"about to give","kind":"phrase","en":"ready to give something","es":"a punto de dar"},
+    {"s":5,"text":"without paying anything","kind":"clause","en":"not giving any money","es":"sin pagar nada"},
+    {"s":6,"text":"very annoyed","kind":"phrase","en":"really upset","es":"muy molesto"},
+    {"s":7,"text":"drove away","kind":"phrase","en":"left in a vehicle","es":"se marchó conduciendo"},
+    {"s":8,"text":"even today","kind":"phrase","en":"still now","es":"incluso hoy"},
+    {"s":8,"text":"peep inside","kind":"phrase","en":"look quickly inside","es":"mirar dentro"},
+    {"s":9,"text":"runs away from","kind":"phrase","en":"moves away quickly from","es":"huye de"}
+  ]
+}

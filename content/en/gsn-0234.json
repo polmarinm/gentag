@@ -1,0 +1,59 @@
+{
+  "slug": "gsn-0234",
+  "kind": "story",
+  "level": 2,
+  "title": "Andiswa Soccer Star",
+  "titles": {
+    "en": "Andiswa Soccer Star",
+    "es": "Andiswa, la estrella de fútbol"
+  },
+  "cover": "0234/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/en/0234/",
+  "license": "CC BY-NC 3.0",
+  "credits": {
+    "author": "Eden Daniels",
+    "illustrator": "Eden Daniels",
+    "translator": "",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"Andiswa watched the boys play soccer.","en":"Andiswa watched the boys play soccer.","es":"Andiswa miraba a los chicos jugar al fútbol.","image":"0234/02"},
+    {"page":2,"text":"She wished that she could join them.","en":"She wished that she could join them.","es":"Deseaba poder unirse a ellos.","image":"0234/02"},
+    {"page":2,"text":"She asked the coach if she can practise with them.","en":"She asked the coach if she can practise with them.","es":"Le preguntó al entrenador si podía practicar con ellos.","image":"0234/02"},
+    {"page":3,"text":"The coach put his hands on his hips.","en":"The coach put his hands on his hips.","es":"El entrenador puso las manos en las caderas.","image":"0234/03"},
+    {"page":3,"text":"“At this school, only boys are allowed to play soccer,” he said.","en":"“At this school, only boys are allowed to play soccer,” he said.","es":"—En esta escuela, solo los chicos pueden jugar al fútbol —dijo.","image":"0234/03"},
+    {"page":4,"text":"The boys told her to go play netball.","en":"The boys told her to go play netball.","es":"Los chicos le dijeron que fuera a jugar al netball.","image":"0234/04"},
+    {"page":4,"text":"They said that netball is for girls and soccer is for boys.","en":"They said that netball is for girls and soccer is for boys.","es":"Dijeron que el netball es para chicas y el fútbol para chicos.","image":"0234/04"},
+    {"page":4,"text":"Andiswa was upset.","en":"Andiswa was upset.","es":"Andiswa estaba disgustada.","image":"0234/04"},
+    {"page":5,"text":"The next day, the school had a big soccer match.","en":"The next day, the school had a big soccer match.","es":"Al día siguiente, en la escuela se celebró un gran partido de fútbol.","image":"0234/05"},
+    {"page":5,"text":"The coach was worried because his best player was sick and could not play.","en":"The coach was worried because his best player was sick and could not play.","es":"El entrenador estaba preocupado porque su mejor jugador estaba enfermo y no podía jugar.","image":"0234/05"},
+    {"page":6,"text":"Andiswa ran to the coach and begged him to let her to play.","en":"Andiswa ran to the coach and begged him to let her to play.","es":"Andiswa corrió hacia el entrenador y le suplicó que la dejara jugar.","image":"0234/06"},
+    {"page":6,"text":"The coach was not sure what to do.","en":"The coach was not sure what to do.","es":"El entrenador no estaba seguro de qué hacer.","image":"0234/06"},
+    {"page":6,"text":"Then he decided that Andiswa could join the team.","en":"Then he decided that Andiswa could join the team.","es":"Entonces decidió que Andiswa podía unirse al equipo.","image":"0234/06"},
+    {"page":7,"text":"The game was tough.","en":"The game was tough.","es":"El partido fue difícil.","image":"0234/07"},
+    {"page":7,"text":"Nobody had scored a goal by half time.","en":"Nobody had scored a goal by half time.","es":"Al llegar al descanso, nadie había marcado ningún gol.","image":"0234/07"},
+    {"page":8,"text":"During the second half of the match one of the boys passed the ball to Andiswa.","en":"During the second half of the match one of the boys passed the ball to Andiswa.","es":"Durante la segunda parte del partido, uno de los chicos le pasó el balón a Andiswa.","image":"0234/08"},
+    {"page":8,"text":"She moved very fast towards the goal post.","en":"She moved very fast towards the goal post.","es":"Se movió muy deprisa hacia la portería.","image":"0234/08"},
+    {"page":8,"text":"She kicked the ball hard and scored a goal.","en":"She kicked the ball hard and scored a goal.","es":"Chutó el balón con fuerza y marcó un gol.","image":"0234/08"},
+    {"page":9,"text":"The crowd went wild with joy.","en":"The crowd went wild with joy.","es":"El público enloqueció de alegría.","image":"0234/09"},
+    {"page":9,"text":"Since that day, girls were also allowed to play soccer at the school.","en":"Since that day, girls were also allowed to play soccer at the school.","es":"Desde ese día, en la escuela también se permitió a las chicas jugar al fútbol.","image":"0234/09"}
+  ],
+  "items": [
+    {"s":0,"text":"play soccer","kind":"phrase","en":"play the sport of soccer","es":"jugar al fútbol"},
+    {"s":1,"text":"join them","kind":"phrase","en":"become part of their group","es":"unirse a ellos"},
+    {"s":2,"text":"asked the coach","kind":"phrase","en":"asked the person who trains the team","es":"le preguntó al entrenador"},
+    {"s":3,"text":"on his hips","kind":"phrase","en":"at the sides of his waist","es":"en las caderas"},
+    {"s":4,"text":"only boys","kind":"phrase","en":"boys and no one else","es":"solo los chicos"},
+    {"s":5,"text":"told her to go","kind":"phrase","en":"said that she should go","es":"le dijeron que fuera"},
+    {"s":6,"text":"for girls","kind":"phrase","en":"meant for girls","es":"para chicas"},
+    {"s":9,"text":"was worried","kind":"phrase","en":"felt afraid something might go wrong","es":"estaba preocupado"},
+    {"s":10,"text":"ran to the coach","kind":"phrase","en":"ran in the coach's direction","es":"corrió hacia el entrenador"},
+    {"s":11,"text":"not sure what to do","kind":"clause","en":"did not know what action to take","es":"no estaba seguro de qué hacer"},
+    {"s":12,"text":"join the team","kind":"phrase","en":"become part of the team","es":"unirse al equipo"},
+    {"s":14,"text":"by half time","kind":"phrase","en":"before the break in the middle of the match","es":"al llegar al descanso"},
+    {"s":15,"text":"passed the ball","kind":"phrase","en":"kicked or threw the ball to someone","es":"pasó el balón"},
+    {"s":17,"text":"scored a goal","kind":"phrase","en":"got a point by putting the ball in the goal","es":"marcó un gol"}
+  ]
+}

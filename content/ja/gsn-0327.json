@@ -1,0 +1,49 @@
+{
+  "slug": "gsn-0327",
+  "kind": "story",
+  "level": 1,
+  "title": "動物を数える",
+  "titles": {
+    "en": "Counting animals",
+    "es": "Contando animales"
+  },
+  "cover": "0327/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-japan/stories/ja/0327/",
+  "license": "CC BY 3.0",
+  "credits": {
+    "author": "Zanele Buthelezi, Thembani Dladla, Clare Verbeek",
+    "illustrator": "Rob Owen",
+    "translator": "Mariko Tani",
+    "translator_es": "Espen Stranger-Johannessen",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"１頭のゾウが、水を飲もうとしている。","en":"One elephant is trying to drink water.","es":"Un elefante está intentando beber agua.","image":"0327/02","reading":"{１頭|いっとう}の{ゾウ|ぞう}が、{水|みず}{を|お}{飲も|のも}うとして{いる|いる}。"},
+    {"page":3,"text":"キリンが２頭、水を飲もうとしているね。","en":"Two giraffes are trying to drink water.","es":"Dos jirafas están intentando beber agua.","image":"0327/03","reading":"{キリン|きりん}が{２頭|にとう}、{水|みず}{を|お}{飲も|のも}うとして{いる|いる}ね。"},
+    {"page":4,"text":"３頭のバッファローと４羽の鳥も水を飲もうとしているよ。","en":"Three buffaloes and four birds are also trying to drink water.","es":"Tres búfalos y cuatro pájaros también están intentando beber agua.","image":"0327/04","reading":"{３頭|さんとう}の{バッファロー|ばっふぁろー}と{４羽|よんわ}の{鳥|とり}も{水|みず}{を|お}{飲も|のも}うとして{いる|いる}よ。"},
+    {"page":5,"text":"５頭のインパラと６頭のイボイノシシが水を飲みにやってきた。","en":"Five impalas and six warthogs came to drink water.","es":"Cinco impalas y seis facóqueros vinieron a beber agua.","image":"0327/05","reading":"{５頭|ごとう}の{インパラ|いんぱら}と{６頭|ろくとう}の{イボイノシシ|いぼいのしし}が{水|みず}{を|お}{飲み|のみ}に{やっ|やっ}てきた。"},
+    {"page":6,"text":"７頭のシマウマが水飲み場めがけて走っている。","en":"Seven zebras are running towards the watering hole.","es":"Siete cebras están corriendo hacia el abrevadero.","image":"0327/06","reading":"{７頭|ななとう}の{シマウマ|しまうま}が{水飲み場|みずのみば}{めがけ|めがけ}て{走っ|はしっ}て{いる|いる}。"},
+    {"page":7,"text":"水の中では、８匹のカエルと９匹の魚が泳いでいるよ。","en":"Eight frogs and nine fish are swimming in the water.","es":"Ocho ranas y nueve peces están nadando en el agua.","image":"0327/07","reading":"{水|みず}の{中|なか}で{は|わ}、{８匹|はっぴき}の{カエル|かえる}と{９匹|きゅうひき}の{魚|さかな}が{泳い|およい}で{いる|いる}よ。"},
+    {"page":8,"text":"１頭のライオンが吠えている。","en":"One lion is roaring.","es":"Un león está rugiendo.","image":"0327/08","reading":"{１頭|いっとう}の{ライオン|らいおん}が{吠え|ほえ}て{いる|いる}。"},
+    {"page":8,"text":"彼も水を飲みたいのだ。","en":"He also wants to drink water.","es":"Él también quiere beber agua.","image":"0327/08","reading":"{彼|かれ}も{水|みず}{を|お}{飲み|のみ}{たい|たい}のだ。"},
+    {"page":8,"text":"ライオンを怖がっている動物はどれかな？","en":"Which animal is afraid of the lion?","es":"¿Qué animal tiene miedo del león?","image":"0327/08","reading":"{ライオン|らいおん}{を|お}{怖がっ|こわがっ}て{いる|いる}{動物|どうぶつ}{は|わ}{どれ|どれ}かな？"},
+    {"page":9,"text":"１頭のゾウがライオンと並んで水を飲んでいるよ。","en":"One elephant is drinking water alongside the lion.","es":"Un elefante está bebiendo agua junto al león.","image":"0327/09","reading":"{１頭|いっとう}の{ゾウ|ぞう}が{ライオン|らいおん}と{並ん|ならん}で{水|みず}{を|お}{飲ん|のん}で{いる|いる}よ。"}
+  ],
+  "items": [
+    {"s":0,"text":"１頭のゾウ","kind":"phrase","en":"one elephant","es":"un elefante","reading":"{１頭|いっとう}の{ゾウ|ぞう}"},
+    {"s":0,"text":"水を飲もうとしている","kind":"clause","en":"is trying to drink water","es":"está intentando beber agua","reading":"{水|みず}{を|お}{飲も|のも}うとして{いる|いる}"},
+    {"s":1,"text":"キリンが２頭","kind":"phrase","en":"two giraffes","es":"dos jirafas","reading":"{キリン|きりん}が{２頭|にとう}"},
+    {"s":2,"text":"３頭のバッファロー","kind":"phrase","en":"three buffaloes","es":"tres búfalos","reading":"{３頭|さんとう}の{バッファロー|ばっふぁろー}"},
+    {"s":2,"text":"４羽の鳥も","kind":"phrase","en":"four birds too","es":"cuatro pájaros también","reading":"{４羽|よんわ}の{鳥|とり}も"},
+    {"s":3,"text":"５頭のインパラ","kind":"phrase","en":"five impalas","es":"cinco impalas","reading":"{５頭|ごとう}の{インパラ|いんぱら}"},
+    {"s":3,"text":"６頭のイボイノシシ","kind":"phrase","en":"six warthogs","es":"seis facóqueros","reading":"{６頭|ろくとう}の{イボイノシシ|いぼいのしし}"},
+    {"s":4,"text":"水飲み場めがけて","kind":"phrase","en":"towards the watering hole","es":"hacia el abrevadero","reading":"{水飲み場|みずのみば}{めがけ|めがけ}て"},
+    {"s":4,"text":"走っている","kind":"phrase","en":"are running","es":"están corriendo","reading":"{走っ|はしっ}て{いる|いる}"},
+    {"s":5,"text":"水の中では","kind":"phrase","en":"in the water","es":"en el agua","reading":"{水|みず}の{中|なか}で{は|わ}"},
+    {"s":5,"text":"９匹の魚","kind":"phrase","en":"nine fish","es":"nueve peces","reading":"{９匹|きゅうひき}の{魚|さかな}"},
+    {"s":6,"text":"１頭のライオン","kind":"phrase","en":"one lion","es":"un león","reading":"{１頭|いっとう}の{ライオン|らいおん}"},
+    {"s":6,"text":"吠えている","kind":"phrase","en":"is roaring","es":"está rugiendo","reading":"{吠え|ほえ}て{いる|いる}"},
+    {"s":7,"text":"水を飲みたい","kind":"phrase","en":"wants to drink water","es":"quiere beber agua","reading":"{水|みず}{を|お}{飲み|のみ}{たい|たい}"}
+  ]
+}

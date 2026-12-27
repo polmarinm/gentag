@@ -1,0 +1,49 @@
+{
+  "slug": "gsn-0327",
+  "kind": "story",
+  "level": 1,
+  "title": "Counting animals",
+  "titles": {
+    "en": "Counting animals",
+    "es": "Contando animales"
+  },
+  "cover": "0327/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/en/0327/",
+  "license": "CC BY 3.0",
+  "credits": {
+    "author": "Zanele Buthelezi, Thembani Dladla, Clare Verbeek",
+    "illustrator": "Rob Owen",
+    "translator": "",
+    "translator_es": "Espen Stranger-Johannessen",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"One elephant is going to drink water.","en":"One elephant is going to drink water.","es":"Un elefante va a beber agua.","image":"0327/02"},
+    {"page":3,"text":"Two giraffes are going to drink water.","en":"Two giraffes are going to drink water.","es":"Dos jirafas van a beber agua.","image":"0327/03"},
+    {"page":4,"text":"Three buffaloes and four birds are also going to drink water.","en":"Three buffaloes and four birds are also going to drink water.","es":"Tres búfalos y cuatro pájaros también van a beber agua.","image":"0327/04"},
+    {"page":5,"text":"Five impalas and six warthogs are walking to the water.","en":"Five impalas and six warthogs are walking to the water.","es":"Cinco impalas y seis jabalíes están caminando hacia el agua.","image":"0327/05"},
+    {"page":6,"text":"Seven zebras are running to the water.","en":"Seven zebras are running to the water.","es":"Siete cebras están corriendo hacia el agua.","image":"0327/06"},
+    {"page":7,"text":"Eight frogs and nine fish are swimming in the water.","en":"Eight frogs and nine fish are swimming in the water.","es":"Ocho ranas y nueve peces están nadando en el agua.","image":"0327/07"},
+    {"page":8,"text":"One lion roars.","en":"One lion roars.","es":"Un león ruge.","image":"0327/08"},
+    {"page":8,"text":"He also wants to drink.","en":"He also wants to drink.","es":"También quiere beber.","image":"0327/08"},
+    {"page":8,"text":"Who is afraid of the lion?","en":"Who is afraid of the lion?","es":"¿Quién le tiene miedo al león?","image":"0327/08"},
+    {"page":9,"text":"One elephant is drinking water with the lion.","en":"One elephant is drinking water with the lion.","es":"Un elefante está bebiendo agua con el león.","image":"0327/09"}
+  ],
+  "items": [
+    {"s":0,"text":"One elephant","kind":"phrase","en":"a single elephant","es":"un elefante"},
+    {"s":0,"text":"drink water","kind":"phrase","en":"take water into your mouth","es":"beber agua"},
+    {"s":1,"text":"Two giraffes","kind":"phrase","en":"a pair of giraffes","es":"dos jirafas"},
+    {"s":2,"text":"Three buffaloes","kind":"phrase","en":"three large wild animals","es":"tres búfalos"},
+    {"s":2,"text":"four birds","kind":"phrase","en":"four animals with wings","es":"cuatro pájaros"},
+    {"s":3,"text":"Five impalas","kind":"phrase","en":"five antelopes","es":"cinco impalas"},
+    {"s":3,"text":"walking to the water","kind":"phrase","en":"moving on foot toward the water","es":"caminando hacia el agua"},
+    {"s":4,"text":"Seven zebras","kind":"phrase","en":"seven striped animals","es":"siete cebras"},
+    {"s":4,"text":"running to the water","kind":"phrase","en":"moving quickly toward the water","es":"corriendo hacia el agua"},
+    {"s":5,"text":"Eight frogs","kind":"phrase","en":"eight small animals that can jump","es":"ocho ranas"},
+    {"s":5,"text":"swimming in the water","kind":"phrase","en":"moving through the water","es":"nadando en el agua"},
+    {"s":6,"text":"One lion","kind":"phrase","en":"a single lion","es":"un león"},
+    {"s":6,"text":"roars","kind":"word","en":"makes a loud animal sound","es":"ruge"},
+    {"s":7,"text":"wants to drink","kind":"phrase","en":"would like to drink","es":"quiere beber"}
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "slug": "gsn-0129",
+  "kind": "story",
+  "level": 1,
+  "title": "働かない弟",
+  "titles": {
+    "en": "Lazy little brother",
+    "es": "El hermanito perezoso"
+  },
+  "cover": "0129/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-japan/stories/ja/0129/",
+  "license": "CC BY-NC 3.0",
+  "credits": {
+    "author": "Clare Verbeek, Thembani Dladla, Zanele Buthelezi",
+    "illustrator": "Mlungisi Dlamini, Ingrid Schechter",
+    "translator": "Haruhi Iwaki",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"僕は目を覚まして火をおこす。","en":"I wake up and light a fire.","es":"Me despierto y enciendo un fuego.","image":"0129/02","reading":"{僕|ぼく}は{目|め}を{覚まし|さまし}て{火|ひ}を{おこす|おこす}。"},
+    {"page":3,"text":"お湯を沸かす。","en":"I boil water.","es":"Hiervo agua.","image":"0129/03","reading":"{お湯|おゆ}を{沸かす|わかす}。"},
+    {"page":4,"text":"薪を割る。","en":"I split the firewood.","es":"Parto la leña.","image":"0129/04","reading":"{薪|まき}を{割る|わる}。"},
+    {"page":5,"text":"鍋をかき混ぜる。","en":"I stir the pot.","es":"Remuevo la olla.","image":"0129/05","reading":"{鍋|なべ}を{かき混ぜる|かきまぜる}。"},
+    {"page":6,"text":"床を掃除する。","en":"I clean the floor.","es":"Limpio el suelo.","image":"0129/06","reading":"{床|ゆか}を{掃除|そうじ}{する|する}。"},
+    {"page":7,"text":"お皿を洗う。","en":"I wash the dishes.","es":"Lavo los platos.","image":"0129/07","reading":"{お皿|おさら}を{洗う|あらう}。"},
+    {"page":8,"text":"何で僕は一生懸命働くんだろう。","en":"Why do I work so hard?","es":"¿Por qué trabajo tan duro?","image":"0129/08","reading":"{何|なん}で{僕|ぼく}は{一生懸命|いっしょうけんめい}{働く|はたらく}ん{だろう|だろう}。"},
+    {"page":8,"text":"弟は遊びに夢中だというのに。","en":"Even though my little brother is absorbed in playing.","es":"Y eso que mi hermano pequeño está completamente absorto jugando.","image":"0129/08","reading":"{弟|おとうと}は{遊び|あそび}に{夢中|むちゅう}だと{いう|いう}のに。"}
+  ],
+  "items": [
+    {"s":0,"text":"目を覚まして","kind":"phrase","en":"wake up","es":"despertarse","reading":"{目|め}を{覚まし|さまし}て"},
+    {"s":0,"text":"火をおこす","kind":"phrase","en":"light a fire","es":"encender un fuego","reading":"{火|ひ}を{おこす|おこす}"},
+    {"s":1,"text":"お湯を","kind":"phrase","en":"hot water","es":"agua caliente","reading":"{お湯|おゆ}を"},
+    {"s":1,"text":"沸かす","kind":"word","en":"boil","es":"hervir","reading":"{沸かす|わかす}"},
+    {"s":2,"text":"薪を","kind":"phrase","en":"the firewood","es":"la leña","reading":"{薪|まき}を"},
+    {"s":2,"text":"割る","kind":"word","en":"split","es":"partir","reading":"{割る|わる}"},
+    {"s":3,"text":"鍋を","kind":"phrase","en":"the pot","es":"la olla","reading":"{鍋|なべ}を"},
+    {"s":3,"text":"かき混ぜる","kind":"word","en":"stir","es":"remover","reading":"{かき混ぜる|かきまぜる}"},
+    {"s":4,"text":"床を","kind":"phrase","en":"the floor","es":"el suelo","reading":"{床|ゆか}を"},
+    {"s":4,"text":"掃除する","kind":"phrase","en":"clean","es":"limpiar","reading":"{掃除|そうじ}{する|する}"},
+    {"s":5,"text":"お皿を","kind":"phrase","en":"the dishes","es":"los platos","reading":"{お皿|おさら}を"},
+    {"s":5,"text":"洗う","kind":"word","en":"wash","es":"lavar","reading":"{洗う|あらう}"},
+    {"s":6,"text":"何で","kind":"word","en":"why","es":"por qué","reading":"{何|なん}で"},
+    {"s":6,"text":"一生懸命","kind":"word","en":"with all one's might","es":"con todas tus fuerzas","reading":"{一生懸命|いっしょうけんめい}"}
+  ]
+}

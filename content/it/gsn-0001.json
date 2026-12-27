@@ -1,0 +1,52 @@
+{
+  "slug": "gsn-0001",
+  "kind": "story",
+  "level": 2,
+  "title": "Un uomo molto alto",
+  "titles": {
+    "en": "A very tall man",
+    "es": "Un hombre muy alto"
+  },
+  "cover": "0001/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/it/0001/",
+  "license": "CC BY 3.0",
+  "credits": {
+    "author": "Cornelius Gulere",
+    "illustrator": "Catherine Groenewald",
+    "translator": "Laura Pighini",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"La sua zappa era troppo corta.","en":"His hoe was too short.","es":"Su azadón era demasiado corto.","image":"0001/02"},
+    {"page":3,"text":"La sua porta era troppo bassa.","en":"His door was too low.","es":"Su puerta era demasiado baja.","image":"0001/03"},
+    {"page":4,"text":"Il suo letto era troppo piccolo.","en":"His bed was too small.","es":"Su cama era demasiado pequeña.","image":"0001/04"},
+    {"page":5,"text":"La sua bicicletta era troppo bassa.","en":"His bicycle was too low.","es":"Su bicicleta era demasiado baja.","image":"0001/05"},
+    {"page":6,"text":"Quest’uomo era troppo alto!","en":"This man was too tall!","es":"¡Este hombre era demasiado alto!","image":"0001/06"},
+    {"page":7,"text":"Fece un manico lunghissimo per la zappa.","en":"He made a very long handle for the hoe.","es":"Hizo un mango muy largo para el azadón.","image":"0001/07"},
+    {"page":8,"text":"Costruì delle porte altissime.","en":"He built very tall doors.","es":"Construyó unas puertas altísimas.","image":"0001/08"},
+    {"page":9,"text":"Costruì un letto lunghissimo.","en":"He built a very long bed.","es":"Construyó una cama larguísima.","image":"0001/09"},
+    {"page":10,"text":"Comprò una bicicletta altissima.","en":"He bought a very tall bicycle.","es":"Compró una bicicleta altísima.","image":"0001/10"},
+    {"page":11,"text":"Si sedette su una sedia altissima.","en":"He sat on a very high chair.","es":"Se sentó en una silla altísima.","image":"0001/11"},
+    {"page":11,"text":"Mangiò con una forchetta lunghissima.","en":"He ate with a very long fork.","es":"Comió con un tenedor larguísimo.","image":"0001/11"},
+    {"page":12,"text":"Lasciò la sua casa e visse in una grande foresta.","en":"He left his house and lived in a big forest.","es":"Dejó su casa y vivió en un bosque grande.","image":"0001/12"},
+    {"page":12,"text":"Visse per tanti anni.","en":"He lived for many years.","es":"Vivió durante muchos años.","image":"0001/12"}
+  ],
+  "items": [
+    {"s":0,"text":"La sua zappa","kind":"phrase","en":"His hoe","es":"Su azadón"},
+    {"s":0,"text":"troppo corta","kind":"phrase","en":"too short","es":"demasiado corto"},
+    {"s":1,"text":"La sua porta","kind":"phrase","en":"His door","es":"Su puerta"},
+    {"s":2,"text":"Il suo letto","kind":"phrase","en":"His bed","es":"Su cama"},
+    {"s":3,"text":"La sua bicicletta","kind":"phrase","en":"His bicycle","es":"Su bicicleta"},
+    {"s":4,"text":"troppo alto","kind":"phrase","en":"too tall","es":"demasiado alto"},
+    {"s":5,"text":"un manico lunghissimo","kind":"phrase","en":"a very long handle","es":"un mango larguísimo"},
+    {"s":5,"text":"per la zappa","kind":"phrase","en":"for the hoe","es":"para el azadón"},
+    {"s":6,"text":"delle porte altissime","kind":"phrase","en":"very tall doors","es":"unas puertas altísimas"},
+    {"s":7,"text":"un letto lunghissimo","kind":"phrase","en":"a very long bed","es":"una cama larguísima"},
+    {"s":8,"text":"una bicicletta altissima","kind":"phrase","en":"a very tall bicycle","es":"una bicicleta altísima"},
+    {"s":9,"text":"su una sedia altissima","kind":"phrase","en":"on a very high chair","es":"en una silla altísima"},
+    {"s":10,"text":"con una forchetta lunghissima","kind":"phrase","en":"with a very long fork","es":"con un tenedor larguísimo"},
+    {"s":11,"text":"la sua casa","kind":"phrase","en":"his house","es":"su casa"}
+  ]
+}

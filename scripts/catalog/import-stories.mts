@@ -11,13 +11,16 @@ import { dirname, join } from "node:path";
 import { splitSentences } from "../../src/lib/sentences";
 import { BASES, CACHE, textPath, writeText, type CatalogSentence, type CatalogText } from "./format.mts";
 
-const SITE = "https://global-asp.github.io/storybooks-danmark";
 const lang = process.argv[2];
+/** Each country has its own site, with the languages spoken there. */
+const SITES: Record<string, { site: string; home: string }> = { ja: { site: "japan", home: "ja" } };
+const { site, home } = SITES[lang] ?? { site: "danmark", home: "da" };
+const SITE = `https://global-asp.github.io/storybooks-${site}`;
 const force = process.argv.includes("--force");
 if (!lang || lang.startsWith("-")) throw new Error("Usage: npm run catalog:import -- <language code>");
 
 async function page(l: string, id: string): Promise<string | null> {
-  const file = join(CACHE, "gsn", l, `${id}.html`);
+  const file = join(CACHE, "gsn", ...(site === "danmark" ? [] : [site]), l, `${id}.html`);
   if (existsSync(file)) return readFileSync(file, "utf8");
   const res = await fetch(`${SITE}/stories/${l}/${id}/`);
   if (res.status === 404) return null;
@@ -44,16 +47,16 @@ function parse(html: string) {
     image: /(\d{4}\/\w+)\.jpg/.exec(m[2])![1],
     text: clean(m[3]),
   }));
-  const credit = (label: string) => clean(new RegExp(`${label}:</span>(.*?)</h5>`, "s").exec(html)?.[1] ?? "");
+  const credit = (label: string) => clean(new RegExp(`(?:${label}):</span>(.*?)</h5>`, "s").exec(html)?.[1] ?? "");
   const license = /creativecommons\.org\/licenses\/([a-z-]+)\/([\d.]+)/.exec(html)!;
   return {
     pages,
     title: clean(/<h1><span class="def">(.*?)<\/span>/s.exec(html)![1]),
     level: Number(/level(\d)-txt/.exec(html)![1]),
     license: `CC ${license[1].toUpperCase()} ${license[2]}`,
-    author: credit("Skrevet af"),
-    illustrator: credit("Illustreret af"),
-    translator: credit("Oversat af"),
+    author: credit("Skrevet af|作者"),
+    illustrator: credit("Illustreret af|絵"),
+    translator: credit("Oversat af|翻訳"),
   };
 }
 
@@ -94,7 +97,7 @@ function align(target: string[], other: string[]): { parts: string[]; sure: bool
 }
 
 const index = await (await fetch(`${SITE}/`)).text();
-const ids = [...new Set([...index.matchAll(/stories\/da\/(\d{4})\//g)].map((m) => m[1]))].sort();
+const ids = [...new Set([...index.matchAll(new RegExp(`stories/${home}/(\\d{4})/`, "g"))].map((m) => m[1]))].sort();
 let written = 0;
 const review: string[] = [];
 for (const id of ids) {

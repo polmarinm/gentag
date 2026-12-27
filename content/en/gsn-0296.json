@@ -1,0 +1,59 @@
+{
+  "slug": "gsn-0296",
+  "kind": "story",
+  "level": 2,
+  "title": "Tom the banana seller",
+  "titles": {
+    "en": "Tom the banana seller",
+    "es": "Tom, el vendedor de plátanos"
+  },
+  "cover": "0296/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/en/0296/",
+  "license": "CC BY 4.0",
+  "credits": {
+    "author": "Humphreys Odunga",
+    "illustrator": "Zablon Alex Nguku",
+    "translator": "",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"Tom carries a tray of ripe bananas.","en":"Tom carries a tray of ripe bananas.","es":"Tom lleva una bandeja de plátanos maduros.","image":"0296/02"},
+    {"page":3,"text":"Tom goes to the market to sell bananas.","en":"Tom goes to the market to sell bananas.","es":"Tom va al mercado a vender plátanos.","image":"0296/03"},
+    {"page":4,"text":"People at the market are buying fruit.","en":"People at the market are buying fruit.","es":"La gente está comprando fruta en el mercado.","image":"0296/04"},
+    {"page":5,"text":"But no one is buying Tom’s bananas.","en":"But no one is buying Tom’s bananas.","es":"Pero nadie compra los plátanos de Tom.","image":"0296/05"},
+    {"page":5,"text":"They prefer to buy fruit from women.","en":"They prefer to buy fruit from women.","es":"Prefieren comprarles fruta a las mujeres.","image":"0296/05"},
+    {"page":6,"text":"“In our community, only women sell fruit,” people say.","en":"“In our community, only women sell fruit,” people say.","es":"«En nuestra comunidad, solo las mujeres venden fruta», dice la gente.","image":"0296/06"},
+    {"page":6,"text":"“What kind of a man is this?” people ask.","en":"“What kind of a man is this?” people ask.","es":"«¿Qué clase de hombre es este?», pregunta la gente.","image":"0296/06"},
+    {"page":7,"text":"But Tom does not give up.","en":"But Tom does not give up.","es":"Pero Tom no se rinde.","image":"0296/07"},
+    {"page":7,"text":"He calls, “Buy my bananas!","en":"He calls, “Buy my bananas!","es":"Grita: «¡Compren mis plátanos!","image":"0296/07"},
+    {"page":7,"text":"Buy my sweet ripe bananas!”","en":"Buy my sweet ripe bananas!”","es":"¡Compren mis dulces plátanos maduros!»","image":"0296/07"},
+    {"page":8,"text":"One woman picks up a bunch of bananas from the tray.","en":"One woman picks up a bunch of bananas from the tray.","es":"Una mujer coge un racimo de plátanos de la bandeja.","image":"0296/08"},
+    {"page":8,"text":"She looks at the bananas carefully.","en":"She looks at the bananas carefully.","es":"Mira los plátanos con atención.","image":"0296/08"},
+    {"page":9,"text":"The woman buys the bananas.","en":"The woman buys the bananas.","es":"La mujer compra los plátanos.","image":"0296/09"},
+    {"page":10,"text":"More people come to the stall.","en":"More people come to the stall.","es":"Más gente viene al puesto.","image":"0296/10"},
+    {"page":10,"text":"They buy Tom’s bananas and eat them.","en":"They buy Tom’s bananas and eat them.","es":"Compran los plátanos de Tom y se los comen.","image":"0296/10"},
+    {"page":11,"text":"Soon, the tray is empty.","en":"Soon, the tray is empty.","es":"Pronto, la bandeja está vacía.","image":"0296/11"},
+    {"page":11,"text":"Tom counts the money he earned.","en":"Tom counts the money he earned.","es":"Tom cuenta el dinero que ganó.","image":"0296/11"},
+    {"page":12,"text":"Then Tom buys soap, sugar, and bread.","en":"Then Tom buys soap, sugar, and bread.","es":"Luego, Tom compra jabón, azúcar y pan.","image":"0296/12"},
+    {"page":12,"text":"He puts the things in his tray.","en":"He puts the things in his tray.","es":"Pone las cosas en su bandeja.","image":"0296/12"},
+    {"page":13,"text":"Tom balances the tray on his head and goes home.","en":"Tom balances the tray on his head and goes home.","es":"Tom equilibra la bandeja sobre su cabeza y se va a casa.","image":"0296/13"}
+  ],
+  "items": [
+    {"s":0,"text":"ripe bananas","kind":"phrase","en":"bananas that are ready to eat","es":"plátanos maduros"},
+    {"s":1,"text":"goes to the market","kind":"phrase","en":"travels to the market","es":"va al mercado"},
+    {"s":2,"text":"buying fruit","kind":"phrase","en":"getting fruit by paying for it","es":"comprando fruta"},
+    {"s":3,"text":"no one is buying","kind":"phrase","en":"nobody is purchasing anything","es":"nadie está comprando"},
+    {"s":4,"text":"prefer to buy","kind":"phrase","en":"like buying something more","es":"prefieren comprar"},
+    {"s":5,"text":"only women sell fruit","kind":"phrase","en":"women are the only ones who sell fruit","es":"solo las mujeres venden fruta"},
+    {"s":7,"text":"does not give up","kind":"phrase","en":"keeps trying","es":"no se rinde"},
+    {"s":8,"text":"Buy my bananas!","kind":"clause","en":"an invitation to purchase the bananas","es":"¡Compren mis plátanos!"},
+    {"s":9,"text":"sweet ripe bananas","kind":"phrase","en":"bananas that are sweet and ready to eat","es":"plátanos dulces y maduros"},
+    {"s":10,"text":"a bunch of bananas","kind":"phrase","en":"a group of bananas joined together","es":"un racimo de plátanos"},
+    {"s":13,"text":"come to the stall","kind":"phrase","en":"arrive at the place where things are sold","es":"vienen al puesto"},
+    {"s":14,"text":"eat them","kind":"phrase","en":"have them as food","es":"se los comen"},
+    {"s":15,"text":"the tray is empty","kind":"clause","en":"there is nothing on the tray","es":"la bandeja está vacía"},
+    {"s":16,"text":"counts the money","kind":"phrase","en":"counts the coins and notes","es":"cuenta el dinero"}
+  ]
+}

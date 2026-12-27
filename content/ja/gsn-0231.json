@@ -1,0 +1,47 @@
+{
+  "slug": "gsn-0231",
+  "kind": "story",
+  "level": 1,
+  "title": "お天気の本",
+  "titles": {
+    "en": "Weather book",
+    "es": "El libro del clima"
+  },
+  "cover": "0231/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-japan/stories/ja/0231/",
+  "license": "CC BY-NC 3.0",
+  "credits": {
+    "author": "Clare Verbeek, Thembani Dladla, Zanele Buthelezi",
+    "illustrator": "Sandra McDougall, Ingrid Schechter",
+    "translator": "Haru Kairi",
+    "translator_es": "Espen Stranger-Johannessen",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"乾燥しているよ。","en":"It is dry.","es":"Está seco.","image":"0231/02","reading":"{乾燥|かんそう}して{いる|いる}よ。"},
+    {"page":3,"text":"お日さまが暖かい。","en":"The sun is warm.","es":"El sol está cálido.","image":"0231/03","reading":"{お日さま|おひさま}が{暖かい|あたたかい}。"},
+    {"page":4,"text":"風が吹いてるよ。","en":"The wind is blowing.","es":"Sopla el viento.","image":"0231/04","reading":"{風|かぜ}が{吹い|ふい}{てる|てる}よ。"},
+    {"page":5,"text":"雲っているよ。","en":"It is cloudy.","es":"Está nublado.","image":"0231/05","reading":"{雲っ|くもっ}て{いる|いる}よ。"},
+    {"page":6,"text":"寒いよう。","en":"It is cold.","es":"Hace frío.","image":"0231/06","reading":"{寒い|さむい}{よう|よう}。"},
+    {"page":7,"text":"雨が降っているよ。","en":"It is raining.","es":"Está lloviendo.","image":"0231/07","reading":"{雨|あめ}が{降っ|ふっ}て{いる|いる}よ。"},
+    {"page":8,"text":"雷が鳴ってるよ。","en":"Thunder is rumbling.","es":"Retumba el trueno.","image":"0231/08","reading":"{雷|かみなり}が{鳴っ|なっ}{てる|てる}よ。"},
+    {"page":9,"text":"虹が見えるよ。","en":"You can see a rainbow.","es":"Se ve un arcoíris.","image":"0231/09","reading":"{虹|にじ}が{見える|みえる}よ。"}
+  ],
+  "items": [
+    {"s":0,"text":"乾燥","kind":"word","en":"dry","es":"seco","reading":"{乾燥|かんそう}"},
+    {"s":0,"text":"しているよ","kind":"phrase","en":"is (dry)","es":"está (seco)","reading":"して{いる|いる}よ"},
+    {"s":1,"text":"お日さま","kind":"word","en":"the sun","es":"el sol","reading":"{お日さま|おひさま}"},
+    {"s":1,"text":"暖かい","kind":"word","en":"warm","es":"cálido","reading":"{暖かい|あたたかい}"},
+    {"s":2,"text":"風が","kind":"phrase","en":"the wind","es":"el viento","reading":"{風|かぜ}が"},
+    {"s":2,"text":"吹いてるよ","kind":"phrase","en":"is blowing","es":"está soplando","reading":"{吹い|ふい}{てる|てる}よ"},
+    {"s":3,"text":"雲っているよ","kind":"clause","en":"It is cloudy.","es":"Está nublado.","reading":"{雲っ|くもっ}て{いる|いる}よ"},
+    {"s":4,"text":"寒いよう","kind":"clause","en":"It is cold.","es":"Hace frío.","reading":"{寒い|さむい}{よう|よう}"},
+    {"s":5,"text":"雨が","kind":"phrase","en":"the rain","es":"la lluvia","reading":"{雨|あめ}が"},
+    {"s":5,"text":"降っているよ","kind":"phrase","en":"is raining","es":"está lloviendo","reading":"{降っ|ふっ}て{いる|いる}よ"},
+    {"s":6,"text":"雷が","kind":"phrase","en":"the thunder","es":"el trueno","reading":"{雷|かみなり}が"},
+    {"s":6,"text":"鳴ってるよ","kind":"phrase","en":"is rumbling","es":"está retumbando","reading":"{鳴っ|なっ}{てる|てる}よ"},
+    {"s":7,"text":"虹が","kind":"phrase","en":"a rainbow","es":"un arcoíris","reading":"{虹|にじ}が"},
+    {"s":7,"text":"見えるよ","kind":"phrase","en":"can be seen","es":"se ve","reading":"{見える|みえる}よ"}
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "slug": "gsn-0095",
+  "kind": "story",
+  "level": 2,
+  "title": "Zama is great!",
+  "titles": {
+    "en": "Zama is great!",
+    "es": "¡Zama es genial!"
+  },
+  "cover": "0095/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/en/0095/",
+  "license": "CC BY 3.0",
+  "credits": {
+    "author": "Michael Oguttu",
+    "illustrator": "Vusi Malindi",
+    "translator": "",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"My little brother sleeps very late.","en":"My little brother sleeps very late.","es":"Mi hermano pequeño duerme hasta muy tarde.","image":"0095/02"},
+    {"page":2,"text":"I wake early, because I am great!","en":"I wake early, because I am great!","es":"Me despierto temprano, ¡porque soy genial!","image":"0095/02"},
+    {"page":3,"text":"I am the one who lets in the sun.","en":"I am the one who lets in the sun.","es":"Soy quien deja entrar el sol.","image":"0095/03"},
+    {"page":4,"text":"“You’re my morning star,” says Ma.","en":"“You’re my morning star,” says Ma.","es":"«Eres mi estrella de la mañana», dice mamá.","image":"0095/04"},
+    {"page":5,"text":"I wash myself, I don’t need any help.","en":"I wash myself, I don’t need any help.","es":"Me lavo sola; no necesito ayuda.","image":"0095/05"},
+    {"page":6,"text":"I can cope with cold water and blue smelly soap.","en":"I can cope with cold water and blue smelly soap.","es":"Puedo soportar el agua fría y el jabón azul apestoso.","image":"0095/06"},
+    {"page":7,"text":"Ma reminds, “Don’t forget teeth.”","en":"Ma reminds, “Don’t forget teeth.”","es":"Mamá me recuerda: «No te olvides de los dientes».","image":"0095/07"},
+    {"page":7,"text":"I reply, “Never, not me!”","en":"I reply, “Never, not me!”","es":"Respondo: «¡Nunca me olvido!»","image":"0095/07"},
+    {"page":8,"text":"After washing, I greet Grandpa and Auntie, and wish them a good day.","en":"After washing, I greet Grandpa and Auntie, and wish them a good day.","es":"Después de lavarme, saludo al abuelo y a la tía, y les deseo que tengan un buen día.","image":"0095/08"},
+    {"page":9,"text":"Then I dress myself, “I’m big now Ma,” I say.","en":"Then I dress myself, “I’m big now Ma,” I say.","es":"Luego me visto y digo: «Mamá, ya soy mayor».","image":"0095/09"},
+    {"page":10,"text":"I can close my buttons and buckle my shoes.","en":"I can close my buttons and buckle my shoes.","es":"Puedo abrocharme los botones y los zapatos.","image":"0095/10"},
+    {"page":11,"text":"And I make sure little brother knows all the school news.","en":"And I make sure little brother knows all the school news.","es":"Y me aseguro de que mi hermano pequeño sepa todas las noticias de la escuela.","image":"0095/11"},
+    {"page":12,"text":"In class I do my best in every way.","en":"In class I do my best in every way.","es":"En clase doy lo mejor de mí en todos los sentidos.","image":"0095/12"},
+    {"page":13,"text":"I do all these good things every day.","en":"I do all these good things every day.","es":"Hago todas estas cosas buenas todos los días.","image":"0095/13"},
+    {"page":13,"text":"But the thing I like most, is to play and play!","en":"But the thing I like most, is to play and play!","es":"Pero lo que más me gusta es jugar y jugar.","image":"0095/13"}
+  ],
+  "items": [
+    {"s":1,"text":"wake early","kind":"phrase","en":"get up early","es":"despertarse temprano"},
+    {"s":2,"text":"lets in the sun","kind":"phrase","en":"allows the sun to come inside","es":"deja entrar el sol"},
+    {"s":3,"text":"morning star","kind":"phrase","en":"a star seen in the morning","es":"estrella de la mañana"},
+    {"s":4,"text":"wash myself","kind":"phrase","en":"clean my own body","es":"lavarme"},
+    {"s":5,"text":"cold water","kind":"phrase","en":"water that is not warm","es":"agua fría"},
+    {"s":5,"text":"blue smelly soap","kind":"phrase","en":"blue soap that smells bad","es":"jabón azul apestoso"},
+    {"s":6,"text":"Don’t forget teeth","kind":"clause","en":"remember to clean your teeth","es":"no te olvides de los dientes"},
+    {"s":7,"text":"Never, not me!","kind":"clause","en":"I never do that","es":"¡Nunca me olvido!"},
+    {"s":8,"text":"a good day","kind":"phrase","en":"a nice day","es":"un buen día"},
+    {"s":9,"text":"dress myself","kind":"phrase","en":"put my own clothes on","es":"vestirme"},
+    {"s":10,"text":"close my buttons","kind":"phrase","en":"fasten the buttons on my clothes","es":"abrocharme los botones"},
+    {"s":10,"text":"buckle my shoes","kind":"phrase","en":"fasten my shoes","es":"abrocharme los zapatos"},
+    {"s":11,"text":"school news","kind":"phrase","en":"news about school","es":"noticias de la escuela"},
+    {"s":12,"text":"in class","kind":"phrase","en":"at school during a lesson","es":"en clase"}
+  ]
+}

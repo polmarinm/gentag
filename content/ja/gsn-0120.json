@@ -1,0 +1,43 @@
+{
+  "slug": "gsn-0120",
+  "kind": "story",
+  "level": 1,
+  "title": "髪",
+  "titles": {
+    "en": "Hair",
+    "es": "El pelo"
+  },
+  "cover": "0120/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-japan/stories/ja/0120/",
+  "license": "CC BY-NC 3.0",
+  "credits": {
+    "author": "Clare Verbeek, Thembani Dladla, Zanele Buthelezi",
+    "illustrator": "Bronwen Heath, Ingrid Schechter",
+    "translator": "Kyoko Murata",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"トゥーリは髪が短いです。","en":"Thuli has short hair.","es":"Thuli tiene el pelo corto.","image":"0120/02","reading":"{トゥーリ|とぅーり}は{髪|かみ}が{短い|みじかい}{です|です}。"},
+    {"page":3,"text":"アナは髪が長いです。","en":"Anna has long hair.","es":"Anna tiene el pelo largo.","image":"0120/03","reading":"{アナ|あな}は{髪|かみ}が{長い|ながい}{です|です}。"},
+    {"page":4,"text":"キャシーは髪が一番長いです。","en":"Cathy has the longest hair.","es":"Cathy es la que tiene el pelo más largo.","image":"0120/04","reading":"{キャシー|きゃしー}は{髪|かみ}が{一番|いちばん}{長い|ながい}{です|です}。"},
+    {"page":5,"text":"ザーマは髪を編みこんでいます。","en":"Zama has braided her hair.","es":"Zama se ha trenzado el pelo.","image":"0120/05","reading":"{ザーマ|ざーま}は{髪|かみ}を{編みこんで|あみこんで}{います|います}。"},
+    {"page":6,"text":"ババはひげを生やしています。","en":"Baba has a beard.","es":"Baba tiene barba.","image":"0120/06","reading":"{ババ|ばば}は{ひげ|ひげ}を{生やし|はやし}{ています|ています}。"},
+    {"page":7,"text":"ザネレは髪をとかしました。","en":"Zanele has combed her hair.","es":"Zanele se ha peinado el pelo.","image":"0120/07","reading":"{ザネレ|ざねれ}は{髪|かみ}を{とかし|とかし}{ました|ました}。"},
+    {"page":8,"text":"ターボは髪を切りました。","en":"Thabo has cut his hair.","es":"Thabo se ha cortado el pelo.","image":"0120/08","reading":"{ターボ|たーぼ}は{髪|かみ}を{切り|きり}{ました|ました}。"},
+    {"page":9,"text":"テンバは髪をそりました。","en":"Themba has shaved his head.","es":"Themba se ha rapado el pelo.","image":"0120/09","reading":"{テンバ|てんば}は{髪|かみ}を{そり|そり}{ました|ました}。"}
+  ],
+  "items": [
+    {"s":0,"text":"髪が短いです","kind":"clause","en":"has short hair","es":"tiene el pelo corto","reading":"{髪|かみ}が{短い|みじかい}{です|です}"},
+    {"s":1,"text":"髪が長いです","kind":"clause","en":"has long hair","es":"tiene el pelo largo","reading":"{髪|かみ}が{長い|ながい}{です|です}"},
+    {"s":2,"text":"髪","kind":"word","en":"hair","es":"pelo","reading":"{髪|かみ}"},
+    {"s":2,"text":"一番長いです","kind":"phrase","en":"is the longest","es":"es el más largo","reading":"{一番|いちばん}{長い|ながい}{です|です}"},
+    {"s":3,"text":"編みこんでいます","kind":"phrase","en":"has it braided","es":"lo lleva trenzado","reading":"{編みこんで|あみこんで}{います|います}"},
+    {"s":4,"text":"ひげ","kind":"word","en":"beard","es":"barba","reading":"{ひげ|ひげ}"},
+    {"s":4,"text":"生やしています","kind":"phrase","en":"has a beard","es":"tiene barba","reading":"{生やし|はやし}{ています|ています}"},
+    {"s":5,"text":"とかしました","kind":"phrase","en":"combed it","es":"se lo ha peinado","reading":"{とかし|とかし}{ました|ました}"},
+    {"s":6,"text":"切りました","kind":"phrase","en":"cut it","es":"se lo ha cortado","reading":"{切り|きり}{ました|ました}"},
+    {"s":7,"text":"そりました","kind":"phrase","en":"shaved it","es":"se lo ha rapado","reading":"{そり|そり}{ました|ました}"}
+  ]
+}

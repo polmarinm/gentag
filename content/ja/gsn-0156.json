@@ -1,0 +1,47 @@
+{
+  "slug": "gsn-0156",
+  "kind": "story",
+  "level": 1,
+  "title": "はらぺこのワニ",
+  "titles": {
+    "en": "The hungry crocodile",
+    "es": "El cocodrilo hambriento"
+  },
+  "cover": "0156/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-japan/stories/ja/0156/",
+  "license": "CC BY 3.0",
+  "credits": {
+    "author": "Christian G.",
+    "illustrator": "Wiehan de Jager",
+    "translator": "Hiromi K. Shimizu",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"むかしむかしあるところに、はらぺこのワニがいました。","en":"Once upon a time, there was a hungry crocodile.","es":"Había una vez un cocodrilo hambriento.","image":"0156/02","reading":"{むかし|むかし}{むかし|むかし}{ある|ある}{ところ|ところ}に、{はらぺこ|はらぺこ}の{ワニ|わに}がい{まし|まし}た。"},
+    {"page":3,"text":"ゆっくりと静かに食べ物を探しました。","en":"He searched for food slowly and quietly.","es":"Buscó comida despacio y en silencio.","image":"0156/03","reading":"{ゆっくり|ゆっくり}と{静か|しずか}に{食べ物|たべもの}を{探し|さがし}{まし|まし}た。"},
+    {"page":3,"text":"そして……","en":"And then…","es":"Y entonces…","image":"0156/03","reading":"{そして|そして}……"},
+    {"page":4,"text":"パクッ！！！","en":"CHOMP!!!","es":"¡ÑAM!","image":"0156/04","reading":"{パクッ|ぱくっ}！！！"},
+    {"page":4,"text":"ワニはとうとう捕まえました！","en":"The crocodile finally caught it!","es":"¡Por fin lo atrapó el cocodrilo!","image":"0156/04","reading":"{ワニ|わに}は{とうとう|とうとう}{捕まえ|つかまえ}{まし|まし}た！"},
+    {"page":5,"text":"もうはらぺこじゃありません。","en":"He is no longer hungry.","es":"Ya no tiene hambre.","image":"0156/05","reading":"{もう|もう}{はらぺこ|はらぺこ}{じゃ|じゃ}{あり|あり}{ませ|ませ}ん。"},
+    {"page":5,"text":"幸せです。","en":"He is happy.","es":"Está feliz.","image":"0156/05","reading":"{幸せ|しあわせ}{です|です}。"},
+    {"page":6,"text":"またはらぺこになるまではね。","en":"Until he gets hungry again.","es":"Hasta que vuelva a tener hambre.","image":"0156/06","reading":"{また|また}{はらぺこ|はらぺこ}に{なる|なる}{まで|まで}はね。"}
+  ],
+  "items": [
+    {"s":0,"text":"むかしむかし","kind":"phrase","en":"Once upon a time","es":"Había una vez","reading":"{むかし|むかし}{むかし|むかし}"},
+    {"s":0,"text":"はらぺこのワニ","kind":"phrase","en":"a hungry crocodile","es":"un cocodrilo hambriento","reading":"{はらぺこ|はらぺこ}の{ワニ|わに}"},
+    {"s":1,"text":"ゆっくりと","kind":"phrase","en":"slowly","es":"despacio","reading":"{ゆっくり|ゆっくり}と"},
+    {"s":1,"text":"食べ物を探しました","kind":"clause","en":"searched for food","es":"buscó comida","reading":"{食べ物|たべもの}を{探し|さがし}{まし|まし}た"},
+    {"s":2,"text":"そして……","kind":"clause","en":"And then…","es":"Y entonces…","reading":"{そして|そして}……"},
+    {"s":3,"text":"パクッ！！！","kind":"word","en":"CHOMP!!!","es":"¡ÑAM!","reading":"{パクッ|ぱくっ}！！！"},
+    {"s":4,"text":"ワニ","kind":"word","en":"crocodile","es":"cocodrilo","reading":"{ワニ|わに}"},
+    {"s":4,"text":"とうとう捕まえました","kind":"phrase","en":"finally caught it","es":"por fin lo atrapó","reading":"{とうとう|とうとう}{捕まえ|つかまえ}{まし|まし}た"},
+    {"s":5,"text":"もう","kind":"word","en":"no longer","es":"ya no","reading":"{もう|もう}"},
+    {"s":5,"text":"はらぺこじゃありません","kind":"phrase","en":"not hungry","es":"no tiene hambre","reading":"{はらぺこ|はらぺこ}{じゃ|じゃ}{あり|あり}{ませ|ませ}ん"},
+    {"s":6,"text":"幸せ","kind":"word","en":"happy","es":"feliz","reading":"{幸せ|しあわせ}"},
+    {"s":6,"text":"です","kind":"word","en":"is","es":"está","reading":"{です|です}"},
+    {"s":7,"text":"また","kind":"word","en":"again","es":"otra vez","reading":"{また|また}"},
+    {"s":7,"text":"はらぺこになるまで","kind":"phrase","en":"until he gets hungry","es":"hasta que tenga hambre","reading":"{はらぺこ|はらぺこ}に{なる|なる}{まで|まで}"}
+  ]
+}

@@ -42,11 +42,15 @@ all its words into Chinese characters to check that a screen still makes sense.
 | Language | What is ready |
 | --- | --- |
 | Danish | A path from zero: 40 illustrated stories and 11 sets of everyday phrases |
-| Japanese, Korean, Chinese | Short lessons that teach you to read. After them, you bring your own texts |
-| 26 more | No path yet: you bring your own texts |
+| English, Italian | 40 illustrated stories. Being prepared: they still have no voices |
+| Japanese | Short lessons that teach you to read. 40 illustrated stories are being prepared |
+| Korean, Chinese | Short lessons that teach you to read. After them, you bring your own texts |
+| 24 more | No path yet: you bring your own texts |
 
 The texts are translated into English and Spanish, and read by two artificial voices, so that you
-don't depend on how one of them says a word. No native speaker has reviewed the recordings yet.
+don't depend on how one of them says a word. An AI helped to fit
+the translations to each sentence and to choose the cards of the English, Italian and Japanese stories.
+No native speaker has reviewed the texts or the recordings yet.
 **If you speak one of these languages and something sounds wrong, please open an issue.**
 
 Adding a language is mostly careful reading, not code: see [content/README.md](content/README.md).

@@ -1,0 +1,40 @@
+{
+  "slug": "gsn-0271",
+  "kind": "story",
+  "level": 1,
+  "title": "Two",
+  "titles": {
+    "en": "Two",
+    "es": "Dos"
+  },
+  "cover": "0271/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/en/0271/",
+  "license": "CC BY-NC 3.0",
+  "credits": {
+    "author": "Carole Bloch",
+    "illustrator": "Richard MacIntosh",
+    "translator": "",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"Two little hands to hold.","en":"Two little hands to hold.","es":"Dos manitas para agarrar.","image":"0271/02"},
+    {"page":3,"text":"Two little feet to kick.","en":"Two little feet to kick.","es":"Dos piececitos para dar patadas.","image":"0271/03"},
+    {"page":4,"text":"Two little eyes to see.","en":"Two little eyes to see.","es":"Dos ojitos para ver.","image":"0271/04"},
+    {"page":5,"text":"Two little ears to hear.","en":"Two little ears to hear.","es":"Dos orejitas para oír.","image":"0271/05"},
+    {"page":6,"text":"And two loving arms to HUG!","en":"And two loving arms to HUG!","es":"¡Y dos brazos cariñosos para ABRAZAR!","image":"0271/06"}
+  ],
+  "items": [
+    {"s":0,"text":"Two little hands","kind":"phrase","en":"Small hands","es":"manitas pequeñas"},
+    {"s":0,"text":"to hold.","kind":"phrase","en":"To keep something in your hands","es":"para agarrar"},
+    {"s":1,"text":"Two little feet","kind":"phrase","en":"Small feet","es":"piececitos pequeños"},
+    {"s":1,"text":"to kick.","kind":"phrase","en":"To hit with your foot","es":"dar patadas"},
+    {"s":2,"text":"Two little eyes","kind":"phrase","en":"Small eyes","es":"ojitos pequeños"},
+    {"s":2,"text":"to see.","kind":"phrase","en":"To look at things","es":"para ver"},
+    {"s":3,"text":"Two little ears","kind":"phrase","en":"Small ears","es":"orejitas pequeñas"},
+    {"s":3,"text":"to hear.","kind":"phrase","en":"To listen to sounds","es":"para oír"},
+    {"s":4,"text":"two loving arms","kind":"phrase","en":"Arms that show care","es":"brazos cariñosos"},
+    {"s":4,"text":"to HUG!","kind":"phrase","en":"To hold someone close","es":"¡ABRAZAR!"}
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "slug": "gsn-0004",
+  "kind": "story",
+  "level": 2,
+  "title": "ヤギと犬と牛",
+  "titles": {
+    "en": "Goat, Dog, and Cow",
+    "es": "La Cabra, el Perro y la Vaca"
+  },
+  "cover": "0004/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-japan/stories/ja/0004/",
+  "license": "CC BY 3.0",
+  "credits": {
+    "author": "Fabian Wakholi",
+    "illustrator": "Marleen Visser, Ingrid Schechter",
+    "translator": "Eriko",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"ヤギと犬と牛はとても仲良しです。","en":"The goat, the dog, and the cow are very good friends.","es":"La cabra, el perro y la vaca son muy buenos amigos.","image":"0004/02","reading":"{ヤギ|やぎ}と{犬|いぬ}と{牛|うし}は{とても|とても}{仲良し|なかよし}{です|です}。"},
+    {"page":2,"text":"ある日、みんなでタクシーに乗って旅行に出かけました。","en":"One day, they all set off on a trip in a taxi.","es":"Un día, todos se fueron de viaje en un taxi.","image":"0004/02","reading":"{ある|ある}{日|ひ}、{みんな|みんな}で{タクシー|たくしー}に{乗っ|のっ}て{旅行|りょこう}に{出かけ|でかけ}{まし|まし}た。"},
+    {"page":3,"text":"旅行が終わり、運転手さんはタクシー代を払うように言いました。","en":"When the trip ended, the driver told them to pay the taxi fare.","es":"Al terminar el viaje, el conductor les dijo que pagaran la carrera del taxi.","image":"0004/03","reading":"{旅行|りょこう}が{終わり|おわり}、{運転手|うんてんしゅ}{さん|さん}は{タクシー|たくしー}{代|だい}を{払う|はらう}{よう|よう}に{言い|いい}{まし|まし}た。"},
+    {"page":3,"text":"牛は自分の分を払いました。","en":"The cow paid her share.","es":"La vaca pagó su parte.","image":"0004/03","reading":"{牛|うし}は{自分|じぶん}の{分|ぶん}を{払い|はらい}{まし|まし}た。"},
+    {"page":4,"text":"犬はピッタリのお金を持っていなかったので、少し多めに払いました。","en":"The dog didn’t have the exact amount, so he paid a little extra.","es":"El perro no tenía el importe exacto, así que pagó un poco de más.","image":"0004/04","reading":"{犬|いぬ}は{ピッタリ|ぴったり}の{お金|おかね}を{持っ|もっ}てい{なかっ|なかっ}た{ので|ので}、{少し|すこし}{多め|おおめ}に{払い|はらい}{まし|まし}た。"},
+    {"page":5,"text":"運転手さんが犬におつりを渡そうとしたとき、ヤギがお金を払わず逃げ出しました。","en":"Just as the driver was about to give the dog his change, the goat ran off without paying.","es":"Cuando el conductor iba a darle el cambio al perro, la cabra salió huyendo sin pagar.","image":"0004/05","reading":"{運転手|うんてんしゅ}{さん|さん}が{犬|いぬ}に{おつり|おつり}を{渡そ|わたそ}うとした{とき|とき}、{ヤギ|やぎ}が{お金|おかね}を{払わ|はらわ}ず{逃げ出し|にげだし}{まし|まし}た。"},
+    {"page":6,"text":"運転手さんはとても怒って、犬におつりをあげないまま、立ち去ってしまいました。","en":"The driver got very angry and left without giving the dog his change.","es":"El conductor se enfadó mucho y se marchó sin darle el cambio al perro.","image":"0004/06","reading":"{運転手|うんてんしゅ}{さん|さん}は{とても|とても}{怒っ|おこっ}て、{犬|いぬ}に{おつり|おつり}を{あげ|あげ}{ない|ない}{まま|まま}、{立ち去っ|たちさっ}て{しまい|しまい}{まし|まし}た。"},
+    {"page":7,"text":"だから今でも犬は車を見ると走ってそばに行き、中をのぞいておつりが未払いの運転手さんを探します。","en":"That’s why, even today, the dog runs over to a car, peers inside, and looks for the driver who still owes him his change.","es":"Por eso, todavía hoy, el perro se acerca corriendo a los coches, mira dentro y busca al conductor que aún le debe el cambio.","image":"0004/07","reading":"{だから|だから}{今|いま}{でも|でも}{犬|いぬ}は{車|くるま}を{見る|みる}と{走っ|はしっ}て{そば|そば}に{行き|いき}、{中|なか}を{のぞい|のぞい}て{おつり|おつり}が{未払い|みはらい}の{運転手|うんてんしゅ}{さん|さん}を{探し|さがし}{ます|ます}。"},
+    {"page":8,"text":"ヤギは車の音を聞くと逃げ出します。","en":"The goat runs away when she hears the sound of a car.","es":"La cabra huye cuando oye el ruido de un coche.","image":"0004/08","reading":"{ヤギ|やぎ}は{車|くるま}の{音|おと}を{聞く|きく}と{逃げ出し|にげだし}{ます|ます}。"},
+    {"page":8,"text":"タクシー代を払わなかったので、捕まってしまうのではないかと心配しているのです。","en":"She’s worried she might get caught for not paying the taxi fare.","es":"Le preocupa que la atrapen por no haber pagado la carrera del taxi.","image":"0004/08","reading":"{タクシー|たくしー}{代|だい}を{払わ|はらわ}{なかっ|なかっ}た{ので|ので}、{捕まっ|つかまっ}て{しまう|しまう}のでは{ない|ない}かと{心配し|しんぱいし}て{いる|いる}の{です|です}。"},
+    {"page":9,"text":"牛は車が来ても平気です。","en":"The cow is unbothered even when a car comes.","es":"A la vaca no le importa que se acerque un coche.","image":"0004/09","reading":"{牛|うし}は{車|くるま}が{来|き}ても{平気|へいき}{です|です}。"},
+    {"page":9,"text":"自分の分のタクシー代ちゃんとを払ったので、のんびりと道路を渡っていきます。","en":"Because she paid her share of the taxi fare properly, she leisurely crosses the road.","es":"Como pagó correctamente su parte de la carrera del taxi, cruza la carretera tranquilamente.","image":"0004/09","reading":"{自分|じぶん}の{分|ぶん}の{タクシー|たくしー}{代|だい}{ちゃんと|ちゃんと}を{払っ|はらっ}た{ので|ので}、{のんびり|のんびり}と{道路|どうろ}を{渡っ|わたっ}て{いき|いき}{ます|ます}。"}
+  ],
+  "items": [
+    {"s":0,"text":"とても仲良し","kind":"phrase","en":"very good friends","es":"muy buenos amigos","reading":"{とても|とても}{仲良し|なかよし}"},
+    {"s":1,"text":"タクシーに乗って","kind":"phrase","en":"ride in a taxi","es":"ir en taxi","reading":"{タクシー|たくしー}に{乗っ|のっ}て"},
+    {"s":2,"text":"旅行が終わり","kind":"clause","en":"when the trip ended","es":"al terminar el viaje","reading":"{旅行|りょこう}が{終わり|おわり}"},
+    {"s":2,"text":"運転手さん","kind":"word","en":"driver","es":"conductor","reading":"{運転手|うんてんしゅ}{さん|さん}"},
+    {"s":3,"text":"自分の分","kind":"phrase","en":"one’s share","es":"la propia parte","reading":"{自分|じぶん}の{分|ぶん}"},
+    {"s":4,"text":"少し多めに","kind":"phrase","en":"a little extra","es":"un poco de más","reading":"{少し|すこし}{多め|おおめ}に"},
+    {"s":4,"text":"お金を持って","kind":"phrase","en":"have money","es":"tener dinero","reading":"{お金|おかね}を{持っ|もっ}て"},
+    {"s":5,"text":"おつりを渡そうとしたとき","kind":"clause","en":"just as he was about to give the change","es":"cuando iba a dar el cambio","reading":"{おつり|おつり}を{渡そ|わたそ}うとした{とき|とき}"},
+    {"s":5,"text":"お金を払わず","kind":"phrase","en":"without paying","es":"sin pagar","reading":"{お金|おかね}を{払わ|はらわ}ず"},
+    {"s":6,"text":"とても怒って","kind":"phrase","en":"get very angry","es":"enfadarse mucho","reading":"{とても|とても}{怒っ|おこっ}て"},
+    {"s":7,"text":"車を見ると","kind":"clause","en":"when he sees a car","es":"cuando ve un coche","reading":"{車|くるま}を{見る|みる}と"},
+    {"s":7,"text":"中をのぞいて","kind":"phrase","en":"peer inside","es":"mirar dentro","reading":"{中|なか}を{のぞい|のぞい}て"},
+    {"s":8,"text":"車の音","kind":"phrase","en":"the sound of a car","es":"el ruido de un coche","reading":"{車|くるま}の{音|おと}"},
+    {"s":9,"text":"タクシー代を払わなかったので","kind":"clause","en":"because she didn’t pay the taxi fare","es":"porque no pagó la carrera del taxi","reading":"{タクシー|たくしー}{代|だい}を{払わ|はらわ}{なかっ|なかっ}た{ので|ので}"}
+  ]
+}

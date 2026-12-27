@@ -1,0 +1,45 @@
+{
+  "slug": "gsn-0156",
+  "kind": "story",
+  "level": 1,
+  "title": "Il coccodrillo affamato",
+  "titles": {
+    "en": "The hungry crocodile",
+    "es": "El cocodrilo hambriento"
+  },
+  "cover": "0156/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/it/0156/",
+  "license": "CC BY 3.0",
+  "credits": {
+    "author": "Christian G.",
+    "illustrator": "Wiehan de Jager",
+    "translator": "Laura Pighini",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"C’era una volta un coccodrillo molto affamato.","en":"Once there was a very hungry crocodile.","es":"Había una vez un cocodrilo muy hambriento.","image":"0156/02"},
+    {"page":3,"text":"Cercava il cibo piano e lentamente.","en":"He searched for food slowly and unhurriedly.","es":"Buscaba comida despacio y lentamente.","image":"0156/03"},
+    {"page":3,"text":"E poi..","en":"And then…","es":"Y después…","image":"0156/03"},
+    {"page":4,"text":"BOOM!","en":"BOOM!","es":"¡BUM!","image":"0156/04"},
+    {"page":4,"text":"Il coccodrillo colpì!","en":"The crocodile struck!","es":"¡El cocodrilo golpeó!","image":"0156/04"},
+    {"page":5,"text":"Dopo l’attacco, non fu più affamato e fu felice.","en":"After the attack, he was no longer hungry and was happy.","es":"Después del ataque, ya no tenía hambre y estaba feliz.","image":"0156/05"},
+    {"page":6,"text":"Fino a quando non gli tornò la fame.","en":"Until he got hungry again.","es":"Hasta que le volvió el hambre.","image":"0156/06"}
+  ],
+  "items": [
+    {"s":0,"text":"C’era una volta","kind":"phrase","en":"Once upon a time","es":"Había una vez"},
+    {"s":0,"text":"molto affamato","kind":"phrase","en":"very hungry","es":"muy hambriento"},
+    {"s":1,"text":"il cibo","kind":"phrase","en":"the food","es":"la comida"},
+    {"s":1,"text":"piano e lentamente","kind":"phrase","en":"slowly and unhurriedly","es":"despacio y lentamente"},
+    {"s":2,"text":"E","kind":"word","en":"and","es":"y"},
+    {"s":2,"text":"poi..","kind":"word","en":"then","es":"después"},
+    {"s":3,"text":"BOOM!","kind":"word","en":"BOOM!","es":"¡BUM!"},
+    {"s":4,"text":"Il coccodrillo","kind":"phrase","en":"the crocodile","es":"el cocodrilo"},
+    {"s":4,"text":"colpì!","kind":"word","en":"struck!","es":"golpeó"},
+    {"s":5,"text":"Dopo l’attacco","kind":"phrase","en":"After the attack","es":"Después del ataque"},
+    {"s":5,"text":"fu felice","kind":"phrase","en":"was happy","es":"estaba feliz"},
+    {"s":6,"text":"gli tornò","kind":"phrase","en":"returned to him","es":"le volvió"},
+    {"s":6,"text":"la fame","kind":"phrase","en":"the hunger","es":"el hambre"}
+  ]
+}

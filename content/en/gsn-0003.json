@@ -1,0 +1,46 @@
+{
+  "slug": "gsn-0003",
+  "kind": "story",
+  "level": 1,
+  "title": "School clothes",
+  "titles": {
+    "en": "School clothes",
+    "es": "Ropa de escuela"
+  },
+  "cover": "0003/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/en/0003/",
+  "license": "CC BY-NC 3.0",
+  "credits": {
+    "author": "Clare Verbeek, Thembani Dladla, Zanele Buthelezi",
+    "illustrator": "Mlungisi Dlamini, Ingrid Schechter",
+    "translator": "",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"This dress is long.","en":"This dress is long.","es":"Este vestido es largo.","image":"0003/02"},
+    {"page":3,"text":"This jersey is big.","en":"This jersey is big.","es":"Este jersey es grande.","image":"0003/03"},
+    {"page":4,"text":"This bag is big.","en":"This bag is big.","es":"Este bolso es grande.","image":"0003/04"},
+    {"page":5,"text":"This belt is…","en":"This belt is…","es":"Este cinturón es…","image":"0003/05"},
+    {"page":6,"text":"This hat is small.","en":"This hat is small.","es":"Este sombrero es pequeño.","image":"0003/06"},
+    {"page":7,"text":"The socks are short.","en":"The socks are short.","es":"Los calcetines son cortos.","image":"0003/07"},
+    {"page":8,"text":"But these shoes are new.","en":"But these shoes are new.","es":"Pero estos zapatos son nuevos.","image":"0003/08"},
+    {"page":9,"text":"… they fit well.","en":"… they fit well.","es":"… me quedan bien.","image":"0003/09"}
+  ],
+  "items": [
+    {"s":0,"text":"This dress","kind":"phrase","en":"the dress here","es":"este vestido"},
+    {"s":0,"text":"is long","kind":"phrase","en":"has a lot of length","es":"es largo"},
+    {"s":1,"text":"This jersey","kind":"phrase","en":"the jersey here","es":"este jersey"},
+    {"s":1,"text":"is big","kind":"phrase","en":"is large","es":"es grande"},
+    {"s":2,"text":"This bag","kind":"phrase","en":"the bag here","es":"este bolso"},
+    {"s":3,"text":"This belt","kind":"phrase","en":"the belt here","es":"este cinturón"},
+    {"s":4,"text":"This hat","kind":"phrase","en":"the hat here","es":"este sombrero"},
+    {"s":4,"text":"is small","kind":"phrase","en":"is not large","es":"es pequeño"},
+    {"s":5,"text":"The socks","kind":"phrase","en":"the pair of socks","es":"los calcetines"},
+    {"s":5,"text":"are short","kind":"phrase","en":"do not have much length","es":"son cortos"},
+    {"s":6,"text":"these shoes","kind":"phrase","en":"the shoes here","es":"estos zapatos"},
+    {"s":6,"text":"are new","kind":"phrase","en":"have not been used before","es":"son nuevos"},
+    {"s":7,"text":"they fit well","kind":"phrase","en":"they are the right size","es":"me quedan bien"}
+  ]
+}

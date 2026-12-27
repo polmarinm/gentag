@@ -1,0 +1,59 @@
+{
+  "slug": "gsn-0342",
+  "kind": "story",
+  "level": 2,
+  "title": "お仕置き",
+  "titles": {
+    "en": "Punishment",
+    "es": "Castigo"
+  },
+  "cover": "0342/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-japan/stories/ja/0342/",
+  "license": "CC BY 3.0",
+  "credits": {
+    "author": "Adelheid Marie Bwire",
+    "illustrator": "Melany Pietersen",
+    "translator": "Noriko Shibata",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"ある日、お母さんは、果物をたくさん手に入れました。","en":"One day, Mother got a lot of fruit.","es":"Un día, mamá consiguió mucha fruta.","image":"0342/02","reading":"{ある|ある}{日|ひ}、{お母さん|おかあさん}は、{果物|くだもの}を{たくさん|たくさん}{手|て}に{入れ|いれ}{まし|まし}た。"},
+    {"page":3,"text":"「私たち、いつ果物を食べられるの？」","en":"“When can we eat fruit?”","es":"«¿Cuándo podemos comer fruta?»","image":"0342/03","reading":"「{私たち|わたしたち}、{いつ|いつ}{果物|くだもの}を{食べ|たべ}{られる|られる}の？」"},
+    {"page":3,"text":"と尋ねると、お母さんは「今夜にでも食べましょう」と言いました。","en":"When we asked, Mother said, “Let’s eat the fruit tonight.”","es":"Al preguntarle, mamá dijo: «Comamos la fruta esta noche».","image":"0342/03","reading":"と{尋ねる|たずねる}と、{お母さん|おかあさん}は「{今夜|こんや}に{でも|でも}{食べ|たべ}{ましょう|ましょう}」と{言い|いい}{まし|まし}た。"},
+    {"page":4,"text":"お兄ちゃんのラヒームは、食いしん坊。","en":"My older brother, Rahim, is a glutton.","es":"Mi hermano mayor, Rahim, es un glotón.","image":"0342/04","reading":"{お兄ちゃん|おにいちゃん}の{ラヒーム|らひーむ}は、{食いしん坊|くいしんぼう}。"},
+    {"page":4,"text":"全ての果物を味見して、たくさん食べてしまいます。","en":"He tastes all the fruit and ends up eating a lot.","es":"Prueba toda la fruta y acaba comiendo mucha.","image":"0342/04","reading":"{全て|すべて}の{果物|くだもの}を{味見|あじみ}して、{たくさん|たくさん}{食べ|たべ}て{しまい|しまい}{ます|ます}。"},
+    {"page":5,"text":"「ほら見て、ラヒームったら！」","en":"“Just look at Rahim!”","es":"«¡Mira a Rahim!»","image":"0342/05","reading":"「{ほら|ほら}{見|み}て、{ラヒーム|らひーむ}{ったら|ったら}！」"},
+    {"page":5,"text":"弟が叫んでいます。","en":"The younger brother is shouting.","es":"El hermano pequeño está gritando.","image":"0342/05","reading":"{弟|おとうと}が{叫ん|さけん}でい{ます|ます}。"},
+    {"page":5,"text":"「ラヒームはお行儀が悪くて、わがままなのよ」と私は言いました。","en":"“Rahim is ill-mannered and selfish,” I said.","es":"«Rahim es maleducado y egoísta», dije.","image":"0342/05","reading":"「{ラヒーム|らひーむ}は{お行儀|おぎょうぎ}が{悪く|わるく}て、{わがまま|わがまま}なのよ」と{私|わたし}は{言い|いい}{まし|まし}た。"},
+    {"page":6,"text":"お母さんは、ラヒームのことを怒っています。","en":"Mother is angry with Rahim.","es":"Mamá está enfadada con Rahim.","image":"0342/06","reading":"{お母さん|おかあさん}は、{ラヒーム|らひーむ}の{こと|こと}を{怒っ|おこっ}てい{ます|ます}。"},
+    {"page":7,"text":"私たちもラヒームに腹を立てています。","en":"We are angry with Rahim too.","es":"Nosotros también estamos enfadados con Rahim.","image":"0342/07","reading":"{私たち|わたしたち}も{ラヒーム|らひーむ}に{腹|はら}を{立て|たて}てい{ます|ます}。"},
+    {"page":7,"text":"でも、ラヒームは自分のしたことを悪いと思っていません。","en":"But Rahim doesn’t think what he did was wrong.","es":"Pero Rahim no cree que haya hecho nada malo.","image":"0342/07","reading":"{でも|でも}、{ラヒーム|らひーむ}は{自分|じぶん}のした{こと|こと}を{悪い|わるい}と{思っ|おもっ}てい{ませ|ませ}ん。"},
+    {"page":8,"text":"「ラヒームにお仕置きをしないの？」","en":"“Aren’t you going to punish Rahim?”","es":"«¿No vas a castigar a Rahim?»","image":"0342/08","reading":"「{ラヒーム|らひーむ}に{お仕置き|おしおき}をし{ない|ない}の？」"},
+    {"page":8,"text":"弟は、お母さんに尋ねました。","en":"The younger brother asked Mother.","es":"El hermano pequeño le preguntó a mamá.","image":"0342/08","reading":"{弟|おとうと}は、{お母さん|おかあさん}に{尋ね|たずね}{まし|まし}た。"},
+    {"page":9,"text":"「ラヒーム、もうすぐ自分のしたことを後悔するわよ」とお母さんは、言い聞かせました。","en":"“Rahim, you’ll soon regret what you did,” Mother told him.","es":"«Rahim, pronto te arrepentirás de lo que has hecho», le dijo mamá.","image":"0342/09","reading":"「{ラヒーム|らひーむ}、{もうすぐ|もうすぐ}{自分|じぶん}のした{こと|こと}を{後悔|こうかい}{する|する}わよ」と{お母さん|おかあさん}は、{言い聞かせ|いいきかせ}{まし|まし}た。"},
+    {"page":10,"text":"ラヒームは、気持ちが悪くなり始めます。","en":"Rahim begins to feel sick.","es":"Rahim empieza a encontrarse mal.","image":"0342/10","reading":"{ラヒーム|らひーむ}は、{気持ち|きもち}が{悪く|わるく}{なり|なり}{始め|はじめ}{ます|ます}。"},
+    {"page":11,"text":"「おなかがとても痛いよ」と小さな声でささやきました。","en":"“My stomach hurts a lot,” he whispered in a small voice.","es":"«Me duele mucho la barriga», susurró en voz baja.","image":"0342/11","reading":"「{おなか|おなか}が{とても|とても}{痛い|いたい}よ」と{小さな|ちいさな}{声|こえ}で{ささやき|ささやき}{まし|まし}た。"},
+    {"page":12,"text":"お母さんは、こうなることがわかっていました。","en":"Mother knew this would happen.","es":"Mamá sabía que esto pasaría.","image":"0342/12","reading":"{お母さん|おかあさん}は、{こう|こう}{なる|なる}{こと|こと}が{わかっ|わかっ}てい{まし|まし}た。"},
+    {"page":12,"text":"果物は、ラヒームにお仕置きをしているのです！","en":"The fruit is punishing Rahim!","es":"¡La fruta está castigando a Rahim!","image":"0342/12","reading":"{果物|くだもの}は、{ラヒーム|らひーむ}に{お仕置き|おしおき}をして{いる|いる}の{です|です}！"},
+    {"page":13,"text":"その後、ラヒームはみんなに謝りました。","en":"After that, Rahim apologized to everyone.","es":"Después, Rahim pidió perdón a todos.","image":"0342/13","reading":"{その|その}{後|あと}、{ラヒーム|らひーむ}は{みんな|みんな}に{謝り|あやまり}{まし|まし}た。"},
+    {"page":13,"text":"「僕はもう二度と欲張ったりしないよ」と約束し、みんなもラヒームを信じることにしました。","en":"“I’ll never be greedy again,” he promised, and everyone decided to believe Rahim.","es":"«No volveré a ser tan glotón», prometió, y todos decidieron creer a Rahim.","image":"0342/13","reading":"「{僕|ぼく}は{もう|もう}{二度と|にどと}{欲張っ|よくばっ}{たり|たり}し{ない|ない}よ」と{約束|やくそく}し、{みんな|みんな}も{ラヒーム|らひーむ}を{信じる|しんじる}{こと|こと}にし{まし|まし}た。"}
+  ],
+  "items": [
+    {"s":0,"text":"たくさん手に入れました","kind":"phrase","en":"got a lot","es":"consiguió mucho","reading":"{たくさん|たくさん}{手|て}に{入れ|いれ}{まし|まし}た"},
+    {"s":1,"text":"いつ果物を食べられるの","kind":"clause","en":"When can we eat fruit?","es":"¿Cuándo podemos comer fruta?","reading":"{いつ|いつ}{果物|くだもの}を{食べ|たべ}{られる|られる}の"},
+    {"s":2,"text":"今夜にでも食べましょう","kind":"clause","en":"Let’s eat it tonight","es":"Comamos fruta esta noche","reading":"{今夜|こんや}に{でも|でも}{食べ|たべ}{ましょう|ましょう}"},
+    {"s":3,"text":"食いしん坊","kind":"word","en":"glutton","es":"glotón","reading":"{食いしん坊|くいしんぼう}"},
+    {"s":4,"text":"全ての果物","kind":"phrase","en":"all the fruit","es":"toda la fruta","reading":"{全て|すべて}の{果物|くだもの}"},
+    {"s":5,"text":"ほら見て","kind":"phrase","en":"just look","es":"mira","reading":"{ほら|ほら}{見|み}て"},
+    {"s":7,"text":"お行儀が悪くて","kind":"phrase","en":"ill-mannered","es":"maleducado","reading":"{お行儀|おぎょうぎ}が{悪く|わるく}て"},
+    {"s":9,"text":"腹を立てています","kind":"phrase","en":"is angry","es":"está enfadado","reading":"{腹|はら}を{立て|たて}てい{ます|ます}"},
+    {"s":10,"text":"自分のしたこと","kind":"phrase","en":"what he did","es":"lo que hizo","reading":"{自分|じぶん}のした{こと|こと}"},
+    {"s":11,"text":"お仕置きをしないの","kind":"clause","en":"Aren’t you going to punish him?","es":"¿No vas a castigarle?","reading":"{お仕置き|おしおき}をし{ない|ない}の"},
+    {"s":13,"text":"後悔するわよ","kind":"phrase","en":"you’ll regret it","es":"te arrepentirás","reading":"{後悔|こうかい}{する|する}わよ"},
+    {"s":14,"text":"気持ちが悪くなり始めます","kind":"phrase","en":"starts to feel sick","es":"empieza a encontrarse mal","reading":"{気持ち|きもち}が{悪く|わるく}{なり|なり}{始め|はじめ}{ます|ます}"},
+    {"s":15,"text":"おなかがとても痛いよ","kind":"clause","en":"My stomach hurts a lot","es":"Me duele mucho la barriga","reading":"{おなか|おなか}が{とても|とても}{痛い|いたい}よ"},
+    {"s":16,"text":"こうなることがわかっていました","kind":"clause","en":"knew this would happen","es":"sabía que esto pasaría","reading":"{こう|こう}{なる|なる}{こと|こと}が{わかっ|わかっ}てい{まし|まし}た"}
+  ]
+}

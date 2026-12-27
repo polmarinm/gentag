@@ -1,0 +1,42 @@
+{
+  "slug": "gsn-0302",
+  "kind": "story",
+  "level": 1,
+  "title": "Fire",
+  "titles": {
+    "en": "Fire",
+    "es": "El fuego"
+  },
+  "cover": "0302/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/en/0302/",
+  "license": "CC BY 3.0",
+  "credits": {
+    "author": "Deborah Namugosa, Beatrice Nabune, Alison Tukei, Rose Sabano",
+    "illustrator": "Rob Owen",
+    "translator": "",
+    "translator_es": "Espen Stranger-Johannessen",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"Look, fire!","en":"Look, fire!","es":"¡Mira, fuego!","image":"0302/02"},
+    {"page":3,"text":"Fire burns.","en":"Fire burns.","es":"El fuego quema.","image":"0302/03"},
+    {"page":4,"text":"Fire cooks.","en":"Fire cooks.","es":"El fuego cocina.","image":"0302/04"},
+    {"page":5,"text":"Fire gives warmth.","en":"Fire gives warmth.","es":"El fuego da calor.","image":"0302/05"},
+    {"page":6,"text":"Fire gives light.","en":"Fire gives light.","es":"El fuego da luz.","image":"0302/06"},
+    {"page":7,"text":"Look, fire!","en":"Look, fire!","es":"¡Mira, fuego!","image":"0302/07"},
+    {"page":8,"text":"Fire is wonderful.","en":"Fire is wonderful.","es":"El fuego es maravilloso.","image":"0302/08"},
+    {"page":9,"text":"And it is powerful.","en":"And it is powerful.","es":"Y es poderoso.","image":"0302/09"}
+  ],
+  "items": [
+    {"s":0,"text":"Look, fire!","kind":"clause","en":"Notice the fire.","es":"¡Mira, fuego!"},
+    {"s":1,"text":"Fire","kind":"word","en":"Flames and heat.","es":"El fuego"},
+    {"s":1,"text":"burns","kind":"word","en":"Uses fire to hurt or damage.","es":"quema"},
+    {"s":2,"text":"cooks","kind":"word","en":"Makes food ready to eat.","es":"cocina"},
+    {"s":3,"text":"gives warmth","kind":"phrase","en":"Makes you feel warm.","es":"da calor"},
+    {"s":4,"text":"gives light","kind":"phrase","en":"Makes things easier to see.","es":"da luz"},
+    {"s":6,"text":"is wonderful","kind":"phrase","en":"Is very good or amazing.","es":"es maravilloso"},
+    {"s":7,"text":"And","kind":"word","en":"Also; in addition.","es":"Y"},
+    {"s":7,"text":"is powerful","kind":"phrase","en":"Has a lot of strength.","es":"es poderoso"}
+  ]
+}

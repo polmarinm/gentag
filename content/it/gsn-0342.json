@@ -1,0 +1,62 @@
+{
+  "slug": "gsn-0342",
+  "kind": "story",
+  "level": 2,
+  "title": "Punizione",
+  "titles": {
+    "en": "Punishment",
+    "es": "Castigo"
+  },
+  "cover": "0342/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/it/0342/",
+  "license": "CC BY 3.0",
+  "credits": {
+    "author": "Adelheid Marie Bwire",
+    "illustrator": "Melany Pietersen",
+    "translator": "Laura Pighini",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"Un giorno, mamma raccolse molta frutta.","en":"One day, Mama gathered a lot of fruit.","es":"Un día, mamá recogió mucha fruta.","image":"0342/02"},
+    {"page":3,"text":"“Possiamo avere un po’ di frutta?”","en":"“Can we have some fruit?”","es":"«¿Podemos tomar un poco de fruta?»","image":"0342/03"},
+    {"page":3,"text":"Chiedemmo.","en":"We asked.","es":"Preguntamos.","image":"0342/03"},
+    {"page":3,"text":"“Mangeremo la frutta stasera.”","en":"“We’ll eat the fruit tonight.”","es":"«Comeremos la fruta esta noche».","image":"0342/03"},
+    {"page":3,"text":"Disse mamma.","en":"Mama said.","es":"Dijo mamá.","image":"0342/03"},
+    {"page":4,"text":"Mio fratello Rahim era molto ingordo.","en":"My brother Rahim was very greedy.","es":"Mi hermano Rahim era muy glotón.","image":"0342/04"},
+    {"page":4,"text":"Assaggiò tutta la frutta.","en":"He tasted all the fruit.","es":"Probó toda la fruta.","image":"0342/04"},
+    {"page":4,"text":"Mangiò molta di essa.","en":"He ate a lot of it.","es":"Comió mucha.","image":"0342/04"},
+    {"page":5,"text":"“Guarda cosa ha fatto Rahim!” gridò il mio fratellino più piccolo.","en":"“Look what Rahim has done!” shouted my little brother.","es":"«¡Mira lo que ha hecho Rahim!», gritó mi hermano pequeño.","image":"0342/05"},
+    {"page":5,"text":"“Rahim è monello ed egoista!”","en":"“Rahim is naughty and selfish!”","es":"«¡Rahim es travieso y egoísta!»","image":"0342/05"},
+    {"page":5,"text":"Dissi io.","en":"I said.","es":"Dije.","image":"0342/05"},
+    {"page":6,"text":"Mamma si arrabbiò con Rahim.","en":"Mama got angry with Rahim.","es":"Mamá se enfadó con Rahim.","image":"0342/06"},
+    {"page":7,"text":"Anche noi eravamo arrabbiati con Rahim, ma lui non si sentiva in colpa.","en":"We were also angry with Rahim, but he didn’t feel guilty.","es":"Nosotros también estábamos enfadados con Rahim, pero él no se sentía culpable.","image":"0342/07"},
+    {"page":8,"text":"“Non punirai Rahim?”","en":"“Won’t you punish Rahim?”","es":"«¿No vas a castigar a Rahim?»","image":"0342/08"},
+    {"page":8,"text":"Chiese il mio fratellino.","en":"Asked my little brother.","es":"Preguntó mi hermano pequeño.","image":"0342/08"},
+    {"page":9,"text":"“Rahim, presto te ne pentirai,” avvertì la mamma.","en":"“Rahim, you’ll soon regret it,” warned Mama.","es":"«Rahim, pronto te arrepentirás», advirtió mamá.","image":"0342/09"},
+    {"page":10,"text":"Rahim cominciò a sentirsi male.","en":"Rahim began to feel sick.","es":"Rahim empezó a sentirse mal.","image":"0342/10"},
+    {"page":11,"text":"“Mi fa malissimo la pancia,” bisbigliò Rahim.","en":"“My tummy hurts so much,” whispered Rahim.","es":"«Me duele muchísimo la barriga», susurró Rahim.","image":"0342/11"},
+    {"page":12,"text":"Mamma sapeva che questo sarebbe successo.","en":"Mama knew this was going to happen.","es":"Mamá sabía que esto iba a pasar.","image":"0342/12"},
+    {"page":12,"text":"La frutta stava punendo Rahim!","en":"The fruit was punishing Rahim!","es":"¡La fruta estaba castigando a Rahim!","image":"0342/12"},
+    {"page":13,"text":"Più tardi, Rahim chiese scusa a tutti noi.","en":"Later, Rahim apologized to all of us.","es":"Más tarde, Rahim nos pidió disculpas a todos.","image":"0342/13"},
+    {"page":13,"text":"“Non sarò più così ingordo,” promise.","en":"“I won’t be so greedy anymore,” he promised.","es":"«No volveré a ser tan glotón», prometió.","image":"0342/13"},
+    {"page":13,"text":"E noi tutti gli credemmo.","en":"And we all believed him.","es":"Y todos le creímos.","image":"0342/13"}
+  ],
+  "items": [
+    {"s":0,"text":"molta frutta","kind":"phrase","en":"a lot of fruit","es":"mucha fruta"},
+    {"s":1,"text":"un po’ di frutta","kind":"phrase","en":"some fruit","es":"un poco de fruta"},
+    {"s":3,"text":"la frutta stasera","kind":"phrase","en":"the fruit tonight","es":"la fruta esta noche"},
+    {"s":5,"text":"molto ingordo","kind":"phrase","en":"very greedy","es":"muy glotón"},
+    {"s":6,"text":"tutta la frutta","kind":"phrase","en":"all the fruit","es":"toda la fruta"},
+    {"s":9,"text":"monello ed egoista","kind":"phrase","en":"naughty and selfish","es":"travieso y egoísta"},
+    {"s":11,"text":"si arrabbiò con","kind":"phrase","en":"got angry with","es":"se enfadó con"},
+    {"s":12,"text":"eravamo arrabbiati","kind":"phrase","en":"we were angry","es":"estábamos enfadados"},
+    {"s":12,"text":"non si sentiva in colpa","kind":"phrase","en":"didn’t feel guilty","es":"no se sentía culpable"},
+    {"s":15,"text":"te ne pentirai","kind":"phrase","en":"you’ll regret it","es":"te arrepentirás"},
+    {"s":16,"text":"a sentirsi male","kind":"phrase","en":"to feel sick","es":"a sentirse mal"},
+    {"s":17,"text":"Mi fa malissimo la pancia","kind":"clause","en":"My tummy hurts so much","es":"Me duele muchísimo la barriga"},
+    {"s":20,"text":"chiese scusa a tutti noi","kind":"phrase","en":"apologized to all of us","es":"nos pidió disculpas a todos"},
+    {"s":21,"text":"Non sarò più così ingordo","kind":"clause","en":"I won’t be so greedy anymore","es":"No volveré a ser tan glotón"}
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "slug": "gsn-0006",
+  "kind": "story",
+  "level": 3,
+  "title": "アナンシと知恵",
+  "titles": {
+    "en": "Anansi and Wisdom",
+    "es": "Anansi y la sabiduría"
+  },
+  "cover": "0006/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-japan/stories/ja/0006/",
+  "license": "CC BY 3.0",
+  "credits": {
+    "author": "Ghanaian folktale",
+    "illustrator": "Wiehan de Jager",
+    "translator": "Kohei Tsuji",
+    "translator_es": "Felipe Bañados Schwerter",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"昔々、人々は何も知らなかった。","en":"Long ago, people didn’t know anything.","es":"Hace mucho, mucho tiempo, la gente no sabía nada.","image":"0006/02","reading":"{昔々|むかしむかし}、{人々|ひとびと}は{何も|なにも}{知ら|しら}{なかっ|なかっ}た。"},
+    {"page":2,"text":"彼らは農作物の育て方も、服の縫い方も鉄の道具を作る方法も知らなかった。","en":"They didn’t know how to grow crops, how to sew clothes, or how to make iron tools.","es":"No sabían cómo cultivar, coser ropa ni fabricar herramientas de hierro.","image":"0006/02","reading":"{彼ら|かれら}は{農作物|のうさくぶつ}の{育て|そだて}{方|かた}も、{服|ふく}の{縫い|ぬい}{方|かた}も{鉄|てつ}の{道具|どうぐ}を{作る|つくる}{方法|ほうほう}も{知ら|しら}{なかっ|なかっ}た。"},
+    {"page":2,"text":"空に住んでた神ニヤメが世界のすべての知恵を持っていた。","en":"The god Nyame, who lived in the sky, had all the wisdom in the world.","es":"El dios Nyame, que vivía en el cielo, tenía toda la sabiduría del mundo.","image":"0006/02","reading":"{空|そら}に{住ん|すん}でた{神|かみ}{ニヤメ|にやめ}が{世界|せかい}の{すべて|すべて}の{知恵|ちえ}を{持っ|もっ}て{いた|いた}。"},
+    {"page":2,"text":"彼はそれを安全に粘土でできた壺にしまっていた。","en":"He kept it safe in a clay pot.","es":"La guardaba a buen recaudo en una vasija de barro.","image":"0006/02","reading":"{彼|かれ}は{それ|それ}を{安全|あんぜん}に{粘土|ねんど}で{でき|でき}た{壺|つぼ}に{しまっ|しまっ}て{いた|いた}。"},
+    {"page":3,"text":"ある日、ニヤメは知恵の壺をアナンシにあげることにした。","en":"One day, Nyame decided to give Anansi the pot of wisdom.","es":"Un día, Nyame decidió darle a Anansi la vasija de la sabiduría.","image":"0006/03","reading":"{ある|ある}{日|ひ}、{ニヤメ|にやめ}は{知恵|ちえ}の{壺|つぼ}を{アナンシ|あなんし}に{あげる|あげる}{こと|こと}にした。"},
+    {"page":3,"text":"アナんシは粘土でできた壺の中をのぞき込む度に、何か新しいものを学んだ。","en":"Every time Anansi peered into the clay pot, he learned something new.","es":"Cada vez que Anansi se asomaba al interior de la vasija de barro, aprendía algo nuevo.","image":"0006/03","reading":"{アナんシ|あなんし}は{粘土|ねんど}で{でき|でき}た{壺|つぼ}の{中|なか}を{のぞき込む|のぞきこむ}{度|たび}に、{何か|なにか}{新しい|あたらしい}{もの|もの}を{学ん|まなん}だ。"},
+    {"page":3,"text":"彼はそれを楽しんだ。","en":"He enjoyed it.","es":"Lo disfrutó.","image":"0006/03","reading":"{彼|かれ}は{それ|それ}を{楽しん|たのしん}だ。"},
+    {"page":4,"text":"強欲なアナンシはこう思った。","en":"Greedy Anansi thought,","es":"El codicioso Anansi pensó:","image":"0006/04","reading":"{強欲|ごうよく}な{アナンシ|あなんし}は{こう|こう}{思っ|おもっ}た。"},
+    {"page":4,"text":"「高い木の上に壺を置いておけば安全だ。","en":"If I put the pot at the top of a tall tree, it’ll be safe.","es":"Si dejo la vasija en lo alto de un árbol, estará a salvo.","image":"0006/04","reading":"「{高い|たかい}{木|き}の{上|うえ}に{壺|つぼ}を{置い|おい}て{おけ|おけ}ば{安全|あんぜん}だ。"},
+    {"page":4,"text":"そうしたら独り占めすることができる！」","en":"“Then I can keep it all to myself!”","es":"«¡Así podré quedármela toda para mí!»","image":"0006/04","reading":"{そう|そう}し{たら|たら}{独り占め|ひとりじめ}{する|する}{こと|こと}が{できる|できる}！」"},
+    {"page":4,"text":"彼は壺を長い紐でお腹に巻いた。","en":"He tied the pot to his stomach with a long string.","es":"Se ató la vasija a la barriga con un cordel largo.","image":"0006/04","reading":"{彼|かれ}は{壺|つぼ}を{長い|ながい}{紐|ひも}で{お腹|おなか}に{巻い|まい}た。"},
+    {"page":4,"text":"木を登り始めた。","en":"He began to climb the tree.","es":"Empezó a subir al árbol.","image":"0006/04","reading":"{木|き}を{登り|のぼり}{始め|はじめ}た。"},
+    {"page":4,"text":"しかしずっと膝の間で壺が跳ねて木を登ることは難しかった。","en":"But it was difficult to climb the tree with the pot bouncing against his knees the whole time.","es":"Pero era difícil subir al árbol con la vasija golpeándole las rodillas todo el rato.","image":"0006/04","reading":"{しかし|しかし}{ずっと|ずっと}{膝|ひざ}の{間|あいだ}で{壺|つぼ}が{跳ね|はね}て{木|き}を{登る|のぼる}{こと|こと}は{難しかっ|むずかしかっ}た。"},
+    {"page":5,"text":"ずっとアナンシの若い息子は木の下でそれを見ながら立っていた。","en":"All the while, Anansi’s young son stood beneath the tree, watching it.","es":"Durante todo ese rato, el hijo pequeño de Anansi estuvo debajo del árbol mirándolo.","image":"0006/05","reading":"{ずっと|ずっと}{アナンシ|あなんし}の{若い|わかい}{息子|むすこ}は{木|き}の{下|した}で{それ|それ}を{見|み}{ながら|ながら}{立っ|たっ}ていた。"},
+    {"page":5,"text":"そして彼はこう言った。","en":"And he said,","es":"Y dijo:","image":"0006/05","reading":"{そして|そして}{彼|かれ}は{こう|こう}{言っ|いっ}た。"},
+    {"page":5,"text":"「お腹の代わりに、背中の方に壺を結んだほうがかんたんじゃない？」","en":"“Wouldn’t it be easier if you tied the pot to your back instead of your stomach?”","es":"¿No sería más fácil atarte la vasija a la espalda en vez de a la barriga?","image":"0006/05","reading":"「{お腹|おなか}の{代わり|かわり}に、{背中|せなか}の{方|ほう}に{壺|つぼ}を{結ん|むすん}だ{ほう|ほう}が{かんたん|かんたん}{じゃ|じゃ}{ない|ない}？」"},
+    {"page":5,"text":"アナンシは背中の方に粘土でできた知恵の壺を結びつけてみたが、本当にそのほうが簡単だった。","en":"Anansi tried tying the clay pot of wisdom to his back, and it really was easier that way.","es":"Anansi probó a atarse a la espalda la vasija de barro llena de sabiduría y, efectivamente, así era mucho más fácil.","image":"0006/05","reading":"{アナンシ|あなんし}は{背中|せなか}の{方|ほう}に{粘土|ねんど}で{でき|でき}た{知恵|ちえ}の{壺|つぼ}を{結びつけ|むすびつけ}てみたが、{本当に|ほんとうに}{その|その}{ほう|ほう}が{簡単|かんたん}{だっ|だっ}た。"},
+    {"page":6,"text":"すぐに木の頂上に着いた。","en":"Before long, he reached the top of the tree.","es":"Enseguida llegó a la copa del árbol.","image":"0006/06","reading":"{すぐ|すぐ}に{木|き}の{頂上|ちょうじょう}に{着い|つい}た。"},
+    {"page":6,"text":"しかしそこで彼は止まって、こう考えた。","en":"But then he stopped and thought,","es":"Pero entonces se detuvo y pensó:","image":"0006/06","reading":"{しかし|しかし}{そこ|そこ}で{彼|かれ}は{止まっ|とまっ}て、{こう|こう}{考え|かんがえ}た。"},
+    {"page":6,"text":"「僕は全ての知恵を持っているはずなのに、自分の息子の方が賢いじゃないか！」","en":"“I’m supposed to have all the wisdom, yet my own son is cleverer than me!”","es":"«¡Se supone que yo tengo toda la sabiduría y, sin embargo, mi propio hijo es más listo que yo!»","image":"0006/06","reading":"「{僕|ぼく}は{全て|すべて}の{知恵|ちえ}を{持っ|もっ}て{いる|いる}{はず|はず}なのに、{自分|じぶん}の{息子|むすこ}の{方|ほう}が{賢い|かしこい}{じゃ|じゃ}{ない|ない}か！」"},
+    {"page":6,"text":"アナンシはこのことにとても怒って、壺を木からほうり投げた。","en":"Anansi was so angry about this that he threw the pot down from the tree.","es":"Anansi se enfadó tanto por esto que arrojó la vasija desde el árbol.","image":"0006/06","reading":"{アナンシ|あなんし}は{この|この}{こと|こと}に{とても|とても}{怒っ|おこっ}て、{壺|つぼ}を{木|き}{から|から}{ほうり投げ|ほうりなげ}た。"},
+    {"page":7,"text":"壺は壊れて地面にバラバラに割れた。","en":"The pot broke into pieces on the ground.","es":"La vasija se rompió en pedazos en el suelo.","image":"0006/07","reading":"{壺|つぼ}は{壊れ|こわれ}て{地面|じめん}に{バラバラ|ばらばら}に{割れ|われ}た。"},
+    {"page":7,"text":"その知恵はみんなに自由に共有された。","en":"The wisdom was now freely available for everyone to share.","es":"La sabiduría quedó a disposición de todos para compartirla libremente.","image":"0006/07","reading":"{その|その}{知恵|ちえ}は{みんな|みんな}に{自由|じゆう}に{共有|きょうゆう}された。"},
+    {"page":7,"text":"そうやって人々は農業や服の作り方や、鉄製の道具の作り方、そしてその他の全ての知恵を学ぶことができた。","en":"That’s how people learned to farm, make clothes, make iron tools, and do all the other things they know how to do.","es":"Así fue como la gente aprendió a cultivar, confeccionar ropa, fabricar herramientas de hierro y hacer muchas otras cosas.","image":"0006/07","reading":"{そう|そう}{やっ|やっ}て{人々|ひとびと}は{農業|のうぎょう}や{服|ふく}の{作り|つくり}{方|かた}や、{鉄製|てっせい}の{道具|どうぐ}の{作り|つくり}{方|かた}、{そして|そして}{その他|そのほか}の{全て|すべて}の{知恵|ちえ}を{学ぶ|まなぶ}{こと|こと}が{でき|でき}た。"}
+  ],
+  "items": [
+    {"s":0,"text":"昔々","kind":"word","en":"long ago","es":"hace mucho tiempo","reading":"{昔々|むかしむかし}"},
+    {"s":1,"text":"農作物の育て方","kind":"phrase","en":"how to grow crops","es":"cómo cultivar","reading":"{農作物|のうさくぶつ}の{育て|そだて}{方|かた}"},
+    {"s":2,"text":"世界のすべての知恵","kind":"phrase","en":"all the wisdom in the world","es":"toda la sabiduría del mundo","reading":"{世界|せかい}の{すべて|すべて}の{知恵|ちえ}"},
+    {"s":3,"text":"粘土でできた壺","kind":"phrase","en":"a clay pot","es":"una vasija de barro","reading":"{粘土|ねんど}で{でき|でき}た{壺|つぼ}"},
+    {"s":4,"text":"知恵の壺","kind":"phrase","en":"the pot of wisdom","es":"la vasija de la sabiduría","reading":"{知恵|ちえ}の{壺|つぼ}"},
+    {"s":5,"text":"何か新しいもの","kind":"phrase","en":"something new","es":"algo nuevo","reading":"{何か|なにか}{新しい|あたらしい}{もの|もの}"},
+    {"s":6,"text":"それを楽しんだ","kind":"clause","en":"he enjoyed it","es":"lo disfrutó","reading":"{それ|それ}を{楽しん|たのしん}だ"},
+    {"s":7,"text":"強欲な","kind":"word","en":"greedy","es":"codicioso","reading":"{強欲|ごうよく}な"},
+    {"s":8,"text":"高い木の上","kind":"phrase","en":"at the top of a tall tree","es":"en lo alto de un árbol","reading":"{高い|たかい}{木|き}の{上|うえ}"},
+    {"s":9,"text":"独り占めする","kind":"phrase","en":"keep it all to oneself","es":"quedárselo todo para uno mismo","reading":"{独り占め|ひとりじめ}{する|する}"},
+    {"s":10,"text":"長い紐で","kind":"phrase","en":"with a long string","es":"con un cordel largo","reading":"{長い|ながい}{紐|ひも}で"},
+    {"s":12,"text":"膝の間で","kind":"phrase","en":"between his knees","es":"entre las rodillas","reading":"{膝|ひざ}の{間|あいだ}で"},
+    {"s":13,"text":"木の下で","kind":"phrase","en":"beneath the tree","es":"debajo del árbol","reading":"{木|き}の{下|した}で"},
+    {"s":15,"text":"背中の方に","kind":"phrase","en":"onto your back","es":"a la espalda","reading":"{背中|せなか}の{方|ほう}に"}
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "slug": "gsn-0002",
+  "kind": "story",
+  "level": 1,
+  "title": "Guarda gli animali",
+  "titles": {
+    "en": "Look at the animals",
+    "es": "Mira a los animales"
+  },
+  "cover": "0002/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/it/0002/",
+  "license": "CC BY-NC 3.0",
+  "credits": {
+    "author": "Jenny Katz",
+    "illustrator": "Sandy Campbell",
+    "translator": "Laura Pighini",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"Guarda gli animali.","en":"Look at the animals.","es":"Mira los animales.","image":"0002/02"},
+    {"page":3,"text":"La mucca fa “Muu.”","en":"The cow says, “Moo.”","es":"La vaca dice, “Muu.”","image":"0002/03"},
+    {"page":4,"text":"La capra fa “Beeh, Beeh.”","en":"The goat says, “Meh, meh.”","es":"La cabra dice, “Be, be.”","image":"0002/04"},
+    {"page":5,"text":"Il cavallo fa “Niiih.”","en":"The horse says, “Neigh.”","es":"El caballo dice, “Hin.”","image":"0002/05"},
+    {"page":6,"text":"Il maialino fa “Oink.”","en":"The piglet says, “Oink.”","es":"El cerdito dice, “Oink.”","image":"0002/06"},
+    {"page":7,"text":"La gallina fa “Coccodè.”","en":"The chicken says, “Cluck.”","es":"La gallina dice, “Cló-cló.”","image":"0002/07"},
+    {"page":8,"text":"Il cane fa “Bau.”","en":"The dog says, “Woof.”","es":"El perro dice, “Guau.”","image":"0002/08"},
+    {"page":9,"text":"Il contadino fa “Shhh!”","en":"The farmer says, “Shhh!”","es":"El granjero dice, “¡Chsss!”","image":"0002/09"}
+  ],
+  "items": [
+    {"s":0,"text":"Guarda gli animali.","kind":"clause","en":"Look at the animals.","es":"Mira los animales."},
+    {"s":1,"text":"La mucca","kind":"phrase","en":"the cow","es":"la vaca"},
+    {"s":1,"text":"fa “Muu.”","kind":"phrase","en":"says, “Moo.”","es":"dice, “Muu.”"},
+    {"s":2,"text":"La capra","kind":"phrase","en":"the goat","es":"la cabra"},
+    {"s":2,"text":"fa “Beeh, Beeh.”","kind":"phrase","en":"says, “Meh, meh.”","es":"dice, “Be, be.”"},
+    {"s":3,"text":"Il cavallo","kind":"phrase","en":"the horse","es":"el caballo"},
+    {"s":3,"text":"fa “Niiih.”","kind":"phrase","en":"says, “Neigh.”","es":"dice, “Hin.”"},
+    {"s":4,"text":"Il maialino","kind":"phrase","en":"the piglet","es":"el cerdito"},
+    {"s":4,"text":"fa “Oink.”","kind":"phrase","en":"says, “Oink.”","es":"dice, “Oink.”"},
+    {"s":5,"text":"La gallina","kind":"phrase","en":"the chicken","es":"la gallina"},
+    {"s":5,"text":"fa “Coccodè.”","kind":"phrase","en":"says, “Cluck.”","es":"dice, “Cló-cló.”"},
+    {"s":6,"text":"Il cane","kind":"phrase","en":"the dog","es":"el perro"},
+    {"s":6,"text":"fa “Bau.”","kind":"phrase","en":"says, “Woof.”","es":"dice, “Guau.”"},
+    {"s":7,"text":"Il contadino","kind":"phrase","en":"the farmer","es":"el granjero"}
+  ]
+}

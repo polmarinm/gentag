@@ -1,0 +1,40 @@
+{
+  "slug": "gsn-0271",
+  "kind": "story",
+  "level": 1,
+  "title": "二つ",
+  "titles": {
+    "en": "Two",
+    "es": "Dos"
+  },
+  "cover": "0271/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-japan/stories/ja/0271/",
+  "license": "CC BY-NC 3.0",
+  "credits": {
+    "author": "Carole Bloch",
+    "illustrator": "Richard MacIntosh",
+    "translator": "Satomi I",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"握るための二つの小さな手。","en":"Two little hands to hold.","es":"Dos pequeñas manos para agarrar.","image":"0271/02","reading":"{握る|にぎる}{ため|ため}の{二つ|ふたつ}の{小さ|ちいさ}な{手|て}。"},
+    {"page":3,"text":"蹴るための二つの小さな足。","en":"Two little feet to kick.","es":"Dos pequeños pies para dar patadas.","image":"0271/03","reading":"{蹴る|ける}{ため|ため}の{二つ|ふたつ}の{小さ|ちいさ}な{足|あし}。"},
+    {"page":4,"text":"見るための二つの小さな目。","en":"Two little eyes to see.","es":"Dos pequeños ojos para ver.","image":"0271/04","reading":"{見|み}る{ため|ため}の{二つ|ふたつ}の{小さ|ちいさ}な{目|め}。"},
+    {"page":5,"text":"聞くための二つの小さな耳。","en":"Two little ears to hear.","es":"Dos pequeñas orejas para escuchar.","image":"0271/05","reading":"{聞|き}く{ため|ため}の{二つ|ふたつ}の{小さ|ちいさ}な{耳|みみ}。"},
+    {"page":6,"text":"そして抱きしめるための二つの愛情に満ちた腕！","en":"And two loving arms to hug!","es":"¡Y dos brazos llenos de amor para abrazar!","image":"0271/06","reading":"{そして|そして}{抱きしめ|だきしめ}る{ため|ため}の{二つ|ふたつ}の{愛情|あいじょう}に{満ち|みち}た{腕|うで}！"}
+  ],
+  "items": [
+    {"s":0,"text":"握るための","kind":"phrase","en":"for holding","es":"para agarrar","reading":"握る{ため|ため}の"},
+    {"s":0,"text":"二つの小さな手","kind":"phrase","en":"two little hands","es":"dos pequeñas manos","reading":"{二つ|ふたつ}の{小さ|ちいさ}な{手|て}"},
+    {"s":1,"text":"蹴るための","kind":"phrase","en":"for kicking","es":"para dar patadas","reading":"蹴る{ため|ため}の"},
+    {"s":1,"text":"二つの小さな足","kind":"phrase","en":"two little feet","es":"dos pequeños pies","reading":"{二つ|ふたつ}の{小さ|ちいさ}な{足|あし}"},
+    {"s":2,"text":"見るための","kind":"phrase","en":"for seeing","es":"para ver","reading":"{見|み}る{ため|ため}の"},
+    {"s":2,"text":"二つの小さな目","kind":"phrase","en":"two little eyes","es":"dos pequeños ojos","reading":"{二つ|ふたつ}の{小さ|ちいさ}な{目|め}"},
+    {"s":3,"text":"聞くための","kind":"phrase","en":"for listening","es":"para escuchar","reading":"{聞|き}く{ため|ため}の"},
+    {"s":3,"text":"二つの小さな耳","kind":"phrase","en":"two little ears","es":"dos pequeñas orejas","reading":"{二つ|ふたつ}の{小さ|ちいさ}な{耳|みみ}"},
+    {"s":4,"text":"抱きしめるための","kind":"phrase","en":"for hugging","es":"para abrazar","reading":"{抱きしめ|だきしめ}る{ため|ため}の"},
+    {"s":4,"text":"愛情に満ちた","kind":"phrase","en":"full of love","es":"lleno de amor","reading":"{愛情|あいじょう}に{満ち|みち}た"}
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "slug": "gsn-0231",
+  "kind": "story",
+  "level": 1,
+  "title": "Weather book",
+  "titles": {
+    "en": "Weather book",
+    "es": "El libro del clima"
+  },
+  "cover": "0231/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/en/0231/",
+  "license": "CC BY-NC 3.0",
+  "credits": {
+    "author": "Clare Verbeek, Thembani Dladla, Zanele Buthelezi",
+    "illustrator": "Sandra McDougall, Ingrid Schechter",
+    "translator": "",
+    "translator_es": "Espen Stranger-Johannessen",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"It is dry.","en":"It is dry.","es":"Está seco.","image":"0231/02"},
+    {"page":3,"text":"The sun is hot.","en":"The sun is hot.","es":"El sol está caliente.","image":"0231/03"},
+    {"page":4,"text":"It is windy.","en":"It is windy.","es":"Hay viento.","image":"0231/04"},
+    {"page":5,"text":"It is cloudy.","en":"It is cloudy.","es":"Está nublado.","image":"0231/05"},
+    {"page":6,"text":"It is cold.","en":"It is cold.","es":"Hace frío.","image":"0231/06"},
+    {"page":7,"text":"It is raining.","en":"It is raining.","es":"Está lloviendo.","image":"0231/07"},
+    {"page":8,"text":"There is thunder.","en":"There is thunder.","es":"Hay truenos.","image":"0231/08"},
+    {"page":9,"text":"I see a rainbow.","en":"I see a rainbow.","es":"Veo un arcoíris.","image":"0231/09"}
+  ],
+  "items": [
+    {"s":0,"text":"It is","kind":"phrase","en":"the weather is","es":"está"},
+    {"s":0,"text":"dry","kind":"word","en":"not wet","es":"seco"},
+    {"s":1,"text":"The sun","kind":"phrase","en":"the star that gives us light","es":"el sol"},
+    {"s":1,"text":"is hot","kind":"phrase","en":"feels very warm","es":"está caliente"},
+    {"s":2,"text":"windy","kind":"word","en":"with a lot of wind","es":"ventoso"},
+    {"s":3,"text":"cloudy","kind":"word","en":"covered with clouds","es":"nublado"},
+    {"s":4,"text":"cold","kind":"word","en":"not warm","es":"frío"},
+    {"s":5,"text":"raining","kind":"word","en":"water is falling from the sky","es":"lloviendo"},
+    {"s":6,"text":"There is","kind":"phrase","en":"something exists","es":"hay"},
+    {"s":6,"text":"thunder","kind":"word","en":"the loud sound in a storm","es":"trueno"},
+    {"s":7,"text":"I see","kind":"phrase","en":"I look at something","es":"veo"},
+    {"s":7,"text":"a rainbow","kind":"phrase","en":"a colourful arc in the sky","es":"un arcoíris"}
+  ]
+}

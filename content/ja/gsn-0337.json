@@ -1,0 +1,55 @@
+{
+  "slug": "gsn-0337",
+  "kind": "story",
+  "level": 2,
+  "title": "ワックスの子供たち",
+  "titles": {
+    "en": "Children of wax",
+    "es": "Niños de cera"
+  },
+  "cover": "0337/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-japan/stories/ja/0337/",
+  "license": "CC BY 3.0",
+  "credits": {
+    "author": "Southern African Folktale",
+    "illustrator": "Wiehan de Jager",
+    "translator": "Shinji Kanda",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"むかしむかし、幸せな家族がいました。","en":"Once upon a time, there was a happy family.","es":"Había una vez una familia feliz.","image":"0337/02","reading":"{むかしむかし|むかしむかし}、{幸せな|しあわせな}{家族|かぞく}がい{まし|まし}た。"},
+    {"page":3,"text":"３人兄弟は、決して喧嘩をしたことがありませんでした。","en":"The three brothers had never fought.","es":"Los tres hermanos nunca se habían peleado.","image":"0337/03","reading":"{３人|さんにん}{兄弟|きょうだい}は、{決して|けっして}{喧嘩|けんか}をした{こと|こと}が{あり|あり}{ませ|ませ}ん{でし|でし}た。"},
+    {"page":3,"text":"家でも畑でも両親の手伝いをしていました。","en":"They helped their parents at home and in the fields.","es":"Ayudaban a sus padres en casa y en el campo.","image":"0337/03","reading":"{家|いえ}でも{畑|はたけ}でも{両親|りょうしん}の{手伝い|てつだい}をしてい{まし|まし}た。"},
+    {"page":4,"text":"けれども火の近くには近寄ってはいけないと言われていました。","en":"But they were told never to go near a fire.","es":"Pero les habían dicho que no se acercaran al fuego.","image":"0337/04","reading":"{けれども|けれども}{火|ひ}の{近く|ちかく}には{近寄っ|ちかよっ}ては{いけ|いけ}{ない|ない}と{言わ|いわ}れてい{まし|まし}た。"},
+    {"page":5,"text":"彼らがお手伝いをするのは、決まって夜の間だけでした。","en":"They always helped only during the night.","es":"Siempre ayudaban solo por la noche.","image":"0337/05","reading":"{彼ら|かれら}が{お手伝い|おてつだい}を{する|する}のは、{決まっ|きまっ}て{夜|よる}の{間|あいだ}{だけ|だけ}{でし|でし}た。"},
+    {"page":5,"text":"ワックスでできているので、溶けてしまうからです！","en":"Because they were made of wax, they would melt!","es":"¡Como estaban hechos de cera, se derretirían!","image":"0337/05","reading":"{ワックス|わっくす}で{でき|でき}て{いる|いる}ので、{溶け|とけ}て{しまう|しまう}{から|から}{です|です}！"},
+    {"page":6,"text":"けれども、兄弟の一人はお日さまのいる風景を見たくて、外出したくてたまらなくなりました。","en":"But one of the brothers longed to see a sunlit world and couldn't bear not to go outside.","es":"Pero uno de los hermanos ansiaba ver un mundo iluminado por el sol y no podía resistirse a salir.","image":"0337/06","reading":"{けれども|けれども}、{兄弟|きょうだい}の{一人|ひとり}は{お日さま|おひさま}の{いる|いる}{風景|ふうけい}を{見|み}{たく|たく}て、{外出|がいしゅつ}し{たく|たく}て{たまらなく|たまらなく}{なり|なり}{まし|まし}た。"},
+    {"page":7,"text":"ある日、彼は思いのまま外に飛び出していきました。","en":"One day, he burst outside, following his own impulse.","es":"Un día, salió disparado por impulso.","image":"0337/07","reading":"{ある|ある}{日|ひ}、{彼|かれ}は{思い|おもい}の{まま|まま}{外|そと}に{飛び出し|とびだし}て{いき|いき}{まし|まし}た。"},
+    {"page":7,"text":"兄弟たちが必死に止めようとしたのですが……","en":"His brothers tried desperately to stop him, but…","es":"Sus hermanos intentaron detenerlo desesperadamente, pero…","image":"0337/07","reading":"{兄弟|きょうだい}{たち|たち}が{必死|ひっし}に{止め|とめ}{よう|よう}としたの{です|です}が……"},
+    {"page":8,"text":"それも間に合いませんでした！","en":"That wasn't in time either!","es":"¡Pero tampoco llegaron a tiempo!","image":"0337/08","reading":"{それ|それ}も{間に合い|まにあい}{ませ|ませ}ん{でし|でし}た！"},
+    {"page":8,"text":"太陽の熱で彼は溶けてしまいました。","en":"He melted from the heat of the sun.","es":"Se derritió por el calor del sol.","image":"0337/08","reading":"{太陽|たいよう}の{熱|ねつ}で{彼|かれ}は{溶け|とけ}て{しまい|しまい}{まし|まし}た。"},
+    {"page":9,"text":"ワックスの子供たちは兄弟が溶けていくのを見てとても悲しくなりました。","en":"The wax children felt very sad as they watched their brother melt away.","es":"Los niños de cera se pusieron muy tristes al ver cómo se derretía su hermano.","image":"0337/09","reading":"{ワックス|わっくす}の{子供|こども}{たち|たち}は{兄弟|きょうだい}が{溶け|とけ}て{いく|いく}のを{見|み}て{とても|とても}{悲しく|かなしく}{なり|なり}{まし|まし}た。"},
+    {"page":10,"text":"しかし、彼らには作戦がありました。","en":"But they had a plan.","es":"Pero tenían un plan.","image":"0337/10","reading":"{しかし|しかし}、{彼ら|かれら}には{作戦|さくせん}が{あり|あり}{まし|まし}た。"},
+    {"page":10,"text":"溶けてしまったワックスの塊で鳥の形にするというものでした。","en":"Their plan was to shape the lump of melted wax into a bird.","es":"Su plan consistía en dar forma de pájaro al montón de cera derretida.","image":"0337/10","reading":"{溶け|とけ}て{しまっ|しまっ}た{ワックス|わっくす}の{塊|かたまり}で{鳥|とり}の{形|かたち}に{する|する}と{いう|いう}{もの|もの}{でし|でし}た。"},
+    {"page":11,"text":"彼らは鳥に生まれ変わった兄弟を高い山の頂上まで運びました。","en":"They carried their brother, reborn as a bird, to the top of a high mountain.","es":"Llevaron a su hermano, convertido en pájaro, hasta la cima de una montaña alta.","image":"0337/11","reading":"{彼ら|かれら}は{鳥|とり}に{生まれ変わっ|うまれかわっ}た{兄弟|きょうだい}を{高い|たかい}{山|やま}の{頂上|ちょうじょう}{まで|まで}{運び|はこび}{まし|まし}た。"},
+    {"page":12,"text":"お日さまが昇ると、鳥となった兄弟は、歌を歌いながら、朝日の光の方へ飛び立って行きました。","en":"As the sun rose, their brother, now a bird, flew off toward the morning light, singing.","es":"Al salir el sol, su hermano, convertido en pájaro, emprendió el vuelo hacia la luz del amanecer mientras cantaba.","image":"0337/12","reading":"{お日さま|おひさま}が{昇る|のぼる}と、{鳥|とり}と{なっ|なっ}た{兄弟|きょうだい}は、{歌|うた}を{歌い|うたい}{ながら|ながら}、{朝日|あさひ}の{光|ひかり}の{方|ほう}へ{飛び立っ|とびたっ}て{行き|いき}{まし|まし}た。"}
+  ],
+  "items": [
+    {"s":0,"text":"幸せな家族","kind":"phrase","en":"a happy family","es":"una familia feliz","reading":"{幸せな|しあわせな}{家族|かぞく}"},
+    {"s":1,"text":"決して喧嘩をしたことがありませんでした","kind":"clause","en":"had never fought","es":"nunca se habían peleado","reading":"{決して|けっして}{喧嘩|けんか}をした{こと|こと}が{あり|あり}{ませ|ませ}ん{でし|でし}た"},
+    {"s":2,"text":"家でも畑でも","kind":"phrase","en":"at home and in the fields","es":"en casa y en el campo","reading":"{家|いえ}でも{畑|はたけ}でも"},
+    {"s":2,"text":"両親の手伝い","kind":"phrase","en":"helping their parents","es":"ayudar a sus padres","reading":"{両親|りょうしん}の{手伝い|てつだい}"},
+    {"s":3,"text":"火の近く","kind":"phrase","en":"near a fire","es":"cerca del fuego","reading":"{火|ひ}の{近く|ちかく}"},
+    {"s":3,"text":"近寄ってはいけない","kind":"phrase","en":"must not go near","es":"no deben acercarse","reading":"{近寄っ|ちかよっ}ては{いけ|いけ}{ない|ない}"},
+    {"s":4,"text":"夜の間だけ","kind":"phrase","en":"only during the night","es":"solo por la noche","reading":"{夜|よる}の{間|あいだ}{だけ|だけ}"},
+    {"s":5,"text":"ワックスでできている","kind":"phrase","en":"made of wax","es":"hechos de cera","reading":"{ワックス|わっくす}で{でき|でき}て{いる|いる}"},
+    {"s":6,"text":"外出したくてたまらなくなりました","kind":"clause","en":"couldn't bear not to go out","es":"no podía resistirse a salir","reading":"{外出|がいしゅつ}し{たく|たく}て{たまらなく|たまらなく}{なり|なり}{まし|まし}た"},
+    {"s":7,"text":"外に飛び出していきました","kind":"clause","en":"burst outside","es":"salió disparado","reading":"{外|そと}に{飛び出し|とびだし}て{いき|いき}{まし|まし}た"},
+    {"s":8,"text":"必死に止めようとした","kind":"clause","en":"tried desperately to stop him","es":"intentaron detenerlo desesperadamente","reading":"{必死|ひっし}に{止め|とめ}{よう|よう}とした"},
+    {"s":10,"text":"太陽の熱","kind":"phrase","en":"the heat of the sun","es":"el calor del sol","reading":"{太陽|たいよう}の{熱|ねつ}"},
+    {"s":11,"text":"とても悲しくなりました","kind":"clause","en":"felt very sad","es":"se pusieron muy tristes","reading":"{とても|とても}{悲しく|かなしく}{なり|なり}{まし|まし}た"},
+    {"s":12,"text":"作戦がありました","kind":"clause","en":"had a plan","es":"tenían un plan","reading":"{作戦|さくせん}が{あり|あり}{まし|まし}た"}
+  ]
+}

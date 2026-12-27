@@ -1,0 +1,45 @@
+{
+  "slug": "gsn-0231",
+  "kind": "story",
+  "level": 1,
+  "title": "Il libro del clima",
+  "titles": {
+    "en": "Weather book",
+    "es": "El libro del clima"
+  },
+  "cover": "0231/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/it/0231/",
+  "license": "CC BY-NC 3.0",
+  "credits": {
+    "author": "Clare Verbeek, Thembani Dladla, Zanele Buthelezi",
+    "illustrator": "Sandra McDougall, Ingrid Schechter",
+    "translator": "Laura Pighini",
+    "translator_es": "Espen Stranger-Johannessen",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"Oggi è secco.","en":"It is dry.","es":"Hoy está seco.","image":"0231/02"},
+    {"page":3,"text":"Il sole è caldo.","en":"The sun is hot.","es":"El sol está caliente.","image":"0231/03"},
+    {"page":4,"text":"Oggi è ventoso.","en":"It is windy today.","es":"Hoy hace viento.","image":"0231/04"},
+    {"page":5,"text":"Oggi è nuvoloso.","en":"It is cloudy today.","es":"Hoy está nublado.","image":"0231/05"},
+    {"page":6,"text":"Oggi fa freddo.","en":"It is cold today.","es":"Hoy hace frío.","image":"0231/06"},
+    {"page":7,"text":"Oggi piove.","en":"It is raining today.","es":"Hoy llueve.","image":"0231/07"},
+    {"page":8,"text":"Ci sono i tuoni.","en":"There is thunder.","es":"Hay truenos.","image":"0231/08"},
+    {"page":9,"text":"Vedo un arcobaleno.","en":"I see a rainbow.","es":"Veo un arcoíris.","image":"0231/09"}
+  ],
+  "items": [
+    {"s":0,"text":"Oggi è secco.","kind":"clause","en":"It is dry.","es":"Hoy está seco."},
+    {"s":1,"text":"Il sole","kind":"phrase","en":"the sun","es":"el sol"},
+    {"s":1,"text":"è caldo","kind":"phrase","en":"is hot","es":"está caliente"},
+    {"s":2,"text":"Oggi","kind":"word","en":"today","es":"hoy"},
+    {"s":2,"text":"è ventoso","kind":"phrase","en":"is windy","es":"hace viento"},
+    {"s":3,"text":"è nuvoloso","kind":"phrase","en":"is cloudy","es":"está nublado"},
+    {"s":4,"text":"fa freddo","kind":"phrase","en":"is cold","es":"hace frío"},
+    {"s":5,"text":"Oggi piove.","kind":"clause","en":"It is raining today.","es":"Hoy llueve."},
+    {"s":6,"text":"Ci sono","kind":"phrase","en":"there is","es":"hay"},
+    {"s":6,"text":"i tuoni","kind":"phrase","en":"the thunder","es":"los truenos"},
+    {"s":7,"text":"Vedo","kind":"word","en":"I see","es":"veo"},
+    {"s":7,"text":"un arcobaleno","kind":"phrase","en":"a rainbow","es":"un arcoíris"}
+  ]
+}

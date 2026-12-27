@@ -1,0 +1,46 @@
+{
+  "slug": "gsn-0087",
+  "kind": "story",
+  "level": 1,
+  "title": "I like to read!",
+  "titles": {
+    "en": "I like to read!",
+    "es": "¡Me gusta leer!"
+  },
+  "cover": "0087/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/en/0087/",
+  "license": "CC BY 3.0",
+  "credits": {
+    "author": "Letta Machoga",
+    "illustrator": "Wiehan de Jager",
+    "translator": "",
+    "translator_es": "Espen Stranger-Johannessen",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"I like to read.","en":"I like to read.","es":"Me gusta leer.","image":"0087/02"},
+    {"page":3,"text":"Who can I read to?","en":"Who can I read to?","es":"¿A quién puedo leerle?","image":"0087/03"},
+    {"page":4,"text":"My sister is asleep.","en":"My sister is asleep.","es":"Mi hermana está dormida.","image":"0087/04"},
+    {"page":5,"text":"Who can I read to?","en":"Who can I read to?","es":"¿A quién puedo leerle?","image":"0087/05"},
+    {"page":6,"text":"My mother and grandmother are busy.","en":"My mother and grandmother are busy.","es":"Mi madre y mi abuela están ocupadas.","image":"0087/06"},
+    {"page":7,"text":"Who can I read to?","en":"Who can I read to?","es":"¿A quién puedo leerle?","image":"0087/07"},
+    {"page":8,"text":"My father and grandfather are busy.","en":"My father and grandfather are busy.","es":"Mi padre y mi abuelo están ocupados.","image":"0087/08"},
+    {"page":9,"text":"Who can I read to?","en":"Who can I read to?","es":"¿A quién puedo leerle?","image":"0087/09"},
+    {"page":9,"text":"I can read to myself!","en":"I can read to myself!","es":"¡Puedo leer para mí!","image":"0087/09"}
+  ],
+  "items": [
+    {"s":0,"text":"I like","kind":"phrase","en":"I enjoy","es":"me gusta"},
+    {"s":0,"text":"to read","kind":"phrase","en":"to look at and understand written words","es":"leer"},
+    {"s":1,"text":"Who can I read to?","kind":"clause","en":"Which person can I read aloud to?","es":"¿A quién puedo leerle?"},
+    {"s":2,"text":"My sister","kind":"phrase","en":"the girl who is my sibling","es":"mi hermana"},
+    {"s":2,"text":"is asleep.","kind":"phrase","en":"is sleeping","es":"está dormida"},
+    {"s":3,"text":"can I read","kind":"phrase","en":"am I able to read","es":"puedo leer"},
+    {"s":4,"text":"My mother and grandmother","kind":"phrase","en":"the woman who is my parent and the woman who is my parent's mother","es":"mi madre y mi abuela"},
+    {"s":4,"text":"are busy.","kind":"phrase","en":"have things to do","es":"están ocupadas"},
+    {"s":5,"text":"read to?","kind":"phrase","en":"read aloud to someone","es":"leerle a alguien"},
+    {"s":6,"text":"My father and grandfather","kind":"phrase","en":"the man who is my parent and the man who is my parent's father","es":"mi padre y mi abuelo"},
+    {"s":8,"text":"I can read","kind":"phrase","en":"I am able to read","es":"puedo leer"},
+    {"s":8,"text":"to myself!","kind":"phrase","en":"for me, not for someone else","es":"para mí"}
+  ]
+}

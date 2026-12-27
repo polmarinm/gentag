@@ -91,3 +91,7 @@ describe("sentences of a recording", () => {
     expect(splitSegments([{ start: 0, end: 1, text: " Farvel! " }, { start: 1, end: 2, text: "  " }], [], "da")).toEqual([{ start: 0, end: 1, text: "Farvel!" }]);
   });
 });
+
+it("leaves an opening quote with what it opens", () => {
+  expect(splitSentences("犬はこう言いました。「おはよう。元気？」", "ja").map((s) => s.content)).toEqual(["犬はこう言いました。", "「おはよう。", "元気？」"]);
+});

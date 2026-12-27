@@ -1,0 +1,46 @@
+{
+  "slug": "gsn-0003",
+  "kind": "story",
+  "level": 1,
+  "title": "学校の制服",
+  "titles": {
+    "en": "School clothes",
+    "es": "Ropa de escuela"
+  },
+  "cover": "0003/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-japan/stories/ja/0003/",
+  "license": "CC BY-NC 3.0",
+  "credits": {
+    "author": "Clare Verbeek, Thembani Dladla, Zanele Buthelezi",
+    "illustrator": "Mlungisi Dlamini, Ingrid Schechter",
+    "translator": "Hiroshi Tada",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"この服は長い。","en":"This garment is long.","es":"Esta prenda es larga.","image":"0003/02","reading":"{この|この}{服|ふく}は{長い|ながい}。"},
+    {"page":3,"text":"このジャージは大きい。","en":"This tracksuit is big.","es":"Este chándal es grande.","image":"0003/03","reading":"{この|この}{ジャージ|じゃーじ}は{大きい|おおきい}。"},
+    {"page":4,"text":"このバックは大きい。","en":"This bag is big.","es":"Este bolso es grande.","image":"0003/04","reading":"{この|この}{バック|ばっく}は{大きい|おおきい}。"},
+    {"page":5,"text":"このベルトは……","en":"This belt is…","es":"Este cinturón es…","image":"0003/05","reading":"{この|この}{ベルト|べると}は……"},
+    {"page":6,"text":"この帽子は小さい。","en":"This hat is small.","es":"Este sombrero es pequeño.","image":"0003/06","reading":"{この|この}{帽子|ぼうし}は{小さい|ちいさい}。"},
+    {"page":7,"text":"この靴下は短い。","en":"These socks are short.","es":"Estos calcetines son cortos.","image":"0003/07","reading":"{この|この}{靴下|くつした}は{短い|みじかい}。"},
+    {"page":8,"text":"でもこの靴は新しい。","en":"But these shoes are new.","es":"Pero estos zapatos son nuevos.","image":"0003/08","reading":"{でも|でも}{この|この}{靴|くつ}は{新しい|あたらしい}。"},
+    {"page":9,"text":"……ぴったりだ。","en":"…It fits perfectly.","es":"…Me queda perfecto.","image":"0003/09","reading":"……{ぴったり|ぴったり}だ。"}
+  ],
+  "items": [
+    {"s":0,"text":"この服","kind":"phrase","en":"this garment","es":"esta prenda","reading":"{この|この}{服|ふく}"},
+    {"s":0,"text":"長い","kind":"word","en":"long","es":"largo","reading":"{長い|ながい}"},
+    {"s":1,"text":"このジャージ","kind":"phrase","en":"this tracksuit","es":"este chándal","reading":"{この|この}{ジャージ|じゃーじ}"},
+    {"s":1,"text":"大きい","kind":"word","en":"big","es":"grande","reading":"{大きい|おおきい}"},
+    {"s":2,"text":"このバック","kind":"phrase","en":"this bag","es":"este bolso","reading":"{この|この}{バック|ばっく}"},
+    {"s":3,"text":"このベルト","kind":"phrase","en":"this belt","es":"este cinturón","reading":"{この|この}{ベルト|べると}"},
+    {"s":4,"text":"この帽子","kind":"phrase","en":"this hat","es":"este sombrero","reading":"{この|この}{帽子|ぼうし}"},
+    {"s":4,"text":"小さい","kind":"word","en":"small","es":"pequeño","reading":"{小さい|ちいさい}"},
+    {"s":5,"text":"この靴下","kind":"phrase","en":"these socks","es":"estos calcetines","reading":"{この|この}{靴下|くつした}"},
+    {"s":5,"text":"短い","kind":"word","en":"short","es":"corto","reading":"{短い|みじかい}"},
+    {"s":6,"text":"この靴","kind":"phrase","en":"these shoes","es":"estos zapatos","reading":"{この|この}{靴|くつ}"},
+    {"s":6,"text":"新しい","kind":"word","en":"new","es":"nuevo","reading":"{新しい|あたらしい}"},
+    {"s":7,"text":"ぴったりだ","kind":"clause","en":"It fits perfectly","es":"Me queda perfecto","reading":"{ぴったり|ぴったり}だ"}
+  ]
+}

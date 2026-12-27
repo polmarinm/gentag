@@ -1,0 +1,40 @@
+{
+  "slug": "gsn-0030",
+  "kind": "story",
+  "level": 1,
+  "title": "Sentimenti",
+  "titles": {
+    "en": "Feelings",
+    "es": "Sentimientos"
+  },
+  "cover": "0030/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/it/0030/",
+  "license": "CC BY-NC 3.0",
+  "credits": {
+    "author": "Clare Verbeek, Thembani Dladla, Zanele Buthelezi",
+    "illustrator": "Kathy Arbuckle, Ingrid Schechter",
+    "translator": "Laura Pighini",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"Il mio cuore sente molte cose.","en":"My heart feels a lot of things.","es":"Mi corazón siente muchas cosas.","image":"0030/02"},
+    {"page":3,"text":"Mi sento felice quando mia nonna ci racconta storie la sera.","en":"I feel happy when my grandmother tells us stories in the evening.","es":"Me siento feliz cuando mi abuela nos cuenta cuentos por la noche.","image":"0030/03"},
+    {"page":4,"text":"Mi sento sciocca quando gioco con i miei amici.","en":"I feel silly when I play with my friends.","es":"Me siento tonta cuando juego con mis amigos.","image":"0030/04"},
+    {"page":5,"text":"Mi sento triste quando mio padre dice che non ha soldi.","en":"I feel sad when my father says he doesn't have money.","es":"Me siento triste cuando mi padre dice que no tiene dinero.","image":"0030/05"},
+    {"page":6,"text":"Mi sento amata quando mia mamma mi abbraccia.","en":"I feel loved when my mother hugs me.","es":"Me siento querida cuando mi madre me abraza.","image":"0030/06"}
+  ],
+  "items": [
+    {"s":0,"text":"Il mio cuore","kind":"phrase","en":"my heart","es":"mi corazón"},
+    {"s":0,"text":"molte cose","kind":"phrase","en":"many things","es":"muchas cosas"},
+    {"s":1,"text":"Mi sento felice","kind":"phrase","en":"I feel happy","es":"Me siento feliz"},
+    {"s":1,"text":"la sera","kind":"phrase","en":"in the evening","es":"por la noche"},
+    {"s":2,"text":"Mi sento sciocca","kind":"phrase","en":"I feel silly","es":"Me siento tonta"},
+    {"s":2,"text":"con i miei amici","kind":"phrase","en":"with my friends","es":"con mis amigos"},
+    {"s":3,"text":"mio padre","kind":"phrase","en":"my father","es":"mi padre"},
+    {"s":3,"text":"non ha soldi","kind":"phrase","en":"doesn't have money","es":"no tiene dinero"},
+    {"s":4,"text":"Mi sento amata","kind":"phrase","en":"I feel loved","es":"Me siento querida"},
+    {"s":4,"text":"mi abbraccia","kind":"phrase","en":"hugs me","es":"me abraza"}
+  ]
+}

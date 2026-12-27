@@ -1,0 +1,44 @@
+{
+  "slug": "gsn-0129",
+  "kind": "story",
+  "level": 1,
+  "title": "Lazy little brother",
+  "titles": {
+    "en": "Lazy little brother",
+    "es": "El hermanito perezoso"
+  },
+  "cover": "0129/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/en/0129/",
+  "license": "CC BY-NC 3.0",
+  "credits": {
+    "author": "Clare Verbeek, Thembani Dladla, Zanele Buthelezi",
+    "illustrator": "Mlungisi Dlamini, Ingrid Schechter",
+    "translator": "",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"I wake up and make fire.","en":"I wake up and make fire.","es":"Despierto y enciendo el fuego.","image":"0129/02"},
+    {"page":3,"text":"I boil some water.","en":"I boil some water.","es":"Hiervo un poco de agua.","image":"0129/03"},
+    {"page":4,"text":"I chop the firewood.","en":"I chop the firewood.","es":"Corto la leña.","image":"0129/04"},
+    {"page":5,"text":"I stir the pot.","en":"I stir the pot.","es":"Remuevo la olla.","image":"0129/05"},
+    {"page":6,"text":"I sweep the floor.","en":"I sweep the floor.","es":"Barro el suelo.","image":"0129/06"},
+    {"page":7,"text":"I wash the dishes.","en":"I wash the dishes.","es":"Lavo los platos.","image":"0129/07"},
+    {"page":8,"text":"Why do I work so hard… … when my brother is busy playing?","en":"Why do I work so hard… … when my brother is busy playing?","es":"¿Por qué trabajo tanto… …cuando mi hermano está ocupado jugando?","image":"0129/08"}
+  ],
+  "items": [
+    {"s":0,"text":"wake up","kind":"phrase","en":"stop sleeping","es":"despertarse"},
+    {"s":0,"text":"make fire","kind":"phrase","en":"start a fire","es":"encender el fuego"},
+    {"s":1,"text":"I boil","kind":"phrase","en":"I heat water until it bubbles","es":"hiervo"},
+    {"s":1,"text":"some water","kind":"phrase","en":"a small amount of water","es":"un poco de agua"},
+    {"s":2,"text":"the firewood","kind":"phrase","en":"wood for a fire","es":"la leña"},
+    {"s":3,"text":"I stir","kind":"phrase","en":"I move a spoon around","es":"remuevo"},
+    {"s":3,"text":"the pot","kind":"phrase","en":"a deep cooking container","es":"la olla"},
+    {"s":4,"text":"I sweep","kind":"phrase","en":"I clean with a broom","es":"barro"},
+    {"s":4,"text":"the floor","kind":"phrase","en":"the surface you walk on","es":"el suelo"},
+    {"s":5,"text":"the dishes","kind":"phrase","en":"plates and bowls used for eating","es":"los platos"},
+    {"s":6,"text":"work so hard","kind":"phrase","en":"work with a lot of effort","es":"trabajar tanto"},
+    {"s":6,"text":"busy playing","kind":"phrase","en":"spending time playing","es":"ocupado jugando"}
+  ]
+}

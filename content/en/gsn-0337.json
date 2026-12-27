@@ -1,0 +1,55 @@
+{
+  "slug": "gsn-0337",
+  "kind": "story",
+  "level": 2,
+  "title": "Children of wax",
+  "titles": {
+    "en": "Children of wax",
+    "es": "Niños de cera"
+  },
+  "cover": "0337/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/en/0337/",
+  "license": "CC BY 3.0",
+  "credits": {
+    "author": "Southern African Folktale",
+    "illustrator": "Wiehan de Jager",
+    "translator": "",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"Once upon a time, there lived a happy family.","en":"Once upon a time, there lived a happy family.","es":"Érase una vez una familia feliz.","image":"0337/02"},
+    {"page":3,"text":"They never fought with each other.","en":"They never fought with each other.","es":"Nunca se peleaban entre ellos.","image":"0337/03"},
+    {"page":3,"text":"They helped their parents at home and in the fields.","en":"They helped their parents at home and in the fields.","es":"Ayudaban a sus padres en casa y en los campos.","image":"0337/03"},
+    {"page":4,"text":"But they were not allowed to go near a fire.","en":"But they were not allowed to go near a fire.","es":"Pero tenían prohibido acercarse al fuego.","image":"0337/04"},
+    {"page":5,"text":"They had to do all their work during the night.","en":"They had to do all their work during the night.","es":"Tenían que hacer todo su trabajo durante la noche.","image":"0337/05"},
+    {"page":5,"text":"Because they were made of wax!","en":"Because they were made of wax!","es":"¡Porque estaban hechos de cera!","image":"0337/05"},
+    {"page":6,"text":"But one of the boys longed to go out in the sunlight.","en":"But one of the boys longed to go out in the sunlight.","es":"Pero uno de los chicos deseaba mucho salir a la luz del sol.","image":"0337/06"},
+    {"page":7,"text":"One day the longing was too strong.","en":"One day the longing was too strong.","es":"Un día, el deseo fue demasiado fuerte.","image":"0337/07"},
+    {"page":7,"text":"His brothers warned him…","en":"His brothers warned him…","es":"Sus hermanos le advirtieron…","image":"0337/07"},
+    {"page":8,"text":"But it was too late!","en":"But it was too late!","es":"¡Pero ya era demasiado tarde!","image":"0337/08"},
+    {"page":8,"text":"He melted in the hot sun.","en":"He melted in the hot sun.","es":"Se derritió bajo el sol abrasador.","image":"0337/08"},
+    {"page":9,"text":"The wax children were so sad to see their brother melting away.","en":"The wax children were so sad to see their brother melting away.","es":"Los niños de cera se entristecieron mucho al ver cómo su hermano se iba derritiendo.","image":"0337/09"},
+    {"page":10,"text":"But they made a plan.","en":"But they made a plan.","es":"Pero hicieron un plan.","image":"0337/10"},
+    {"page":10,"text":"They shaped the lump of melted wax into a bird.","en":"They shaped the lump of melted wax into a bird.","es":"Dieron forma de pájaro a la masa de cera derretida.","image":"0337/10"},
+    {"page":11,"text":"They took their bird brother up to a high mountain.","en":"They took their bird brother up to a high mountain.","es":"Llevaron a su hermano pájaro a lo alto de una montaña.","image":"0337/11"},
+    {"page":12,"text":"And as the sun rose, he flew away singing into the morning light.","en":"And as the sun rose, he flew away singing into the morning light.","es":"Y, cuando salió el sol, se fue volando y cantando hacia la luz de la mañana.","image":"0337/12"}
+  ],
+  "items": [
+    {"s":0,"text":"a happy family","kind":"phrase","en":"A family that feels happy","es":"una familia feliz"},
+    {"s":1,"text":"fought with each other","kind":"phrase","en":"argued or had fights together","es":"se peleaban entre ellos"},
+    {"s":2,"text":"at home","kind":"phrase","en":"in the place where they live","es":"en casa"},
+    {"s":2,"text":"in the fields","kind":"phrase","en":"in open land where crops grow","es":"en los campos"},
+    {"s":3,"text":"near a fire","kind":"phrase","en":"close to a fire","es":"cerca del fuego"},
+    {"s":4,"text":"had to do","kind":"phrase","en":"needed to do","es":"tenían que hacer"},
+    {"s":4,"text":"during the night","kind":"phrase","en":"while it was night","es":"durante la noche"},
+    {"s":5,"text":"made of wax","kind":"phrase","en":"formed from wax","es":"hechos de cera"},
+    {"s":6,"text":"in the sunlight","kind":"phrase","en":"where the sun shines","es":"a la luz del sol"},
+    {"s":8,"text":"warned him","kind":"phrase","en":"told him about danger","es":"le advirtieron"},
+    {"s":9,"text":"too late","kind":"phrase","en":"after the right time","es":"demasiado tarde"},
+    {"s":10,"text":"hot sun","kind":"phrase","en":"sun that gives off a lot of heat","es":"sol abrasador"},
+    {"s":11,"text":"melting away","kind":"phrase","en":"slowly turning into liquid","es":"derritiéndose poco a poco"},
+    {"s":12,"text":"made a plan","kind":"phrase","en":"decided what to do","es":"hicieron un plan"}
+  ]
+}

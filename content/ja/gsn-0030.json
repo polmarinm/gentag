@@ -1,0 +1,40 @@
+{
+  "slug": "gsn-0030",
+  "kind": "story",
+  "level": 1,
+  "title": "いろんな気持ち",
+  "titles": {
+    "en": "Feelings",
+    "es": "Sentimientos"
+  },
+  "cover": "0030/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-japan/stories/ja/0030/",
+  "license": "CC BY-NC 3.0",
+  "credits": {
+    "author": "Clare Verbeek, Thembani Dladla, Zanele Buthelezi",
+    "illustrator": "Kathy Arbuckle, Ingrid Schechter",
+    "translator": "Tomoko Meguro",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"私の心はいろんなことを感じるよ。","en":"My heart feels all sorts of things.","es":"Mi corazón siente todo tipo de cosas.","image":"0030/02","reading":"{私|わたし}の{心|こころ}は{いろんな|いろんな}{こと|こと}を{感じる|かんじる}よ。"},
+    {"page":3,"text":"夕暮れ時、おばあちゃんがみんなにお話をしてくれるときは、嬉しい気持ちになる。","en":"I feel happy when Grandma tells stories to everyone at dusk.","es":"Me siento feliz cuando, al anochecer, la abuela cuenta cuentos a todos.","image":"0030/03","reading":"{夕暮れ時|ゆうぐれどき}、{おばあちゃん|おばあちゃん}が{みんな|みんな}に{お話|おはなし}をして{くれる|くれる}{とき|とき}は、{嬉しい|うれしい}{気持ち|きもち}に{なる|なる}。"},
+    {"page":4,"text":"お友達と遊んでるときは、おおはしゃぎ。","en":"I get really excited when I play with my friends.","es":"Me emociono mucho cuando juego con mis amigos.","image":"0030/04","reading":"{お友達|おともだち}と{遊ん|あそん}{でる|でる}{とき|とき}は、{おおはしゃぎ|おおはしゃぎ}。"},
+    {"page":5,"text":"お金がないんだよってお父さんが言ったときは、辛くなる。","en":"I feel sad when Dad says there’s no money.","es":"Me siento triste cuando papá dice que no hay dinero.","image":"0030/05","reading":"{お金|おかね}が{ない|ない}んだよ{って|って}{お父さん|おとうさん}が{言っ|いっ}た{とき|とき}は、{辛く|つらく}{なる|なる}。"},
+    {"page":6,"text":"お母さんが抱きしめてくれるとき、大切に思ってくれてるんだなってわかるの。","en":"When Mom hugs me, I know she cares about me.","es":"Cuando mamá me abraza, sé que me quiere y me cuida.","image":"0030/06","reading":"{お母さん|おかあさん}が{抱きしめ|だきしめ}て{くれる|くれる}{とき|とき}、{大切|たいせつ}に{思っ|おもっ}て{くれ|くれ}{てる|てる}んだな{って|って}{わかる|わかる}の。"}
+  ],
+  "items": [
+    {"s":0,"text":"私の心","kind":"phrase","en":"my heart","es":"mi corazón","reading":"{私|わたし}の{心|こころ}"},
+    {"s":0,"text":"いろんなこと","kind":"phrase","en":"all sorts of things","es":"todo tipo de cosas","reading":"{いろんな|いろんな}{こと|こと}"},
+    {"s":1,"text":"夕暮れ時","kind":"word","en":"at dusk","es":"al anochecer","reading":"{夕暮れ時|ゆうぐれどき}"},
+    {"s":1,"text":"お話をしてくれる","kind":"phrase","en":"tell stories for us","es":"contar cuentos a todos","reading":"{お話|おはなし}をして{くれる|くれる}"},
+    {"s":2,"text":"お友達と遊んでる","kind":"phrase","en":"playing with friends","es":"jugando con amigos","reading":"{お友達|おともだち}と{遊ん|あそん}{でる|でる}"},
+    {"s":2,"text":"おおはしゃぎ","kind":"word","en":"really excited","es":"muy emocionado","reading":"{おおはしゃぎ|おおはしゃぎ}"},
+    {"s":3,"text":"お金がない","kind":"phrase","en":"there’s no money","es":"no hay dinero","reading":"{お金|おかね}が{ない|ない}"},
+    {"s":3,"text":"辛くなる","kind":"phrase","en":"feel sad","es":"ponerse triste","reading":"{辛く|つらく}{なる|なる}"},
+    {"s":4,"text":"抱きしめてくれる","kind":"phrase","en":"give me a hug","es":"darme un abrazo","reading":"{抱きしめ|だきしめ}て{くれる|くれる}"},
+    {"s":4,"text":"大切に思ってくれてる","kind":"phrase","en":"care about me","es":"quererme y cuidarme","reading":"{大切|たいせつ}に{思っ|おもっ}て{くれ|くれ}{てる|てる}"}
+  ]
+}

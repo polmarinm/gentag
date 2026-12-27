@@ -1,0 +1,57 @@
+{
+  "slug": "gsn-0027",
+  "kind": "story",
+  "level": 2,
+  "title": "決意",
+  "titles": {
+    "en": "Decision",
+    "es": "La decisión"
+  },
+  "cover": "0027/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-japan/stories/ja/0027/",
+  "license": "CC BY 4.0",
+  "credits": {
+    "author": "Ursula Nafula",
+    "illustrator": "Vusi Malindi",
+    "translator": "Naoko Tanaka",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"私の村はたくさんの問題をかかえていました。","en":"My village had many problems.","es":"Mi pueblo tenía muchos problemas.","image":"0027/02","reading":"{私|わたし}の{村|むら}は{たくさん|たくさん}の{問題|もんだい}を{かかえ|かかえ}てい{まし|まし}た。"},
+    {"page":2,"text":"私たちは一つの蛇口から水を汲んでくるのに長い列をつくっていました。","en":"We made a long line to fetch water from one tap.","es":"Hacíamos cola para recoger agua de un solo grifo.","image":"0027/02","reading":"{私|わたし}{たち|たち}は{一つ|ひとつ}の{蛇口|じゃぐち}{から|から}{水|みず}を{汲ん|くん}で{くる|くる}のに{長い|ながい}{列|れつ}を{つくっ|つくっ}てい{まし|まし}た。"},
+    {"page":3,"text":"私たちは他人が寄付してくれる食べ物を待っていました。","en":"We waited for food that other people donated.","es":"Esperábamos la comida que nos donaban otras personas.","image":"0027/03","reading":"{私|わたし}{たち|たち}は{他人|たにん}が{寄付|きふ}して{くれる|くれる}{食べ物|たべもの}を{待っ|まっ}てい{まし|まし}た。"},
+    {"page":4,"text":"私たちは泥棒のために早くに家の戸締りをしていました。","en":"We locked up our houses early because of thieves.","es":"Cerrábamos nuestras casas temprano para protegernos de los ladrones.","image":"0027/04","reading":"{私|わたし}{たち|たち}は{泥棒|どろぼう}の{ため|ため}に{早く|はやく}に{家|いえ}の{戸締り|とじまり}をしてい{まし|まし}た。"},
+    {"page":5,"text":"たくさんの子どもたちは中途で学校をやめてしまいました。","en":"Many children dropped out of school.","es":"Muchos niños dejaban los estudios a mitad de camino.","image":"0027/05","reading":"{たくさん|たくさん}の{子ども|こども}{たち|たち}は{中途|ちゅうと}で{学校|がっこう}を{やめ|やめ}て{しまい|しまい}{まし|まし}た。"},
+    {"page":6,"text":"少女たちは他の村でメイドとして働いていました。","en":"The girls worked as maids in other villages.","es":"Las chicas trabajaban como criadas en otros pueblos.","image":"0027/06","reading":"{少女|しょうじょ}{たち|たち}は{他|ほか}の{村|むら}で{メイド|めいど}{として|として}{働い|はたらい}てい{まし|まし}た。"},
+    {"page":7,"text":"少年たちは他の人たちが農場で働く間、村中をぶらついていました。","en":"The boys wandered around the village while other people worked on farms.","es":"Los chicos vagaban por el pueblo mientras los demás trabajaban en granjas.","image":"0027/07","reading":"{少年|しょうねん}{たち|たち}は{他|ほか}の{人|ひと}{たち|たち}が{農場|のうじょう}で{働く|はたらく}{間|あいだ}、{村中|むらじゅう}を{ぶらつい|ぶらつい}てい{まし|まし}た。"},
+    {"page":8,"text":"風が吹くと、ぼろ紙くずが木々やフェンスに引っかかっていました。","en":"When the wind blew, scraps of paper caught on trees and fences.","es":"Cuando soplaba el viento, los trozos de papel se quedaban enganchados en los árboles y las vallas.","image":"0027/08","reading":"{風|かぜ}が{吹く|ふく}と、{ぼろ|ぼろ}{紙くず|かみくず}が{木々|きぎ}や{フェンス|ふぇんす}に{引っかかっ|ひっかかっ}てい{まし|まし}た。"},
+    {"page":9,"text":"人々はぞんざいに捨てられた割れガラスで切り傷ができました。","en":"People got cuts from broken glass that had been thrown carelessly.","es":"La gente se hacía cortes con los cristales rotos que se habían tirado sin cuidado.","image":"0027/09","reading":"{人々|ひとびと}は{ぞんざい|ぞんざい}に{捨て|すて}{られ|られ}た{割れ|われ}{ガラス|がらす}で{切り傷|きりきず}が{でき|でき}{まし|まし}た。"},
+    {"page":10,"text":"そしてある日、蛇口が干上がり私たちの水入れは空っぽになってしまいました。","en":"Then one day, the tap dried up and our water containers became empty.","es":"Entonces, un día se secó el grifo y nuestros recipientes de agua se quedaron vacíos.","image":"0027/10","reading":"{そして|そして}{ある|ある}{日|ひ}、{蛇口|じゃぐち}が{干上がり|ひあがり}{私|わたし}{たち|たち}の{水入れ|みずいれ}は{空っぽ|からっぽ}に{なっ|なっ}て{しまい|しまい}{まし|まし}た。"},
+    {"page":11,"text":"私のお父さんは村の会議に出席するよう人々に頼みながら、家から家へと歩きました。","en":"My father walked from house to house, asking people to attend a village meeting.","es":"Mi padre iba de casa en casa pidiendo a la gente que asistiera a una reunión del pueblo.","image":"0027/11","reading":"{私|わたし}の{お父さん|おとうさん}は{村|むら}の{会議|かいぎ}に{出席|しゅっせき}{する|する}{よう|よう}{人々|ひとびと}に{頼み|たのみ}{ながら|ながら}、{家|いえ}{から|から}{家|いえ}へと{歩き|あるき}{まし|まし}た。"},
+    {"page":12,"text":"人々は大きな木の下に集まり聞き入りました。","en":"People gathered under a big tree and listened intently.","es":"La gente se reunió bajo un árbol grande y escuchó con atención.","image":"0027/12","reading":"{人々|ひとびと}は{大きな|おおきな}{木|き}の{下|した}に{集まり|あつまり}{聞き|きき}{入り|いり}{まし|まし}た。"},
+    {"page":13,"text":"私のお父さんは立ち上がって「我々の問題を解決するために協力し合う必要があります」と言いました。","en":"My father stood up and said, “We need to work together to solve our problems.”","es":"Mi padre se levantó y dijo: «Tenemos que colaborar para resolver nuestros problemas».","image":"0027/13","reading":"{私|わたし}の{お父さん|おとうさん}は{立ち|たち}{上がっ|あがっ}て「{我々|われわれ}の{問題|もんだい}を{解決|かいけつ}{する|する}{ため|ため}に{協力|きょうりょく}し{合う|あう}{必要|ひつよう}が{あり|あり}{ます|ます}」と{言い|いい}{まし|まし}た。"},
+    {"page":14,"text":"木の幹に座っていた8歳のジュマは「僕、お掃除手伝えるよ」と叫びました。","en":"Eight-year-old Juma, sitting on a tree trunk, shouted, “I can help with the cleaning.”","es":"Juma, de ocho años y sentado en el tronco de un árbol, gritó: «¡Puedo ayudar a limpiar!»","image":"0027/14","reading":"{木|き}の{幹|みき}に{座っ|すわっ}ていた{8|はち}{歳|さい}の{ジュマ|じゅま}は「{僕|ぼく}、{お掃除|おそうじ}{手伝える|てつだえる}よ」と{叫び|さけび}{まし|まし}た。"},
+    {"page":15,"text":"一人の女性が「女たちは私と食物の栽培を一緒にしましょう」と言いました。","en":"One woman said, “Women, let’s grow food together.”","es":"Una mujer dijo: «Mujeres, cultivemos alimentos juntas».","image":"0027/15","reading":"{一人|ひとり}の{女性|じょせい}が「{女|おんな}{たち|たち}は{私|わたし}と{食物|しょくもつ}の{栽培|さいばい}を{一緒|いっしょ}にし{ましょう|ましょう}」と{言い|いい}{まし|まし}た。"},
+    {"page":16,"text":"もう一人の男性が立ち上がって「男たちは井戸を掘ろう」と言いました。","en":"Another man stood up and said, “Let’s dig a well.”","es":"Otro hombre se levantó y dijo: «Cavemos un pozo».","image":"0027/16","reading":"{もう|もう}{一人|ひとり}の{男性|だんせい}が{立ち|たち}{上がっ|あがっ}て「{男|おとこ}{たち|たち}は{井戸|いど}を{掘ろう|ほろう}」と{言い|いい}{まし|まし}た。"},
+    {"page":17,"text":"私たち全員が声をそろえて「私たちは生活を変えなければならないのだ」と叫びました。","en":"We all shouted in unison, “We must change our lives.”","es":"Todos gritamos al unísono: «Tenemos que cambiar nuestras vidas».","image":"0027/17","reading":"{私|わたし}{たち|たち}{全員|ぜんいん}が{声|こえ}を{そろえ|そろえ}て「{私|わたし}{たち|たち}は{生活|せいかつ}を{変え|かえ}{なけれ|なけれ}ば{なら|なら}{ない|ない}のだ」と{叫び|さけび}{まし|まし}た。"},
+    {"page":17,"text":"その日から私たちは問題を解決するために、みんなでともに取り組むようになったのです。","en":"From that day on, we all began working together to solve our problems.","es":"Desde ese día, empezamos a trabajar todos juntos para resolver nuestros problemas.","image":"0027/17","reading":"{その|その}{日|ひ}{から|から}{私|わたし}{たち|たち}は{問題|もんだい}を{解決|かいけつ}{する|する}{ため|ため}に、{みんな|みんな}で{ともに|ともに}{取り組む|とりくむ}{よう|よう}に{なっ|なっ}たの{です|です}。"}
+  ],
+  "items": [
+    {"s":0,"text":"たくさんの問題","kind":"phrase","en":"many problems","es":"muchos problemas","reading":"{たくさん|たくさん}の{問題|もんだい}"},
+    {"s":1,"text":"長い列","kind":"phrase","en":"a long line","es":"una larga cola","reading":"{長い|ながい}{列|れつ}"},
+    {"s":2,"text":"食べ物を待っていました","kind":"clause","en":"waited for food","es":"esperábamos la comida","reading":"{食べ物|たべもの}を{待っ|まっ}てい{まし|まし}た"},
+    {"s":3,"text":"家の戸締りをしていました","kind":"phrase","en":"locked up the house","es":"cerrábamos la casa con llave","reading":"{家|いえ}の{戸締り|とじまり}をしてい{まし|まし}た"},
+    {"s":4,"text":"学校をやめてしまいました","kind":"clause","en":"dropped out of school","es":"dejaban los estudios","reading":"{学校|がっこう}を{やめ|やめ}て{しまい|しまい}{まし|まし}た"},
+    {"s":5,"text":"他の村で","kind":"phrase","en":"in other villages","es":"en otros pueblos","reading":"{他|ほか}の{村|むら}で"},
+    {"s":6,"text":"村中をぶらついていました","kind":"phrase","en":"wandered around the village","es":"vagaban por el pueblo","reading":"{村中|むらじゅう}を{ぶらつい|ぶらつい}てい{まし|まし}た"},
+    {"s":7,"text":"風が吹くと","kind":"clause","en":"when the wind blew","es":"cuando soplaba el viento","reading":"{風|かぜ}が{吹く|ふく}と"},
+    {"s":8,"text":"割れガラスで","kind":"phrase","en":"with broken glass","es":"con cristales rotos","reading":"{割れ|われ}{ガラス|がらす}で"},
+    {"s":9,"text":"蛇口が干上がり","kind":"clause","en":"the tap dried up","es":"el grifo se secó","reading":"{蛇口|じゃぐち}が{干上がり|ひあがり}"},
+    {"s":10,"text":"家から家へ","kind":"phrase","en":"from house to house","es":"de casa en casa","reading":"{家|いえ}{から|から}{家|いえ}へ"},
+    {"s":11,"text":"大きな木の下","kind":"phrase","en":"under a big tree","es":"bajo un árbol grande","reading":"{大きな|おおきな}{木|き}の{下|した}"},
+    {"s":12,"text":"協力し合う","kind":"phrase","en":"work together","es":"colaborar entre sí","reading":"{協力|きょうりょく}し{合う|あう}"},
+    {"s":13,"text":"お掃除手伝えるよ","kind":"clause","en":"I can help clean up","es":"puedo ayudar a limpiar","reading":"{お掃除|おそうじ}{手伝える|てつだえる}よ"}
+  ]
+}

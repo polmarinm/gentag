@@ -1,0 +1,47 @@
+{
+  "slug": "gsn-0002",
+  "kind": "story",
+  "level": 1,
+  "title": "Look at the animals",
+  "titles": {
+    "en": "Look at the animals",
+    "es": "Mira a los animales"
+  },
+  "cover": "0002/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/en/0002/",
+  "license": "CC BY-NC 3.0",
+  "credits": {
+    "author": "Jenny Katz",
+    "illustrator": "Sandy Campbell",
+    "translator": "",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"Look at the animals.","en":"Look at the animals.","es":"Mira a los animales.","image":"0002/02"},
+    {"page":3,"text":"The cow says, “Moo.”","en":"The cow says, “Moo.”","es":"La vaca dice: «Muu».","image":"0002/03"},
+    {"page":4,"text":"The goat says, “Meh, meh.”","en":"The goat says, “Meh, meh.”","es":"La cabra dice: «Bee, bee».","image":"0002/04"},
+    {"page":5,"text":"The horse says, “Neigh.”","en":"The horse says, “Neigh.”","es":"El caballo dice: «¡Hiii!».","image":"0002/05"},
+    {"page":6,"text":"The pig says, “Grunt.”","en":"The pig says, “Grunt.”","es":"El cerdo dice: «¡Oinc, oinc!».","image":"0002/06"},
+    {"page":7,"text":"The chicken says, “Cluck.”","en":"The chicken says, “Cluck.”","es":"La gallina dice: «¡Cloc, cloc!».","image":"0002/07"},
+    {"page":8,"text":"The dog says, “Woof.”","en":"The dog says, “Woof.”","es":"El perro dice: «Guau».","image":"0002/08"},
+    {"page":9,"text":"The farmer says, “Shhh!”","en":"The farmer says, “Shhh!”","es":"El granjero dice: «¡Chist!».","image":"0002/09"}
+  ],
+  "items": [
+    {"s":0,"text":"Look at","kind":"phrase","en":"Use your eyes to see.","es":"Mira"},
+    {"s":0,"text":"the animals.","kind":"phrase","en":"Living creatures.","es":"los animales"},
+    {"s":1,"text":"The cow says","kind":"phrase","en":"A cow makes a sound.","es":"La vaca dice"},
+    {"s":1,"text":"“Moo.”","kind":"word","en":"The sound a cow makes.","es":"«Muu»"},
+    {"s":2,"text":"The goat says","kind":"phrase","en":"A goat makes a sound.","es":"La cabra dice"},
+    {"s":2,"text":"“Meh, meh.”","kind":"phrase","en":"The sound a goat makes.","es":"«Bee, bee»"},
+    {"s":3,"text":"The horse says","kind":"phrase","en":"A horse makes a sound.","es":"El caballo dice"},
+    {"s":3,"text":"“Neigh.”","kind":"word","en":"The sound a horse makes.","es":"«¡Hiii!»"},
+    {"s":4,"text":"The pig says","kind":"phrase","en":"A pig makes a sound.","es":"El cerdo dice"},
+    {"s":4,"text":"“Grunt.”","kind":"word","en":"The sound a pig makes.","es":"«¡Oinc, oinc!»"},
+    {"s":5,"text":"The chicken says","kind":"phrase","en":"A chicken makes a sound.","es":"La gallina dice"},
+    {"s":5,"text":"“Cluck.”","kind":"word","en":"The sound a chicken makes.","es":"«¡Cloc, cloc!»"},
+    {"s":6,"text":"The dog says","kind":"phrase","en":"A dog makes a sound.","es":"El perro dice"},
+    {"s":6,"text":"“Woof.”","kind":"word","en":"The sound a dog makes.","es":"«Guau»"}
+  ]
+}

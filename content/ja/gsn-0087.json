@@ -1,0 +1,45 @@
+{
+  "slug": "gsn-0087",
+  "kind": "story",
+  "level": 1,
+  "title": "本を読むのが好き！",
+  "titles": {
+    "en": "I like to read!",
+    "es": "¡Me gusta leer!"
+  },
+  "cover": "0087/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-japan/stories/ja/0087/",
+  "license": "CC BY 3.0",
+  "credits": {
+    "author": "Letta Machoga",
+    "illustrator": "Wiehan de Jager",
+    "translator": "Tetsuya Okabe",
+    "translator_es": "Espen Stranger-Johannessen",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"本が読みたいな。","en":"I want to read a book.","es":"Quiero leer un libro.","image":"0087/02","reading":"{本|ほん}が{読み|よみ}{たい|たい}な。"},
+    {"page":3,"text":"誰に読んであげようかな？","en":"Who should I read to?","es":"¿A quién debería leerle?","image":"0087/03","reading":"{誰|だれ}に{読ん|よん}で{あげ|あげ}{よう|よう}かな？"},
+    {"page":4,"text":"妹は寝ている。","en":"My little sister is sleeping.","es":"Mi hermana pequeña está durmiendo.","image":"0087/04","reading":"{妹|いもうと}は{寝|ね}て{いる|いる}。"},
+    {"page":5,"text":"誰に読んであげようかな？","en":"Who should I read to?","es":"¿A quién debería leerle?","image":"0087/05","reading":"{誰|だれ}に{読ん|よん}で{あげ|あげ}{よう|よう}かな？"},
+    {"page":6,"text":"お母さんとお婆ちゃんは忙しそう。","en":"Mom and Grandma look busy.","es":"Mamá y la abuela parecen ocupadas.","image":"0087/06","reading":"{お母さん|おかあさん}と{お婆ちゃん|おばあちゃん}は{忙し|いそがし}{そう|そう}。"},
+    {"page":7,"text":"誰に読んであげようかな？","en":"Who should I read to?","es":"¿A quién debería leerle?","image":"0087/07","reading":"{誰|だれ}に{読ん|よん}で{あげ|あげ}{よう|よう}かな？"},
+    {"page":8,"text":"お父さんとお爺ちゃんも忙しそう。","en":"Dad and Grandpa look busy, too.","es":"Papá y el abuelo también parecen ocupados.","image":"0087/08","reading":"{お父さん|おとうさん}と{お爺ちゃん|おじいちゃん}も{忙し|いそがし}{そう|そう}。"},
+    {"page":9,"text":"誰に読んであげようかな？","en":"Who should I read to?","es":"¿A quién debería leerle?","image":"0087/09","reading":"{誰|だれ}に{読ん|よん}で{あげ|あげ}{よう|よう}かな？"},
+    {"page":9,"text":"自分に読んであげればいいんだ。","en":"I can just read to myself.","es":"Puedo leer para mí.","image":"0087/09","reading":"{自分|じぶん}に{読ん|よん}で{あげれ|あげれ}ば{いい|いい}んだ。"}
+  ],
+  "items": [
+    {"s":0,"text":"本が読みたいな","kind":"clause","en":"I want to read a book.","es":"Quiero leer un libro.","reading":"{本|ほん}が{読み|よみ}{たい|たい}な"},
+    {"s":1,"text":"誰に","kind":"phrase","en":"to whom","es":"a quién","reading":"{誰|だれ}に"},
+    {"s":1,"text":"読んであげよう","kind":"phrase","en":"read to someone","es":"leerle a alguien","reading":"{読ん|よん}で{あげ|あげ}{よう|よう}"},
+    {"s":2,"text":"妹は","kind":"phrase","en":"my little sister","es":"mi hermana pequeña","reading":"{妹|いもうと}は"},
+    {"s":2,"text":"寝ている","kind":"phrase","en":"is sleeping","es":"está durmiendo","reading":"{寝|ね}て{いる|いる}"},
+    {"s":3,"text":"誰に読んであげようかな？","kind":"clause","en":"Who should I read to?","es":"¿A quién debería leerle?","reading":"{誰|だれ}に{読ん|よん}で{あげ|あげ}{よう|よう}かな？"},
+    {"s":4,"text":"お母さんとお婆ちゃん","kind":"phrase","en":"Mom and Grandma","es":"Mamá y la abuela","reading":"{お母さん|おかあさん}と{お婆ちゃん|おばあちゃん}"},
+    {"s":4,"text":"忙しそう","kind":"phrase","en":"look busy","es":"parecen ocupadas","reading":"{忙し|いそがし}{そう|そう}"},
+    {"s":6,"text":"お父さんとお爺ちゃん","kind":"phrase","en":"Dad and Grandpa","es":"Papá y el abuelo","reading":"{お父さん|おとうさん}と{お爺ちゃん|おじいちゃん}"},
+    {"s":8,"text":"自分に","kind":"phrase","en":"to myself","es":"para mí","reading":"{自分|じぶん}に"},
+    {"s":8,"text":"読んであげればいいんだ","kind":"clause","en":"I just have to read to (myself).","es":"Solo tengo que leer para mí.","reading":"{読ん|よん}で{あげれ|あげれ}ば{いい|いい}んだ"}
+  ]
+}

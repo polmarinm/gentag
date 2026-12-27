@@ -1,0 +1,48 @@
+{
+  "slug": "gsn-0002",
+  "kind": "story",
+  "level": 1,
+  "title": "動物たちを見てごらん",
+  "titles": {
+    "en": "Look at the animals",
+    "es": "Mira a los animales"
+  },
+  "cover": "0002/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-japan/stories/ja/0002/",
+  "license": "CC BY-NC 3.0",
+  "credits": {
+    "author": "Jenny Katz",
+    "illustrator": "Sandy Campbell",
+    "translator": "Tamami Y",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"動物たちを見てごらん。","en":"Look at the animals.","es":"Mira a los animales.","image":"0002/02","reading":"{動物たち|どうぶつたち}を{見|み}て{ごらん|ごらん}。"},
+    {"page":3,"text":"うしが「モー」とないている。","en":"The cow is mooing, “Moo.”","es":"La vaca está mugiendo: «¡Muuu!»","image":"0002/03","reading":"{うし|うし}が「{モー|もー}」と{ない|ない}て{いる|いる}。"},
+    {"page":4,"text":"やぎが「メー、メー」とないている。","en":"The goat is bleating, “Meh, meh.”","es":"La cabra está balando: «¡Be, be!»","image":"0002/04","reading":"{やぎ|やぎ}が「{メー|めー}、{メー|めー}」と{ない|ない}て{いる|いる}。"},
+    {"page":5,"text":"うまが「ヒヒーン」とないている。","en":"The horse is neighing, “Neigh.”","es":"El caballo está relinchando: «¡Hiiii!»","image":"0002/05","reading":"{うま|うま}が「{ヒヒーン|ひひーん}」と{ない|ない}て{いる|いる}。"},
+    {"page":6,"text":"ぶたが「ブーブー」とないている。","en":"The pig is grunting, “Oink-oink.”","es":"El cerdo está gruñendo: «¡Oinc, oinc!»","image":"0002/06","reading":"{ぶた|ぶた}が「{ブーブー|ぶーぶー}」と{ない|ない}て{いる|いる}。"},
+    {"page":7,"text":"にわとりが「コッコッ」とないている。","en":"The chicken is clucking, “Cluck-cluck.”","es":"La gallina está cacareando: «¡Cloc, cloc!»","image":"0002/07","reading":"{にわとり|にわとり}が「{コッコッ|こっこっ}」と{ない|ない}て{いる|いる}。"},
+    {"page":8,"text":"いぬが「ワン」とほえている。","en":"The dog is barking, “Woof.”","es":"El perro está ladrando: «¡Guau!»","image":"0002/08","reading":"{いぬ|いぬ}が「{ワン|わん}」と{ほえ|ほえ}て{いる|いる}。"},
+    {"page":9,"text":"農夫が「しーっ！」","en":"The farmer: “Shhh!”","es":"El granjero: «¡Chist!»","image":"0002/09","reading":"{農夫|のうふ}が「{しーっ|しーっ}！」"},
+    {"page":9,"text":"と言っている。","en":"—is saying.","es":"—está diciendo.","image":"0002/09","reading":"と{言っ|いっ}て{いる|いる}。"}
+  ],
+  "items": [
+    {"s":0,"text":"動物たち","kind":"word","en":"animals","es":"animales","reading":"{動物たち|どうぶつたち}"},
+    {"s":0,"text":"見てごらん","kind":"phrase","en":"look","es":"mira","reading":"{見|み}て{ごらん|ごらん}"},
+    {"s":1,"text":"うし","kind":"word","en":"cow","es":"vaca","reading":"{うし|うし}"},
+    {"s":1,"text":"ないている","kind":"phrase","en":"is mooing","es":"está mugiendo","reading":"{ない|ない}て{いる|いる}"},
+    {"s":2,"text":"やぎ","kind":"word","en":"goat","es":"cabra","reading":"{やぎ|やぎ}"},
+    {"s":2,"text":"メー、メー","kind":"word","en":"meh, meh","es":"be, be","reading":"{メー|めー}、{メー|めー}"},
+    {"s":3,"text":"うま","kind":"word","en":"horse","es":"caballo","reading":"{うま|うま}"},
+    {"s":3,"text":"ヒヒーン","kind":"word","en":"neigh","es":"hiiii","reading":"{ヒヒーン|ひひーん}"},
+    {"s":4,"text":"ぶた","kind":"word","en":"pig","es":"cerdo","reading":"{ぶた|ぶた}"},
+    {"s":4,"text":"ブーブー","kind":"word","en":"oink-oink","es":"oinc, oinc","reading":"{ブーブー|ぶーぶー}"},
+    {"s":5,"text":"にわとり","kind":"word","en":"chicken","es":"gallina","reading":"{にわとり|にわとり}"},
+    {"s":5,"text":"コッコッ","kind":"word","en":"cluck-cluck","es":"cloc, cloc","reading":"{コッコッ|こっこっ}"},
+    {"s":6,"text":"ほえている","kind":"phrase","en":"is barking","es":"está ladrando","reading":"{ほえ|ほえ}て{いる|いる}"},
+    {"s":7,"text":"農夫","kind":"word","en":"farmer","es":"granjero","reading":"{農夫|のうふ}"}
+  ]
+}

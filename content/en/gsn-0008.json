@@ -1,0 +1,45 @@
+{
+  "slug": "gsn-0008",
+  "kind": "story",
+  "level": 1,
+  "title": "What are you doing?",
+  "titles": {
+    "en": "What are you doing?",
+    "es": "¿Qué estás haciendo?"
+  },
+  "cover": "0008/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/en/0008/",
+  "license": "CC BY 3.0",
+  "credits": {
+    "author": "Nina Orange",
+    "illustrator": "Wiehan de Jager",
+    "translator": "",
+    "translator_es": "dohliam",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"I am singing.","en":"I am singing.","es":"Estoy cantando.","image":"0008/02"},
+    {"page":3,"text":"She is waving.","en":"She is waving.","es":"Está saludando con la mano.","image":"0008/03"},
+    {"page":4,"text":"I am clapping.","en":"I am clapping.","es":"Estoy aplaudiendo.","image":"0008/04"},
+    {"page":5,"text":"She is stretching.","en":"She is stretching.","es":"Está estirándose.","image":"0008/05"},
+    {"page":6,"text":"He is calling.","en":"He is calling.","es":"Está llamando.","image":"0008/06"},
+    {"page":7,"text":"I am answering.","en":"I am answering.","es":"Estoy respondiendo.","image":"0008/07"},
+    {"page":8,"text":"She is listening.","en":"She is listening.","es":"Está escuchando.","image":"0008/08"},
+    {"page":9,"text":"What are you doing?","en":"What are you doing?","es":"¿Qué estás haciendo?","image":"0008/09"}
+  ],
+  "items": [
+    {"s":0,"text":"I am","kind":"phrase","en":"the speaker is","es":"yo estoy"},
+    {"s":0,"text":"singing","kind":"word","en":"making music with your voice","es":"cantando"},
+    {"s":1,"text":"She","kind":"word","en":"a girl or woman","es":"ella"},
+    {"s":1,"text":"waving","kind":"word","en":"moving a hand to greet someone","es":"saludando con la mano"},
+    {"s":2,"text":"clapping","kind":"word","en":"hitting your hands together","es":"aplaudiendo"},
+    {"s":3,"text":"stretching","kind":"word","en":"making your body longer","es":"estirándose"},
+    {"s":4,"text":"He","kind":"word","en":"a boy or man","es":"él"},
+    {"s":4,"text":"calling","kind":"word","en":"trying to get someone's attention","es":"llamando"},
+    {"s":5,"text":"answering","kind":"word","en":"replying to someone","es":"respondiendo"},
+    {"s":6,"text":"listening","kind":"word","en":"paying attention to sounds","es":"escuchando"},
+    {"s":7,"text":"What are you","kind":"phrase","en":"asking about someone's action","es":"qué estás"},
+    {"s":7,"text":"doing","kind":"word","en":"carrying out an action","es":"haciendo"}
+  ]
+}

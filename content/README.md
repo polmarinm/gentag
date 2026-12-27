@@ -39,7 +39,13 @@ The stories marked CC BY-NC can't be used to make money.
 npm run catalog:import -- nb     # the 40 stories, split and paired with their translations
 ```
 
-Then, by hand: go through the pages it lists, choose the cards, write the
+```bash
+npm run catalog:prepare -- nb    # fits the translations to each sentence, chooses cards and puts the stories in order
+```
+
+`prepare` asks a model, which never touches the text itself, and checks each answer against it.
+The Danish path was done by hand instead, and English, Italian and Japanese with `prepare`.
+Then, by hand: go through the pages it lists, look over the cards, write the
 `phrases-*` files and put everything in order in `_path.json`. `npm test` says
 what is missing.
 

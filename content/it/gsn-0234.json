@@ -1,0 +1,59 @@
+{
+  "slug": "gsn-0234",
+  "kind": "story",
+  "level": 2,
+  "title": "Andiswa stella del calcio",
+  "titles": {
+    "en": "Andiswa Soccer Star",
+    "es": "Andiswa, la estrella de fútbol"
+  },
+  "cover": "0234/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/it/0234/",
+  "license": "CC BY-NC 3.0",
+  "credits": {
+    "author": "Eden Daniels",
+    "illustrator": "Eden Daniels",
+    "translator": "Laura Pighini",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"Andiswa guardava i ragazzi giocare a calcio.","en":"Andiswa watched the boys play soccer.","es":"Andiswa miraba a los chicos jugar al fútbol.","image":"0234/02"},
+    {"page":2,"text":"Lei desiderava poter unirsi a loro.","en":"She wished she could join them.","es":"Deseaba poder unirse a ellos.","image":"0234/02"},
+    {"page":2,"text":"Chiese al coach se poteva esercitarsi con loro.","en":"She asked the coach if she could practise with them.","es":"Le preguntó al entrenador si podía entrenar con ellos.","image":"0234/02"},
+    {"page":3,"text":"Il coach si mise le mani sui fianchi “In questa scuola, solo i ragazzi possono giocare a calcio.”","en":"The coach put his hands on his hips. “At this school, only boys can play soccer.”","es":"El entrenador se puso las manos en las caderas. «En esta escuela, solo los chicos pueden jugar al fútbol».","image":"0234/03"},
+    {"page":3,"text":"Disse.","en":"He said.","es":"Dijo.","image":"0234/03"},
+    {"page":4,"text":"I ragazzi le dissero di andare a giocare a pallavolo.","en":"The boys told her to go and play volleyball.","es":"Los chicos le dijeron que fuera a jugar al voleibol.","image":"0234/04"},
+    {"page":4,"text":"Dicevano che pallavolo era per le ragazze, mentre calcio era per i ragazzi.","en":"They said volleyball was for girls, while soccer was for boys.","es":"Decían que el voleibol era para las chicas, mientras que el fútbol era para los chicos.","image":"0234/04"},
+    {"page":4,"text":"Andiswa era arrabbiata.","en":"Andiswa was angry.","es":"Andiswa estaba enfadada.","image":"0234/04"},
+    {"page":5,"text":"Il giorno seguente, a scuola si teneva una grande partita di calcio.","en":"The next day, there was a big soccer match at school.","es":"Al día siguiente, había un gran partido de fútbol en la escuela.","image":"0234/05"},
+    {"page":5,"text":"Il coach era preoccupato perché il suo miglior giocatore era ammalato e non poteva giocare.","en":"The coach was worried because his best player was ill and couldn’t play.","es":"El entrenador estaba preocupado porque su mejor jugador estaba enfermo y no podía jugar.","image":"0234/05"},
+    {"page":6,"text":"Andiswa corse dal coach e lo pregò di farla giocare.","en":"Andiswa ran to the coach and begged him to let her play.","es":"Andiswa corrió hacia el entrenador y le rogó que la dejara jugar.","image":"0234/06"},
+    {"page":6,"text":"Il coach non era convinto su cosa fare.","en":"The coach wasn’t sure what to do.","es":"El entrenador no estaba seguro de qué hacer.","image":"0234/06"},
+    {"page":6,"text":"Alla fine decise che Andiswa poteva far parte della squadra.","en":"In the end, he decided that Andiswa could be part of the team.","es":"Al final, decidió que Andiswa podía formar parte del equipo.","image":"0234/06"},
+    {"page":7,"text":"La partita era dura.","en":"The match was tough.","es":"El partido fue duro.","image":"0234/07"},
+    {"page":7,"text":"Nessuno segnò un goal fino a metà tempo.","en":"Nobody scored a goal until half-time.","es":"Nadie marcó un gol hasta el descanso.","image":"0234/07"},
+    {"page":8,"text":"Durante il secondo tempo della partita, uno dei ragazzi passò la palla a Andiswa.","en":"During the second half of the match, one of the boys passed the ball to Andiswa.","es":"Durante la segunda parte del partido, uno de los chicos le pasó el balón a Andiswa.","image":"0234/08"},
+    {"page":8,"text":"Lei si avvicinò velocemente alla porta.","en":"She moved quickly towards the goal.","es":"Se acercó rápidamente a la portería.","image":"0234/08"},
+    {"page":8,"text":"Calciò la palla fortissimo e segnò.","en":"She kicked the ball very hard and scored.","es":"Chutó el balón con mucha fuerza y marcó.","image":"0234/08"},
+    {"page":9,"text":"La folla impazzì di gioia.","en":"The crowd went wild with joy.","es":"La multitud enloqueció de alegría.","image":"0234/09"},
+    {"page":9,"text":"Da quel giorno, anche le ragazze poterono giocare a calcio a scuola.","en":"From that day on, girls could also play soccer at school.","es":"Desde ese día, las chicas también pudieron jugar al fútbol en la escuela.","image":"0234/09"}
+  ],
+  "items": [
+    {"s":1,"text":"unirsi a loro","kind":"phrase","en":"join them","es":"unirse a ellos"},
+    {"s":2,"text":"Chiese al coach","kind":"phrase","en":"She asked the coach","es":"Le preguntó al entrenador"},
+    {"s":3,"text":"le mani sui fianchi","kind":"phrase","en":"his hands on his hips","es":"las manos en las caderas"},
+    {"s":3,"text":"solo i ragazzi","kind":"phrase","en":"only boys","es":"solo los chicos"},
+    {"s":5,"text":"andare a giocare","kind":"phrase","en":"go and play","es":"ir a jugar"},
+    {"s":6,"text":"per le ragazze","kind":"phrase","en":"for girls","es":"para las chicas"},
+    {"s":6,"text":"per i ragazzi","kind":"phrase","en":"for boys","es":"para los chicos"},
+    {"s":7,"text":"era arrabbiata","kind":"phrase","en":"was angry","es":"estaba enfadada"},
+    {"s":9,"text":"era preoccupato","kind":"phrase","en":"was worried","es":"estaba preocupado"},
+    {"s":10,"text":"corse dal coach","kind":"phrase","en":"ran to the coach","es":"corrió hacia el entrenador"},
+    {"s":12,"text":"far parte della squadra","kind":"phrase","en":"be part of the team","es":"formar parte del equipo"},
+    {"s":13,"text":"La partita era dura","kind":"clause","en":"The match was tough","es":"El partido fue duro"},
+    {"s":15,"text":"Durante il secondo tempo","kind":"phrase","en":"During the second half","es":"Durante la segunda parte"},
+    {"s":18,"text":"impazzì di gioia","kind":"phrase","en":"went wild with joy","es":"enloqueció de alegría"}
+  ]
+}

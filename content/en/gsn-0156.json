@@ -1,0 +1,43 @@
+{
+  "slug": "gsn-0156",
+  "kind": "story",
+  "level": 1,
+  "title": "The hungry crocodile",
+  "titles": {
+    "en": "The hungry crocodile",
+    "es": "El cocodrilo hambriento"
+  },
+  "cover": "0156/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/en/0156/",
+  "license": "CC BY 3.0",
+  "credits": {
+    "author": "Christian G.",
+    "illustrator": "Wiehan de Jager",
+    "translator": "",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"Once there was a very hungry crocodile.","en":"Once there was a very hungry crocodile.","es":"Había una vez un cocodrilo muy hambriento.","image":"0156/02"},
+    {"page":3,"text":"He searched for food slowly and quietly.","en":"He searched for food slowly and quietly.","es":"Buscó comida despacio y en silencio.","image":"0156/03"},
+    {"page":3,"text":"And then…","en":"And then…","es":"Y entonces…","image":"0156/03"},
+    {"page":4,"text":"POW!!!","en":"POW!!!","es":"¡PUM!","image":"0156/04"},
+    {"page":4,"text":"The crocodile strikes!","en":"The crocodile strikes!","es":"¡El cocodrilo ataca!","image":"0156/04"},
+    {"page":5,"text":"After that he is no longer hungry, and he is happy.","en":"After that he is no longer hungry, and he is happy.","es":"Después de eso, ya no tiene hambre y está contento.","image":"0156/05"},
+    {"page":6,"text":"Until he gets hungry again.","en":"Until he gets hungry again.","es":"Hasta que vuelve a tener hambre.","image":"0156/06"}
+  ],
+  "items": [
+    {"s":0,"text":"very hungry","kind":"phrase","en":"having a strong need for food","es":"muy hambriento"},
+    {"s":1,"text":"searched for food","kind":"phrase","en":"looked for something to eat","es":"buscó comida"},
+    {"s":1,"text":"slowly and quietly","kind":"phrase","en":"without hurry or noise","es":"despacio y en silencio"},
+    {"s":2,"text":"And then…","kind":"phrase","en":"what happened next","es":"Y entonces…"},
+    {"s":3,"text":"POW!!!","kind":"word","en":"a sound like a sudden hit","es":"¡PUM!"},
+    {"s":4,"text":"The crocodile","kind":"phrase","en":"the large reptile","es":"El cocodrilo"},
+    {"s":4,"text":"strikes!","kind":"word","en":"hits or attacks suddenly","es":"¡ataca!"},
+    {"s":5,"text":"no longer hungry","kind":"phrase","en":"not needing food now","es":"ya no tiene hambre"},
+    {"s":5,"text":"he is happy","kind":"phrase","en":"he feels good","es":"está contento"},
+    {"s":6,"text":"Until he gets","kind":"phrase","en":"up to the time he becomes","es":"Hasta que se pone"},
+    {"s":6,"text":"hungry again","kind":"phrase","en":"needing food another time","es":"hambriento otra vez"}
+  ]
+}

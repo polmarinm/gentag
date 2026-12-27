@@ -1,0 +1,45 @@
+{
+  "slug": "gsn-0008",
+  "kind": "story",
+  "level": 1,
+  "title": "なにしてるの？",
+  "titles": {
+    "en": "What are you doing?",
+    "es": "¿Qué estás haciendo?"
+  },
+  "cover": "0008/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-japan/stories/ja/0008/",
+  "license": "CC BY 3.0",
+  "credits": {
+    "author": "Nina Orange",
+    "illustrator": "Wiehan de Jager",
+    "translator": "dohliam",
+    "translator_es": "dohliam",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"ぼくは歌を歌っている。","en":"I am singing.","es":"Estoy cantando.","image":"0008/02","reading":"{ぼく|ぼく}は{歌|うた}を{歌っ|うたっ}て{いる|いる}。"},
+    {"page":3,"text":"彼女は手を振っている。","en":"She is waving.","es":"Está saludando con la mano.","image":"0008/03","reading":"{彼女|かのじょ}は{手|て}を{振っ|ふっ}て{いる|いる}。"},
+    {"page":4,"text":"ぼくは手を叩いている。","en":"I am clapping.","es":"Estoy dando palmas.","image":"0008/04","reading":"{ぼく|ぼく}は{手|て}を{叩い|たたい}て{いる|いる}。"},
+    {"page":5,"text":"彼女は腕を伸ばしている。","en":"She is stretching her arms.","es":"Está estirando los brazos.","image":"0008/05","reading":"{彼女|かのじょ}は{腕|うで}を{伸ばし|のばし}て{いる|いる}。"},
+    {"page":6,"text":"彼は呼んでいる。","en":"He is calling.","es":"Está llamando.","image":"0008/06","reading":"{彼|かれ}は{呼ん|よん}で{いる|いる}。"},
+    {"page":7,"text":"ぼくは答えた。","en":"I answered.","es":"Respondí.","image":"0008/07","reading":"{ぼく|ぼく}は{答え|こたえ}た。"},
+    {"page":8,"text":"彼女は聞いている。","en":"She is listening.","es":"Está escuchando.","image":"0008/08","reading":"{彼女|かのじょ}は{聞い|きい}て{いる|いる}。"},
+    {"page":9,"text":"なにしてるの？","en":"What are you doing?","es":"¿Qué estás haciendo?","image":"0008/09","reading":"{なに|なに}し{てる|てる}の？"}
+  ],
+  "items": [
+    {"s":0,"text":"ぼくは","kind":"phrase","en":"I","es":"I","reading":"{ぼく|ぼく}は"},
+    {"s":0,"text":"歌を歌っている","kind":"phrase","en":"am singing a song","es":"estoy cantando una canción","reading":"{歌|うた}を{歌っ|うたっ}て{いる|いる}"},
+    {"s":1,"text":"彼女は","kind":"phrase","en":"she","es":"ella","reading":"{彼女|かのじょ}は"},
+    {"s":1,"text":"手を振っている","kind":"phrase","en":"is waving","es":"está saludando con la mano","reading":"{手|て}を{振っ|ふっ}て{いる|いる}"},
+    {"s":2,"text":"手を叩いている","kind":"phrase","en":"am clapping","es":"estoy dando palmas","reading":"{手|て}を{叩い|たたい}て{いる|いる}"},
+    {"s":3,"text":"腕を伸ばしている","kind":"phrase","en":"is stretching her arms","es":"está estirando los brazos","reading":"{腕|うで}を{伸ばし|のばし}て{いる|いる}"},
+    {"s":4,"text":"彼は","kind":"phrase","en":"he","es":"él","reading":"{彼|かれ}は"},
+    {"s":4,"text":"呼んでいる","kind":"phrase","en":"is calling","es":"está llamando","reading":"{呼ん|よん}で{いる|いる}"},
+    {"s":5,"text":"答えた","kind":"word","en":"answered","es":"respondí","reading":"{答え|こたえ}た"},
+    {"s":6,"text":"聞いている","kind":"phrase","en":"is listening","es":"está escuchando","reading":"{聞い|きい}て{いる|いる}"},
+    {"s":7,"text":"なに","kind":"word","en":"what","es":"qué","reading":"{なに|なに}"},
+    {"s":7,"text":"してるの","kind":"phrase","en":"are doing","es":"estás haciendo","reading":"し{てる|てる}の"}
+  ]
+}

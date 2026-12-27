@@ -1,0 +1,59 @@
+{
+  "slug": "gsn-0296",
+  "kind": "story",
+  "level": 2,
+  "title": "Tom il venditore di banane",
+  "titles": {
+    "en": "Tom the banana seller",
+    "es": "Tom, el vendedor de plátanos"
+  },
+  "cover": "0296/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/it/0296/",
+  "license": "CC BY 4.0",
+  "credits": {
+    "author": "Humphreys Odunga",
+    "illustrator": "Zablon Alex Nguku",
+    "translator": "Laura Pighini",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"Tom porta un cesto di banane mature.","en":"Tom carries a basket of ripe bananas.","es":"Tom lleva una cesta de plátanos maduros.","image":"0296/02"},
+    {"page":3,"text":"Tom va al mercato per vendere le banane.","en":"Tom goes to the market to sell the bananas.","es":"Tom va al mercado a vender los plátanos.","image":"0296/03"},
+    {"page":4,"text":"La gente al mercato compra la frutta.","en":"People at the market buy fruit.","es":"La gente compra fruta en el mercado.","image":"0296/04"},
+    {"page":5,"text":"Ma nessuno compra le banane di Tom.","en":"But no one buys Tom’s bananas.","es":"Pero nadie compra los plátanos de Tom.","image":"0296/05"},
+    {"page":5,"text":"Preferiscono comprare la frutta dalle donne.","en":"They prefer to buy fruit from women.","es":"Prefieren comprar fruta a las mujeres.","image":"0296/05"},
+    {"page":6,"text":"“Nella nostra comunità, solo le donne vendono frutta” dice la gente.","en":"“In our community, only women sell fruit,” people say.","es":"«En nuestra comunidad, solo las mujeres venden fruta», dice la gente.","image":"0296/06"},
+    {"page":6,"text":"“Che uomo è questo?” chiede la gente.","en":"“What kind of man is this?” people ask.","es":"«¿Qué clase de hombre es este?», pregunta la gente.","image":"0296/06"},
+    {"page":7,"text":"Ma Tom non si arrende.","en":"But Tom does not give up.","es":"Pero Tom no se rinde.","image":"0296/07"},
+    {"page":7,"text":"Urla “Comprate le mie banane!","en":"He shouts, “Buy my bananas!","es":"Grita: «¡Comprad mis plátanos!","image":"0296/07"},
+    {"page":7,"text":"Le mie dolci, mature banane!”","en":"My sweet, ripe bananas!”","es":"¡Mis plátanos dulces y maduros!»","image":"0296/07"},
+    {"page":8,"text":"Una donna prende un po’ di banane dal cesto.","en":"A woman takes some bananas from the basket.","es":"Una mujer coge unos plátanos de la cesta.","image":"0296/08"},
+    {"page":8,"text":"Le osserva attentamente.","en":"She looks at them carefully.","es":"Los observa atentamente.","image":"0296/08"},
+    {"page":9,"text":"La donna compra le banane.","en":"The woman buys the bananas.","es":"La mujer compra los plátanos.","image":"0296/09"},
+    {"page":10,"text":"Altra gente va al suo banco.","en":"Other people go to his stall.","es":"Otra gente va a su puesto.","image":"0296/10"},
+    {"page":10,"text":"Comprano le banane di Tom e le mangiano.","en":"They buy Tom’s bananas and eat them.","es":"Compran los plátanos de Tom y se los comen.","image":"0296/10"},
+    {"page":11,"text":"Presto, il cesto è vuoto.","en":"Soon, the basket is empty.","es":"Pronto, la cesta está vacía.","image":"0296/11"},
+    {"page":11,"text":"Tom conta i soldi che ha guadagnato.","en":"Tom counts the money he has earned.","es":"Tom cuenta el dinero que ha ganado.","image":"0296/11"},
+    {"page":12,"text":"Poi Tom compra sapone, zucchero e pane.","en":"Then Tom buys soap, sugar, and bread.","es":"Luego Tom compra jabón, azúcar y pan.","image":"0296/12"},
+    {"page":12,"text":"Mette le cose nel suo cesto.","en":"He puts the things in his basket.","es":"Pone las cosas en su cesta.","image":"0296/12"},
+    {"page":13,"text":"Tom bilancia il cesto sulla sua testa e torna a casa.","en":"Tom balances the basket on his head and goes home.","es":"Tom equilibra la cesta sobre su cabeza y vuelve a casa.","image":"0296/13"}
+  ],
+  "items": [
+    {"s":0,"text":"un cesto di banane","kind":"phrase","en":"a basket of bananas","es":"una cesta de plátanos"},
+    {"s":0,"text":"banane mature","kind":"phrase","en":"ripe bananas","es":"plátanos maduros"},
+    {"s":1,"text":"al mercato","kind":"phrase","en":"to the market","es":"al mercado"},
+    {"s":2,"text":"compra la frutta","kind":"phrase","en":"buys fruit","es":"compra fruta"},
+    {"s":4,"text":"comprare la frutta","kind":"phrase","en":"to buy fruit","es":"comprar fruta"},
+    {"s":5,"text":"solo le donne","kind":"phrase","en":"only women","es":"solo las mujeres"},
+    {"s":7,"text":"non si arrende","kind":"phrase","en":"does not give up","es":"no se rinde"},
+    {"s":9,"text":"dolci, mature banane","kind":"phrase","en":"sweet, ripe bananas","es":"plátanos dulces y maduros"},
+    {"s":10,"text":"un po’ di banane","kind":"phrase","en":"some bananas","es":"unos plátanos"},
+    {"s":11,"text":"attentamente","kind":"word","en":"carefully","es":"atentamente"},
+    {"s":13,"text":"al suo banco","kind":"phrase","en":"to his stall","es":"a su puesto"},
+    {"s":14,"text":"e le mangiano","kind":"phrase","en":"and eat them","es":"y se los comen"},
+    {"s":15,"text":"il cesto è vuoto","kind":"clause","en":"the basket is empty","es":"la cesta está vacía"},
+    {"s":16,"text":"i soldi","kind":"phrase","en":"the money","es":"el dinero"}
+  ]
+}

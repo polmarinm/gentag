@@ -1,0 +1,47 @@
+{
+  "slug": "gsn-0302",
+  "kind": "story",
+  "level": 1,
+  "title": "火",
+  "titles": {
+    "en": "Fire",
+    "es": "El fuego"
+  },
+  "cover": "0302/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-japan/stories/ja/0302/",
+  "license": "CC BY 3.0",
+  "credits": {
+    "author": "Deborah Namugosa, Beatrice Nabune, Alison Tukei, Rose Sabano",
+    "illustrator": "Rob Owen",
+    "translator": "Chihiro Kato",
+    "translator_es": "Espen Stranger-Johannessen",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"ほら、火だ！","en":"Look, fire!","es":"¡Mira, fuego!","image":"0302/02","reading":"{ほら|ほら}、{火|ひ}だ！"},
+    {"page":3,"text":"火は燃えます。","en":"Fire burns.","es":"El fuego quema.","image":"0302/03","reading":"{火|ひ}は{燃え|もえ}{ます|ます}。"},
+    {"page":4,"text":"火で料理をします。","en":"We cook with fire.","es":"Cocinamos con fuego.","image":"0302/04","reading":"{火|ひ}で{料理|りょうり}をし{ます|ます}。"},
+    {"page":5,"text":"火は暖かさを与えてくれます。","en":"Fire gives us warmth.","es":"El fuego nos da calor.","image":"0302/05","reading":"{火|ひ}は{暖かさ|あたたかさ}を{与え|あたえ}て{くれ|くれ}{ます|ます}。"},
+    {"page":6,"text":"火は明かりを与えてくれます。","en":"Fire gives us light.","es":"El fuego nos da luz.","image":"0302/06","reading":"{火|ひ}は{明かり|あかり}を{与え|あたえ}て{くれ|くれ}{ます|ます}。"},
+    {"page":7,"text":"見て、火だ！","en":"Look, fire!","es":"¡Mira, fuego!","image":"0302/07","reading":"{見|み}て、{火|ひ}だ！"},
+    {"page":8,"text":"火はとても素晴らしいものです。","en":"Fire is a very wonderful thing.","es":"El fuego es algo muy maravilloso.","image":"0302/08","reading":"{火|ひ}は{とても|とても}{素晴らし|すばらし}い{もの|もの}{です|です}。"},
+    {"page":9,"text":"そして火は強い力を持っています。","en":"And fire has great power.","es":"Y el fuego tiene mucha fuerza.","image":"0302/09","reading":"{そして|そして}{火|ひ}は{強|つよ}い{力|ちから}を{持っ|もっ}てい{ます|ます}。"}
+  ],
+  "items": [
+    {"s":0,"text":"ほら","kind":"word","en":"Look","es":"Mira","reading":"{ほら|ほら}"},
+    {"s":0,"text":"火だ","kind":"phrase","en":"It's fire","es":"Es fuego","reading":"{火|ひ}だ"},
+    {"s":1,"text":"火","kind":"word","en":"fire","es":"fuego","reading":"{火|ひ}"},
+    {"s":1,"text":"燃えます","kind":"word","en":"burns","es":"quema","reading":"{燃え|もえ}{ます|ます}"},
+    {"s":2,"text":"火で","kind":"phrase","en":"with fire","es":"con fuego","reading":"{火|ひ}で"},
+    {"s":2,"text":"料理をします","kind":"clause","en":"cook a meal","es":"cocinar","reading":"{料理|りょうり}をし{ます|ます}"},
+    {"s":3,"text":"火は","kind":"phrase","en":"fire","es":"el fuego","reading":"{火|ひ}は"},
+    {"s":3,"text":"暖かさを与えてくれます","kind":"clause","en":"gives us warmth","es":"nos da calor","reading":"{暖かさ|あたたかさ}を{与え|あたえ}て{くれ|くれ}{ます|ます}"},
+    {"s":4,"text":"明かりを与えてくれます","kind":"clause","en":"gives us light","es":"nos da luz","reading":"{明かり|あかり}を{与え|あたえ}て{くれ|くれ}{ます|ます}"},
+    {"s":5,"text":"見て","kind":"word","en":"Look","es":"Mira","reading":"{見|み}て"},
+    {"s":6,"text":"とても素晴らしい","kind":"phrase","en":"very wonderful","es":"muy maravilloso","reading":"{とても|とても}{素晴らし|すばらし}い"},
+    {"s":6,"text":"ものです","kind":"phrase","en":"is a thing","es":"es algo","reading":"{もの|もの}{です|です}"},
+    {"s":7,"text":"強い力","kind":"phrase","en":"great power","es":"mucha fuerza","reading":"{強|つよ}い{力|ちから}"},
+    {"s":7,"text":"持っています","kind":"clause","en":"has","es":"tiene","reading":"{持っ|もっ}てい{ます|ます}"}
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "slug": "gsn-0302",
+  "kind": "story",
+  "level": 1,
+  "title": "Fuoco",
+  "titles": {
+    "en": "Fire",
+    "es": "El fuego"
+  },
+  "cover": "0302/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/it/0302/",
+  "license": "CC BY 3.0",
+  "credits": {
+    "author": "Deborah Namugosa, Beatrice Nabune, Alison Tukei, Rose Sabano",
+    "illustrator": "Rob Owen",
+    "translator": "Laura Pighini",
+    "translator_es": "Espen Stranger-Johannessen",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"Guarda, il fuoco!","en":"Look, the fire!","es":"¡Mira, el fuego!","image":"0302/02"},
+    {"page":3,"text":"Il fuoco brucia.","en":"The fire burns.","es":"El fuego quema.","image":"0302/03"},
+    {"page":4,"text":"Il fuoco cucina.","en":"The fire cooks.","es":"El fuego cocina.","image":"0302/04"},
+    {"page":5,"text":"Il fuoco riscalda.","en":"The fire warms.","es":"El fuego calienta.","image":"0302/05"},
+    {"page":6,"text":"Il fuoco dà luce.","en":"The fire gives light.","es":"El fuego da luz.","image":"0302/06"},
+    {"page":7,"text":"Guarda, il fuoco!","en":"Look, the fire!","es":"¡Mira, el fuego!","image":"0302/07"},
+    {"page":8,"text":"Il fuoco è meraviglioso.","en":"The fire is wonderful.","es":"El fuego es maravilloso.","image":"0302/08"},
+    {"page":9,"text":"Ed è potente.","en":"And it is powerful.","es":"Y es poderoso.","image":"0302/09"}
+  ],
+  "items": [
+    {"s":0,"text":"Guarda, il fuoco!","kind":"clause","en":"Look, the fire!","es":"¡Mira, el fuego!"},
+    {"s":1,"text":"Il fuoco","kind":"phrase","en":"The fire","es":"El fuego"},
+    {"s":1,"text":"brucia","kind":"word","en":"burns","es":"quema"},
+    {"s":2,"text":"Il fuoco cucina.","kind":"clause","en":"The fire cooks.","es":"El fuego cocina."},
+    {"s":3,"text":"riscalda","kind":"word","en":"warms","es":"calienta"},
+    {"s":4,"text":"dà luce","kind":"phrase","en":"gives light","es":"da luz"},
+    {"s":5,"text":"Guarda","kind":"word","en":"Look","es":"Mira"},
+    {"s":6,"text":"è meraviglioso","kind":"phrase","en":"is wonderful","es":"es maravilloso"},
+    {"s":7,"text":"Ed è","kind":"phrase","en":"And it is","es":"Y es"},
+    {"s":7,"text":"potente","kind":"word","en":"powerful","es":"poderoso"}
+  ]
+}

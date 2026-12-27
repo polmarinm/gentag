@@ -1,0 +1,47 @@
+{
+  "slug": "gsn-0067",
+  "kind": "story",
+  "level": 1,
+  "title": "Cooking",
+  "titles": {
+    "en": "Cooking",
+    "es": "Cocinando"
+  },
+  "cover": "0067/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/en/0067/",
+  "license": "CC BY-NC 3.0",
+  "credits": {
+    "author": "Clare Verbeek, Thembani Dladla, Zanele Buthelezi",
+    "illustrator": "Kathy Arbuckle, Ingrid Schechter",
+    "translator": "",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"I peel the potatoes.","en":"I peel the potatoes.","es":"Pelo las patatas.","image":"0067/02"},
+    {"page":3,"text":"I chop a cabbage.","en":"I chop a cabbage.","es":"Troceo una col.","image":"0067/03"},
+    {"page":4,"text":"I grate the carrots.","en":"I grate the carrots.","es":"Rallo las zanahorias.","image":"0067/04"},
+    {"page":5,"text":"I wash the beans.","en":"I wash the beans.","es":"Lavo las judías.","image":"0067/05"},
+    {"page":6,"text":"I cut the butternut.","en":"I cut the butternut.","es":"Corto la calabaza butternut.","image":"0067/06"},
+    {"page":7,"text":"I chop the spinach.","en":"I chop the spinach.","es":"Troceo las espinacas.","image":"0067/07"},
+    {"page":8,"text":"My mom chops the onions.","en":"My mom chops the onions.","es":"Mi mamá trocea las cebollas.","image":"0067/08"},
+    {"page":9,"text":"Onions make me cry when they are chopped.","en":"Onions make me cry when they are chopped.","es":"Las cebollas me hacen llorar cuando las trocean.","image":"0067/09"}
+  ],
+  "items": [
+    {"s":0,"text":"I peel","kind":"phrase","en":"I remove the skin","es":"Pelo"},
+    {"s":0,"text":"the potatoes","kind":"phrase","en":"the potato vegetables","es":"las patatas"},
+    {"s":1,"text":"I chop","kind":"phrase","en":"I cut into pieces","es":"Troceo"},
+    {"s":1,"text":"a cabbage","kind":"phrase","en":"a leafy vegetable","es":"una col"},
+    {"s":2,"text":"I grate","kind":"phrase","en":"I cut into tiny pieces with a grater","es":"Rallo"},
+    {"s":2,"text":"the carrots","kind":"phrase","en":"the orange vegetables","es":"las zanahorias"},
+    {"s":3,"text":"I wash","kind":"phrase","en":"I clean with water","es":"Lavo"},
+    {"s":3,"text":"the beans","kind":"phrase","en":"the beans","es":"las judías"},
+    {"s":4,"text":"I cut","kind":"phrase","en":"I use a knife to divide","es":"Corto"},
+    {"s":4,"text":"the butternut","kind":"phrase","en":"the butternut squash","es":"la calabaza butternut"},
+    {"s":5,"text":"the spinach","kind":"phrase","en":"the leafy green vegetable","es":"las espinacas"},
+    {"s":6,"text":"My mom","kind":"phrase","en":"my mother","es":"Mi mamá"},
+    {"s":6,"text":"the onions","kind":"phrase","en":"the round vegetables","es":"las cebollas"},
+    {"s":7,"text":"make me cry","kind":"phrase","en":"cause tears to come","es":"me hacen llorar"}
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "slug": "gsn-0027",
+  "kind": "story",
+  "level": 2,
+  "title": "Decision",
+  "titles": {
+    "en": "Decision",
+    "es": "La decisión"
+  },
+  "cover": "0027/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/en/0027/",
+  "license": "CC BY 4.0",
+  "credits": {
+    "author": "Ursula Nafula",
+    "illustrator": "Vusi Malindi",
+    "translator": "",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"My village had many problems.","en":"My village had many problems.","es":"Mi pueblo tenía muchos problemas.","image":"0027/02"},
+    {"page":2,"text":"We made a long line to fetch water from one tap.","en":"We made a long line to fetch water from one tap.","es":"Hacíamos una larga cola para recoger agua de un solo grifo.","image":"0027/02"},
+    {"page":3,"text":"We waited for food donated by others.","en":"We waited for food donated by others.","es":"Esperábamos la comida que nos daban los demás.","image":"0027/03"},
+    {"page":4,"text":"We locked our houses early because of thieves.","en":"We locked our houses early because of thieves.","es":"Cerrábamos con llave nuestras casas temprano por los ladrones.","image":"0027/04"},
+    {"page":5,"text":"Many children dropped out of school.","en":"Many children dropped out of school.","es":"Muchos niños dejaban los estudios.","image":"0027/05"},
+    {"page":6,"text":"Young girls worked as maids in other villages.","en":"Young girls worked as maids in other villages.","es":"Las chicas jóvenes trabajaban como empleadas domésticas en otros pueblos.","image":"0027/06"},
+    {"page":7,"text":"Young boys roamed around the village while others worked on people’s farms.","en":"Young boys roamed around the village while others worked on people’s farms.","es":"Los chicos jóvenes vagaban por el pueblo mientras otros trabajaban en las granjas de la gente.","image":"0027/07"},
+    {"page":8,"text":"When the wind blew, waste paper hung on trees and fences.","en":"When the wind blew, waste paper hung on trees and fences.","es":"Cuando soplaba el viento, los papeles usados se quedaban enganchados en los árboles y las vallas.","image":"0027/08"},
+    {"page":9,"text":"People were cut by broken glass that was thrown carelessly.","en":"People were cut by broken glass that was thrown carelessly.","es":"La gente se cortaba con cristales rotos que alguien había tirado sin cuidado.","image":"0027/09"},
+    {"page":10,"text":"Then one day, the tap dried up and our containers were empty.","en":"Then one day, the tap dried up and our containers were empty.","es":"Entonces, un día, dejó de salir agua del grifo y nuestros recipientes se quedaron vacíos.","image":"0027/10"},
+    {"page":11,"text":"My father walked from house to house asking people to attend a village meeting.","en":"My father walked from house to house asking people to attend a village meeting.","es":"Mi padre fue de casa en casa pidiendo a la gente que asistiera a una reunión del pueblo.","image":"0027/11"},
+    {"page":12,"text":"People gathered under a big tree and listened.","en":"People gathered under a big tree and listened.","es":"La gente se reunió bajo un árbol grande y escuchó.","image":"0027/12"},
+    {"page":13,"text":"My father stood up and said, “We need to work together to solve our problems.”","en":"My father stood up and said, “We need to work together to solve our problems.”","es":"Mi padre se puso de pie y dijo: «Tenemos que trabajar juntos para resolver nuestros problemas».","image":"0027/13"},
+    {"page":14,"text":"Eight-year-old Juma, sitting on a tree trunk shouted, “I can help with cleaning up.”","en":"Eight-year-old Juma, sitting on a tree trunk shouted, “I can help with cleaning up.”","es":"Juma, de ocho años, sentado en el tronco de un árbol, gritó: «¡Puedo ayudar a limpiar!»","image":"0027/14"},
+    {"page":15,"text":"One woman said, “The women can join me to grow food.”","en":"One woman said, “The women can join me to grow food.”","es":"Una mujer dijo: «Las mujeres pueden unirse a mí para cultivar alimentos».","image":"0027/15"},
+    {"page":16,"text":"Another man stood up and said, “The men will dig a well.”","en":"Another man stood up and said, “The men will dig a well.”","es":"Otro hombre se puso de pie y dijo: «Los hombres cavarán un pozo».","image":"0027/16"},
+    {"page":17,"text":"We all shouted with one voice, “We must change our lives.”","en":"We all shouted with one voice, “We must change our lives.”","es":"Todos gritamos a una: «Debemos cambiar nuestras vidas».","image":"0027/17"},
+    {"page":17,"text":"From that day we worked together to solve our problems.","en":"From that day we worked together to solve our problems.","es":"Desde aquel día, trabajamos juntos para resolver nuestros problemas.","image":"0027/17"}
+  ],
+  "items": [
+    {"s":0,"text":"many problems","kind":"phrase","en":"a lot of difficulties","es":"muchos problemas"},
+    {"s":1,"text":"from one tap","kind":"phrase","en":"from a single water tap","es":"de un solo grifo"},
+    {"s":2,"text":"waited for food","kind":"phrase","en":"stayed until food came","es":"esperábamos la comida"},
+    {"s":3,"text":"locked our houses","kind":"phrase","en":"closed our homes with a key","es":"cerrábamos nuestras casas con llave"},
+    {"s":4,"text":"dropped out of school","kind":"phrase","en":"stopped going to school","es":"dejaban los estudios"},
+    {"s":5,"text":"worked as maids","kind":"phrase","en":"did housework for others","es":"trabajaban como empleadas domésticas"},
+    {"s":6,"text":"roamed around the village","kind":"phrase","en":"walked around the village","es":"vagaban por el pueblo"},
+    {"s":7,"text":"When the wind blew","kind":"clause","en":"at the time the wind was moving","es":"Cuando soplaba el viento"},
+    {"s":8,"text":"broken glass","kind":"phrase","en":"glass in pieces","es":"cristales rotos"},
+    {"s":9,"text":"dried up","kind":"phrase","en":"became completely dry","es":"dejó de tener agua"},
+    {"s":10,"text":"from house to house","kind":"phrase","en":"going to each home in turn","es":"de casa en casa"},
+    {"s":11,"text":"under a big tree","kind":"phrase","en":"below a large tree","es":"bajo un árbol grande"},
+    {"s":12,"text":"work together","kind":"phrase","en":"do things as a team","es":"trabajar juntos"},
+    {"s":13,"text":"I can help with cleaning up.","kind":"clause","en":"I am able to help make things tidy.","es":"Puedo ayudar a limpiar."}
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "slug": "gsn-0112",
+  "kind": "story",
+  "level": 1,
+  "title": "Il mio corpo",
+  "titles": {
+    "en": "My body",
+    "es": "Mi cuerpo"
+  },
+  "cover": "0112/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/it/0112/",
+  "license": "CC BY-NC 3.0",
+  "credits": {
+    "author": "Clare Verbeek, Thembani Dladla, Zanele Buthelezi",
+    "illustrator": "Mlungisi Dlamini, Ingrid Schechter",
+    "translator": "Laura Pighini",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"Posso correre con il mio corpo.","en":"I can run with my body.","es":"Puedo correr con mi cuerpo.","image":"0112/02"},
+    {"page":3,"text":"Posso saltare.","en":"I can jump.","es":"Puedo saltar.","image":"0112/03"},
+    {"page":4,"text":"Posso ballare.","en":"I can dance.","es":"Puedo bailar.","image":"0112/04"},
+    {"page":5,"text":"Posso nuotare.","en":"I can swim.","es":"Puedo nadar.","image":"0112/05"},
+    {"page":6,"text":"Posso saltare la corda.","en":"I can jump rope.","es":"Puedo saltar a la comba.","image":"0112/06"},
+    {"page":7,"text":"Posso calciare.","en":"I can kick.","es":"Puedo dar una patada.","image":"0112/07"},
+    {"page":8,"text":"Posso scappare.","en":"I can run away.","es":"Puedo escapar.","image":"0112/08"},
+    {"page":9,"text":"Ma non posso volare.","en":"But I can’t fly.","es":"Pero no puedo volar.","image":"0112/09"}
+  ],
+  "items": [
+    {"s":0,"text":"Posso correre","kind":"phrase","en":"I can run","es":"Puedo correr"},
+    {"s":0,"text":"con il mio corpo","kind":"phrase","en":"with my body","es":"con mi cuerpo"},
+    {"s":1,"text":"Posso","kind":"word","en":"I can","es":"puedo"},
+    {"s":1,"text":"saltare.","kind":"word","en":"jump","es":"saltar"},
+    {"s":2,"text":"ballare.","kind":"word","en":"dance","es":"bailar"},
+    {"s":3,"text":"nuotare.","kind":"word","en":"swim","es":"nadar"},
+    {"s":4,"text":"saltare la corda.","kind":"phrase","en":"jump rope","es":"saltar a la comba"},
+    {"s":5,"text":"calciare.","kind":"word","en":"kick","es":"dar una patada"},
+    {"s":6,"text":"scappare.","kind":"word","en":"run away","es":"escapar"},
+    {"s":7,"text":"Ma","kind":"word","en":"but","es":"pero"},
+    {"s":7,"text":"non posso volare.","kind":"phrase","en":"I can’t fly","es":"no puedo volar"}
+  ]
+}

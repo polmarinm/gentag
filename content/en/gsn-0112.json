@@ -1,0 +1,42 @@
+{
+  "slug": "gsn-0112",
+  "kind": "story",
+  "level": 1,
+  "title": "My body",
+  "titles": {
+    "en": "My body",
+    "es": "Mi cuerpo"
+  },
+  "cover": "0112/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/en/0112/",
+  "license": "CC BY-NC 3.0",
+  "credits": {
+    "author": "Clare Verbeek, Thembani Dladla, Zanele Buthelezi",
+    "illustrator": "Mlungisi Dlamini, Ingrid Schechter",
+    "translator": "",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"I can run with it.","en":"I can run with it.","es":"Con ello puedo correr.","image":"0112/02"},
+    {"page":3,"text":"I can jump with it.","en":"I can jump with it.","es":"Con ello puedo saltar.","image":"0112/03"},
+    {"page":4,"text":"I can dance with it.","en":"I can dance with it.","es":"Con ello puedo bailar.","image":"0112/04"},
+    {"page":5,"text":"I can swim with it.","en":"I can swim with it.","es":"Con ello puedo nadar.","image":"0112/05"},
+    {"page":6,"text":"I can skip with it.","en":"I can skip with it.","es":"Con ello puedo saltar.","image":"0112/06"},
+    {"page":7,"text":"I can kick with it.","en":"I can kick with it.","es":"Con ello puedo dar una patada.","image":"0112/07"},
+    {"page":8,"text":"I can escape with it.","en":"I can escape with it.","es":"Con ello puedo escapar.","image":"0112/08"},
+    {"page":9,"text":"But I can never fly with it.","en":"But I can never fly with it.","es":"Pero nunca puedo volar con ello.","image":"0112/09"}
+  ],
+  "items": [
+    {"s":0,"text":"I can","kind":"phrase","en":"I am able to","es":"puedo"},
+    {"s":0,"text":"run with it","kind":"phrase","en":"move fast using it","es":"correr con ello"},
+    {"s":1,"text":"jump with it","kind":"phrase","en":"jump using it","es":"saltar con ello"},
+    {"s":2,"text":"dance with it","kind":"phrase","en":"dance using it","es":"bailar con ello"},
+    {"s":3,"text":"swim with it","kind":"phrase","en":"swim using it","es":"nadar con ello"},
+    {"s":4,"text":"skip with it","kind":"phrase","en":"skip using it","es":"saltar con ello"},
+    {"s":5,"text":"kick with it","kind":"phrase","en":"kick using it","es":"dar una patada con ello"},
+    {"s":6,"text":"escape with it","kind":"phrase","en":"get away using it","es":"escapar con ello"},
+    {"s":7,"text":"But I can never fly with it.","kind":"clause","en":"I am not able to fly using it","es":"Pero nunca puedo volar con ello."}
+  ]
+}

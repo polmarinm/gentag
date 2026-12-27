@@ -1,0 +1,52 @@
+{
+  "slug": "gsn-0001",
+  "kind": "story",
+  "level": 2,
+  "title": "A very tall man",
+  "titles": {
+    "en": "A very tall man",
+    "es": "Un hombre muy alto"
+  },
+  "cover": "0001/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/en/0001/",
+  "license": "CC BY 3.0",
+  "credits": {
+    "author": "Cornelius Gulere",
+    "illustrator": "Catherine Groenewald",
+    "translator": "",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"His hoe was too short.","en":"His hoe was too short.","es":"Su azadón era demasiado corto.","image":"0001/02"},
+    {"page":3,"text":"His doorway was too low.","en":"His doorway was too low.","es":"Su puerta era demasiado baja.","image":"0001/03"},
+    {"page":4,"text":"His bed was too short.","en":"His bed was too short.","es":"Su cama era demasiado corta.","image":"0001/04"},
+    {"page":5,"text":"His bicycle was too short.","en":"His bicycle was too short.","es":"Su bicicleta era demasiado corta.","image":"0001/05"},
+    {"page":6,"text":"This man was too tall!","en":"This man was too tall!","es":"¡Este hombre era demasiado alto!","image":"0001/06"},
+    {"page":7,"text":"He made a very long hoe handle.","en":"He made a very long hoe handle.","es":"Hizo un mango muy largo para el azadón.","image":"0001/07"},
+    {"page":8,"text":"He made very high door frames.","en":"He made very high door frames.","es":"Hizo marcos muy altos para las puertas.","image":"0001/08"},
+    {"page":9,"text":"He made a very long bed.","en":"He made a very long bed.","es":"Hizo una cama muy larga.","image":"0001/09"},
+    {"page":10,"text":"He bought a very high bicycle.","en":"He bought a very high bicycle.","es":"Se compró una bicicleta muy alta.","image":"0001/10"},
+    {"page":11,"text":"He sat on a very high chair.","en":"He sat on a very high chair.","es":"Se sentó en una silla muy alta.","image":"0001/11"},
+    {"page":11,"text":"He ate with a very long fork.","en":"He ate with a very long fork.","es":"Comió con un tenedor muy largo.","image":"0001/11"},
+    {"page":12,"text":"He left his house and lived in a big forest.","en":"He left his house and lived in a big forest.","es":"Dejó su casa y vivió en un bosque grande.","image":"0001/12"},
+    {"page":12,"text":"He lived for many years.","en":"He lived for many years.","es":"Vivió muchos años.","image":"0001/12"}
+  ],
+  "items": [
+    {"s":0,"text":"His hoe","kind":"phrase","en":"the tool he uses","es":"su azadón"},
+    {"s":1,"text":"too low","kind":"phrase","en":"not high enough","es":"demasiado baja"},
+    {"s":2,"text":"His bed","kind":"phrase","en":"the bed he owns","es":"su cama"},
+    {"s":3,"text":"His bicycle","kind":"phrase","en":"the bike he owns","es":"su bicicleta"},
+    {"s":4,"text":"too tall","kind":"phrase","en":"taller than needed","es":"demasiado alto"},
+    {"s":5,"text":"very long","kind":"phrase","en":"much longer than usual","es":"muy largo"},
+    {"s":5,"text":"hoe handle","kind":"phrase","en":"the part you hold","es":"mango del azadón"},
+    {"s":6,"text":"very high","kind":"phrase","en":"much higher than usual","es":"muy altos"},
+    {"s":6,"text":"door frames","kind":"phrase","en":"the borders around doors","es":"marcos de las puertas"},
+    {"s":7,"text":"a very long bed","kind":"phrase","en":"a bed with extra length","es":"una cama muy larga"},
+    {"s":8,"text":"a very high bicycle","kind":"phrase","en":"a bicycle with a high frame","es":"una bicicleta muy alta"},
+    {"s":9,"text":"a very high chair","kind":"phrase","en":"a chair with a high seat","es":"una silla muy alta"},
+    {"s":10,"text":"a very long fork","kind":"phrase","en":"a fork with a long handle","es":"un tenedor muy largo"},
+    {"s":11,"text":"left his house","kind":"phrase","en":"went away from his home","es":"dejó su casa"}
+  ]
+}

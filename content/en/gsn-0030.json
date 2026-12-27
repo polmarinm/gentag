@@ -1,0 +1,40 @@
+{
+  "slug": "gsn-0030",
+  "kind": "story",
+  "level": 1,
+  "title": "Feelings",
+  "titles": {
+    "en": "Feelings",
+    "es": "Sentimientos"
+  },
+  "cover": "0030/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/en/0030/",
+  "license": "CC BY-NC 3.0",
+  "credits": {
+    "author": "Clare Verbeek, Thembani Dladla, Zanele Buthelezi",
+    "illustrator": "Kathy Arbuckle, Ingrid Schechter",
+    "translator": "",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"My heart feels a lot of things.","en":"My heart feels a lot of things.","es":"Mi corazón siente muchas cosas.","image":"0030/02"},
+    {"page":3,"text":"I feel happy when my granny tells us stories in the evening.","en":"I feel happy when my granny tells us stories in the evening.","es":"Me siento feliz cuando mi abuela nos cuenta cuentos por la tarde.","image":"0030/03"},
+    {"page":4,"text":"I feel silly when I play with my friend.","en":"I feel silly when I play with my friend.","es":"Me siento ridículo cuando juego con mi amigo.","image":"0030/04"},
+    {"page":5,"text":"I feel bad when my dad says he does not have money.","en":"I feel bad when my dad says he does not have money.","es":"Me siento mal cuando mi padre dice que no tiene dinero.","image":"0030/05"},
+    {"page":6,"text":"I feel loved when my mom gives me a hug.","en":"I feel loved when my mom gives me a hug.","es":"Me siento querido cuando mi madre me da un abrazo.","image":"0030/06"}
+  ],
+  "items": [
+    {"s":0,"text":"My heart","kind":"phrase","en":"the part inside you that beats","es":"mi corazón"},
+    {"s":0,"text":"a lot of things","kind":"phrase","en":"many things","es":"muchas cosas"},
+    {"s":1,"text":"feel happy","kind":"phrase","en":"feel glad","es":"sentirse feliz"},
+    {"s":1,"text":"tells us stories","kind":"phrase","en":"shares stories with us","es":"nos cuenta cuentos"},
+    {"s":2,"text":"feel silly","kind":"phrase","en":"feel a little foolish","es":"sentirse ridículo"},
+    {"s":2,"text":"play with my friend","kind":"phrase","en":"spend time playing with my friend","es":"jugar con mi amigo"},
+    {"s":3,"text":"feel bad","kind":"phrase","en":"feel unhappy or upset","es":"sentirse mal"},
+    {"s":3,"text":"does not have money","kind":"phrase","en":"has no money","es":"no tiene dinero"},
+    {"s":4,"text":"feel loved","kind":"phrase","en":"feel that someone loves you","es":"sentirse querido"},
+    {"s":4,"text":"gives me a hug","kind":"phrase","en":"hugs me","es":"me da un abrazo"}
+  ]
+}

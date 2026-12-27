@@ -1,0 +1,54 @@
+{
+  "slug": "gsn-0234",
+  "kind": "story",
+  "level": 2,
+  "title": "サッカースターのアンディスワ",
+  "titles": {
+    "en": "Andiswa Soccer Star",
+    "es": "Andiswa, la estrella de fútbol"
+  },
+  "cover": "0234/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-japan/stories/ja/0234/",
+  "license": "CC BY-NC 3.0",
+  "credits": {
+    "author": "Eden Daniels",
+    "illustrator": "Eden Daniels",
+    "translator": "Kazuko Uchiyama",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"アンディスワは男の子たちがサッカーをするのを見つめていました。","en":"Andiswa watched the boys play soccer.","es":"Andiswa miraba a los chicos jugar al fútbol.","image":"0234/02","reading":"{アンディスワ|あんでぃすわ}は{男の子|おとこのこ}{たち|たち}が{サッカー|さっかー}を{する|する}のを{見つめ|みつめ}てい{まし|まし}た。"},
+    {"page":2,"text":"彼女はチームに参加できたらいいのにな、と思いました。","en":"She wished she could join the team.","es":"Deseaba poder unirse al equipo.","image":"0234/02","reading":"{彼女|かのじょ}は{チーム|ちーむ}に{参加|さんか}{でき|でき}{たら|たら}{いい|いい}のにな、と{思い|おもい}{まし|まし}た。"},
+    {"page":2,"text":"そこで、男の子たちと一緒に練習できないかコーチに聞きました。","en":"So she asked the coach if she could practise with the boys.","es":"Entonces le preguntó al entrenador si podía entrenar con los chicos.","image":"0234/02","reading":"{そこで|そこで}、{男の子|おとこのこ}{たち|たち}と{一緒|いっしょ}に{練習|れんしゅう}{でき|でき}{ない|ない}か{コーチ|こーち}に{聞き|きき}{まし|まし}た。"},
+    {"page":3,"text":"コーチは腰に手を当てて「この学校では、男の子だけがサッカーをすることができるんだよ」と言いました。","en":"The coach put his hands on his hips and said, “At this school, only boys can play soccer.”","es":"El entrenador se puso las manos en las caderas y dijo: «En esta escuela, solo los chicos pueden jugar al fútbol».","image":"0234/03","reading":"{コーチ|こーち}は{腰|こし}に{手|て}を{当て|あて}て「{この|この}{学校|がっこう}では、{男の子|おとこのこ}{だけ|だけ}が{サッカー|さっかー}を{する|する}{こと|こと}が{できる|できる}んだよ」と{言い|いい}{まし|まし}た。"},
+    {"page":4,"text":"男の子たちはアンディスワにネットボールでもして遊んでろ、と言いました。","en":"The boys told Andiswa to go play netball.","es":"Los chicos le dijeron a Andiswa que se fuera a jugar al netball.","image":"0234/04","reading":"{男の子|おとこのこ}{たち|たち}は{アンディスワ|あんでぃすわ}に{ネットボール|ねっとぼーる}でもして{遊ん|あそん}でろ、と{言い|いい}{まし|まし}た。"},
+    {"page":4,"text":"ネットボールは女の子がするもので、サッカーは男の子がするものだと言われ、アンディスワはがっかりしました。","en":"They said netball was for girls and soccer was for boys. Andiswa was disappointed.","es":"Le dijeron que el netball era para las chicas y el fútbol para los chicos. Andiswa se sintió decepcionada.","image":"0234/04","reading":"{ネットボール|ねっとぼーる}は{女の子|おんなのこ}が{する|する}{もの|もの}で、{サッカー|さっかー}は{男の子|おとこのこ}が{する|する}{もの|もの}だと{言わ|いわ}れ、{アンディスワ|あんでぃすわ}は{がっかり|がっかり}し{まし|まし}た。"},
+    {"page":5,"text":"次の日、その学校でサッカーの大会が開かれました。","en":"The next day, the school held a soccer tournament.","es":"Al día siguiente, la escuela celebró un torneo de fútbol.","image":"0234/05","reading":"{次|つぎ}の{日|ひ}、{その|その}{学校|がっこう}で{サッカー|さっかー}の{大会|たいかい}が{開か|ひらか}れ{まし|まし}た。"},
+    {"page":5,"text":"チームで一番の選手が病気で試合に出られなくなったので、コーチは困っていました。","en":"The coach was worried because his best player was sick and could no longer play in the match.","es":"El entrenador estaba preocupado porque su mejor jugador estaba enfermo y ya no podía jugar el partido.","image":"0234/05","reading":"{チーム|ちーむ}で{一番|いちばん}の{選手|せんしゅ}が{病気|びょうき}で{試合|しあい}に{出|で}{られ|られ}{なく|なく}{なっ|なっ}た{ので|ので}、{コーチ|こーち}は{困っ|こまっ}てい{まし|まし}た。"},
+    {"page":6,"text":"アンディスワはコーチのもとに駆け寄り、試合に出させてくれるように頼みました。","en":"Andiswa ran to the coach and asked him to let her play in the match.","es":"Andiswa corrió hacia el entrenador y le pidió que la dejara jugar el partido.","image":"0234/06","reading":"{アンディスワ|あんでぃすわ}は{コーチ|こーち}の{もと|もと}に{駆け寄り|かけより}、{試合|しあい}に{出さ|ださ}せて{くれる|くれる}{よう|よう}に{頼み|たのみ}{まし|まし}た。"},
+    {"page":6,"text":"コーチはどうしようかと悩んでいましたが、結局、アンディスワをチームに加える決心をしました。","en":"The coach was unsure what to do, but in the end he decided to add Andiswa to the team.","es":"El entrenador no sabía qué hacer, pero al final decidió incluir a Andiswa en el equipo.","image":"0234/06","reading":"{コーチ|こーち}は{どう|どう}{しよう|しよう}かと{悩ん|なやん}でい{まし|まし}たが、{結局|けっきょく}、{アンディスワ|あんでぃすわ}を{チーム|ちーむ}に{加える|くわえる}{決心|けっしん}をし{まし|まし}た。"},
+    {"page":7,"text":"試合は厳しく、ハーフタイムまで誰もゴールを決めることができませんでした。","en":"The game was tough, and nobody could score a goal by halftime.","es":"El partido fue duro y nadie pudo marcar un gol antes del descanso.","image":"0234/07","reading":"{試合|しあい}は{厳しく|きびしく}、{ハーフタイム|はーふたいむ}{まで|まで}{誰|だれ}も{ゴール|ごーる}を{決める|きめる}{こと|こと}が{でき|でき}{ませ|ませ}ん{でし|でし}た。"},
+    {"page":8,"text":"試合の後半になって、ひとりの男の子がアンディスワにボールをパスしました。","en":"In the second half of the match, one of the boys passed the ball to Andiswa.","es":"En la segunda parte del partido, uno de los chicos le pasó el balón a Andiswa.","image":"0234/08","reading":"{試合|しあい}の{後半|こうはん}に{なっ|なっ}て、{ひとり|ひとり}の{男の子|おとこのこ}が{アンディスワ|あんでぃすわ}に{ボール|ぼーる}を{パス|ぱす}し{まし|まし}た。"},
+    {"page":8,"text":"彼女はゴールポストに向かって素早くボールを運び、強くボールを蹴って、ゴールを決めました。","en":"She moved the ball quickly toward the goal, kicked it hard, and scored.","es":"Llevó rápidamente el balón hacia la portería, lo chutó con fuerza y marcó un gol.","image":"0234/08","reading":"{彼女|かのじょ}は{ゴールポスト|ごーるぽすと}に{向かっ|むかっ}て{素早く|すばやく}{ボール|ぼーる}を{運び|はこび}、{強く|つよく}{ボール|ぼーる}を{蹴っ|けっ}て、{ゴール|ごーる}を{決め|きめ}{まし|まし}た。"},
+    {"page":9,"text":"観衆は歓喜に沸きました。","en":"The crowd erupted with joy.","es":"El público estalló de alegría.","image":"0234/09","reading":"{観衆|かんしゅう}は{歓喜|かんき}に{沸き|わき}{まし|まし}た。"},
+    {"page":9,"text":"その日から、その学校では、女の子たちもサッカーをすることができるようになりました。","en":"From that day on, girls could also play soccer at that school.","es":"Desde ese día, las niñas también pudieron jugar al fútbol en esa escuela.","image":"0234/09","reading":"{その|その}{日|ひ}{から|から}、{その|その}{学校|がっこう}では、{女の子|おんなのこ}{たち|たち}も{サッカー|さっかー}を{する|する}{こと|こと}が{できる|できる}{よう|よう}に{なり|なり}{まし|まし}た。"}
+  ],
+  "items": [
+    {"s":0,"text":"サッカーをする","kind":"phrase","en":"play soccer","es":"jugar al fútbol","reading":"{サッカー|さっかー}を{する|する}"},
+    {"s":1,"text":"チームに参加","kind":"phrase","en":"join the team","es":"unirse al equipo","reading":"{チーム|ちーむ}に{参加|さんか}"},
+    {"s":2,"text":"一緒に練習","kind":"phrase","en":"practise together","es":"entrenar juntos","reading":"{一緒|いっしょ}に{練習|れんしゅう}"},
+    {"s":5,"text":"女の子がするもの","kind":"phrase","en":"something girls do","es":"algo que hacen las chicas","reading":"{女の子|おんなのこ}が{する|する}{もの|もの}"},
+    {"s":6,"text":"次の日","kind":"phrase","en":"the next day","es":"al día siguiente","reading":"{次|つぎ}の{日|ひ}"},
+    {"s":7,"text":"病気で","kind":"phrase","en":"because he was sick","es":"por estar enfermo","reading":"{病気|びょうき}で"},
+    {"s":8,"text":"コーチのもとに","kind":"phrase","en":"to the coach","es":"hacia el entrenador","reading":"{コーチ|こーち}の{もと|もと}に"},
+    {"s":9,"text":"チームに加える","kind":"phrase","en":"add to the team","es":"incorporar al equipo","reading":"{チーム|ちーむ}に{加える|くわえる}"},
+    {"s":10,"text":"ゴールを決める","kind":"phrase","en":"score a goal","es":"marcar un gol","reading":"{ゴール|ごーる}を{決める|きめる}"},
+    {"s":11,"text":"ボールをパスしました","kind":"phrase","en":"passed the ball","es":"pasó el balón","reading":"{ボール|ぼーる}を{パス|ぱす}し{まし|まし}た"},
+    {"s":12,"text":"ボールを蹴って","kind":"phrase","en":"kick the ball","es":"chutar el balón","reading":"{ボール|ぼーる}を{蹴っ|けっ}て"},
+    {"s":13,"text":"歓喜に沸きました","kind":"phrase","en":"erupted with joy","es":"estalló de alegría","reading":"{歓喜|かんき}に{沸き|わき}{まし|まし}た"},
+    {"s":14,"text":"その日から","kind":"phrase","en":"from that day on","es":"desde ese día","reading":"{その|その}{日|ひ}{から|から}"},
+    {"s":14,"text":"サッカーをすることができる","kind":"clause","en":"be able to play soccer","es":"poder jugar al fútbol","reading":"{サッカー|さっかー}を{する|する}{こと|こと}が{できる|できる}"}
+  ]
+}

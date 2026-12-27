@@ -172,7 +172,7 @@ Cada fase acaba con algo que puedes abrir y probar, y con un commit. No se empie
 **Hecha cuando:** cada función de IA ha pasado una prueba real, no solo compila.
 
 ### Fase 7. En internet
-- [ ] Copia del código en GitHub, base de datos en Supabase (en la UE) y web en Vercel. Los pasos exactos están en [DEPLOY.md](DEPLOY.md).
+- [x] Copia del código en GitHub, base de datos en Supabase y web en Vercel (27 de diciembre). Los pasos exactos están en [DEPLOY.md](DEPLOY.md).
 - [x] Recuperar contraseña, invitaciones (con la IA pagada, si quieres), copias de seguridad, descargar datos y borrar cuenta. Probado en local; la copia se ha restaurado entera en una base de datos aparte.
 - [x] Avisos diarios. En iPhone solo llegan si la app está en la pantalla de inicio; la app explica cómo ponerla. Probado hasta el servicio que los entrega, con un móvil inventado.
 - [ ] Ver llegar un aviso a un móvil de verdad. Hace falta que la web esté publicada.
@@ -188,7 +188,7 @@ Cada fase acaba con algo que puedes abrir y probar, y con un commit. No se empie
 Desde aquí ya puedes empezar con el danés.
 
 ### Fase 8. Más idiomas
-- [ ] Preparar los idiomas concretos de las otras personas.
+- [ ] Preparar los idiomas de las otras personas: danés, inglés, italiano y japonés. Los 40 cuentos de los tres nuevos ya tienen traducciones y tarjetas; faltan las voces y las frases de cada día.
 - [x] Japonés, chino y coreano: aprender a leer desde cero (27 lecciones de japonés, 9 de coreano y 6 de chino), ayuda de lectura encima del texto, y dictado y recitado que cuenten bien.
 - [x] Lo mismo para textos propios en ruso, ucraniano, griego, árabe, hebreo, persa, hindi y tailandés: la IA dice cómo se lee cada palabra. No tienen lecciones de letras.
 - [x] Dos voces en esas lecciones: 840 audios. Las letras se recitan en fila, porque sueltas sonaban a exclamación. Quedan 6 dudosos (5 en coreano y 1 en chino), y en ellos solo suena la otra voz.

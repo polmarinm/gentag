@@ -1,0 +1,45 @@
+{
+  "slug": "gsn-0112",
+  "kind": "story",
+  "level": 1,
+  "title": "僕の体",
+  "titles": {
+    "en": "My body",
+    "es": "Mi cuerpo"
+  },
+  "cover": "0112/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-japan/stories/ja/0112/",
+  "license": "CC BY-NC 3.0",
+  "credits": {
+    "author": "Clare Verbeek, Thembani Dladla, Zanele Buthelezi",
+    "illustrator": "Mlungisi Dlamini, Ingrid Schechter",
+    "translator": "y-mountain",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"僕は走れるよ。","en":"I can run.","es":"Puedo correr.","image":"0112/02","reading":"{僕|ぼく}は{走れ|はしれ}るよ。"},
+    {"page":3,"text":"私はジャンプができるわ。","en":"I can jump.","es":"Puedo saltar.","image":"0112/03","reading":"{私|わたし}は{ジャンプ|じゃんぷ}が{でき|でき}るわ。"},
+    {"page":4,"text":"僕はダンスができるよ。","en":"I can dance.","es":"Puedo bailar.","image":"0112/04","reading":"{僕|ぼく}は{ダンス|だんす}が{でき|でき}るよ。"},
+    {"page":5,"text":"僕は泳げるよ。","en":"I can swim.","es":"Puedo nadar.","image":"0112/05","reading":"{僕|ぼく}は{泳げ|およげ}るよ。"},
+    {"page":6,"text":"私は縄跳びができるわ。","en":"I can jump rope.","es":"Puedo saltar a la comba.","image":"0112/06","reading":"{私|わたし}は{縄跳び|なわとび}が{でき|でき}るわ。"},
+    {"page":7,"text":"僕は蹴ることができるよ。","en":"I can kick.","es":"Puedo dar patadas.","image":"0112/07","reading":"{僕|ぼく}は{蹴|け}る{こと|こと}が{でき|でき}るよ。"},
+    {"page":8,"text":"危ないときには逃げられるよ。","en":"When it's dangerous, I can get away.","es":"Cuando hay peligro, puedo escapar.","image":"0112/08","reading":"{危ない|あぶない}{とき|とき}には{逃げ|にげ}{られ|られ}るよ。"},
+    {"page":9,"text":"だけどどうしても空は飛べないんだ。","en":"But I just can't fly in the sky.","es":"Pero sencillamente no puedo volar por el cielo.","image":"0112/09","reading":"{だけど|だけど}{どうしても|どうしても}{空|そら}は{飛べ|とべ}{ない|ない}んだ。"}
+  ],
+  "items": [
+    {"s":0,"text":"僕は","kind":"phrase","en":"I","es":"yo","reading":"{僕|ぼく}は"},
+    {"s":0,"text":"走れるよ","kind":"phrase","en":"can run","es":"puedo correr","reading":"{走れ|はしれ}るよ"},
+    {"s":1,"text":"私は","kind":"phrase","en":"I","es":"yo","reading":"{私|わたし}は"},
+    {"s":1,"text":"ジャンプができる","kind":"phrase","en":"can jump","es":"puedo saltar","reading":"{ジャンプ|じゃんぷ}が{でき|でき}る"},
+    {"s":2,"text":"ダンスができる","kind":"phrase","en":"can dance","es":"puedo bailar","reading":"{ダンス|だんす}が{でき|でき}る"},
+    {"s":3,"text":"泳げるよ","kind":"phrase","en":"can swim","es":"puedo nadar","reading":"{泳げ|およげ}るよ"},
+    {"s":4,"text":"縄跳びができる","kind":"phrase","en":"can jump rope","es":"puedo saltar a la comba","reading":"{縄跳び|なわとび}が{でき|でき}る"},
+    {"s":5,"text":"蹴ることができる","kind":"phrase","en":"can kick","es":"puedo dar patadas","reading":"{蹴|け}る{こと|こと}が{でき|でき}る"},
+    {"s":6,"text":"危ないときには","kind":"phrase","en":"when it's dangerous","es":"cuando hay peligro","reading":"{危ない|あぶない}{とき|とき}には"},
+    {"s":6,"text":"逃げられるよ","kind":"phrase","en":"can get away","es":"puedo escapar","reading":"{逃げ|にげ}{られ|られ}るよ"},
+    {"s":7,"text":"だけどどうしても","kind":"phrase","en":"but no matter what","es":"pero de ninguna manera","reading":"{だけど|だけど}{どうしても|どうしても}"},
+    {"s":7,"text":"空は飛べないんだ","kind":"clause","en":"can't fly in the sky","es":"no puedo volar por el cielo","reading":"{空|そら}は{飛べ|とべ}{ない|ない}んだ"}
+  ]
+}

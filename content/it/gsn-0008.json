@@ -1,0 +1,45 @@
+{
+  "slug": "gsn-0008",
+  "kind": "story",
+  "level": 1,
+  "title": "Che cosa stai facendo?",
+  "titles": {
+    "en": "What are you doing?",
+    "es": "¿Qué estás haciendo?"
+  },
+  "cover": "0008/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/it/0008/",
+  "license": "CC BY 3.0",
+  "credits": {
+    "author": "Nina Orange",
+    "illustrator": "Wiehan de Jager",
+    "translator": "Laura Pighini",
+    "translator_es": "dohliam",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"Io sto cantando.","en":"I am singing.","es":"Estoy cantando.","image":"0008/02"},
+    {"page":3,"text":"Lei sta salutando.","en":"She is saying hello.","es":"Está saludando.","image":"0008/03"},
+    {"page":4,"text":"Io sto applaudendo.","en":"I am clapping.","es":"Estoy aplaudiendo.","image":"0008/04"},
+    {"page":5,"text":"Lei si sta stirando.","en":"She is stretching.","es":"Se está estirando.","image":"0008/05"},
+    {"page":6,"text":"Lui sta chiamando.","en":"He is calling.","es":"Está llamando.","image":"0008/06"},
+    {"page":7,"text":"Io sto rispondendo.","en":"I am answering.","es":"Estoy respondiendo.","image":"0008/07"},
+    {"page":8,"text":"Lei sta ascoltando.","en":"She is listening.","es":"Está escuchando.","image":"0008/08"},
+    {"page":9,"text":"Che cosa stai facendo?","en":"What are you doing?","es":"¿Qué estás haciendo?","image":"0008/09"}
+  ],
+  "items": [
+    {"s":0,"text":"Io","kind":"word","en":"I","es":"yo"},
+    {"s":0,"text":"sto cantando","kind":"phrase","en":"am singing","es":"estoy cantando"},
+    {"s":1,"text":"Lei","kind":"word","en":"she","es":"ella"},
+    {"s":1,"text":"sta salutando","kind":"phrase","en":"is saying hello","es":"está saludando"},
+    {"s":2,"text":"sto applaudendo","kind":"phrase","en":"am clapping","es":"estoy aplaudiendo"},
+    {"s":3,"text":"si sta stirando","kind":"phrase","en":"is stretching","es":"se está estirando"},
+    {"s":4,"text":"Lui","kind":"word","en":"he","es":"él"},
+    {"s":4,"text":"sta chiamando","kind":"phrase","en":"is calling","es":"está llamando"},
+    {"s":5,"text":"sto rispondendo","kind":"phrase","en":"am answering","es":"estoy respondiendo"},
+    {"s":6,"text":"sta ascoltando","kind":"phrase","en":"is listening","es":"está escuchando"},
+    {"s":7,"text":"Che cosa","kind":"phrase","en":"what","es":"qué"},
+    {"s":7,"text":"stai facendo","kind":"phrase","en":"are you doing","es":"estás haciendo"}
+  ]
+}

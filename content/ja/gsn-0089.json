@@ -1,0 +1,62 @@
+{
+  "slug": "gsn-0089",
+  "kind": "story",
+  "level": 2,
+  "title": "草木に話しかけるカライ",
+  "titles": {
+    "en": "Khalai talks to plants",
+    "es": "Khalai le habla a las plantas"
+  },
+  "cover": "0089/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-japan/stories/ja/0089/",
+  "license": "CC BY 4.0",
+  "credits": {
+    "author": "Ursula Nafula",
+    "illustrator": "Jesse Pietersen",
+    "translator": "Aiko Komatsu",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"この子はカライ、７歳の女の子です。","en":"This is Khalai, a seven-year-old girl.","es":"Esta niña es Khalai. Tiene siete años.","image":"0089/02","reading":"{この|この}{子|こ}は{カライ|からい}、{７|なな}{歳|さい}の{女の子|おんなのこ}{です|です}。"},
+    {"page":2,"text":"カライの名前は彼女の国の言葉のブクス語で「良いもの」という意味です。","en":"Khalai’s name means “a good thing” in Bukusu, the language of her country.","es":"El nombre de Khalai significa «algo bueno» en el bukusu, la lengua de su país.","image":"0089/02","reading":"{カライ|からい}の{名前|なまえ}は{彼女|かのじょ}の{国|くに}の{言葉|ことば}の{ブクス語|ぶくすご}で「{良い|よい}{もの|もの}」と{いう|いう}{意味|いみ}{です|です}。"},
+    {"page":3,"text":"カライは起きるとオレンジの木に話しかけます。","en":"When Khalai wakes up, she talks to the orange tree.","es":"Cuando se despierta, Khalai habla con el naranjo.","image":"0089/03","reading":"{カライ|からい}は{起きる|おきる}と{オレンジ|おれんじ}の{木|き}に{話しかけ|はなしかけ}{ます|ます}。"},
+    {"page":3,"text":"「お願い、オレンジの木。","en":"“Please, orange tree.”","es":"«Por favor, naranjo.»","image":"0089/03","reading":"「{お願い|おねがい}、{オレンジ|おれんじ}の{木|き}。"},
+    {"page":3,"text":"大きく育って、私たちにたくさんの熟れたオレンジをちょうだいな。」","en":"“Grow big, and give us lots of ripe oranges.”","es":"«Crece mucho y danos muchas naranjas maduras.»","image":"0089/03","reading":"{大きく|おおきく}{育っ|そだっ}て、{私|わたし}{たち|たち}に{たくさん|たくさん}の{熟れ|うれ}た{オレンジ|おれんじ}を{ちょうだい|ちょうだい}な。」"},
+    {"page":4,"text":"カライは学校まで歩いて行きます。","en":"Khalai walks to school.","es":"Khalai va andando a la escuela.","image":"0089/04","reading":"{カライ|からい}は{学校|がっこう}{まで|まで}{歩い|あるい}て{行き|いき}{ます|ます}。"},
+    {"page":4,"text":"道すがら、カライは草に話しかけます。","en":"On the way, Khalai talks to the grass.","es":"Por el camino, Khalai habla con la hierba.","image":"0089/04","reading":"{道すがら|みちすがら}、{カライ|からい}は{草|くさ}に{話しかけ|はなしかけ}{ます|ます}。"},
+    {"page":4,"text":"「お願い、草たち、もっと濃い緑になってね。","en":"“Please, grasses, turn a deeper green.”","es":"«Por favor, hierbas, poneos de un verde más intenso.»","image":"0089/04","reading":"「{お願い|おねがい}、{草|くさ}{たち|たち}、{もっと|もっと}{濃い|こい}{緑|みどり}に{なっ|なっ}てね。"},
+    {"page":4,"text":"カラカラに乾いたりしないでね。」","en":"“Don’t dry up completely.”","es":"«No os sequéis del todo.»","image":"0089/04","reading":"{カラカラ|からから}に{乾い|かわい}{たり|たり}し{ない|ない}でね。」"},
+    {"page":5,"text":"カライは野の花のそばを通ります。","en":"Khalai passes by some wild flowers.","es":"Khalai pasa junto a unas flores silvestres.","image":"0089/05","reading":"{カライ|からい}は{野|の}の{花|はな}の{そば|そば}を{通り|とおり}{ます|ます}。"},
+    {"page":5,"text":"「お願い、花たち、ずっと咲いていてね。","en":"“Please, flowers, keep blooming.”","es":"«Por favor, flores, seguid floreciendo.»","image":"0089/05","reading":"「{お願い|おねがい}、{花|はな}{たち|たち}、{ずっと|ずっと}{咲い|さい}ていてね。"},
+    {"page":5,"text":"私が髪に飾れるように。」","en":"“So that I can adorn my hair with you.”","es":"«Para poder adornarme el pelo con vosotras.»","image":"0089/05","reading":"{私|わたし}が{髪|かみ}に{飾れ|かざれ}る{よう|よう}に。」"},
+    {"page":6,"text":"学校では、カライは校庭の真ん中にある木に話しかけます。","en":"At school, Khalai talks to the tree in the middle of the schoolyard.","es":"En la escuela, Khalai habla con el árbol que está en medio del patio.","image":"0089/06","reading":"{学校|がっこう}では、{カライ|からい}は{校庭|こうてい}の{真ん中|まんなか}に{ある|ある}{木|き}に{話しかけ|はなしかけ}{ます|ます}。"},
+    {"page":6,"text":"「お願い、樹木さん、枝を大きく広げてね。","en":"“Please, tree, spread your branches wide.”","es":"«Por favor, árbol, extiende mucho tus ramas.»","image":"0089/06","reading":"「{お願い|おねがい}、{樹木|じゅもく}{さん|さん}、{枝|えだ}を{大きく|おおきく}{広げ|ひろげ}てね。"},
+    {"page":6,"text":"私たちが木陰で本を読めるように。」","en":"“So that we can read a book in the shade.”","es":"«Para que podamos leer un libro a la sombra.»","image":"0089/06","reading":"{私|わたし}{たち|たち}が{木陰|こかげ}で{本|ほん}を{読め|よめ}る{よう|よう}に。」"},
+    {"page":7,"text":"カライは学校の周りをめぐる生け垣にも話します。","en":"Khalai also talks to the hedge around her school.","es":"Khalai también habla con el seto que rodea su escuela.","image":"0089/07","reading":"{カライ|からい}は{学校|がっこう}の{周り|まわり}を{めぐる|めぐる}{生け垣|いけがき}にも{話し|はなし}{ます|ます}。"},
+    {"page":7,"text":"「お願い、強く育ってね。","en":"“Please grow strong.”","es":"«Por favor, crece fuerte.»","image":"0089/07","reading":"「{お願い|おねがい}、{強く|つよく}{育っ|そだっ}てね。"},
+    {"page":7,"text":"悪い人たちが中に入ってこられないように。」","en":"“So that bad people can’t get inside.”","es":"«Para que la gente mala no pueda entrar.»","image":"0089/07","reading":"{悪い|わるい}{人|ひと}{たち|たち}が{中|なか}に{入っ|はいっ}てこ{られ|られ}{ない|ない}{よう|よう}に。」"},
+    {"page":8,"text":"カライは学校から家に帰ると、オレンジの木のところへ行きたずねます。","en":"When Khalai gets home from school, she goes to the orange tree and asks,","es":"Cuando Khalai vuelve a casa desde la escuela, va junto al naranjo y pregunta:","image":"0089/08","reading":"{カライ|からい}は{学校|がっこう}{から|から}{家|いえ}に{帰る|かえる}と、{オレンジ|おれんじ}の{木|き}の{ところ|ところ}へ{行き|いき}{たずね|たずね}{ます|ます}。"},
+    {"page":8,"text":"「オレンジの木さん、あなたの実は熟れたかしら？」","en":"“Orange tree, I wonder if your fruit is ripe?”","es":"«Naranjo, ¿están maduros tus frutos?»","image":"0089/08","reading":"「{オレンジ|おれんじ}の{木|き}{さん|さん}、{あなた|あなた}の{実|み}は{熟れ|うれ}た{かしら|かしら}？」"},
+    {"page":9,"text":"「オレンジの実はまだ青いわ」と、カライはため息をつきます。","en":"“The oranges are still green,” Khalai sighs.","es":"«Las naranjas aún están verdes», suspira Khalai.","image":"0089/09","reading":"「{オレンジ|おれんじ}の{実|み}は{まだ|まだ}{青い|あおい}わ」と、{カライ|からい}は{ため息|ためいき}を{つき|つき}{ます|ます}。"},
+    {"page":9,"text":"「また明日ね、オレンジの木さん」とカライは言います。","en":"“See you tomorrow, orange tree,” Khalai says.","es":"«Hasta mañana, naranjo», dice Khalai.","image":"0089/09","reading":"「{また|また}{明日|あした}ね、{オレンジ|おれんじ}の{木|き}{さん|さん}」と{カライ|からい}は{言い|いい}{ます|ます}。"},
+    {"page":9,"text":"「多分その時には私のために熟したオレンジを用意してくれるわよね！」","en":"“Perhaps then you’ll have a ripe orange ready for me!”","es":"«¡Quizá para entonces tendrás una naranja madura preparada para mí!»","image":"0089/09","reading":"「{多分|たぶん}{その|その}{時|とき}には{私|わたし}の{ため|ため}に{熟し|じゅくし}た{オレンジ|おれんじ}を{用意|ようい}して{くれる|くれる}わよね！」"}
+  ],
+  "items": [
+    {"s":0,"text":"７歳の女の子","kind":"phrase","en":"seven-year-old girl","es":"niña de siete años","reading":"{７|なな}{歳|さい}の{女の子|おんなのこ}"},
+    {"s":1,"text":"良いもの","kind":"phrase","en":"a good thing","es":"algo bueno","reading":"{良い|よい}{もの|もの}"},
+    {"s":2,"text":"オレンジの木","kind":"phrase","en":"orange tree","es":"naranjo","reading":"{オレンジ|おれんじ}の{木|き}"},
+    {"s":3,"text":"お願い","kind":"word","en":"please","es":"por favor","reading":"{お願い|おねがい}"},
+    {"s":4,"text":"大きく育って","kind":"phrase","en":"grow big","es":"crece mucho","reading":"{大きく|おおきく}{育っ|そだっ}て"},
+    {"s":5,"text":"学校まで歩いて","kind":"phrase","en":"walk to school","es":"ir andando a la escuela","reading":"{学校|がっこう}{まで|まで}{歩い|あるい}て"},
+    {"s":6,"text":"草に話しかけます","kind":"phrase","en":"talks to the grass","es":"habla con la hierba","reading":"{草|くさ}に{話しかけ|はなしかけ}{ます|ます}"},
+    {"s":7,"text":"濃い緑になってね","kind":"phrase","en":"turn a deeper green","es":"volveos de un verde más intenso","reading":"{濃い|こい}{緑|みどり}に{なっ|なっ}てね"},
+    {"s":9,"text":"野の花","kind":"phrase","en":"wild flowers","es":"flores silvestres","reading":"{野|の}の{花|はな}"},
+    {"s":10,"text":"ずっと咲いていてね","kind":"phrase","en":"keep blooming","es":"seguid floreciendo","reading":"{ずっと|ずっと}{咲い|さい}ていてね"},
+    {"s":12,"text":"学校では","kind":"phrase","en":"at school","es":"en la escuela","reading":"{学校|がっこう}では"},
+    {"s":14,"text":"木陰で本を読める","kind":"phrase","en":"read a book in the shade","es":"leer un libro a la sombra","reading":"{木陰|こかげ}で{本|ほん}を{読め|よめ}る"},
+    {"s":15,"text":"生け垣","kind":"word","en":"hedge","es":"seto","reading":"{生け垣|いけがき}"},
+    {"s":16,"text":"強く育ってね","kind":"phrase","en":"grow strong","es":"crece fuerte","reading":"{強く|つよく}{育っ|そだっ}てね"}
+  ]
+}

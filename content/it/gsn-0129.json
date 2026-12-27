@@ -1,0 +1,46 @@
+{
+  "slug": "gsn-0129",
+  "kind": "story",
+  "level": 1,
+  "title": "Piccolo fratellino pigro",
+  "titles": {
+    "en": "Lazy little brother",
+    "es": "El hermanito perezoso"
+  },
+  "cover": "0129/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/it/0129/",
+  "license": "CC BY-NC 3.0",
+  "credits": {
+    "author": "Clare Verbeek, Thembani Dladla, Zanele Buthelezi",
+    "illustrator": "Mlungisi Dlamini, Ingrid Schechter",
+    "translator": "Laura Pighini",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"Io mi sveglio e faccio il fuoco.","en":"I wake up and make a fire.","es":"Me despierto y enciendo el fuego.","image":"0129/02"},
+    {"page":3,"text":"Bollo un po’ d’acqua.","en":"I boil some water.","es":"Hiervo un poco de agua.","image":"0129/03"},
+    {"page":4,"text":"Taglio la legna.","en":"I chop the firewood.","es":"Corto la leña.","image":"0129/04"},
+    {"page":5,"text":"Mescolo il pentolone.","en":"I stir the pot.","es":"Remuevo la olla.","image":"0129/05"},
+    {"page":6,"text":"Spazzo il pavimento.","en":"I sweep the floor.","es":"Barro el suelo.","image":"0129/06"},
+    {"page":7,"text":"Lavo i piatti.","en":"I wash the dishes.","es":"Lavo los platos.","image":"0129/07"},
+    {"page":8,"text":"Perché lavoro così duramente… Quando il mio fratellino è impegnato a giocare?","en":"Why do I work so hard… when my little brother is busy playing?","es":"¿Por qué trabajo tan duro… cuando mi hermanito está ocupado jugando?","image":"0129/08"}
+  ],
+  "items": [
+    {"s":0,"text":"mi sveglio","kind":"phrase","en":"I wake up","es":"me despierto"},
+    {"s":0,"text":"faccio il fuoco","kind":"phrase","en":"make a fire","es":"enciendo el fuego"},
+    {"s":1,"text":"Bollo","kind":"word","en":"I boil","es":"hiervo"},
+    {"s":1,"text":"un po’ d’acqua","kind":"phrase","en":"some water","es":"un poco de agua"},
+    {"s":2,"text":"Taglio","kind":"word","en":"I chop","es":"corto"},
+    {"s":2,"text":"la legna","kind":"phrase","en":"the firewood","es":"la leña"},
+    {"s":3,"text":"Mescolo","kind":"word","en":"I stir","es":"remuevo"},
+    {"s":3,"text":"il pentolone","kind":"word","en":"the big pot","es":"la olla grande"},
+    {"s":4,"text":"Spazzo","kind":"word","en":"I sweep","es":"barro"},
+    {"s":4,"text":"il pavimento","kind":"phrase","en":"the floor","es":"el suelo"},
+    {"s":5,"text":"Lavo","kind":"word","en":"I wash","es":"lavo"},
+    {"s":5,"text":"i piatti","kind":"phrase","en":"the dishes","es":"los platos"},
+    {"s":6,"text":"il mio fratellino","kind":"phrase","en":"my little brother","es":"mi hermanito"},
+    {"s":6,"text":"impegnato a giocare","kind":"phrase","en":"busy playing","es":"ocupado jugando"}
+  ]
+}

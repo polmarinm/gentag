@@ -1,0 +1,46 @@
+{
+  "slug": "gsn-0003",
+  "kind": "story",
+  "level": 1,
+  "title": "Vestiti per la scuola",
+  "titles": {
+    "en": "School clothes",
+    "es": "Ropa de escuela"
+  },
+  "cover": "0003/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/it/0003/",
+  "license": "CC BY-NC 3.0",
+  "credits": {
+    "author": "Clare Verbeek, Thembani Dladla, Zanele Buthelezi",
+    "illustrator": "Mlungisi Dlamini, Ingrid Schechter",
+    "translator": "Laura Pighini",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"Il vestito è lungo.","en":"This dress is long.","es":"Este vestido es largo.","image":"0003/02"},
+    {"page":3,"text":"Il maglione è grande.","en":"This sweater is big.","es":"Este jersey es grande.","image":"0003/03"},
+    {"page":4,"text":"La borsa è grande.","en":"This bag is big.","es":"Este bolso es grande.","image":"0003/04"},
+    {"page":5,"text":"La cintura è…","en":"The belt is…","es":"El cinturón es…","image":"0003/05"},
+    {"page":6,"text":"Il cappello è piccolo.","en":"This hat is small.","es":"Este sombrero es pequeño.","image":"0003/06"},
+    {"page":7,"text":"Le calze sono corte.","en":"The socks are short.","es":"Los calcetines son cortos.","image":"0003/07"},
+    {"page":8,"text":"Ma queste scarpe sono nuove.","en":"But these shoes are new.","es":"Pero estos zapatos son nuevos.","image":"0003/08"},
+    {"page":9,"text":"Stanno proprio bene.","en":"They look really good.","es":"Quedan muy bien.","image":"0003/09"}
+  ],
+  "items": [
+    {"s":0,"text":"Il vestito","kind":"phrase","en":"the dress","es":"el vestido"},
+    {"s":0,"text":"è lungo","kind":"phrase","en":"is long","es":"es largo"},
+    {"s":1,"text":"Il maglione","kind":"phrase","en":"the sweater","es":"el jersey"},
+    {"s":1,"text":"è grande","kind":"phrase","en":"is big","es":"es grande"},
+    {"s":2,"text":"La borsa","kind":"phrase","en":"the bag","es":"el bolso"},
+    {"s":3,"text":"La cintura","kind":"phrase","en":"the belt","es":"el cinturón"},
+    {"s":4,"text":"Il cappello","kind":"phrase","en":"the hat","es":"el sombrero"},
+    {"s":4,"text":"è piccolo","kind":"phrase","en":"is small","es":"es pequeño"},
+    {"s":5,"text":"Le calze","kind":"phrase","en":"the socks","es":"los calcetines"},
+    {"s":5,"text":"sono corte","kind":"phrase","en":"are short","es":"son cortos"},
+    {"s":6,"text":"queste scarpe","kind":"phrase","en":"these shoes","es":"estos zapatos"},
+    {"s":6,"text":"sono nuove","kind":"phrase","en":"are new","es":"son nuevos"},
+    {"s":7,"text":"Stanno proprio bene.","kind":"clause","en":"They look really good.","es":"Quedan muy bien."}
+  ]
+}

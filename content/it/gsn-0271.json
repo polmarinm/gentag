@@ -1,0 +1,40 @@
+{
+  "slug": "gsn-0271",
+  "kind": "story",
+  "level": 1,
+  "title": "Due",
+  "titles": {
+    "en": "Two",
+    "es": "Dos"
+  },
+  "cover": "0271/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/it/0271/",
+  "license": "CC BY-NC 3.0",
+  "credits": {
+    "author": "Carole Bloch",
+    "illustrator": "Richard MacIntosh",
+    "translator": "Laura Pighini",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"Due piccole mani per tenere.","en":"Two little hands to hold.","es":"Dos pequeñas manos para sostener.","image":"0271/02"},
+    {"page":3,"text":"Due piccoli piedi per calciare.","en":"Two little feet to kick.","es":"Dos pequeños pies para dar patadas.","image":"0271/03"},
+    {"page":4,"text":"Due piccoli occhi per vedere.","en":"Two little eyes to see.","es":"Dos pequeños ojos para ver.","image":"0271/04"},
+    {"page":5,"text":"Due piccole orecchie per ascoltare.","en":"Two little ears to listen.","es":"Dos pequeñas orejas para escuchar.","image":"0271/05"},
+    {"page":6,"text":"E due amorevoli braccia per ABBRACCIARE!","en":"And two loving arms to HUG!","es":"¡Y dos brazos amorosos para ABRAZAR!","image":"0271/06"}
+  ],
+  "items": [
+    {"s":0,"text":"Due piccole mani","kind":"phrase","en":"Two little hands","es":"Dos pequeñas manos"},
+    {"s":0,"text":"per tenere.","kind":"phrase","en":"to hold","es":"para sostener"},
+    {"s":1,"text":"Due piccoli piedi","kind":"phrase","en":"Two little feet","es":"Dos pequeños pies"},
+    {"s":1,"text":"per calciare.","kind":"phrase","en":"to kick","es":"para dar patadas"},
+    {"s":2,"text":"Due piccoli occhi","kind":"phrase","en":"Two little eyes","es":"Dos pequeños ojos"},
+    {"s":2,"text":"per vedere.","kind":"phrase","en":"to see","es":"para ver"},
+    {"s":3,"text":"Due piccole orecchie","kind":"phrase","en":"Two little ears","es":"Dos pequeñas orejas"},
+    {"s":3,"text":"per ascoltare.","kind":"phrase","en":"to listen","es":"para escuchar"},
+    {"s":4,"text":"amorevoli braccia","kind":"phrase","en":"loving arms","es":"brazos amorosos"},
+    {"s":4,"text":"per ABBRACCIARE!","kind":"phrase","en":"to HUG!","es":"para ABRAZAR"}
+  ]
+}

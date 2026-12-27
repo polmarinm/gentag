@@ -1,0 +1,55 @@
+{
+  "slug": "gsn-0095",
+  "kind": "story",
+  "level": 2,
+  "title": "ザーマはすごいよ！",
+  "titles": {
+    "en": "Zama is great!",
+    "es": "¡Zama es genial!"
+  },
+  "cover": "0095/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-japan/stories/ja/0095/",
+  "license": "CC BY 3.0",
+  "credits": {
+    "author": "Michael Oguttu",
+    "illustrator": "Vusi Malindi",
+    "translator": "Yoko Katakura",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"弟はとってもお寝坊さんだ。","en":"My little brother is such a late sleeper.","es":"Mi hermano pequeño es muy dormilón.","image":"0095/02","reading":"{弟|おとうと}は{とっても|とっても}{お寝坊さん|おねぼうさん}だ。"},
+    {"page":2,"text":"私は早起き、だって私はすごい子だから！","en":"I get up early because I'm a great kid!","es":"¡Me levanto temprano porque soy una niña genial!","image":"0095/02","reading":"{私|わたし}は{早起き|はやおき}、{だって|だって}{私|わたし}は{すごい|すごい}{子|こ}だ{から|から}！"},
+    {"page":3,"text":"お日様の光をお部屋に入れるのも私。","en":"I'm the one who lets the sunlight into the room.","es":"Soy quien deja entrar la luz del sol en la habitación.","image":"0095/03","reading":"{お日様|おひさま}の{光|ひかり}を{お部屋|おへや}に{入れ|いれ}るのも{私|わたし}。"},
+    {"page":4,"text":"「あなたは、ママの朝のスターよ」とママは言う。","en":"“You're Mom's morning star,” Mom says.","es":"«Eres la estrella de la mañana de mamá», dice mamá.","image":"0095/04","reading":"「{あなた|あなた}は、{ママ|まま}の{朝|あさ}の{スター|すたー}よ」と{ママ|まま}は{言う|いう}。"},
+    {"page":5,"text":"一人で体を洗えるよ。","en":"I can wash myself all by myself.","es":"Puedo lavarme yo sola.","image":"0095/05","reading":"{一人|ひとり}で{体|からだ}を{洗え|あらえ}るよ。"},
+    {"page":6,"text":"水と、青くていやなにおいの石けんを使って何とか上手くやれるよ。","en":"I can manage just fine using water and blue, bad-smelling soap.","es":"Me las apaño bastante bien con agua y jabón azul y maloliente.","image":"0095/06","reading":"{水|みず}と、{青く|あおく}て{いやな|いやな}{におい|におい}の{石けん|せっけん}を{使っ|つかっ}て{何とか|なんとか}{上手く|うまく}{やれ|やれ}るよ。"},
+    {"page":7,"text":"「歯を磨くのを忘れないでね」とママは念を押す。","en":"“Don't forget to brush your teeth,” Mom reminds me.","es":"«No te olvides de cepillarte los dientes», me recuerda mamá.","image":"0095/07","reading":"「{歯|は}を{磨く|みがく}のを{忘れ|わすれ}{ない|ない}でね」と{ママ|まま}は{念|ねん}を{押す|おす}。"},
+    {"page":7,"text":"「私が忘れるわけないよ！」","en":"“There's no way I'd forget!”","es":"«¡Ni que se me fuera a olvidar!»","image":"0095/07","reading":"「{私|わたし}が{忘れ|わすれ}る{わけ|わけ}{ない|ない}よ！」"},
+    {"page":7,"text":"と私は答える。","en":"I reply.","es":"Respondo.","image":"0095/07","reading":"と{私|わたし}は{答え|こたえ}る。"},
+    {"page":8,"text":"洗い終えたら、おじいちゃんとおばちゃんに挨拶をして、みんなが良い一日になるように願うんだ。","en":"After washing, I greet Grandpa and Auntie and wish everyone a good day.","es":"Después de asearme, saludo al abuelo y a la tía, y deseo que todos tengan un buen día.","image":"0095/08","reading":"{洗い終え|あらいおえ}{たら|たら}、{おじいちゃん|おじいちゃん}と{おばちゃん|おばちゃん}に{挨拶|あいさつ}をして、{みんな|みんな}が{良い|よい}{一日|いちにち}に{なる|なる}{よう|よう}に{願う|ねがう}んだ。"},
+    {"page":9,"text":"それから、服を着て「もう、お姉さんでしょ、ママ」と私。","en":"Then I get dressed and say, “I'm a big girl now, Mom.”","es":"Luego me visto y digo: «Ya soy mayor, mamá».","image":"0095/09","reading":"{それから|それから}、{服|ふく}を{着|き}て「{もう|もう}、{お姉さん|おねえさん}{でしょ|でしょ}、{ママ|まま}」と{私|わたし}。"},
+    {"page":10,"text":"ボタンをはめることも、靴の留め金を留めることもできるよ。","en":"I can do up buttons and fasten the buckles on my shoes.","es":"Puedo abrocharme los botones y las hebillas de los zapatos.","image":"0095/10","reading":"{ボタン|ぼたん}を{はめ|はめ}る{こと|こと}も、{靴|くつ}の{留め金|とめがね}を{留め|とめ}る{こと|こと}も{でき|でき}るよ。"},
+    {"page":11,"text":"そして弟に学校で起こった出来事をぜんぶ教えてあげるよ。","en":"And I tell my little brother everything that happened at school.","es":"Y le cuento a mi hermano pequeño todo lo que pasó en la escuela.","image":"0095/11","reading":"{そして|そして}{弟|おとうと}に{学校|がっこう}で{起こっ|おこっ}た{出来事|できごと}を{ぜんぶ|ぜんぶ}{教え|おしえ}て{あげる|あげる}よ。"},
+    {"page":12,"text":"授業では、どんなことでも一生懸命がんばってるよ。","en":"In class, I work really hard at everything.","es":"En clase, me esfuerzo muchísimo en todo.","image":"0095/12","reading":"{授業|じゅぎょう}では、{どんな|どんな}{こと|こと}{でも|でも}{一生懸命|いっしょうけんめい}{がんばっ|がんばっ}てるよ。"},
+    {"page":13,"text":"毎日こうやって良いこといっぱいやっているよ。","en":"Every day, I do lots of good things like this.","es":"Todos los días hago un montón de cosas buenas así.","image":"0095/13","reading":"{毎日|まいにち}{こう|こう}{やっ|やっ}て{良い|よい}{こと|こと}{いっぱい|いっぱい}{やっ|やっ}て{いる|いる}よ。"},
+    {"page":13,"text":"でも、一番好きなことは、とことん遊ぶこと！","en":"But what I like best is playing to my heart's content!","es":"¡Pero lo que más me gusta es jugar todo lo que quiero!","image":"0095/13","reading":"{でも|でも}、{一番|いちばん}{好き|すき}な{こと|こと}は、{とことん|とことん}{遊ぶ|あそぶ}{こと|こと}！"}
+  ],
+  "items": [
+    {"s":0,"text":"お寝坊さん","kind":"word","en":"late sleeper","es":"dormilón","reading":"{お寝坊さん|おねぼうさん}"},
+    {"s":1,"text":"早起き","kind":"word","en":"early riser","es":"madrugador","reading":"{早起き|はやおき}"},
+    {"s":1,"text":"すごい子","kind":"phrase","en":"great kid","es":"niña genial","reading":"{すごい|すごい}{子|こ}"},
+    {"s":2,"text":"お日様の光","kind":"phrase","en":"sunlight","es":"luz del sol","reading":"{お日様|おひさま}の{光|ひかり}"},
+    {"s":2,"text":"お部屋に入れる","kind":"phrase","en":"let into the room","es":"dejar entrar en la habitación","reading":"{お部屋|おへや}に{入れ|いれ}る"},
+    {"s":4,"text":"一人で","kind":"phrase","en":"by myself","es":"yo sola","reading":"{一人|ひとり}で"},
+    {"s":4,"text":"体を洗える","kind":"phrase","en":"can wash my body","es":"poder lavarme","reading":"{体|からだ}を{洗え|あらえ}る"},
+    {"s":5,"text":"いやなにおい","kind":"phrase","en":"bad smell","es":"mal olor","reading":"{いやな|いやな}{におい|におい}"},
+    {"s":5,"text":"何とか上手くやれる","kind":"phrase","en":"manage somehow","es":"apañárselas como sea","reading":"{何とか|なんとか}{上手く|うまく}{やれ|やれ}る"},
+    {"s":6,"text":"歯を磨く","kind":"phrase","en":"brush teeth","es":"cepillarse los dientes","reading":"{歯|は}を{磨く|みがく}"},
+    {"s":6,"text":"忘れないでね","kind":"phrase","en":"don't forget","es":"no te olvides","reading":"{忘れ|わすれ}{ない|ない}でね"},
+    {"s":7,"text":"忘れるわけない","kind":"phrase","en":"no way I'd forget","es":"ni que se me olvidara","reading":"{忘れ|わすれ}る{わけ|わけ}{ない|ない}"},
+    {"s":9,"text":"良い一日","kind":"phrase","en":"a good day","es":"un buen día","reading":"{良い|よい}{一日|いちにち}"},
+    {"s":10,"text":"服を着て","kind":"phrase","en":"get dressed","es":"vestirse","reading":"{服|ふく}を{着|き}て"}
+  ]
+}

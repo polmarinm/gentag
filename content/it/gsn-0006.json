@@ -1,0 +1,59 @@
+{
+  "slug": "gsn-0006",
+  "kind": "story",
+  "level": 3,
+  "title": "Anansi e la saggezza",
+  "titles": {
+    "en": "Anansi and Wisdom",
+    "es": "Anansi y la sabiduría"
+  },
+  "cover": "0006/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/it/0006/",
+  "license": "CC BY 3.0",
+  "credits": {
+    "author": "Ghanaian folktale",
+    "illustrator": "Wiehan de Jager",
+    "translator": "Laura Pighini",
+    "translator_es": "Felipe Bañados Schwerter",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"Tanto tempo fa, la gente non sapeva niente.","en":"Long ago, people didn’t know anything.","es":"Hace mucho tiempo, la gente no sabía nada.","image":"0006/02"},
+    {"page":2,"text":"Non sapeva piantare il grano o tessere panni o costruire attrezzi di metallo.","en":"They didn’t know how to plant grain, weave cloth, or make metal tools.","es":"No sabían cómo plantar el grano, tejer telas ni fabricar herramientas de metal.","image":"0006/02"},
+    {"page":2,"text":"Il dio Nyame, lassù nel cielo, possedeva tutta la saggezza del mondo.","en":"The god Nyame, up in the sky, had all the wisdom in the world.","es":"El dios Nyame, allá arriba en el cielo, tenía toda la sabiduría del mundo.","image":"0006/02"},
+    {"page":2,"text":"La teneva al sicuro in un vaso di argilla.","en":"He kept it safe in a clay pot.","es":"La guardaba a salvo en una vasija de barro.","image":"0006/02"},
+    {"page":3,"text":"Un giorno, Nyame decise che avrebbe dato il vaso d’argilla ad Anansi.","en":"One day, Nyame decided that he would give the clay pot to Anansi.","es":"Un día, Nyame decidió que le daría la vasija de barro a Anansi.","image":"0006/03"},
+    {"page":3,"text":"Ogni volta che Anansi guardava dentro il vaso, imparava qualcosa di nuovo.","en":"Every time Anansi looked inside the pot, he learned something new.","es":"Cada vez que Anansi miraba dentro de la vasija, aprendía algo nuevo.","image":"0006/03"},
+    {"page":3,"text":"Era così emozionante!","en":"It was so exciting!","es":"¡Era tan emocionante!","image":"0006/03"},
+    {"page":4,"text":"Anansi, avido, pensò: “Terrò il vaso al sicuro in cima ad un albero alto.","en":"Greedy Anansi thought, “I’ll keep the pot safe at the top of a tall tree.","es":"El avaricioso Anansi pensó: «Guardaré la vasija a salvo en lo alto de un árbol alto.","image":"0006/04"},
+    {"page":4,"text":"Così potrò averlo tutto per me!”","en":"Then I can have it all to myself!”","es":"¡Así podré quedármelo todo para mí!»","image":"0006/04"},
+    {"page":4,"text":"Srotolò una lunga corda, la legò intorno al collo del vaso e poi se la legò allo stomaco.","en":"He unrolled a long rope, tied it around the neck of the pot, and then tied it around his stomach.","es":"Desenrolló una cuerda larga, la ató alrededor del cuello de la vasija y luego se la ató al estómago.","image":"0006/04"},
+    {"page":4,"text":"Iniziò ad arrampicarsi sull’albero, ma era difficile salire in cima con il vaso che gli urtava le ginocchia continuamente.","en":"He began to climb the tree, but it was hard to climb to the top with the pot constantly bumping against his knees.","es":"Empezó a trepar al árbol, pero le costaba llegar a la cima con la vasija golpeándole las rodillas continuamente.","image":"0006/04"},
+    {"page":5,"text":"Per tutto il tempo, il figlio giovane di Anansi era rimasto sotto l’albero e ad osservare.","en":"All that time, Anansi’s young son had stayed under the tree, watching.","es":"Durante todo ese tiempo, el hijo pequeño de Anansi se había quedado debajo del árbol, observando.","image":"0006/05"},
+    {"page":5,"text":"Chiese: “Non sarebbe più facile arrampicarsi se legassi il vaso sulla tua schiena?”","en":"He asked, “Wouldn’t it be easier to climb if you tied the pot to your back?”","es":"Preguntó: «¿No sería más fácil trepar si te ataras la vasija a la espalda?»","image":"0006/05"},
+    {"page":5,"text":"Anansi provò a legare il vaso d’argilla pieno di saggezza alla schiena ed, effettivamente, era molto più facile!","en":"Anansi tried tying the clay pot full of wisdom to his back, and, sure enough, it was much easier!","es":"Anansi probó a atarse a la espalda la vasija de barro llena de sabiduría y, efectivamente, ¡era mucho más fácil!","image":"0006/05"},
+    {"page":6,"text":"In un batter d’occhio, raggiunse la cima dell’albero.","en":"In the blink of an eye, he reached the top of the tree.","es":"En un abrir y cerrar de ojos, llegó a la cima del árbol.","image":"0006/06"},
+    {"page":6,"text":"Ma poi si fermò e riflettè: “dovrei essere l’unico ad avere tutta la saggezza e qui mio figlio è stato più intelligente di me!”","en":"But then he stopped and thought, “I should be the only one with all the wisdom, and here my son has been cleverer than me!”","es":"Pero entonces se detuvo y reflexionó: «Yo debería ser el único que tuviera toda la sabiduría, ¡y resulta que mi hijo ha sido más listo que yo!»","image":"0006/06"},
+    {"page":6,"text":"Anansi si arrabbiò così tanto, che lanciò il vaso giù dall’albero.","en":"Anansi got so angry that he threw the pot down from the tree.","es":"Anansi se enfadó tanto que lanzó la vasija desde lo alto del árbol.","image":"0006/06"},
+    {"page":7,"text":"Il vaso si ruppe in mille pezzi.","en":"The pot broke into a thousand pieces.","es":"La vasija se rompió en mil pedazos.","image":"0006/07"},
+    {"page":7,"text":"La saggezza si sparse ovunque, libera di essere condivisa con tutti.","en":"The wisdom spread everywhere, free to be shared with everyone.","es":"La sabiduría se extendió por todas partes, libre para que todos pudieran compartirla.","image":"0006/07"},
+    {"page":7,"text":"Ed è così che la gente imparò ad allevare, coltivare, tessere, costruire attrezzi di metallo e tutte le altre cose che la gente ora sa fare.","en":"And that is how people learned to raise animals, grow crops, weave cloth, make metal tools, and do all the other things people know how to do now.","es":"Y así fue como la gente aprendió a criar animales, cultivar, tejer telas, fabricar herramientas de metal y hacer todas las demás cosas que sabe hacer ahora.","image":"0006/07"}
+  ],
+  "items": [
+    {"s":1,"text":"piantare il grano","kind":"phrase","en":"plant grain","es":"plantar el grano"},
+    {"s":1,"text":"tessere panni","kind":"phrase","en":"weave cloth","es":"tejer telas"},
+    {"s":2,"text":"tutta la saggezza","kind":"phrase","en":"all the wisdom","es":"toda la sabiduría"},
+    {"s":3,"text":"al sicuro","kind":"phrase","en":"safe","es":"a salvo"},
+    {"s":5,"text":"qualcosa di nuovo","kind":"phrase","en":"something new","es":"algo nuevo"},
+    {"s":7,"text":"un albero alto","kind":"phrase","en":"a tall tree","es":"un árbol alto"},
+    {"s":8,"text":"tutto per me","kind":"phrase","en":"all to myself","es":"todo para mí"},
+    {"s":9,"text":"una lunga corda","kind":"phrase","en":"a long rope","es":"una cuerda larga"},
+    {"s":9,"text":"intorno al collo","kind":"phrase","en":"around the neck","es":"alrededor del cuello"},
+    {"s":10,"text":"le ginocchia","kind":"word","en":"the knees","es":"las rodillas"},
+    {"s":11,"text":"sotto l’albero","kind":"phrase","en":"under the tree","es":"debajo del árbol"},
+    {"s":12,"text":"Non sarebbe più facile","kind":"clause","en":"Wouldn’t it be easier","es":"¿No sería más fácil?"},
+    {"s":13,"text":"alla schiena","kind":"phrase","en":"to the back","es":"a la espalda"},
+    {"s":14,"text":"In un batter d’occhio","kind":"phrase","en":"In the blink of an eye","es":"En un abrir y cerrar de ojos"}
+  ]
+}

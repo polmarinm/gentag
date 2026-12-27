@@ -1,0 +1,48 @@
+{
+  "slug": "gsn-0210",
+  "kind": "story",
+  "level": 2,
+  "title": "ティンギと牛たち",
+  "titles": {
+    "en": "Tingi and the cows",
+    "es": "Tingi y las vacas"
+  },
+  "cover": "0210/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-japan/stories/ja/0210/",
+  "license": "CC BY 3.0",
+  "credits": {
+    "author": "Ingrid Schechter",
+    "illustrator": "Ingrid Schechter",
+    "translator": "Shoko Miyaguchi",
+    "translator_es": "Espen Stranger-Johannessen",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"ティンギはおばあさんと一緒に暮らしていました。","en":"Tingi lived with his grandmother.","es":"Tingi vivía con su abuela.","image":"0210/02","reading":"{ティンギ|てぃんぎ}は{おばあさん|おばあさん}と{一緒|いっしょ}に{暮らし|くらし}てい{まし|まし}た。"},
+    {"page":3,"text":"おばあさんと一緒に牛たちの世話をしていました。","en":"He looked after the cows together with his grandmother.","es":"Cuidaba de las vacas junto con su abuela.","image":"0210/03","reading":"{おばあさん|おばあさん}と{一緒|いっしょ}に{牛|うし}{たち|たち}の{世話|せわ}をしてい{まし|まし}た。"},
+    {"page":4,"text":"ある日、兵士たちがやって来ました。","en":"One day, the soldiers came.","es":"Un día llegaron los soldados.","image":"0210/04","reading":"{ある|ある}{日|ひ}、{兵士|へいし}{たち|たち}が{やっ|やっ}て{来|き}{まし|まし}た。"},
+    {"page":5,"text":"兵士たちは牛たちを連れて行ってしまいました。","en":"The soldiers took the cows away.","es":"Los soldados se llevaron las vacas.","image":"0210/05","reading":"{兵士|へいし}{たち|たち}は{牛|うし}{たち|たち}を{連れ|つれ}て{行っ|いっ}て{しまい|しまい}{まし|まし}た。"},
+    {"page":6,"text":"ティンギとおばあさんは走って逃げ、そして隠れました。","en":"Tingi and his grandmother ran away and then hid.","es":"Tingi y su abuela huyeron corriendo y luego se escondieron.","image":"0210/06","reading":"{ティンギ|てぃんぎ}と{おばあさん|おばあさん}は{走っ|はしっ}て{逃げ|にげ}、{そして|そして}{隠れ|かくれ}{まし|まし}た。"},
+    {"page":7,"text":"二人は夜まで森に隠れていました。","en":"The two hid in the forest until night.","es":"Los dos se escondieron en el bosque hasta la noche.","image":"0210/07","reading":"{二人|ふたり}は{夜|よる}{まで|まで}{森|もり}に{隠れ|かくれ}てい{まし|まし}た。"},
+    {"page":8,"text":"やがて兵士たちが戻ってきました。","en":"Before long, the soldiers came back.","es":"Al cabo de un tiempo, los soldados volvieron.","image":"0210/08","reading":"{やがて|やがて}{兵士|へいし}{たち|たち}が{戻っ|もどっ}てき{まし|まし}た。"},
+    {"page":9,"text":"おばあさんはティンギを木の葉の下に隠しました。","en":"Grandmother hid Tingi under the leaves.","es":"La abuela escondió a Tingi debajo de las hojas.","image":"0210/09","reading":"{おばあさん|おばあさん}は{ティンギ|てぃんぎ}を{木|き}の{葉|は}の{下|した}に{隠し|かくし}{まし|まし}た。"},
+    {"page":10,"text":"一人の兵士がティンギを踏みましたがティンギはじっとしていました。","en":"One soldier stepped on Tingi, but Tingi stayed still.","es":"Un soldado pisó a Tingi, pero Tingi se quedó quieto.","image":"0210/10","reading":"{一人|ひとり}の{兵士|へいし}が{ティンギ|てぃんぎ}を{踏み|ふみ}{まし|まし}たが{ティンギ|てぃんぎ}は{じっと|じっと}してい{まし|まし}た。"},
+    {"page":11,"text":"静かになるとティンギとおばあさんは森から出てきました。","en":"When it became quiet, Tingi and his grandmother came out of the forest.","es":"Cuando se hizo el silencio, Tingi y su abuela salieron del bosque.","image":"0210/11","reading":"{静か|しずか}に{なる|なる}と{ティンギ|てぃんぎ}と{おばあさん|おばあさん}は{森|もり}{から|から}{出|で}てき{まし|まし}た。"},
+    {"page":12,"text":"二人は音をたてないようそっと家に戻って行きました。","en":"The two went quietly back home so as not to make a sound.","es":"Los dos volvieron a casa en silencio para no hacer ruido.","image":"0210/12","reading":"{二人|ふたり}は{音|おと}を{たて|たて}{ない|ない}{よう|よう}{そっと|そっと}{家|いえ}に{戻っ|もどっ}て{行き|いき}{まし|まし}た。"}
+  ],
+  "items": [
+    {"s":0,"text":"おばあさんと一緒に","kind":"phrase","en":"with his grandmother","es":"junto con su abuela","reading":"{おばあさん|おばあさん}と{一緒|いっしょ}に"},
+    {"s":1,"text":"牛たちの世話","kind":"phrase","en":"care of the cows","es":"cuidado de las vacas","reading":"{牛|うし}{たち|たち}の{世話|せわ}"},
+    {"s":2,"text":"ある日","kind":"phrase","en":"one day","es":"un día","reading":"{ある|ある}{日|ひ}"},
+    {"s":3,"text":"牛たちを連れて行ってしまいました","kind":"clause","en":"The soldiers took the cows away.","es":"Los soldados se llevaron las vacas.","reading":"{牛|うし}{たち|たち}を{連れ|つれ}て{行っ|いっ}て{しまい|しまい}{まし|まし}た"},
+    {"s":4,"text":"走って逃げ","kind":"phrase","en":"ran away","es":"huyeron corriendo","reading":"{走っ|はしっ}て{逃げ|にげ}"},
+    {"s":4,"text":"隠れました","kind":"word","en":"hid","es":"se escondieron","reading":"{隠れ|かくれ}{まし|まし}た"},
+    {"s":5,"text":"夜まで","kind":"phrase","en":"until night","es":"hasta la noche","reading":"{夜|よる}{まで|まで}"},
+    {"s":7,"text":"木の葉の下に","kind":"phrase","en":"under the leaves","es":"debajo de las hojas","reading":"{木|き}の{葉|は}の{下|した}に"},
+    {"s":8,"text":"じっとしていました","kind":"phrase","en":"stayed still","es":"se quedó quieto","reading":"{じっと|じっと}してい{まし|まし}た"},
+    {"s":9,"text":"静かになると","kind":"phrase","en":"when it became quiet","es":"cuando se hizo el silencio","reading":"{静か|しずか}に{なる|なる}と"},
+    {"s":10,"text":"音をたてないよう","kind":"phrase","en":"so as not to make a sound","es":"para no hacer ruido","reading":"{音|おと}を{たて|たて}{ない|ない}{よう|よう}"},
+    {"s":10,"text":"家に戻って行きました","kind":"phrase","en":"went back home","es":"volvieron a casa","reading":"{家|いえ}に{戻っ|もどっ}て{行き|いき}{まし|まし}た"}
+  ]
+}

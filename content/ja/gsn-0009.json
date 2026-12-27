@@ -1,0 +1,44 @@
+{
+  "slug": "gsn-0009",
+  "kind": "story",
+  "level": 1,
+  "title": "わたしのネコちゃんはどこ？",
+  "titles": {
+    "en": "Where is my cat?",
+    "es": "¿Dónde está mi gato?"
+  },
+  "cover": "0009/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-japan/stories/ja/0009/",
+  "license": "CC BY-NC 3.0",
+  "credits": {
+    "author": "Clare Verbeek, Thembani Dladla, Zanele Buthelezi",
+    "illustrator": "Bronwen Heath, Ingrid Schechter",
+    "translator": "dohliam",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"わたしのネコちゃんはどこ？","en":"Where is my cat?","es":"¿Dónde está mi gato?","image":"0009/02","reading":"{わたし|わたし}の{ネコちゃん|ねこちゃん}は{どこ|どこ}？"},
+    {"page":3,"text":"ベッドの下にいるの？","en":"Is it under the bed?","es":"¿Está debajo de la cama?","image":"0009/03","reading":"{ベッド|べっど}の{下|した}に{いる|いる}の？"},
+    {"page":4,"text":"とだなの上にいるの？","en":"Is it on top of the cupboard?","es":"¿Está encima del armario?","image":"0009/04","reading":"{とだな|とだな}の{上|うえ}に{いる|いる}の？"},
+    {"page":5,"text":"ソファーの後ろにいるの？","en":"Is it behind the couch?","es":"¿Está detrás del sofá?","image":"0009/05","reading":"{ソファー|そふぁー}の{後ろ|うしろ}に{いる|いる}の？"},
+    {"page":6,"text":"ごみ箱のとなりにいるの？","en":"Is it next to the bin?","es":"¿Está al lado del cubo de basura?","image":"0009/06","reading":"{ごみ箱|ごみばこ}の{となり|となり}に{いる|いる}の？"},
+    {"page":7,"text":"かごの中にいるの？","en":"Is it inside the basket?","es":"¿Está dentro de la cesta?","image":"0009/07","reading":"{かご|かご}の{中|なか}に{いる|いる}の？"},
+    {"page":8,"text":"家の外にいるの？","en":"Is it outside the house?","es":"¿Está fuera de la casa?","image":"0009/08","reading":"{家|いえ}の{外|そと}に{いる|いる}の？"},
+    {"page":9,"text":"ここにいた！","en":"There you were!","es":"¡Aquí estabas!","image":"0009/09","reading":"{ここ|ここ}に{いた|いた}！"}
+  ],
+  "items": [
+    {"s":0,"text":"わたしのネコちゃん","kind":"phrase","en":"my cat","es":"mi gato","reading":"{わたし|わたし}の{ネコちゃん|ねこちゃん}"},
+    {"s":0,"text":"どこ？","kind":"word","en":"where?","es":"¿dónde?","reading":"{どこ|どこ}？"},
+    {"s":1,"text":"ベッドの下","kind":"phrase","en":"under the bed","es":"debajo de la cama","reading":"{ベッド|べっど}の{下|した}"},
+    {"s":1,"text":"いるの？","kind":"phrase","en":"Is it there?","es":"¿Está ahí?","reading":"{いる|いる}の？"},
+    {"s":2,"text":"とだなの上","kind":"phrase","en":"on top of the cupboard","es":"encima del armario","reading":"{とだな|とだな}の{上|うえ}"},
+    {"s":3,"text":"ソファーの後ろ","kind":"phrase","en":"behind the couch","es":"detrás del sofá","reading":"{ソファー|そふぁー}の{後ろ|うしろ}"},
+    {"s":4,"text":"ごみ箱のとなり","kind":"phrase","en":"next to the bin","es":"al lado del cubo de basura","reading":"{ごみ箱|ごみばこ}の{となり|となり}"},
+    {"s":5,"text":"かごの中","kind":"phrase","en":"inside the basket","es":"dentro de la cesta","reading":"{かご|かご}の{中|なか}"},
+    {"s":6,"text":"家の外","kind":"phrase","en":"outside the house","es":"fuera de la casa","reading":"{家|いえ}の{外|そと}"},
+    {"s":7,"text":"ここに","kind":"phrase","en":"right here","es":"aquí mismo","reading":"{ここ|ここ}に"},
+    {"s":7,"text":"いた！","kind":"word","en":"was here!","es":"¡estabas aquí!","reading":"{いた|いた}！"}
+  ]
+}

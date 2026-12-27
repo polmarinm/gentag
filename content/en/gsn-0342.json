@@ -1,0 +1,59 @@
+{
+  "slug": "gsn-0342",
+  "kind": "story",
+  "level": 2,
+  "title": "Punishment",
+  "titles": {
+    "en": "Punishment",
+    "es": "Castigo"
+  },
+  "cover": "0342/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/en/0342/",
+  "license": "CC BY 3.0",
+  "credits": {
+    "author": "Adelheid Marie Bwire",
+    "illustrator": "Melany Pietersen",
+    "translator": "",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"One day, mama got a lot of fruit.","en":"One day, mama got a lot of fruit.","es":"Un día, mamá trajo mucha fruta.","image":"0342/02"},
+    {"page":3,"text":"“When can we have some fruit?” we ask.","en":"“When can we have some fruit?” we ask.","es":"“¿Cuándo podemos comer fruta?” le preguntamos.","image":"0342/03"},
+    {"page":3,"text":"“We will have the fruit tonight,” says mama.","en":"“We will have the fruit tonight,” says mama.","es":"“Esta noche comeremos fruta”, dice mamá.","image":"0342/03"},
+    {"page":4,"text":"My brother Rahim is greedy.","en":"My brother Rahim is greedy.","es":"Mi hermano Rahim es glotón.","image":"0342/04"},
+    {"page":4,"text":"He tastes all the fruit.","en":"He tastes all the fruit.","es":"Prueba toda la fruta.","image":"0342/04"},
+    {"page":4,"text":"He eats a lot of it.","en":"He eats a lot of it.","es":"Come mucha.","image":"0342/04"},
+    {"page":5,"text":"“Look at what Rahim did!” shouts my little brother.","en":"“Look at what Rahim did!” shouts my little brother.","es":"“¡Mira lo que ha hecho Rahim!”, grita mi hermano pequeño.","image":"0342/05"},
+    {"page":5,"text":"“Rahim is naughty and selfish,” I say.","en":"“Rahim is naughty and selfish,” I say.","es":"“Rahim es travieso y egoísta”, digo.","image":"0342/05"},
+    {"page":6,"text":"Mother is angry with Rahim.","en":"Mother is angry with Rahim.","es":"Mamá está enfadada con Rahim.","image":"0342/06"},
+    {"page":7,"text":"We are also angry with Rahim.","en":"We are also angry with Rahim.","es":"Nosotros también estamos enfadados con Rahim.","image":"0342/07"},
+    {"page":7,"text":"But Rahim is not sorry.","en":"But Rahim is not sorry.","es":"Pero Rahim no está arrepentido.","image":"0342/07"},
+    {"page":8,"text":"“Aren’t you going to punish Rahim?” asks little brother.","en":"“Aren’t you going to punish Rahim?” asks little brother.","es":"“¿No vas a castigar a Rahim?”, pregunta mi hermano pequeño.","image":"0342/08"},
+    {"page":9,"text":"“Rahim, soon you will be sorry,” warns mama.","en":"“Rahim, soon you will be sorry,” warns mama.","es":"“Rahim, pronto te arrepentirás”, le advierte mamá.","image":"0342/09"},
+    {"page":10,"text":"Rahim starts to feel sick.","en":"Rahim starts to feel sick.","es":"Rahim empieza a encontrarse mal.","image":"0342/10"},
+    {"page":11,"text":"“My tummy is so sore,” whispers Rahim.","en":"“My tummy is so sore,” whispers Rahim.","es":"“Me duele mucho la barriga”, susurra Rahim.","image":"0342/11"},
+    {"page":12,"text":"Mama knew this would happen.","en":"Mama knew this would happen.","es":"Mamá sabía que esto pasaría.","image":"0342/12"},
+    {"page":12,"text":"The fruit is punishing Rahim!","en":"The fruit is punishing Rahim!","es":"¡La fruta está castigando a Rahim!","image":"0342/12"},
+    {"page":13,"text":"Later, Rahim says sorry to us.","en":"Later, Rahim says sorry to us.","es":"Más tarde, Rahim nos pide perdón.","image":"0342/13"},
+    {"page":13,"text":"“I will never be so greedy again,” he promises.","en":"“I will never be so greedy again,” he promises.","es":"“No volveré a ser tan glotón”, promete.","image":"0342/13"},
+    {"page":13,"text":"And we all believe him.","en":"And we all believe him.","es":"Y todos le creemos.","image":"0342/13"}
+  ],
+  "items": [
+    {"s":0,"text":"a lot of fruit","kind":"phrase","en":"a large amount of fruit","es":"mucha fruta"},
+    {"s":1,"text":"have some fruit","kind":"phrase","en":"eat a little fruit","es":"comer algo de fruta"},
+    {"s":2,"text":"tonight","kind":"word","en":"during this evening","es":"esta noche"},
+    {"s":3,"text":"is greedy","kind":"phrase","en":"wants more than a fair share","es":"es glotón"},
+    {"s":4,"text":"all the fruit","kind":"phrase","en":"every bit of the fruit","es":"toda la fruta"},
+    {"s":6,"text":"my little brother","kind":"phrase","en":"my younger brother","es":"mi hermano pequeño"},
+    {"s":7,"text":"naughty and selfish","kind":"phrase","en":"badly behaved and thinking only of yourself","es":"travieso y egoísta"},
+    {"s":8,"text":"is angry with","kind":"phrase","en":"feels mad at someone","es":"está enfadada con"},
+    {"s":9,"text":"also angry with","kind":"phrase","en":"angry with someone too","es":"también enfadados con"},
+    {"s":10,"text":"not sorry","kind":"phrase","en":"not feeling bad about what you did","es":"no está arrepentido"},
+    {"s":11,"text":"going to punish","kind":"phrase","en":"planning to give someone a consequence","es":"vas a castigar"},
+    {"s":12,"text":"soon you will be sorry","kind":"clause","en":"you will regret it before long","es":"pronto te arrepentirás"},
+    {"s":13,"text":"feel sick","kind":"phrase","en":"feel ill","es":"encontrarse mal"},
+    {"s":14,"text":"My tummy is so sore","kind":"clause","en":"my stomach hurts a lot","es":"Me duele mucho la barriga"}
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "slug": "gsn-0210",
+  "kind": "story",
+  "level": 2,
+  "title": "Tingi e le mucche",
+  "titles": {
+    "en": "Tingi and the cows",
+    "es": "Tingi y las vacas"
+  },
+  "cover": "0210/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/it/0210/",
+  "license": "CC BY 3.0",
+  "credits": {
+    "author": "Ingrid Schechter",
+    "illustrator": "Ingrid Schechter",
+    "translator": "Laura Pighini",
+    "translator_es": "Espen Stranger-Johannessen",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"Tingi viveva con sua nonna.","en":"Tingi lived with his grandmother.","es":"Tingi vivía con su abuela.","image":"0210/02"},
+    {"page":3,"text":"Badava alle mucche insieme a lei.","en":"He looked after the cows with her.","es":"Cuidaba de las vacas con ella.","image":"0210/03"},
+    {"page":4,"text":"Un giorno i soldati vennero.","en":"One day the soldiers came.","es":"Un día llegaron los soldados.","image":"0210/04"},
+    {"page":5,"text":"Portarono via le mucche.","en":"They took the cows away.","es":"Se llevaron las vacas.","image":"0210/05"},
+    {"page":6,"text":"Tingi e sua nonna scapparono e si nascosero.","en":"Tingi and his grandmother ran away and hid.","es":"Tingi y su abuela huyeron y se escondieron.","image":"0210/06"},
+    {"page":7,"text":"Si nascosero tra i cespugli fino a sera.","en":"They hid among the bushes until evening.","es":"Se escondieron entre los arbustos hasta la noche.","image":"0210/07"},
+    {"page":8,"text":"Poi i soldati tornarono.","en":"Then the soldiers came back.","es":"Luego volvieron los soldados.","image":"0210/08"},
+    {"page":9,"text":"Nonna nascose Tingi sotto le foglie.","en":"Grandmother hid Tingi under the leaves.","es":"La abuela escondió a Tingi debajo de las hojas.","image":"0210/09"},
+    {"page":10,"text":"Uno dei soldati mise un piede su di Tingi, ma lui rimase in silenzio.","en":"One of the soldiers put a foot on Tingi, but he remained silent.","es":"Uno de los soldados puso un pie sobre Tingi, pero él permaneció en silencio.","image":"0210/10"},
+    {"page":11,"text":"Quando la via fu libera, Tingi e sua nonna uscirono.","en":"When the way was clear, Tingi and his grandmother came out.","es":"Cuando el camino quedó despejado, Tingi y su abuela salieron.","image":"0210/11"},
+    {"page":12,"text":"E sgattaiolarono a casa in silenzio.","en":"And they crept home in silence.","es":"Y se escabulleron hasta casa en silencio.","image":"0210/12"}
+  ],
+  "items": [
+    {"s":0,"text":"con sua nonna","kind":"phrase","en":"with his grandmother","es":"con su abuela"},
+    {"s":1,"text":"Badava alle mucche","kind":"phrase","en":"He looked after the cows","es":"Cuidaba de las vacas"},
+    {"s":1,"text":"insieme a lei","kind":"phrase","en":"with her","es":"junto a ella"},
+    {"s":2,"text":"Un giorno","kind":"phrase","en":"One day","es":"Un día"},
+    {"s":2,"text":"i soldati vennero","kind":"clause","en":"the soldiers came","es":"llegaron los soldados"},
+    {"s":3,"text":"Portarono via le mucche","kind":"clause","en":"They took the cows away","es":"Se llevaron las vacas"},
+    {"s":4,"text":"scapparono","kind":"word","en":"they ran away","es":"huyeron"},
+    {"s":4,"text":"si nascosero","kind":"phrase","en":"they hid","es":"se escondieron"},
+    {"s":5,"text":"tra i cespugli","kind":"phrase","en":"among the bushes","es":"entre los arbustos"},
+    {"s":5,"text":"fino a sera","kind":"phrase","en":"until evening","es":"hasta la noche"},
+    {"s":6,"text":"Poi i soldati tornarono","kind":"clause","en":"Then the soldiers came back","es":"Luego volvieron los soldados"},
+    {"s":7,"text":"sotto le foglie","kind":"phrase","en":"under the leaves","es":"debajo de las hojas"},
+    {"s":8,"text":"Uno dei soldati","kind":"phrase","en":"One of the soldiers","es":"Uno de los soldados"},
+    {"s":8,"text":"in silenzio","kind":"phrase","en":"in silence","es":"en silencio"}
+  ]
+}

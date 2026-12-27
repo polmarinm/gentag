@@ -1,0 +1,57 @@
+{
+  "slug": "gsn-0027",
+  "kind": "story",
+  "level": 2,
+  "title": "Decisioni",
+  "titles": {
+    "en": "Decision",
+    "es": "La decisión"
+  },
+  "cover": "0027/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/it/0027/",
+  "license": "CC BY 4.0",
+  "credits": {
+    "author": "Ursula Nafula",
+    "illustrator": "Vusi Malindi",
+    "translator": "Laura Pighini",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"Il mio villaggio aveva tanti problemi.","en":"My village had many problems.","es":"Mi pueblo tenía muchos problemas.","image":"0027/02"},
+    {"page":2,"text":"Facevamo lunghe code per prendere l’acqua da un rubinetto.","en":"We would wait in long lines to get water from a tap.","es":"Hacíamos largas colas para coger agua de un grifo.","image":"0027/02"},
+    {"page":3,"text":"Aspettavamo che altri ci donassero cibo.","en":"We waited for others to donate food to us.","es":"Esperábamos a que otros nos donaran comida.","image":"0027/03"},
+    {"page":4,"text":"Chiudevamo a chiave le case molto presto a causa dei ladri.","en":"We locked our houses very early because of thieves.","es":"Cerrábamos nuestras casas con llave muy temprano por los ladrones.","image":"0027/04"},
+    {"page":5,"text":"Molti bambini lasciavano la scuola.","en":"Many children dropped out of school.","es":"Muchos niños abandonaban la escuela.","image":"0027/05"},
+    {"page":6,"text":"Le ragazze giovani lavoravano come serve negli altri villaggi.","en":"Young girls worked as maids in other villages.","es":"Las chicas jóvenes trabajaban como sirvientas en otros pueblos.","image":"0027/06"},
+    {"page":7,"text":"I ragazzi giovani vagavano per il villaggio mentre altri lavoravano nelle fattorie della gente.","en":"Young boys roamed around the village while others worked on people’s farms.","es":"Los chicos jóvenes vagaban por el pueblo mientras otros trabajaban en las granjas de la gente.","image":"0027/07"},
+    {"page":8,"text":"Quando il vento soffiava, la spazzatura si impigliava su alberi e staccionate.","en":"When the wind blew, the rubbish got caught in trees and fences.","es":"Cuando soplaba el viento, la basura se quedaba enganchada en los árboles y las vallas.","image":"0027/08"},
+    {"page":9,"text":"La gente si tagliava con i pezzi di vetro che venivano buttati in giro con noncuranza.","en":"People cut themselves on pieces of glass that were carelessly thrown around.","es":"La gente se cortaba con los trozos de vidrio que se tiraban por ahí sin cuidado.","image":"0027/09"},
+    {"page":10,"text":"Poi, un giorno, il rubinetto si seccò e i nostri contenitori furono vuoti.","en":"Then one day, the tap ran dry and our containers were empty.","es":"Entonces, un día, el grifo se secó y nuestros recipientes quedaron vacíos.","image":"0027/10"},
+    {"page":11,"text":"Mio padre andò di casa in casa chiedendo alla gente di partecipare alla riunione del villaggio.","en":"My father went from house to house, asking people to take part in the village meeting.","es":"Mi padre fue de casa en casa pidiendo a la gente que participara en la reunión del pueblo.","image":"0027/11"},
+    {"page":12,"text":"La gente si riunì sotto un grande albero e ascoltò.","en":"People gathered under a big tree and listened.","es":"La gente se reunió debajo de un gran árbol y escuchó.","image":"0027/12"},
+    {"page":13,"text":"Mio padre si alzò e disse “Dobbiamo lavorare insieme per risolvere i nostri problemi.”","en":"My father stood up and said, “We must work together to solve our problems.”","es":"Mi padre se levantó y dijo: «Tenemos que trabajar juntos para resolver nuestros problemas».","image":"0027/13"},
+    {"page":14,"text":"Una bimba di otto anni di nome Juma, che sedeva su un ramo, urlò: “Io posso aiutare a pulire.”","en":"A little girl of eight named Juma, who was sitting on a branch, shouted, “I can help clean up.”","es":"Una niña de ocho años llamada Juma, que estaba sentada en una rama, gritó: «¡Puedo ayudar a limpiar!»","image":"0027/14"},
+    {"page":15,"text":"Un’altra donna disse “Le donne possono aiutarmi a coltivare il cibo.”","en":"Another woman said, “The women can help me grow food.”","es":"Otra mujer dijo: «Las mujeres pueden ayudarme a cultivar alimentos».","image":"0027/15"},
+    {"page":16,"text":"Un altro uomo si alzò e disse “Anche gli uomini scaveranno.”","en":"Another man stood up and said, “The men will dig too.”","es":"Otro hombre se levantó y dijo: «Los hombres también cavarán».","image":"0027/16"},
+    {"page":17,"text":"Urlammo tutti all’unisono “Dobbiamo cambiare le nostre vite!”","en":"We all shouted in unison, “We must change our lives!”","es":"Todos gritamos al unísono: «¡Tenemos que cambiar nuestras vidas!»","image":"0027/17"},
+    {"page":17,"text":"Da quel giorno lavorammo insieme per risolvere i nostri problemi.","en":"From that day on, we worked together to solve our problems.","es":"Desde ese día, trabajamos juntos para resolver nuestros problemas.","image":"0027/17"}
+  ],
+  "items": [
+    {"s":0,"text":"tanti problemi","kind":"phrase","en":"many problems","es":"muchos problemas"},
+    {"s":1,"text":"prendere l’acqua","kind":"phrase","en":"to get water","es":"coger agua"},
+    {"s":2,"text":"donassero cibo","kind":"phrase","en":"to donate food","es":"donaran comida"},
+    {"s":3,"text":"a chiave","kind":"phrase","en":"with a key","es":"con llave"},
+    {"s":4,"text":"la scuola","kind":"phrase","en":"school","es":"la escuela"},
+    {"s":5,"text":"negli altri villaggi","kind":"phrase","en":"in other villages","es":"en otros pueblos"},
+    {"s":6,"text":"nelle fattorie della gente","kind":"phrase","en":"on people’s farms","es":"en las granjas de la gente"},
+    {"s":7,"text":"Quando il vento soffiava","kind":"clause","en":"When the wind blew","es":"Cuando soplaba el viento"},
+    {"s":7,"text":"su alberi e staccionate","kind":"phrase","en":"in trees and fences","es":"en los árboles y las vallas"},
+    {"s":8,"text":"pezzi di vetro","kind":"phrase","en":"pieces of glass","es":"trozos de vidrio"},
+    {"s":10,"text":"di casa in casa","kind":"phrase","en":"from house to house","es":"de casa en casa"},
+    {"s":11,"text":"sotto un grande albero","kind":"phrase","en":"under a big tree","es":"debajo de un gran árbol"},
+    {"s":12,"text":"lavorare insieme","kind":"phrase","en":"work together","es":"trabajar juntos"},
+    {"s":13,"text":"aiutare a pulire","kind":"phrase","en":"help clean up","es":"ayudar a limpiar"}
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "slug": "gsn-0089",
+  "kind": "story",
+  "level": 2,
+  "title": "Khalai talks to plants",
+  "titles": {
+    "en": "Khalai talks to plants",
+    "es": "Khalai le habla a las plantas"
+  },
+  "cover": "0089/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/en/0089/",
+  "license": "CC BY 4.0",
+  "credits": {
+    "author": "Ursula Nafula",
+    "illustrator": "Jesse Pietersen",
+    "translator": "",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"This is Khalai.","en":"This is Khalai.","es":"Esta es Khalai.","image":"0089/02"},
+    {"page":2,"text":"She is seven years old.","en":"She is seven years old.","es":"Tiene siete años.","image":"0089/02"},
+    {"page":2,"text":"Her name means ‘the good one’ in her language, Lubukusu.","en":"Her name means ‘the good one’ in her language, Lubukusu.","es":"Su nombre significa «la buena» en su idioma, el lubukusu.","image":"0089/02"},
+    {"page":3,"text":"Khalai wakes up and talks to the orange tree.","en":"Khalai wakes up and talks to the orange tree.","es":"Khalai se despierta y le habla al naranjo.","image":"0089/03"},
+    {"page":3,"text":"“Please orange tree, grow big and give us lots of ripe oranges.”","en":"“Please orange tree, grow big and give us lots of ripe oranges.”","es":"«Por favor, naranjo, crece mucho y danos muchas naranjas maduras».","image":"0089/03"},
+    {"page":4,"text":"Khalai walks to school.","en":"Khalai walks to school.","es":"Khalai va andando al colegio.","image":"0089/04"},
+    {"page":4,"text":"On the way she talks to the grass.","en":"On the way she talks to the grass.","es":"De camino, le habla a la hierba.","image":"0089/04"},
+    {"page":4,"text":"“Please grass, grow greener and don’t dry up.”","en":"“Please grass, grow greener and don’t dry up.”","es":"«Por favor, hierba, crece más verde y no te seques».","image":"0089/04"},
+    {"page":5,"text":"Khalai passes wild flowers.","en":"Khalai passes wild flowers.","es":"Khalai pasa junto a unas flores silvestres.","image":"0089/05"},
+    {"page":5,"text":"“Please flowers, keep blooming so I can put you in my hair.”","en":"“Please flowers, keep blooming so I can put you in my hair.”","es":"«Por favor, flores, seguid floreciendo para que pueda poneros en el pelo».","image":"0089/05"},
+    {"page":6,"text":"At school, Khalai talks to the tree in the middle of the compound.","en":"At school, Khalai talks to the tree in the middle of the compound.","es":"En el colegio, Khalai le habla al árbol que está en medio del recinto.","image":"0089/06"},
+    {"page":6,"text":"“Please tree, put out big branches so we can read under your shade.”","en":"“Please tree, put out big branches so we can read under your shade.”","es":"«Por favor, árbol, echa ramas grandes para que podamos leer bajo tu sombra».","image":"0089/06"},
+    {"page":7,"text":"Khalai talks to the hedge around her school.","en":"Khalai talks to the hedge around her school.","es":"Khalai le habla al seto que rodea su colegio.","image":"0089/07"},
+    {"page":7,"text":"“Please grow strong and stop bad people from coming in.”","en":"“Please grow strong and stop bad people from coming in.”","es":"«Por favor, crece fuerte e impide que entre la gente mala».","image":"0089/07"},
+    {"page":8,"text":"When Khalai returns home from school, she visits the orange tree.","en":"When Khalai returns home from school, she visits the orange tree.","es":"Cuando Khalai vuelve a casa del colegio, visita el naranjo.","image":"0089/08"},
+    {"page":8,"text":"“Are your oranges ripe yet?” asks Khalai.","en":"“Are your oranges ripe yet?” asks Khalai.","es":"«¿Ya están maduras tus naranjas?», pregunta Khalai.","image":"0089/08"},
+    {"page":9,"text":"“The oranges are still green,” sighs Khalai.","en":"“The oranges are still green,” sighs Khalai.","es":"«Las naranjas siguen verdes», suspira Khalai.","image":"0089/09"},
+    {"page":9,"text":"“I will see you tomorrow orange tree,” says Khalai.","en":"“I will see you tomorrow orange tree,” says Khalai.","es":"«Nos vemos mañana, naranjo», dice Khalai.","image":"0089/09"},
+    {"page":9,"text":"“Perhaps then you will have a ripe orange for me!”","en":"“Perhaps then you will have a ripe orange for me!”","es":"«¡Quizá entonces tengas una naranja madura para mí!»","image":"0089/09"}
+  ],
+  "items": [
+    {"s":1,"text":"seven years old","kind":"phrase","en":"age 7","es":"de siete años"},
+    {"s":3,"text":"wakes up","kind":"phrase","en":"gets out of sleep","es":"se despierta"},
+    {"s":3,"text":"to the orange tree","kind":"phrase","en":"toward the orange tree","es":"al naranjo"},
+    {"s":4,"text":"grow big","kind":"phrase","en":"become large","es":"crece mucho"},
+    {"s":4,"text":"ripe oranges","kind":"phrase","en":"oranges ready to eat","es":"naranjas maduras"},
+    {"s":5,"text":"walks to school","kind":"phrase","en":"goes to school on foot","es":"va andando al colegio"},
+    {"s":6,"text":"On the way","kind":"phrase","en":"while going somewhere","es":"de camino"},
+    {"s":7,"text":"dry up","kind":"phrase","en":"become dry","es":"secarse"},
+    {"s":8,"text":"wild flowers","kind":"phrase","en":"flowers growing naturally","es":"flores silvestres"},
+    {"s":9,"text":"keep blooming","kind":"phrase","en":"continue to flower","es":"seguid floreciendo"},
+    {"s":10,"text":"in the middle","kind":"phrase","en":"at the centre","es":"en medio"},
+    {"s":11,"text":"under your shade","kind":"phrase","en":"in the cool place beneath you","es":"bajo tu sombra"},
+    {"s":12,"text":"around her school","kind":"phrase","en":"surrounding the school","es":"alrededor de su colegio"},
+    {"s":13,"text":"grow strong","kind":"phrase","en":"become strong","es":"crece fuerte"}
+  ]
+}

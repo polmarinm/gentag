@@ -1,0 +1,49 @@
+{
+  "slug": "gsn-0327",
+  "kind": "story",
+  "level": 1,
+  "title": "Contando gli animali",
+  "titles": {
+    "en": "Counting animals",
+    "es": "Contando animales"
+  },
+  "cover": "0327/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/it/0327/",
+  "license": "CC BY 3.0",
+  "credits": {
+    "author": "Zanele Buthelezi, Thembani Dladla, Clare Verbeek",
+    "illustrator": "Rob Owen",
+    "translator": "Laura Pighini",
+    "translator_es": "Espen Stranger-Johannessen",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"Un elefante va a bere l’acqua.","en":"One elephant is going to drink the water.","es":"Un elefante va a beber el agua.","image":"0327/02"},
+    {"page":3,"text":"Due giraffe vanno a bere l’acqua.","en":"Two giraffes are going to drink the water.","es":"Dos jirafas van a beber el agua.","image":"0327/03"},
+    {"page":4,"text":"Tre bufali e quattro uccellini vanno a bere l’acqua anche loro.","en":"Three buffaloes and four little birds are going to drink the water too.","es":"Tres búfalos y cuatro pajaritos también van a beber el agua.","image":"0327/04"},
+    {"page":5,"text":"Cinque impala e sei facoceri si dirigono verso l’acqua.","en":"Five impalas and six warthogs head towards the water.","es":"Cinco impalas y seis facóceros se dirigen hacia el agua.","image":"0327/05"},
+    {"page":6,"text":"Sette zebre corrono verso l’acqua.","en":"Seven zebras run towards the water.","es":"Siete cebras corren hacia el agua.","image":"0327/06"},
+    {"page":7,"text":"Otto rane e nove pesci nuotano nell’acqua.","en":"Eight frogs and nine fish swim in the water.","es":"Ocho ranas y nueve peces nadan en el agua.","image":"0327/07"},
+    {"page":8,"text":"Un leone ruggisce.","en":"A lion roars.","es":"Un león ruge.","image":"0327/08"},
+    {"page":8,"text":"Anche lui vuole bere.","en":"He also wants to drink.","es":"También quiere beber.","image":"0327/08"},
+    {"page":8,"text":"Chi ha paura del leone?","en":"Who is afraid of the lion?","es":"¿Quién le tiene miedo al león?","image":"0327/08"},
+    {"page":9,"text":"Un elefante beve acqua insieme al leone.","en":"An elephant drinks water together with the lion.","es":"Un elefante bebe agua junto con el león.","image":"0327/09"}
+  ],
+  "items": [
+    {"s":0,"text":"va a bere","kind":"phrase","en":"is going to drink","es":"va a beber"},
+    {"s":0,"text":"l’acqua","kind":"word","en":"the water","es":"el agua"},
+    {"s":1,"text":"Due giraffe","kind":"phrase","en":"two giraffes","es":"dos jirafas"},
+    {"s":2,"text":"anche loro","kind":"phrase","en":"them too","es":"ellos también"},
+    {"s":2,"text":"quattro uccellini","kind":"phrase","en":"four little birds","es":"cuatro pajaritos"},
+    {"s":3,"text":"Cinque impala","kind":"phrase","en":"five impalas","es":"cinco impalas"},
+    {"s":3,"text":"sei facoceri","kind":"phrase","en":"six warthogs","es":"seis facóceros"},
+    {"s":4,"text":"corrono verso l’acqua","kind":"phrase","en":"run towards the water","es":"corren hacia el agua"},
+    {"s":5,"text":"nell’acqua","kind":"word","en":"in the water","es":"en el agua"},
+    {"s":5,"text":"nove pesci","kind":"phrase","en":"nine fish","es":"nueve peces"},
+    {"s":6,"text":"Un leone ruggisce.","kind":"clause","en":"A lion roars.","es":"Un león ruge."},
+    {"s":7,"text":"Anche lui","kind":"phrase","en":"he too","es":"él también"},
+    {"s":7,"text":"vuole bere","kind":"phrase","en":"wants to drink","es":"quiere beber"},
+    {"s":8,"text":"ha paura","kind":"phrase","en":"is afraid","es":"tiene miedo"}
+  ]
+}

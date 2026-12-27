@@ -1,0 +1,52 @@
+{
+  "slug": "gsn-0004",
+  "kind": "story",
+  "level": 2,
+  "title": "Capra, Cane e Mucca",
+  "titles": {
+    "en": "Goat, Dog, and Cow",
+    "es": "La Cabra, el Perro y la Vaca"
+  },
+  "cover": "0004/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/it/0004/",
+  "license": "CC BY 3.0",
+  "credits": {
+    "author": "Fabian Wakholi",
+    "illustrator": "Marleen Visser, Ingrid Schechter",
+    "translator": "Laura Pighini",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"Capra, Cane e Mucca erano grandi amici.","en":"Goat, Dog, and Cow were great friends.","es":"La Cabra, el Perro y la Vaca eran muy buenos amigos.","image":"0004/02"},
+    {"page":2,"text":"Un giorno andarono in gita in un taxi.","en":"One day they went on a trip in a taxi.","es":"Un día se fueron de excursión en taxi.","image":"0004/02"},
+    {"page":3,"text":"Quando arrivarono alla fine del viaggio, il tassista chiese loro di pagare la tariffa.","en":"When they reached the end of the journey, the taxi driver asked them to pay the fare.","es":"Cuando llegaron al final del viaje, el taxista les pidió que pagaran la tarifa.","image":"0004/03"},
+    {"page":3,"text":"Mucca pagò la sua parte.","en":"Cow paid her share.","es":"La Vaca pagó su parte.","image":"0004/03"},
+    {"page":4,"text":"Cane pagò un po’ di più, perché non aveva i soldi esatti.","en":"Dog paid a bit extra because he didn’t have the exact amount of money.","es":"El Perro pagó un poco más porque no tenía la cantidad exacta de dinero.","image":"0004/04"},
+    {"page":5,"text":"Il tassista stava per dare a Cane il suo resto quando Capra scappò senza pagare nulla.","en":"The taxi driver was about to give Dog his change when Goat ran away without paying anything.","es":"El taxista estaba a punto de darle el cambio al Perro cuando la Cabra se escapó sin pagar nada.","image":"0004/05"},
+    {"page":6,"text":"Il tassista era molto arrabbiato.","en":"The taxi driver was very angry.","es":"El taxista estaba muy enfadado.","image":"0004/06"},
+    {"page":6,"text":"Se ne andò via senza dare a Cane il suo resto.","en":"He went away without giving Dog his change.","es":"Se fue sin darle el cambio al Perro.","image":"0004/06"},
+    {"page":7,"text":"Ecco perché, ancora oggi, Cane corre verso le macchine per sbirciare dentro e cercare il tassista che gli deve il suo resto.","en":"That is why, even today, Dog runs towards cars to peek inside and look for the taxi driver who owes him his change.","es":"Por eso, todavía hoy, el Perro corre hacia los coches para mirar dentro y buscar al taxista que le debe el cambio.","image":"0004/07"},
+    {"page":8,"text":"Capra corre via al rumore di una macchina.","en":"Goat runs away at the sound of a car.","es":"La Cabra huye al oír un coche.","image":"0004/08"},
+    {"page":8,"text":"Ha paura che la arrestino per non aver pagato la sua parte.","en":"She is afraid they will arrest her for not having paid her share.","es":"Tiene miedo de que la arresten por no haber pagado su parte.","image":"0004/08"},
+    {"page":9,"text":"E Mucca non si preoccupa quando passa una macchina.","en":"And Cow doesn’t worry when a car passes.","es":"Y la Vaca no se preocupa cuando pasa un coche.","image":"0004/09"},
+    {"page":9,"text":"Mucca si prende il suo tempo per attraversare la strada perché sa di aver pagato la sua parte.","en":"Cow takes her time crossing the road because she knows she paid her share.","es":"La Vaca se toma su tiempo para cruzar la carretera porque sabe que pagó su parte.","image":"0004/09"}
+  ],
+  "items": [
+    {"s":0,"text":"grandi amici","kind":"phrase","en":"great friends","es":"muy buenos amigos"},
+    {"s":1,"text":"andarono in gita","kind":"phrase","en":"went on a trip","es":"se fueron de excursión"},
+    {"s":2,"text":"alla fine del viaggio","kind":"phrase","en":"at the end of the journey","es":"al final del viaje"},
+    {"s":2,"text":"pagare la tariffa","kind":"phrase","en":"to pay the fare","es":"pagar la tarifa"},
+    {"s":3,"text":"la sua parte","kind":"phrase","en":"her share","es":"su parte"},
+    {"s":4,"text":"un po’ di più","kind":"phrase","en":"a bit extra","es":"un poco más"},
+    {"s":4,"text":"i soldi esatti","kind":"phrase","en":"the exact amount of money","es":"la cantidad exacta de dinero"},
+    {"s":5,"text":"stava per dare","kind":"phrase","en":"was about to give","es":"estaba a punto de dar"},
+    {"s":5,"text":"senza pagare nulla","kind":"phrase","en":"without paying anything","es":"sin pagar nada"},
+    {"s":6,"text":"molto arrabbiato","kind":"phrase","en":"very angry","es":"muy enfadado"},
+    {"s":8,"text":"ancora oggi","kind":"phrase","en":"even today","es":"todavía hoy"},
+    {"s":8,"text":"sbirciare dentro","kind":"phrase","en":"to peek inside","es":"mirar dentro"},
+    {"s":9,"text":"corre via","kind":"phrase","en":"runs away","es":"huye"},
+    {"s":11,"text":"non si preoccupa","kind":"phrase","en":"doesn’t worry","es":"no se preocupa"}
+  ]
+}

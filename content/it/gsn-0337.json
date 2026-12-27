@@ -1,0 +1,55 @@
+{
+  "slug": "gsn-0337",
+  "kind": "story",
+  "level": 2,
+  "title": "Bambini di cera",
+  "titles": {
+    "en": "Children of wax",
+    "es": "Niños de cera"
+  },
+  "cover": "0337/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/it/0337/",
+  "license": "CC BY 3.0",
+  "credits": {
+    "author": "Southern African Folktale",
+    "illustrator": "Wiehan de Jager",
+    "translator": "Laura Pighini",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"C’era una volta una famiglia che viveva felice.","en":"Once upon a time, there was a family that lived happily.","es":"Había una vez una familia que vivía feliz.","image":"0337/02"},
+    {"page":3,"text":"Non litigavano mai fra di loro.","en":"They never argued with one another.","es":"Nunca discutían entre ellos.","image":"0337/03"},
+    {"page":3,"text":"I bambini aiutavano i loro genitori a casa e nei campi.","en":"The children helped their parents at home and in the fields.","es":"Los niños ayudaban a sus padres en casa y en los campos.","image":"0337/03"},
+    {"page":4,"text":"Ma non erano autorizzati ad avvicinarsi al fuoco.","en":"But they were not allowed to go near the fire.","es":"Pero no tenían permiso para acercarse al fuego.","image":"0337/04"},
+    {"page":5,"text":"Dovevano fare tutti i loro lavori durante la notte.","en":"They had to do all their work during the night.","es":"Tenían que hacer todo su trabajo durante la noche.","image":"0337/05"},
+    {"page":5,"text":"Perché erano fatti di cera!","en":"Because they were made of wax!","es":"¡Porque estaban hechos de cera!","image":"0337/05"},
+    {"page":6,"text":"Ma uno dei ragazzi sognava di uscire fuori alla luce del sole.","en":"But one of the boys dreamed of going outside into the sunlight.","es":"Pero uno de los chicos soñaba con salir al exterior, a la luz del sol.","image":"0337/06"},
+    {"page":7,"text":"Un giorno il sogno fu troppo forte.","en":"One day the dream was too strong.","es":"Un día el sueño fue demasiado fuerte.","image":"0337/07"},
+    {"page":7,"text":"I suoi fratelli cercarono di avvertirlo…","en":"His brothers tried to warn him…","es":"Sus hermanos trataron de advertirle…","image":"0337/07"},
+    {"page":8,"text":"Ma era troppo tardi!","en":"But it was too late!","es":"¡Pero era demasiado tarde!","image":"0337/08"},
+    {"page":8,"text":"Si sciolse al caldo sole.","en":"He melted in the hot sun.","es":"Se derritió bajo el sol caliente.","image":"0337/08"},
+    {"page":9,"text":"I bimbi di cera erano troppo tristi di vedere il loro fratello sciogliersi via.","en":"The wax children were too sad to see their brother melt away.","es":"Los niños de cera estaban demasiado tristes al ver cómo se derretía su hermano.","image":"0337/09"},
+    {"page":10,"text":"Perciò fecero un piano.","en":"So they made a plan.","es":"Así que hicieron un plan.","image":"0337/10"},
+    {"page":10,"text":"Modellarono la massa di cera sciolta a forma di uccello.","en":"They shaped the mass of melted wax into the shape of a bird.","es":"Moldearon la masa de cera derretida para darle forma de pájaro.","image":"0337/10"},
+    {"page":11,"text":"Portarono il fratello uccello in alto su una montagna.","en":"They took their bird brother high up a mountain.","es":"Llevaron a su hermano pájaro a lo alto de una montaña.","image":"0337/11"},
+    {"page":12,"text":"E quando il sole sorse, questo volò via cantando alla luce del mattino.","en":"And when the sun rose, he flew away, singing in the morning light.","es":"Y cuando salió el sol, este salió volando y cantando a la luz de la mañana.","image":"0337/12"}
+  ],
+  "items": [
+    {"s":1,"text":"fra di loro","kind":"phrase","en":"with one another","es":"entre ellos"},
+    {"s":2,"text":"a casa","kind":"phrase","en":"at home","es":"en casa"},
+    {"s":2,"text":"nei campi","kind":"phrase","en":"in the fields","es":"en los campos"},
+    {"s":3,"text":"al fuoco","kind":"phrase","en":"near the fire","es":"al fuego"},
+    {"s":4,"text":"durante la notte","kind":"phrase","en":"during the night","es":"durante la noche"},
+    {"s":5,"text":"fatti di cera","kind":"phrase","en":"made of wax","es":"hechos de cera"},
+    {"s":6,"text":"alla luce del sole","kind":"phrase","en":"in the sunlight","es":"a la luz del sol"},
+    {"s":8,"text":"cercarono di avvertirlo","kind":"phrase","en":"tried to warn him","es":"trataron de advertirle"},
+    {"s":9,"text":"troppo tardi","kind":"phrase","en":"too late","es":"demasiado tarde"},
+    {"s":10,"text":"Si sciolse","kind":"phrase","en":"He melted","es":"Se derritió"},
+    {"s":11,"text":"il loro fratello","kind":"phrase","en":"their brother","es":"su hermano"},
+    {"s":12,"text":"fecero un piano","kind":"phrase","en":"made a plan","es":"hicieron un plan"},
+    {"s":13,"text":"la massa di cera","kind":"phrase","en":"the mass of wax","es":"la masa de cera"},
+    {"s":14,"text":"su una montagna","kind":"phrase","en":"up a mountain","es":"a lo alto de una montaña"}
+  ]
+}

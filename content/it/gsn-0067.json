@@ -1,0 +1,46 @@
+{
+  "slug": "gsn-0067",
+  "kind": "story",
+  "level": 1,
+  "title": "Cucinando",
+  "titles": {
+    "en": "Cooking",
+    "es": "Cocinando"
+  },
+  "cover": "0067/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/it/0067/",
+  "license": "CC BY-NC 3.0",
+  "credits": {
+    "author": "Clare Verbeek, Thembani Dladla, Zanele Buthelezi",
+    "illustrator": "Kathy Arbuckle, Ingrid Schechter",
+    "translator": "Laura Pighini",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"Io pelo le patate.","en":"I peel the potatoes.","es":"Pelo las patatas.","image":"0067/02"},
+    {"page":3,"text":"Io taglio un cavolo.","en":"I cut a cabbage.","es":"Corto una col.","image":"0067/03"},
+    {"page":4,"text":"Io gratino le carote.","en":"I cook the carrots au gratin.","es":"Gratino las zanahorias.","image":"0067/04"},
+    {"page":5,"text":"Io lavo i fagioli.","en":"I wash the beans.","es":"Lavo las judías.","image":"0067/05"},
+    {"page":6,"text":"Io taglio la zucca.","en":"I cut the squash.","es":"Corto la calabaza.","image":"0067/06"},
+    {"page":7,"text":"Io affetto gli spinaci.","en":"I slice the spinach.","es":"Corto las espinacas en rodajas.","image":"0067/07"},
+    {"page":8,"text":"Mia mamma affetta le cipolle.","en":"My mum slices the onions.","es":"Mi madre corta las cebollas.","image":"0067/08"},
+    {"page":9,"text":"Le cipolle mi fanno piangere quando vengono tagliate.","en":"Onions make me cry when they are cut.","es":"Las cebollas me hacen llorar cuando las cortan.","image":"0067/09"}
+  ],
+  "items": [
+    {"s":0,"text":"Io pelo le patate.","kind":"clause","en":"I peel the potatoes.","es":"Pelo las patatas."},
+    {"s":1,"text":"Io taglio","kind":"phrase","en":"I cut","es":"Corto"},
+    {"s":1,"text":"un cavolo","kind":"phrase","en":"a cabbage","es":"una col"},
+    {"s":2,"text":"Io gratino","kind":"phrase","en":"I cook au gratin","es":"Gratino"},
+    {"s":2,"text":"le carote","kind":"phrase","en":"the carrots","es":"las zanahorias"},
+    {"s":3,"text":"Io lavo","kind":"phrase","en":"I wash","es":"Lavo"},
+    {"s":3,"text":"i fagioli","kind":"phrase","en":"the beans","es":"las judías"},
+    {"s":4,"text":"la zucca","kind":"phrase","en":"the squash","es":"la calabaza"},
+    {"s":5,"text":"Io affetto","kind":"phrase","en":"I slice","es":"Corto en rodajas"},
+    {"s":5,"text":"gli spinaci","kind":"phrase","en":"the spinach","es":"las espinacas"},
+    {"s":6,"text":"le cipolle","kind":"phrase","en":"the onions","es":"las cebollas"},
+    {"s":7,"text":"mi fanno piangere","kind":"phrase","en":"make me cry","es":"me hacen llorar"},
+    {"s":7,"text":"quando vengono tagliate","kind":"phrase","en":"when they are cut","es":"cuando las cortan"}
+  ]
+}

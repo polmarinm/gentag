@@ -1,0 +1,45 @@
+{
+  "slug": "gsn-0087",
+  "kind": "story",
+  "level": 1,
+  "title": "Mi piace leggere!",
+  "titles": {
+    "en": "I like to read!",
+    "es": "¡Me gusta leer!"
+  },
+  "cover": "0087/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/it/0087/",
+  "license": "CC BY 3.0",
+  "credits": {
+    "author": "Letta Machoga",
+    "illustrator": "Wiehan de Jager",
+    "translator": "Laura Pighini",
+    "translator_es": "Espen Stranger-Johannessen",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"Mi piace leggere.","en":"I like to read.","es":"Me gusta leer.","image":"0087/02"},
+    {"page":3,"text":"A chi posso leggere?","en":"Who can I read to?","es":"¿A quién puedo leerle?","image":"0087/03"},
+    {"page":4,"text":"Mia sorella dorme.","en":"My sister is sleeping.","es":"Mi hermana está durmiendo.","image":"0087/04"},
+    {"page":5,"text":"A chi posso leggere?","en":"Who can I read to?","es":"¿A quién puedo leerle?","image":"0087/05"},
+    {"page":6,"text":"Mia mamma e mia nonna sono occupate.","en":"My mother and grandmother are busy.","es":"Mi madre y mi abuela están ocupadas.","image":"0087/06"},
+    {"page":7,"text":"A chi posso leggere?","en":"Who can I read to?","es":"¿A quién puedo leerle?","image":"0087/07"},
+    {"page":8,"text":"Mio papà e mio nonno sono occupati.","en":"My father and grandfather are busy.","es":"Mi padre y mi abuelo están ocupados.","image":"0087/08"},
+    {"page":9,"text":"A chi posso leggere?","en":"Who can I read to?","es":"¿A quién puedo leerle?","image":"0087/09"},
+    {"page":9,"text":"Posso leggere a me stesso!","en":"I can read to myself!","es":"¡Puedo leer para mí mismo!","image":"0087/09"}
+  ],
+  "items": [
+    {"s":0,"text":"Mi piace","kind":"phrase","en":"I like","es":"Me gusta"},
+    {"s":0,"text":"leggere","kind":"word","en":"to read","es":"leer"},
+    {"s":1,"text":"A chi","kind":"phrase","en":"to whom","es":"a quién"},
+    {"s":2,"text":"Mia sorella","kind":"phrase","en":"my sister","es":"mi hermana"},
+    {"s":2,"text":"dorme","kind":"word","en":"is sleeping","es":"está durmiendo"},
+    {"s":3,"text":"posso leggere","kind":"phrase","en":"can I read to","es":"puedo leerle"},
+    {"s":4,"text":"mia mamma","kind":"phrase","en":"my mother","es":"mi madre"},
+    {"s":4,"text":"sono occupate","kind":"phrase","en":"are busy","es":"están ocupadas"},
+    {"s":6,"text":"mio papà","kind":"phrase","en":"my father","es":"mi padre"},
+    {"s":6,"text":"sono occupati","kind":"phrase","en":"are busy","es":"están ocupados"},
+    {"s":8,"text":"a me stesso","kind":"phrase","en":"to myself","es":"para mí mismo"}
+  ]
+}

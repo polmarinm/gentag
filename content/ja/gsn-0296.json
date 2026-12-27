@@ -1,0 +1,62 @@
+{
+  "slug": "gsn-0296",
+  "kind": "story",
+  "level": 2,
+  "title": "バナナ売りのトム",
+  "titles": {
+    "en": "Tom the banana seller",
+    "es": "Tom, el vendedor de plátanos"
+  },
+  "cover": "0296/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-japan/stories/ja/0296/",
+  "license": "CC BY 4.0",
+  "credits": {
+    "author": "Humphreys Odunga",
+    "illustrator": "Zablon Alex Nguku",
+    "translator": "Yuko Ari",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"トムが食べごろのバナナをのせた箱を運んできました。","en":"Tom has brought a box loaded with ripe bananas.","es":"Tom ha llegado con una caja llena de plátanos maduros.","image":"0296/02","reading":"{トム|とむ}が{食べごろ|たべごろ}の{バナナ|ばなな}を{のせ|のせ}た{箱|はこ}を{運ん|はこん}でき{まし|まし}た。"},
+    {"page":3,"text":"トムはバナナを売りに市場へやってきたのです。","en":"Tom has come to the market to sell bananas.","es":"Tom ha venido al mercado a vender plátanos.","image":"0296/03","reading":"{トム|とむ}は{バナナ|ばなな}を{売り|うり}に{市場|いちば}へ{やって|やって}きたの{です|です}。"},
+    {"page":4,"text":"その市場にいる人びとは、果物を買っています。","en":"The people at the market are buying fruit.","es":"La gente que está en el mercado compra fruta.","image":"0296/04","reading":"{その|その}{市場|いちば}に{いる|いる}{人びと|ひとびと}は、{果物|くだもの}を{買っ|かっ}てい{ます|ます}。"},
+    {"page":5,"text":"しかし、だれもトムのバナナを買ってくれません。","en":"But no one will buy Tom’s bananas.","es":"Pero nadie le compra los plátanos a Tom.","image":"0296/05","reading":"{しかし|しかし}、{だれ|だれ}も{トム|とむ}の{バナナ|ばなな}を{買っ|かっ}て{くれ|くれ}{ませ|ませ}ん。"},
+    {"page":5,"text":"みんな、女の人から果物を買いたいようです。","en":"Everyone seems to want to buy fruit from a woman.","es":"Parece que todos quieren comprar fruta a una mujer.","image":"0296/05","reading":"{みんな|みんな}、{女|おんな}の{人|ひと}{から|から}{果物|くだもの}を{買い|かい}{たい|たい}{よう|よう}{です|です}。"},
+    {"page":6,"text":"人びとは言いました。","en":"The people said,","es":"La gente dijo:","image":"0296/06","reading":"{人びと|ひとびと}は{言い|いい}{まし|まし}た。"},
+    {"page":6,"text":"「わたしたちの町では、女の人だけが果物を売っているのさ。」","en":"“In our town, only women sell fruit.”","es":"«En nuestro pueblo, solo las mujeres venden fruta».","image":"0296/06","reading":"「{わたしたち|わたしたち}の{町|まち}では、{女|おんな}の{人|ひと}{だけ|だけ}が{果物|くだもの}を{売っ|うっ}て{いる|いる}のさ。」"},
+    {"page":6,"text":"そして「この男は何をしにきたのだ？」","en":"And, “What has this man come here to do","es":"Y «¿a qué ha venido este hombre","image":"0296/06","reading":"{そして|そして}「{この|この}{男|おとこ}は{何|なに}をしにきたのだ？」"},
+    {"page":6,"text":"と尋ねました。","en":"“?” they asked.","es":"«?» preguntó la gente.","image":"0296/06","reading":"と{尋ね|たずね}{まし|まし}た。"},
+    {"page":7,"text":"しかし、トムはあきらめません。","en":"But Tom does not give up.","es":"Pero Tom no se rinde.","image":"0296/07","reading":"{しかし|しかし}、{トム|とむ}は{あきらめ|あきらめ}{ませ|ませ}ん。"},
+    {"page":7,"text":"「バナナはいりませんか！","en":"“Would you like some bananas?","es":"«¿Quieren plátanos?","image":"0296/07","reading":"「{バナナ|ばなな}は{いり|いり}{ませ|ませ}んか！"},
+    {"page":7,"text":"ぜひ、甘くて美味しいうちのバナナを買ってください！」","en":"“Please be sure to buy our sweet, delicious bananas!”","es":"«¡Compren, por favor, nuestros plátanos dulces y deliciosos!»","image":"0296/07","reading":"{ぜひ|ぜひ}、{甘く|あまく}て{美味し|おいし}い{うち|うち}の{バナナ|ばなな}を{買っ|かっ}て{ください|ください}！」"},
+    {"page":7,"text":"と呼び込みをします。","en":"he calls out.","es":"grita para atraer a los clientes.","image":"0296/07","reading":"と{呼び込み|よびこみ}をし{ます|ます}。"},
+    {"page":8,"text":"一人の女性がトムのお皿から一房のバナナを手にとりました。","en":"A woman picked up a bunch of bananas from Tom’s tray.","es":"Una mujer cogió un racimo de plátanos de la bandeja de Tom.","image":"0296/08","reading":"{一人|ひとり}の{女性|じょせい}が{トム|とむ}の{お皿|おさら}{から|から}{一房|ひとふさ}の{バナナ|ばなな}を{手|て}に{とり|とり}{まし|まし}た。"},
+    {"page":8,"text":"彼女はじっとバナナを見ています。","en":"She is looking closely at the bananas.","es":"Ella observa atentamente los plátanos.","image":"0296/08","reading":"{彼女|かのじょ}は{じっと|じっと}{バナナ|ばなな}を{見|み}てい{ます|ます}。"},
+    {"page":9,"text":"その女性はトムのバナナを買ってくれました。","en":"The woman bought Tom’s bananas.","es":"La mujer le compró los plátanos a Tom.","image":"0296/09","reading":"{その|その}{女性|じょせい}は{トム|とむ}の{バナナ|ばなな}を{買っ|かっ}て{くれ|くれ}{まし|まし}た。"},
+    {"page":10,"text":"たくさんの人々がトムのお店に集まってきました。","en":"Many people gathered at Tom’s stall.","es":"Mucha gente se acercó al puesto de Tom.","image":"0296/10","reading":"{たくさん|たくさん}の{人々|ひとびと}が{トム|とむ}の{お店|おみせ}に{集まっ|あつまっ}てき{まし|まし}た。"},
+    {"page":10,"text":"彼らは、トムのバナナを買って食べました。","en":"They bought Tom’s bananas and ate them.","es":"Compraron los plátanos de Tom y se los comieron.","image":"0296/10","reading":"{彼ら|かれら}は、{トム|とむ}の{バナナ|ばなな}を{買っ|かっ}て{食べ|たべ}{まし|まし}た。"},
+    {"page":11,"text":"すぐにトムのお皿は空っぽになりました。","en":"Soon Tom’s tray was empty.","es":"Al poco rato, la bandeja de Tom se quedó vacía.","image":"0296/11","reading":"{すぐ|すぐ}に{トム|とむ}の{お皿|おさら}は{空っぽ|からっぽ}に{なり|なり}{まし|まし}た。"},
+    {"page":11,"text":"トムはバナナを売って得たお金を数えました。","en":"Tom counted the money he had earned from selling bananas.","es":"Tom contó el dinero que había ganado vendiendo plátanos.","image":"0296/11","reading":"{トム|とむ}は{バナナ|ばなな}を{売っ|うっ}て{得|え}た{お金|おかね}を{数え|かぞえ}{まし|まし}た。"},
+    {"page":12,"text":"それからトムは、石鹸と、砂糖と、パンを買いました。","en":"Then Tom bought soap, sugar, and bread.","es":"Luego Tom compró jabón, azúcar y pan.","image":"0296/12","reading":"{それから|それから}{トム|とむ}は、{石鹸|せっけん}と、{砂糖|さとう}と、{パン|ぱん}を{買い|かい}{まし|まし}た。"},
+    {"page":12,"text":"彼は、買ったものをお皿に入れました。","en":"He put the things he had bought on the tray.","es":"Puso las cosas que había comprado en la bandeja.","image":"0296/12","reading":"{彼|かれ}は、{買っ|かっ}た{もの|もの}を{お皿|おさら}に{入れ|いれ}{まし|まし}た。"},
+    {"page":13,"text":"トムは、そのお皿を頭にのせて、落とさないようにバランスを取りながら、家に帰っていきました。","en":"Tom put the tray on his head and walked home, balancing it so it would not fall.","es":"Tom se puso la bandeja en la cabeza y volvió a casa, manteniéndola en equilibrio para que no se cayera.","image":"0296/13","reading":"{トム|とむ}は、{その|その}{お皿|おさら}を{頭|あたま}に{のせ|のせ}て、{落とさ|おとさ}{ない|ない}{よう|よう}に{バランス|ばらんす}を{取り|とり}{ながら|ながら}、{家|いえ}に{帰っ|かえっ}て{いき|いき}{まし|まし}た。"}
+  ],
+  "items": [
+    {"s":0,"text":"食べごろのバナナ","kind":"phrase","en":"ripe bananas","es":"plátanos maduros","reading":"{食べごろ|たべごろ}の{バナナ|ばなな}"},
+    {"s":1,"text":"市場へ","kind":"phrase","en":"to the market","es":"al mercado","reading":"{市場|いちば}へ"},
+    {"s":2,"text":"果物を買っています","kind":"clause","en":"are buying fruit","es":"compra fruta","reading":"{果物|くだもの}を{買っ|かっ}てい{ます|ます}"},
+    {"s":3,"text":"トムのバナナ","kind":"phrase","en":"Tom’s bananas","es":"los plátanos de Tom","reading":"{トム|とむ}の{バナナ|ばなな}"},
+    {"s":4,"text":"女の人から果物","kind":"phrase","en":"fruit from a woman","es":"fruta a una mujer","reading":"{女|おんな}の{人|ひと}{から|から}{果物|くだもの}"},
+    {"s":6,"text":"女の人だけが","kind":"phrase","en":"only women","es":"solo las mujeres","reading":"{女|おんな}の{人|ひと}{だけ|だけ}が"},
+    {"s":9,"text":"あきらめません","kind":"word","en":"does not give up","es":"no se rinde","reading":"{あきらめ|あきらめ}{ませ|ませ}ん"},
+    {"s":10,"text":"バナナはいりませんか！","kind":"clause","en":"Would you like some bananas?","es":"¿Quieren plátanos?","reading":"{バナナ|ばなな}は{いり|いり}{ませ|ませ}んか！"},
+    {"s":11,"text":"甘くて美味しいうちのバナナ","kind":"phrase","en":"our sweet, delicious bananas","es":"nuestros plátanos dulces y deliciosos","reading":"{甘く|あまく}て{美味し|おいし}い{うち|うち}の{バナナ|ばなな}"},
+    {"s":13,"text":"一人の女性","kind":"phrase","en":"a woman","es":"una mujer","reading":"{一人|ひとり}の{女性|じょせい}"},
+    {"s":14,"text":"じっとバナナを見ています","kind":"clause","en":"is looking closely at the bananas","es":"observa atentamente los plátanos","reading":"{じっと|じっと}{バナナ|ばなな}を{見|み}てい{ます|ます}"},
+    {"s":15,"text":"トムのバナナを買ってくれました","kind":"clause","en":"bought Tom’s bananas","es":"le compró los plátanos a Tom","reading":"{トム|とむ}の{バナナ|ばなな}を{買っ|かっ}て{くれ|くれ}{まし|まし}た"},
+    {"s":16,"text":"たくさんの人々","kind":"phrase","en":"many people","es":"mucha gente","reading":"{たくさん|たくさん}の{人々|ひとびと}"},
+    {"s":17,"text":"買って食べました","kind":"phrase","en":"bought and ate","es":"compraron y se comieron","reading":"{買っ|かっ}て{食べ|たべ}{まし|まし}た"}
+  ]
+}

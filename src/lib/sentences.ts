@@ -45,6 +45,11 @@ export function splitSentences(text: string, lang: string): SplitSentence[] {
           parts[parts.length - 1] = previous + segment;
         else parts.push(segment);
       }
+      // 言いました。「 leaves the quote that opens behind: it belongs to what comes next.
+      for (let i = 0; i < parts.length - 1; i++) {
+        const opens = /[「『（〈《“«¿¡(]+\s*$/u.exec(parts[i])?.[0];
+        if (opens && opens.length < parts[i].length) [parts[i], parts[i + 1]] = [parts[i].slice(0, -opens.length), opens + parts[i + 1]];
+      }
       for (const p of parts) if (/[\p{L}\p{N}]/u.test(p)) out.push({ content: p.trim(), paragraph });
     });
   return out;

@@ -1,0 +1,60 @@
+{
+  "slug": "gsn-0006",
+  "kind": "story",
+  "level": 3,
+  "title": "Anansi and Wisdom",
+  "titles": {
+    "en": "Anansi and Wisdom",
+    "es": "Anansi y la sabiduría"
+  },
+  "cover": "0006/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/en/0006/",
+  "license": "CC BY 3.0",
+  "credits": {
+    "author": "Ghanaian folktale",
+    "illustrator": "Wiehan de Jager",
+    "translator": "",
+    "translator_es": "Felipe Bañados Schwerter",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"Long long ago people didn’t know anything.","en":"Long long ago people didn’t know anything.","es":"Hace mucho, mucho tiempo, la gente no sabía nada.","image":"0006/02"},
+    {"page":2,"text":"They didn’t know how to plant crops, or how to weave cloth, or how to make iron tools.","en":"They didn’t know how to plant crops, or how to weave cloth, or how to make iron tools.","es":"No sabían cómo cultivar, tejer tela ni fabricar herramientas de hierro.","image":"0006/02"},
+    {"page":2,"text":"The god Nyame up in the sky had all the wisdom of the world.","en":"The god Nyame up in the sky had all the wisdom of the world.","es":"El dios Nyame, allá arriba en el cielo, tenía toda la sabiduría del mundo.","image":"0006/02"},
+    {"page":2,"text":"He kept it safe in a clay pot.","en":"He kept it safe in a clay pot.","es":"La guardó bien en una vasija de barro.","image":"0006/02"},
+    {"page":3,"text":"One day, Nyame decided that he would give the pot of wisdom to Anansi.","en":"One day, Nyame decided that he would give the pot of wisdom to Anansi.","es":"Un día, Nyame decidió darle a Anansi la vasija de la sabiduría.","image":"0006/03"},
+    {"page":3,"text":"Every time Anansi looked in the clay pot, he learned something new.","en":"Every time Anansi looked in the clay pot, he learned something new.","es":"Cada vez que Anansi miraba dentro de la vasija de barro, aprendía algo nuevo.","image":"0006/03"},
+    {"page":3,"text":"It was so exciting!","en":"It was so exciting!","es":"¡Era muy emocionante!","image":"0006/03"},
+    {"page":4,"text":"Greedy Anansi thought, “I’ll keep the pot safe at the top of a tall tree.","en":"Greedy Anansi thought, “I’ll keep the pot safe at the top of a tall tree.","es":"El avaricioso Anansi pensó: «Mantendré la vasija a salvo en lo alto de un árbol muy alto.","image":"0006/04"},
+    {"page":4,"text":"Then I can have it all to myself!”","en":"Then I can have it all to myself!”","es":"¡Así podré tenerla toda para mí!»","image":"0006/04"},
+    {"page":4,"text":"He spun a long thread, wound it round the clay pot, and tied it to his stomach.","en":"He spun a long thread, wound it round the clay pot, and tied it to his stomach.","es":"Hiló un hilo largo, lo enrolló alrededor de la vasija de barro y se lo ató a la barriga.","image":"0006/04"},
+    {"page":4,"text":"He began to climb the tree.","en":"He began to climb the tree.","es":"Empezó a trepar al árbol.","image":"0006/04"},
+    {"page":4,"text":"But it was hard climbing the tree with the pot bumping him in the knees all the time.","en":"But it was hard climbing the tree with the pot bumping him in the knees all the time.","es":"Pero le resultaba difícil trepar al árbol con la vasija golpeándole las rodillas todo el rato.","image":"0006/04"},
+    {"page":5,"text":"All the time Anansi’s young son had been standing at the bottom of the tree watching.","en":"All the time Anansi’s young son had been standing at the bottom of the tree watching.","es":"Durante todo ese tiempo, el hijo pequeño de Anansi había estado de pie al pie del árbol, mirando.","image":"0006/05"},
+    {"page":5,"text":"He said, “Wouldn’t it be easier to climb if you tied the pot to your back instead?”","en":"He said, “Wouldn’t it be easier to climb if you tied the pot to your back instead?”","es":"Dijo: «¿No sería más fácil trepar si te ataras la vasija a la espalda?»","image":"0006/05"},
+    {"page":5,"text":"Anansi tried tying the clay pot full of wisdom to his back, and it really was a lot easier.","en":"Anansi tried tying the clay pot full of wisdom to his back, and it really was a lot easier.","es":"Anansi probó a atarse a la espalda la vasija de barro llena de sabiduría, y de verdad le resultó mucho más fácil.","image":"0006/05"},
+    {"page":6,"text":"In no time he reached the top of the tree.","en":"In no time he reached the top of the tree.","es":"Enseguida llegó a lo alto del árbol.","image":"0006/06"},
+    {"page":6,"text":"But then he stopped and thought, “I’m supposed to be the one with all the wisdom, and here my son was cleverer than me!”","en":"But then he stopped and thought, “I’m supposed to be the one with all the wisdom, and here my son was cleverer than me!”","es":"Pero entonces se detuvo y pensó: «Se supone que yo soy quien tiene toda la sabiduría, ¡y resulta que mi hijo era más listo que yo!»","image":"0006/06"},
+    {"page":6,"text":"Anansi was so angry about this that he threw the clay pot down out of the tree.","en":"Anansi was so angry about this that he threw the clay pot down out of the tree.","es":"Anansi se enfadó tanto por eso que lanzó la vasija de barro desde el árbol.","image":"0006/06"},
+    {"page":7,"text":"It smashed into pieces on the ground.","en":"It smashed into pieces on the ground.","es":"Se hizo pedazos al caer al suelo.","image":"0006/07"},
+    {"page":7,"text":"The wisdom was free for everyone to share.","en":"The wisdom was free for everyone to share.","es":"La sabiduría quedó al alcance de todos para compartirla.","image":"0006/07"},
+    {"page":7,"text":"And that is how people learned to farm, to weave cloth, to make iron tools, and all the other things that people know how to do.","en":"And that is how people learned to farm, to weave cloth, to make iron tools, and all the other things that people know how to do.","es":"Y así fue como la gente aprendió a cultivar, a tejer tela, a fabricar herramientas de hierro y a hacer todas las demás cosas que sabe hacer.","image":"0006/07"}
+  ],
+  "items": [
+    {"s":0,"text":"Long long ago","kind":"phrase","en":"A very long time in the past","es":"Hace mucho, mucho tiempo"},
+    {"s":0,"text":"didn’t know anything","kind":"phrase","en":"knew nothing","es":"no sabía nada"},
+    {"s":1,"text":"plant crops","kind":"phrase","en":"grow food plants","es":"cultivar"},
+    {"s":1,"text":"weave cloth","kind":"phrase","en":"make cloth by crossing threads","es":"tejer tela"},
+    {"s":2,"text":"all the wisdom","kind":"phrase","en":"all the knowledge and good sense","es":"toda la sabiduría"},
+    {"s":3,"text":"kept it safe","kind":"phrase","en":"protected it","es":"la guardó bien"},
+    {"s":5,"text":"something new","kind":"phrase","en":"a new thing","es":"algo nuevo"},
+    {"s":7,"text":"at the top","kind":"phrase","en":"in the highest place","es":"en lo alto"},
+    {"s":8,"text":"all to myself","kind":"phrase","en":"for me alone","es":"todo para mí"},
+    {"s":9,"text":"a long thread","kind":"phrase","en":"a thin, long piece of string","es":"un hilo largo"},
+    {"s":10,"text":"climb the tree","kind":"phrase","en":"go up the tree","es":"trepar al árbol"},
+    {"s":11,"text":"all the time","kind":"phrase","en":"always; again and again","es":"todo el rato"},
+    {"s":12,"text":"at the bottom","kind":"phrase","en":"at the lowest part","es":"al pie"},
+    {"s":13,"text":"easier to climb","kind":"phrase","en":"less difficult to go up","es":"más fácil trepar"}
+  ]
+}

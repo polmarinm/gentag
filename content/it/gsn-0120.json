@@ -1,0 +1,44 @@
+{
+  "slug": "gsn-0120",
+  "kind": "story",
+  "level": 1,
+  "title": "Capelli",
+  "titles": {
+    "en": "Hair",
+    "es": "El pelo"
+  },
+  "cover": "0120/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/it/0120/",
+  "license": "CC BY-NC 3.0",
+  "credits": {
+    "author": "Clare Verbeek, Thembani Dladla, Zanele Buthelezi",
+    "illustrator": "Bronwen Heath, Ingrid Schechter",
+    "translator": "Laura Pighini",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"Thuli ha i capelli corti.","en":"Thuli has short hair.","es":"Thuli tiene el pelo corto.","image":"0120/02"},
+    {"page":3,"text":"Anna ha i capelli lunghi.","en":"Anna has long hair.","es":"Anna tiene el pelo largo.","image":"0120/03"},
+    {"page":4,"text":"Cathy ha i capelli più lunghi.","en":"Cathy has longer hair.","es":"Cathy tiene el pelo más largo.","image":"0120/04"},
+    {"page":5,"text":"Zama ha intrecciato i suoi capelli.","en":"Zama has plaited her hair.","es":"Zama se ha trenzado el pelo.","image":"0120/05"},
+    {"page":6,"text":"Baba ha la barba.","en":"Baba has a beard.","es":"Baba tiene barba.","image":"0120/06"},
+    {"page":7,"text":"Zanele si è pettinata i capelli.","en":"Zanele has combed her hair.","es":"Zanele se ha peinado el pelo.","image":"0120/07"},
+    {"page":8,"text":"Thabo si è tagliato i capelli.","en":"Thabo has cut his hair.","es":"Thabo se ha cortado el pelo.","image":"0120/08"},
+    {"page":9,"text":"Themba si è rasato i capelli.","en":"Themba has shaved his hair.","es":"Themba se ha rapado el pelo.","image":"0120/09"}
+  ],
+  "items": [
+    {"s":0,"text":"i capelli","kind":"phrase","en":"hair","es":"el pelo"},
+    {"s":0,"text":"corti","kind":"word","en":"short","es":"corto"},
+    {"s":1,"text":"ha i capelli","kind":"phrase","en":"has hair","es":"tiene el pelo"},
+    {"s":1,"text":"lunghi","kind":"word","en":"long","es":"largo"},
+    {"s":2,"text":"più lunghi","kind":"phrase","en":"longer","es":"más largo"},
+    {"s":3,"text":"ha intrecciato","kind":"phrase","en":"has plaited","es":"ha trenzado"},
+    {"s":3,"text":"i suoi capelli","kind":"phrase","en":"her hair","es":"el pelo"},
+    {"s":4,"text":"la barba","kind":"phrase","en":"a beard","es":"barba"},
+    {"s":5,"text":"si è pettinata","kind":"phrase","en":"has combed her hair","es":"se ha peinado"},
+    {"s":6,"text":"si è tagliato i capelli","kind":"clause","en":"has cut his hair","es":"se ha cortado el pelo"},
+    {"s":7,"text":"si è rasato i capelli","kind":"clause","en":"has shaved his hair","es":"se ha rapado el pelo"}
+  ]
+}

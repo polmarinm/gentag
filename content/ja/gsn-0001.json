@@ -1,0 +1,52 @@
+{
+  "slug": "gsn-0001",
+  "kind": "story",
+  "level": 2,
+  "title": "とても背の高い男がいた",
+  "titles": {
+    "en": "A very tall man",
+    "es": "Un hombre muy alto"
+  },
+  "cover": "0001/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-japan/stories/ja/0001/",
+  "license": "CC BY 3.0",
+  "credits": {
+    "author": "Cornelius Gulere",
+    "illustrator": "Catherine Groenewald",
+    "translator": "Tomoyo Okuda",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"かれのくわは短すぎた。","en":"His hoe was too short.","es":"Su azadón era demasiado corto.","image":"0001/02","reading":"{かれ|かれ}の{くわ|くわ}は{短|みじか}{すぎ|すぎ}た。"},
+    {"page":3,"text":"かれの戸口は低すぎた。","en":"His doorway was too low.","es":"La entrada de su casa era demasiado baja.","image":"0001/03","reading":"{かれ|かれ}の{戸口|とぐち}は{低|ひく}{すぎ|すぎ}た。"},
+    {"page":4,"text":"かれのベッドは短すぎた。","en":"His bed was too short.","es":"Su cama era demasiado corta.","image":"0001/04","reading":"{かれ|かれ}の{ベッド|べっど}は{短|みじか}{すぎ|すぎ}た。"},
+    {"page":5,"text":"かれの自転車は低すぎた。","en":"His bicycle was too low.","es":"Su bicicleta era demasiado baja.","image":"0001/05","reading":"{かれ|かれ}の{自転車|じてんしゃ}は{低|ひく}{すぎ|すぎ}た。"},
+    {"page":6,"text":"かれはとにかく背が高すぎたのだ！","en":"He really was just too tall!","es":"¡La verdad es que era demasiado alto!","image":"0001/06","reading":"{かれ|かれ}は{とにかく|とにかく}{背|せ}が{高|たか}{すぎ|すぎ}たのだ！"},
+    {"page":7,"text":"だからかれはとっての長いくわを作った。","en":"So he made a hoe with a long handle.","es":"Así que hizo una azada con un mango largo.","image":"0001/07","reading":"{だから|だから}{かれ|かれ}は{とって|とって}の{長|なが}い{くわ|くわ}を{作っ|つくっ}た。"},
+    {"page":8,"text":"かれはとても高いドアのフレームを作った。","en":"He made a very tall door frame.","es":"Hizo un marco de puerta muy alto.","image":"0001/08","reading":"{かれ|かれ}は{とても|とても}{高|たか}い{ドア|どあ}の{フレーム|ふれーむ}を{作っ|つくっ}た。"},
+    {"page":9,"text":"かれはとても長いベッドを作った。","en":"He made a very long bed.","es":"Hizo una cama muy larga.","image":"0001/09","reading":"{かれ|かれ}は{とても|とても}{長|なが}い{ベッド|べっど}を{作っ|つくっ}た。"},
+    {"page":10,"text":"かれはとても背の高い自転車を買った。","en":"He bought a very tall bicycle.","es":"Se compró una bicicleta muy alta.","image":"0001/10","reading":"{かれ|かれ}は{とても|とても}{背|せ}の{高|たか}い{自転車|じてんしゃ}を{買っ|かっ}た。"},
+    {"page":11,"text":"かれはとても高い椅子に座った。","en":"He sat on a very high chair.","es":"Se sentó en una silla muy alta.","image":"0001/11","reading":"{かれ|かれ}は{とても|とても}{高|たか}い{椅子|いす}に{座っ|すわっ}た。"},
+    {"page":11,"text":"かれはとても長いフォークで食べた。","en":"He ate with a very long fork.","es":"Comió con un tenedor muy largo.","image":"0001/11","reading":"{かれ|かれ}は{とても|とても}{長|なが}い{フォーク|ふぉーく}で{食べ|たべ}た。"},
+    {"page":12,"text":"かれは自分の家を出て広い森に住んだ。","en":"He left his own house and lived in a wide forest.","es":"Salió de su propia casa y vivió en un bosque extenso.","image":"0001/12","reading":"{かれ|かれ}は{自分|じぶん}の{家|いえ}を{出|で}て{広|ひろ}い{森|もり}に{住ん|すん}だ。"},
+    {"page":12,"text":"そしてそこに何年も住んだ。","en":"And he lived there for many years.","es":"Y vivió allí durante muchos años.","image":"0001/12","reading":"{そして|そして}{そこ|そこ}に{何|なん}{年|ねん}も{住ん|すん}だ。"}
+  ],
+  "items": [
+    {"s":0,"text":"短すぎた","kind":"phrase","en":"was too short","es":"era demasiado corto","reading":"{短|みじか}{すぎ|すぎ}た"},
+    {"s":1,"text":"戸口は低すぎた","kind":"phrase","en":"the doorway was too low","es":"la entrada era demasiado baja","reading":"{戸口|とぐち}は{低|ひく}{すぎ|すぎ}た"},
+    {"s":2,"text":"ベッドは短すぎた","kind":"phrase","en":"the bed was too short","es":"la cama era demasiado corta","reading":"{ベッド|べっど}は{短|みじか}{すぎ|すぎ}た"},
+    {"s":3,"text":"自転車は低すぎた","kind":"phrase","en":"the bicycle was too low","es":"la bicicleta era demasiado baja","reading":"{自転車|じてんしゃ}は{低|ひく}{すぎ|すぎ}た"},
+    {"s":4,"text":"背が高すぎた","kind":"phrase","en":"was too tall","es":"era demasiado alto","reading":"{背|せ}が{高|たか}{すぎ|すぎ}た"},
+    {"s":5,"text":"長いくわ","kind":"phrase","en":"a long-handled hoe","es":"una azada con mango largo","reading":"{長|なが}い{くわ|くわ}"},
+    {"s":6,"text":"とても高い","kind":"phrase","en":"very tall","es":"muy alto","reading":"{とても|とても}{高|たか}い"},
+    {"s":6,"text":"ドアのフレーム","kind":"phrase","en":"door frame","es":"marco de puerta","reading":"{ドア|どあ}の{フレーム|ふれーむ}"},
+    {"s":7,"text":"長いベッド","kind":"phrase","en":"a long bed","es":"una cama larga","reading":"{長|なが}い{ベッド|べっど}"},
+    {"s":8,"text":"自転車を買った","kind":"phrase","en":"bought a bicycle","es":"compró una bicicleta","reading":"{自転車|じてんしゃ}を{買っ|かっ}た"},
+    {"s":9,"text":"高い椅子に座った","kind":"phrase","en":"sat on a high chair","es":"se sentó en una silla alta","reading":"{高|たか}い{椅子|いす}に{座っ|すわっ}た"},
+    {"s":10,"text":"長いフォークで","kind":"phrase","en":"with a long fork","es":"con un tenedor largo","reading":"{長|なが}い{フォーク|ふぉーく}で"},
+    {"s":11,"text":"家を出て","kind":"phrase","en":"left the house","es":"salió de casa","reading":"{家|いえ}を{出|で}て"},
+    {"s":11,"text":"広い森に住んだ","kind":"phrase","en":"lived in a wide forest","es":"vivió en un bosque extenso","reading":"{広|ひろ}い{森|もり}に{住ん|すん}だ"}
+  ]
+}

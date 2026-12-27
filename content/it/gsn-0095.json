@@ -1,0 +1,55 @@
+{
+  "slug": "gsn-0095",
+  "kind": "story",
+  "level": 2,
+  "title": "Zama è grande!",
+  "titles": {
+    "en": "Zama is great!",
+    "es": "¡Zama es genial!"
+  },
+  "cover": "0095/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-danmark/stories/it/0095/",
+  "license": "CC BY 3.0",
+  "credits": {
+    "author": "Michael Oguttu",
+    "illustrator": "Vusi Malindi",
+    "translator": "Laura Pighini",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"Il mio fratellino si addormenta molto tardi.","en":"My little brother falls asleep very late.","es":"Mi hermano pequeño se duerme muy tarde.","image":"0095/02"},
+    {"page":2,"text":"Io mi alzo presto perché sono un grande!","en":"I get up early because I’m a big kid!","es":"Me levanto temprano porque soy mayor.","image":"0095/02"},
+    {"page":3,"text":"Io sono quello che lascia entrare il sole.","en":"I’m the one who lets the sun in.","es":"Soy quien deja entrar el sol.","image":"0095/03"},
+    {"page":4,"text":"“Tu sei la mia stella del mattino,” dice mamma.","en":"“You’re my morning star,” says Mom.","es":"«Eres mi estrella de la mañana», dice mamá.","image":"0095/04"},
+    {"page":5,"text":"Io mi lavo da solo, non ho bisogno di aiuto.","en":"I wash myself all by myself; I don’t need any help.","es":"Me lavo yo solo; no necesito ayuda.","image":"0095/05"},
+    {"page":6,"text":"Io posso tener testa all’acqua fredda e al sapone blu e odoroso.","en":"I can brave the cold water and the blue, fragrant soap.","es":"Puedo enfrentarme al agua fría y al jabón azul y oloroso.","image":"0095/06"},
+    {"page":7,"text":"Mamma mi ricorda: “Non dimenticarti i denti.”","en":"Mom reminds me, “Don’t forget your teeth.”","es":"Mamá me recuerda: «No te olvides de los dientes».","image":"0095/07"},
+    {"page":7,"text":"Io rispondo: “Mai, non io!”","en":"I answer, “Never, not me!”","es":"Respondo: «¡Nunca, yo no!»","image":"0095/07"},
+    {"page":8,"text":"Dopo essermi lavato, saluto Nonno e Zia e auguro loro una buona giornata.","en":"After washing, I greet Grandpa and Auntie and wish them a good day.","es":"Después de lavarme, saludo al abuelo y a la tía y les deseo un buen día.","image":"0095/08"},
+    {"page":9,"text":"Poi mi vesto.","en":"Then I get dressed.","es":"Luego me visto.","image":"0095/09"},
+    {"page":9,"text":"“Ora sono grande, mamma,” dico.","en":"“Now I’m a big kid, Mom,” I say.","es":"«Ahora soy mayor, mamá», digo.","image":"0095/09"},
+    {"page":10,"text":"Io posso abbottonarmi e allacciarmi le scarpe.","en":"I can button up and tie my shoes.","es":"Puedo abotonarme y atarme los zapatos.","image":"0095/10"},
+    {"page":11,"text":"E mi assicuro che il mio fratellino sappia tutte le novità della scuola.","en":"And I make sure my little brother knows all the school news.","es":"Y me aseguro de que mi hermano pequeño sepa todas las novedades de la escuela.","image":"0095/11"},
+    {"page":12,"text":"In classe faccio del mio meglio in ogni modo.","en":"In class, I do my best in every way.","es":"En clase, hago todo lo posible de todas las maneras.","image":"0095/12"},
+    {"page":13,"text":"Io faccio tutte queste cose buone ogni giorno.","en":"I do all these good things every day.","es":"Hago todas estas cosas buenas cada día.","image":"0095/13"},
+    {"page":13,"text":"Ma la cosa che più mi piace è giocare e giocare!","en":"But what I like most is to play and play!","es":"Pero lo que más me gusta es jugar y jugar.","image":"0095/13"}
+  ],
+  "items": [
+    {"s":0,"text":"molto tardi","kind":"phrase","en":"very late","es":"muy tarde"},
+    {"s":1,"text":"mi alzo presto","kind":"phrase","en":"I get up early","es":"me levanto temprano"},
+    {"s":1,"text":"sono un grande","kind":"phrase","en":"I’m a big kid","es":"soy mayor"},
+    {"s":2,"text":"lascia entrare","kind":"phrase","en":"lets in","es":"deja entrar"},
+    {"s":3,"text":"stella del mattino","kind":"phrase","en":"morning star","es":"estrella de la mañana"},
+    {"s":4,"text":"da solo","kind":"phrase","en":"all by myself","es":"yo solo"},
+    {"s":4,"text":"bisogno di aiuto","kind":"phrase","en":"need help","es":"necesitar ayuda"},
+    {"s":5,"text":"acqua fredda","kind":"phrase","en":"cold water","es":"agua fría"},
+    {"s":5,"text":"sapone blu","kind":"phrase","en":"blue soap","es":"jabón azul"},
+    {"s":6,"text":"i denti","kind":"phrase","en":"your teeth","es":"los dientes"},
+    {"s":7,"text":"Mai, non io!","kind":"clause","en":"Never, not me!","es":"¡Nunca, yo no!"},
+    {"s":8,"text":"buona giornata","kind":"phrase","en":"a good day","es":"un buen día"},
+    {"s":9,"text":"mi vesto","kind":"phrase","en":"I get dressed","es":"me visto"},
+    {"s":10,"text":"Ora sono grande","kind":"clause","en":"Now I’m a big kid","es":"Ahora soy mayor"}
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "slug": "gsn-0067",
+  "kind": "story",
+  "level": 1,
+  "title": "料理",
+  "titles": {
+    "en": "Cooking",
+    "es": "Cocinando"
+  },
+  "cover": "0067/01",
+  "source": "Global Storybooks, from African Storybook",
+  "source_url": "https://global-asp.github.io/storybooks-japan/stories/ja/0067/",
+  "license": "CC BY-NC 3.0",
+  "credits": {
+    "author": "Clare Verbeek, Thembani Dladla, Zanele Buthelezi",
+    "illustrator": "Kathy Arbuckle, Ingrid Schechter",
+    "translator": "Masaki Kudo",
+    "translator_es": "Karina Vásquez",
+    "changes": "Split into sentences; translations fitted to each sentence and cards chosen with the help of an AI, by Gentag"
+  },
+  "sentences": [
+    {"page":2,"text":"ジャガイモの皮をむいて。","en":"Peel the potatoes.","es":"Pela las patatas.","image":"0067/02","reading":"{ジャガイモ|じゃがいも}の{皮|かわ}を{むい|むい}て。"},
+    {"page":3,"text":"キャベツを切って。","en":"Cut the cabbage.","es":"Corta la col.","image":"0067/03","reading":"{キャベツ|きゃべつ}を{切っ|きっ}て。"},
+    {"page":4,"text":"ニンジンをすりおろして。","en":"Grate the carrot.","es":"Ralla la zanahoria.","image":"0067/04","reading":"{ニンジン|にんじん}を{すりおろし|すりおろし}て。"},
+    {"page":5,"text":"お豆を洗って。","en":"Wash the beans.","es":"Lava las judías.","image":"0067/05","reading":"{お豆|おまめ}を{洗っ|あらっ}て。"},
+    {"page":6,"text":"バターナッツをカットして。","en":"Cut the butternut squash.","es":"Corta la calabaza butternut.","image":"0067/06","reading":"{バターナッツ|ばたーなっつ}を{カット|かっと}して。"},
+    {"page":7,"text":"ホウレン草をザクザク切って。","en":"Chop the spinach roughly.","es":"Pica las espinacas en trozos grandes.","image":"0067/07","reading":"{ホウレン草|ほうれんそう}を{ザクザク|ざくざく}{切っ|きっ}て。"},
+    {"page":8,"text":"タマネギは、ママが切ってくれたけれど。","en":"As for the onions, Mom cut them for me, but...","es":"En cuanto a las cebollas, mamá me las cortó, pero...","image":"0067/08","reading":"{タマネギ|たまねぎ}は、{ママ|まま}が{切っ|きっ}て{くれ|くれ}た{けれど|けれど}。"},
+    {"page":9,"text":"ママが切ったら、ボクの目からは、涙がこぼれたよ。","en":"When Mom cut them, tears fell from my eyes.","es":"Cuando mamá las cortó, se me cayeron las lágrimas.","image":"0067/09","reading":"{ママ|まま}が{切っ|きっ}{たら|たら}、{ボク|ぼく}の{目|め}{から|から}は、{涙|なみだ}が{こぼれ|こぼれ}たよ。"}
+  ],
+  "items": [
+    {"s":0,"text":"ジャガイモ","kind":"word","en":"potato","es":"patata","reading":"{ジャガイモ|じゃがいも}"},
+    {"s":0,"text":"皮をむいて","kind":"phrase","en":"peel the skin","es":"pela la piel","reading":"{皮|かわ}を{むい|むい}て"},
+    {"s":1,"text":"キャベツ","kind":"word","en":"cabbage","es":"col","reading":"{キャベツ|きゃべつ}"},
+    {"s":1,"text":"切って","kind":"phrase","en":"cut","es":"corta","reading":"{切っ|きっ}て"},
+    {"s":2,"text":"ニンジン","kind":"word","en":"carrot","es":"zanahoria","reading":"{ニンジン|にんじん}"},
+    {"s":2,"text":"すりおろして","kind":"phrase","en":"grate","es":"ralla","reading":"{すりおろし|すりおろし}て"},
+    {"s":3,"text":"お豆","kind":"word","en":"beans","es":"judías","reading":"{お豆|おまめ}"},
+    {"s":3,"text":"洗って","kind":"phrase","en":"wash","es":"lava","reading":"{洗っ|あらっ}て"},
+    {"s":4,"text":"バターナッツ","kind":"word","en":"butternut squash","es":"calabaza butternut","reading":"{バターナッツ|ばたーなっつ}"},
+    {"s":4,"text":"カットして","kind":"phrase","en":"cut","es":"corta","reading":"{カット|かっと}して"},
+    {"s":5,"text":"ホウレン草","kind":"word","en":"spinach","es":"espinacas","reading":"{ホウレン草|ほうれんそう}"},
+    {"s":5,"text":"ザクザク切って","kind":"phrase","en":"chop roughly","es":"pica en trozos grandes","reading":"{ザクザク|ざくざく}{切っ|きっ}て"},
+    {"s":6,"text":"タマネギは","kind":"phrase","en":"as for the onions","es":"en cuanto a las cebollas","reading":"{タマネギ|たまねぎ}は"},
+    {"s":6,"text":"切ってくれた","kind":"phrase","en":"cut them for me","es":"me las cortó","reading":"{切っ|きっ}て{くれ|くれ}た"}
+  ]
+}
