@@ -30,18 +30,20 @@ export default function TodayPage() {
   const [game, setGame] = useState<Game>(() => gameOf([], NO_TOTALS, localDay()));
   const [err, setErr] = useState<string | null>(null);
 
+  /** Changing language starts another load: the slower one must not have the last word. */
+  const turn = useRef(0);
   const load = useCallback(async () => {
+    const mine = ++turn.current;
     setErr(null);
     try {
       const [path, practised] = await Promise.all([loadPath(langs), loadPracticeDays()]);
-      if (!path.length) {
-        const { due, fresh } = await buildQueue(settings);
-        setBare(!due.length && !fresh.length);
-      } else setBare(false);
+      const queue = path.length ? null : await buildQueue(settings);
+      if (mine !== turn.current) return;
+      setBare(!!queue && !queue.due.length && !queue.fresh.length);
       setStops(path);
       setGame(gameOf(practised, NO_TOTALS, localDay()));
     } catch (e) {
-      setErr(errText(e));
+      if (mine === turn.current) setErr(errText(e));
     }
   }, [langs, settings]);
   useEffect(() => {

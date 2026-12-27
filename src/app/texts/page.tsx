@@ -3,7 +3,7 @@
 import { Check, Plus, Star } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useApp } from "@/components/AppShell";
 import NoTexts from "@/components/NoTexts";
 import { ErrorNote, errText, Loading, MediaImage, TopBar } from "@/components/ui";
@@ -25,7 +25,10 @@ export default function TextsPage() {
   const [opening, setOpening] = useState(false);
   const [err, setErr] = useState<string | null>(null);
 
+  /** Changing language starts another load: the slower one must not have the last word. */
+  const turn = useRef(0);
   const load = useCallback(async () => {
+    const now = ++turn.current;
     setErr(null);
     setOpening(false);
     try {
@@ -33,11 +36,12 @@ export default function TextsPage() {
         supabase.from("texts").select("id, title, source_type, status, text_steps(step)").neq("source_type", "catalog").order("created_at", { ascending: false }),
         loadPath(langs),
       ]);
+      if (now !== turn.current) return;
       const rows = must(own) as (Omit<Mine, "steps"> & { text_steps: { step: TextStep }[] })[];
       setMine(rows.map(({ text_steps, ...x }) => ({ ...x, steps: withPending(x.id, text_steps.map((s) => s.step)) })));
       setStops(path.filter((s) => !s.own));
     } catch (e) {
-      setErr(errText(e));
+      if (now === turn.current) setErr(errText(e));
     }
   }, [langs]);
   useEffect(() => {
