@@ -82,6 +82,35 @@ And "words": the words of the line in order, each copied exactly as written in "
 
 export type Sounds = { text: string; reading: string }[];
 
+/** The same lines with their numbers in words, as they are said. */
+export async function inWords(model: string, lines: string[], langs: Langs): Promise<string[]> {
+  const out = await chatJSON<{ lines: string[] }>(
+    model,
+    [
+      {
+        role: "system",
+        content: `Each line is something said in ${langs.target}. Give it back with every number written in digits put into words, as it is said there. Everything else stays exactly as it is, mistakes included. The lines have nothing to do with each other. Exactly one entry per line, same order.`,
+      },
+      { role: "user", content: JSON.stringify(lines) },
+    ],
+    "lines",
+    {
+      type: "object",
+      properties: { lines: { type: "array", items: { type: "string" } } },
+      required: ["lines"],
+      additionalProperties: false,
+    },
+  );
+  return lines.map((l, i) => out.lines[i] ?? l);
+}
+
+/** What the comparison of a voice with a text needs from the AI, when it needs anything. */
+export const earOf = (model: string, langs: Langs) => ({
+  sounds: (lines: string[]) => soundsOf(model, lines, langs),
+  inWords: (lines: string[]) => inWords(model, lines, langs),
+});
+export type Ear = ReturnType<typeof earOf>;
+
 /**
  * How each line sounds, bit by bit. It is not told which one is the text and which
  * one was heard, so that it doesn't hide a mistake out of kindness.

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import type { Ear } from "@/lib/ai";
 import { closestDiff, wordDiff } from "@/lib/diff";
 import { asWritten, judgeSaid } from "@/lib/heard";
 import { buildStep, judgeWriting, piecesOf, spellIsRight, STEPS } from "@/lib/lesson";
@@ -119,13 +120,15 @@ describe("writing and saying without spaces", () => {
 
   describe("what is said counts by its sound", () => {
     /** Stands for the AI: how each character sounds. */
-    const ear = (sounds: Record<string, string>) => async (lines: string[]) =>
-      lines.map((l) => [...l.replace(/[。\s]/g, "")].map((text) => ({ text, reading: sounds[text] ?? text })));
-    const never = async () => {
+    const no = async () => {
       throw new Error("not needed");
     };
-    const right = async (said: string, content: string, lang: string, listen: Parameters<typeof judgeSaid>[3] = never) =>
-      (await judgeSaid(said, [{ content }], lang, listen)).accuracy === 1;
+    const never: Ear = { sounds: no, inWords: no };
+    const ear = (sounds: Record<string, string>): Ear => ({
+      ...never,
+      sounds: async (lines) => lines.map((l) => [...l.replace(/[。\s]/g, "")].map((text) => ({ text, reading: sounds[text] ?? text }))),
+    });
+    const right = async (said: string, content: string, lang: string, by = never) => (await judgeSaid(said, [{ content }], lang, by)).accuracy === 1;
 
     it("in Japanese, however it is written down", async () => {
       expect(await right("赤", "あか", "ja", ear({ 赤: "あか" }))).toBe(true);
@@ -137,6 +140,13 @@ describe("writing and saying without spaces", () => {
       const sounds = ear({ 是: "shì", 事: "shì", 四: "sì" });
       expect(await right("是", "事", "zh", sounds)).toBe(true);
       expect(await right("四", "事", "zh", sounds)).toBe(false);
+    });
+
+    it("with its numbers in words", async () => {
+      const counting: Ear = { ...never, inWords: async (lines) => lines.map((l) => l.replace("3", "tre").replace("4", "fire")) };
+      expect(await right("Jeg har 3 katte", "Jeg har tre katte.", "da", counting)).toBe(true);
+      expect(await right("Jeg har tre katte", "Jeg har 3 katte.", "da", counting)).toBe(true);
+      expect(await right("Jeg har 4 katte", "Jeg har tre katte.", "da", counting)).toBe(false);
     });
 
     it("asks nobody in the other languages, and does without when nobody answers", async () => {

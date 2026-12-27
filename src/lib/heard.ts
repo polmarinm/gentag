@@ -1,4 +1,4 @@
-import type { Sounds } from "./ai";
+import type { Ear, Sounds } from "./ai";
 import { closestDiff, type DiffToken } from "./diff";
 import { asItSounds, hiragana } from "./reading";
 
@@ -20,6 +20,7 @@ export async function asWritten(said: string, text: string, lang: string): Promi
   return [...said].map((c) => here.get(plain(c)) ?? c).join("");
 }
 
+const digits = (s: string) => (s.match(/\d+/g) ?? []).join(" ");
 const sound = (reading: string) => reading.normalize("NFC").toLowerCase().trim();
 
 /** What was heard, in the characters of the text wherever both sound the same: 是 for 事. */
@@ -30,14 +31,14 @@ function byEar(text: Sounds, heard: Sounds): string {
 
 /**
  * What was said against the text. If the letters don't match, what counts is the
- * sound: whoever says あか right is written down as 赤. `listen` tells how things
- * sound, and is only asked when it can change something.
+ * sound: whoever says あか right is written down as 赤, and "tre" as 3. `ear` tells
+ * how things sound, and is only asked when it can change something.
  */
 export async function judgeSaid(
   said: string,
   sentences: { content: string; reading?: string | null }[],
   lang: string,
-  listen: (lines: string[]) => Promise<Sounds[]>,
+  ear: Ear,
 ): Promise<{ tokens: DiffToken[]; accuracy: number }> {
   const text = sentences.map((s) => s.content).join(" ");
   const read = sentences.map((s) => asItSounds(s.content, s.reading ?? null)).join(" ");
@@ -46,9 +47,14 @@ export async function judgeSaid(
   let byLetters = closestDiff([text, read], heard, lang);
   // テレビ and てれび: the two alphabets of Japanese say the same.
   if (lang === "ja") byLetters = better(byLetters, closestDiff([hiragana(read)], hiragana(heard), lang));
-  if (byLetters.accuracy === 1 || !heard || !MANY_WAYS.includes(lang)) return byLetters;
-  // Without this second opinion there is still the first one.
-  const [ours, theirs] = await listen([text, heard]).catch(() => [[], []] as Sounds[]);
+  if (byLetters.accuracy === 1 || !heard) return byLetters;
+  // Without a second opinion there is still the first one.
+  if (!MANY_WAYS.includes(lang)) {
+    if (digits(text) === digits(heard)) return byLetters;
+    const spelt = await ear.inWords([text, heard]).catch(() => null);
+    return spelt ? better(byLetters, closestDiff([spelt[0]], spelt[1], lang)) : byLetters;
+  }
+  const [ours, theirs] = await ear.sounds([text, heard]).catch(() => [[], []] as Sounds[]);
   if (!ours?.length || !theirs?.length) return byLetters;
   const kana = (s: Sounds) => hiragana(s.map((b) => b.reading).join(""));
   const bySound = lang === "ja" ? closestDiff([read, kana(ours)], kana(theirs), lang) : closestDiff([text], byEar(ours, theirs), lang);

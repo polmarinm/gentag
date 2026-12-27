@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useApp } from "@/components/AppShell";
 import { Read } from "@/components/Read";
 import { DiffView, ErrorNote, errText, useRecorder } from "@/components/ui";
-import { soundsOf } from "@/lib/ai";
+import { earOf } from "@/lib/ai";
 import { accuracyOf, tokenize, wordDiff, type DiffToken } from "@/lib/diff";
 import { judgeSaid } from "@/lib/heard";
 import { useT } from "@/lib/i18n";
@@ -119,7 +119,7 @@ export function Say({ sentences, s, player, onNext, onMute }: ExerciseProps & { 
         setBusy(true);
         try {
           const said = await transcribe(settings.models.stt, blob, `say.${audioExt(blob)}`, { language: whisperCode(langs.targetCode) });
-          const verdict = await judgeSaid(said.text, [sentence], langs.targetCode, (lines) => soundsOf(settings.models.chat, lines, langs));
+          const verdict = await judgeSaid(said.text, [sentence], langs.targetCode, earOf(settings.models.chat, langs));
           if (alive) setHeard(verdict);
         } catch (e) {
           if (alive) setErr(errText(e));
