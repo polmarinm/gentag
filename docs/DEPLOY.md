@@ -58,9 +58,21 @@ El plan gratuito de Vercel es para uso personal, no comercial.
 
 ## 4. Los textos y los avisos
 
-Sube los cuentos, las frases y las voces:
+Sube los cuentos, las frases y las voces del danés:
 ```bash
 npm run catalog:publish -- da --remote
+```
+
+Y las lecciones para aprender a leer japonés, coreano y chino. Si nadie va a estudiar alguno,
+sáltatelo: se puede subir otro día.
+```bash
+npm run catalog:publish -- ja --remote
+```
+```bash
+npm run catalog:publish -- ko --remote
+```
+```bash
+npm run catalog:publish -- zh --remote
 ```
 
 Dile a la base de datos dónde está la web, para que mande los avisos. Al acabar comprueba que
