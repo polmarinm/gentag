@@ -14,7 +14,7 @@ beforeAll(async () => {
 afterAll(cleanUp);
 
 const PRIVATE = ["profiles", "collections", "texts", "sentences", "items", "cards", "review_logs", "study_sessions",
-  "text_steps", "recitations", "writings", "coach_messages", "events"];
+  "text_steps", "recitations", "writings", "coach_messages", "events", "reminders", "push_devices"];
 
 describe("each learner sees only their own", () => {
   it.each(PRIVATE)("%s", async (table) => {

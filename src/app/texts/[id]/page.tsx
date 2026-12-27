@@ -1,6 +1,6 @@
 "use client";
 
-import { BookOpen, Check, ChevronRight, Clapperboard, EllipsisVertical, Layers, Mic, Pencil, Play, Trash2 } from "lucide-react";
+import { BookOpen, Check, ChevronRight, Clapperboard, EllipsisVertical, Layers, Mic, Pencil, Play, Route, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
@@ -140,7 +140,7 @@ export default function TextPage() {
             <div className="grid gap-2">
               <button className="btn btn-big justify-start" onClick={() => setOpen("recite")}><Mic className="size-6 text-recite" /> {t("text.reciteAll")}</button>
               {!text.catalog_text_id && <button className="btn btn-big justify-start" onClick={() => setOpen("edit")}><Pencil className="size-6" /> {t("edit")}</button>}
-              {!text.catalog_text_id && <Switch on={text.path_position !== null} label={t("path.add")} onChange={setInPath} />}
+              {!text.catalog_text_id && <Switch on={text.path_position !== null} icon={Route} label={t("path.add")} onChange={setInPath} />}
               <button className="btn btn-big btn-danger justify-start" onClick={remove}><Trash2 className="size-6" /> {t("delete")}</button>
             </div>
           )}

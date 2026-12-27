@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, CircleHelp, RotateCcw, Volume2, X } from "lucide-react";
+import { ArrowLeft, CircleHelp, RotateCcw, Volume2, X, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { explainWhy } from "@/lib/ai";
@@ -233,10 +233,11 @@ export function Sheet({ onClose, children }: { onClose: () => void; children: Re
 }
 
 /** On or off, the whole row. */
-export function Switch({ on, label, onChange }: { on: boolean; label: string; onChange: (on: boolean) => void }) {
+export function Switch({ on, label, icon: Icon, onChange }: { on: boolean; label: string; icon?: LucideIcon; onChange: (on: boolean) => void }) {
   return (
-    <button type="button" role="switch" aria-checked={on} className="btn btn-big justify-between text-base" onClick={() => onChange(!on)}>
-      {label}
+    <button type="button" role="switch" aria-checked={on} className="btn btn-big justify-start text-base" onClick={() => onChange(!on)}>
+      {Icon && <Icon className={`size-6 shrink-0 ${on ? "text-accent" : "text-muted"}`} aria-hidden />}
+      <span className="flex-1 text-start leading-tight">{label}</span>
       <span className={`flex h-8 w-14 shrink-0 rounded-full p-1 transition ${on ? "justify-end bg-accent" : "bg-border"}`}><span className="size-6 rounded-full bg-white shadow" /></span>
     </button>
   );

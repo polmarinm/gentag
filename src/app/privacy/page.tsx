@@ -20,6 +20,7 @@ const NOTICE: Record<"en" | "es", [string, string[]][]> = {
       "Your email and your password, which is stored scrambled: nobody can read it.",
       "The language you speak and the one you are learning, why, your level and your weekly goal.",
       "Your texts, cards, answers, writing, corrections, recordings, conversations with the coach and practice time. They are your progress: without them there is nothing to review.",
+      "If you ask for daily reminders: the time, your time zone and the address your phone gives us to notify you. Turning them off erases them.",
       "Only you can open them. Whoever runs this Gentag looks after the database, but the app never shows them to anyone else.",
     ]],
     ["What it records only if you say yes", [
@@ -31,6 +32,7 @@ const NOTICE: Record<"en" | "es", [string, string[]][]> = {
     ["The AI", [
       "Gentag's own stories, voices and exercises are already made and use no AI while you study.",
       "If you connect OpenRouter, what you ask to have corrected, translated, drawn, read aloud or transcribed goes from your device to OpenRouter and to the company behind each model, under their own terms. Your key stays in this browser.",
+      "If whoever invited you pays for your AI, their key is kept encrypted in the database and in their OpenRouter account they can see how much is spent and on which models.",
     ]],
     ["What you can do", [
       "Download everything that is yours, or delete your account and everything in it, from Me › Settings. Deleting is immediate and can't be undone; it may stay in backups for up to 30 days.",
@@ -47,6 +49,7 @@ const NOTICE: Record<"en" | "es", [string, string[]][]> = {
       "Tu correo y tu contraseña, que se guarda cifrada de forma que nadie puede leerla.",
       "El idioma que hablas y el que aprendes, para qué, tu nivel y tu objetivo semanal.",
       "Tus textos, tarjetas, respuestas, escritos, correcciones, grabaciones, charlas con el entrenador y tiempo de práctica. Son tu progreso: sin ellos no hay nada que repasar.",
+      "Si pides avisos diarios: la hora, tu zona horaria y la dirección que nos da tu móvil para avisarte. Al quitarlos se borran.",
       "Solo los puedes abrir tú. Quien lleva este Gentag cuida de la base de datos, pero la app no se los enseña a nadie más.",
     ]],
     ["Lo que registra solo si dices que sí", [
@@ -58,6 +61,7 @@ const NOTICE: Record<"en" | "es", [string, string[]][]> = {
     ["La IA", [
       "Los cuentos, las voces y los ejercicios de Gentag ya están hechos, y no usan IA mientras estudias.",
       "Si conectas OpenRouter, lo que pidas corregir, traducir, dibujar, leer en voz alta o transcribir va de tu dispositivo a OpenRouter y a la empresa de cada modelo, con sus propias condiciones. Tu clave se queda en este navegador.",
+      "Si quien te invitó paga tu IA, su clave se guarda cifrada en la base de datos, y en su cuenta de OpenRouter puede ver cuánto se gasta y con qué modelos.",
     ]],
     ["Lo que puedes hacer", [
       "Descargar todo lo tuyo, o borrar tu cuenta y todo lo que contiene, desde Yo › Ajustes. Se borra al momento y no se puede deshacer; puede seguir en las copias de seguridad hasta 30 días.",

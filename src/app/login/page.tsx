@@ -1,42 +1,42 @@
 "use client";
 
-import { KeyRound, Mail, Ticket, type LucideIcon } from "lucide-react";
+import { Check, KeyRound, Mail, Ticket, type LucideIcon } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Cactus from "@/components/Cactus";
 import InstallHint from "@/components/InstallHint";
 import UiLanguages from "@/components/UiLanguages";
-import { errText } from "@/components/ui";
+import { authText } from "@/lib/auth";
 import { MIN_AGE } from "@/lib/consent";
-import { tr, useT, type Key } from "@/lib/i18n";
+import { useT } from "@/lib/i18n";
 import { supabase } from "@/lib/supabase";
-
-/** The ones people run into, in their language. The rest, as they come. */
-function authText(e: unknown): string {
-  const code = (e as { code?: string })?.code;
-  const known: Record<string, Key> = {
-    invalid_credentials: "login.wrong",
-    user_already_exists: "login.exists",
-    email_not_confirmed: "login.confirm",
-    weak_password: "login.weak",
-    over_request_rate_limit: "login.slow",
-  };
-  if (code && known[code]) return tr(known[code]);
-  // The database refuses sign-ups without a valid code.
-  if (/database error/i.test((e as Error)?.message ?? "")) return tr("login.badInvite");
-  return errText(e);
-}
 
 export default function LoginPage() {
   const t = useT();
-  const [mode, setMode] = useState<"signin" | "signup">("signin");
+  const [mode, setMode] = useState<"signin" | "signup" | "forgot">("signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [invite, setInvite] = useState("");
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
+  const [invited, setInvited] = useState(false);
   const signup = mode === "signup";
+  const forgot = mode === "forgot";
+  useEffect(() => {
+    const asked = new URLSearchParams(location.search);
+    const code = asked.get("invite");
+    if (code) {
+      setInvite(code);
+      setInvited(true);
+      setMode("signup");
+    } else if (asked.has("forgot")) setMode("forgot");
+  }, []);
+  const go = (to: typeof mode) => {
+    setMode(to);
+    setErr(null);
+    setSent(false);
+  };
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -44,6 +44,11 @@ export default function LoginPage() {
     setErr(null);
     setSent(false);
     try {
+      if (forgot) {
+        const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${location.origin}/password` });
+        if (error) throw error;
+        return setSent(true);
+      }
       const { data, error } = signup
         ? await supabase.auth.signUp({ email, password, options: { data: { invite_code: invite.trim() } } })
         : await supabase.auth.signInWithPassword({ email, password });
@@ -60,23 +65,31 @@ export default function LoginPage() {
     <main className="mx-auto flex min-h-dvh max-w-sm flex-col justify-center gap-6 px-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-[calc(1.5rem+env(safe-area-inset-top))]">
       <div className="flex justify-end"><UiLanguages /></div>
       <div className="flex flex-col items-center gap-2 text-center">
-        <Cactus className="size-36" mood={signup ? "happy" : "calm"} />
+        <Cactus className="size-36" mood={signup ? "happy" : forgot ? "sad" : "calm"} />
         <h1 className="text-4xl font-black">Gentag</h1>
-        <p className="text-lg font-bold text-muted">{t("login.tagline")}</p>
+        <p className="text-lg font-bold text-muted">{t(forgot ? "password.forgot" : "login.tagline")}</p>
       </div>
       <form onSubmit={submit} className="space-y-3">
         <Box icon={Mail} label={t("login.email")} type="email" autoComplete="email" required value={email} onChange={setEmail} />
-        <Box icon={KeyRound} label={t("login.password")} type="password" autoComplete={signup ? "new-password" : "current-password"} required minLength={6} value={password} onChange={setPassword} />
-        {signup && <Box icon={Ticket} label={t("login.invite")} autoComplete="off" value={invite} onChange={setInvite} />}
+        {!forgot && <Box icon={KeyRound} label={t("login.password")} type="password" autoComplete={signup ? "new-password" : "current-password"} required minLength={signup ? 8 : 6} value={password} onChange={setPassword} />}
+        {signup && (invited ? (
+          <p className="flex min-h-14 items-center gap-3 rounded-2xl bg-accent-soft px-4 font-extrabold text-accent"><Ticket className="size-6" /> {t("login.invited")} <Check className="ms-auto size-6" strokeWidth={3.5} /></p>
+        ) : (
+          <Box icon={Ticket} label={t("login.invite")} autoComplete="off" autoCapitalize="characters" value={invite} onChange={setInvite} />
+        ))}
         {err && <p role="alert" className="rounded-2xl bg-danger-soft px-4 py-3 text-sm font-bold text-danger">{err}</p>}
-        {sent && <p role="status" className="rounded-2xl bg-accent-soft px-4 py-3 text-sm font-bold text-accent">{t("login.confirm")}</p>}
+        {sent && <p role="status" className="rounded-2xl bg-accent-soft px-4 py-3 text-sm font-bold text-accent">{t(forgot ? "password.sent" : "login.confirm")}</p>}
         {signup && <p className="text-center text-sm font-bold text-muted">{t("login.age", { age: MIN_AGE })} <Link href="/privacy" className="underline">{t("data.yours")}</Link></p>}
-        <button className="btn btn-primary btn-big" disabled={busy}>{t(busy ? "loading" : signup ? "login.create" : "login.enter")}</button>
+        <button className="btn btn-primary btn-big" disabled={busy}>{t(busy ? "loading" : signup ? "login.create" : forgot ? "password.send" : "login.enter")}</button>
       </form>
-      <button className="btn btn-ghost" onClick={() => { setMode(signup ? "signin" : "signup"); setErr(null); }}>
-        {t(signup ? "login.haveOne" : "login.noAccount")}
-      </button>
-      <InstallHint />
+      <div className="grid gap-1">
+        <button className="btn btn-ghost" onClick={() => go(mode === "signin" ? "signup" : "signin")}>
+          {t(mode === "signin" ? "login.noAccount" : "login.haveOne")}
+        </button>
+        {mode === "signin" && <button className="btn btn-ghost text-sm text-muted" onClick={() => go("forgot")}>{t("password.forgot")}</button>}
+      </div>
+      {/* The invitation would be lost on the way to the home screen: that can wait until they are in. */}
+      {!signup && <InstallHint />}
     </main>
   );
 }

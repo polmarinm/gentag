@@ -172,11 +172,14 @@ Cada fase acaba con algo que puedes abrir y probar, y con un commit. No se empie
 **Hecha cuando:** cada función de IA ha pasado una prueba real, no solo compila.
 
 ### Fase 7. En internet
-- [ ] Copia del código en GitHub, base de datos en Supabase (en la UE) y web en Vercel.
-- [ ] Recuperar contraseña, invitaciones, copias de seguridad, descargar datos y borrar cuenta.
-- [ ] Avisos diarios. En iPhone solo llegan si la app está en la pantalla de inicio; la app explicará cómo ponerla.
-- [ ] Comando de análisis y primer informe del agente.
-- [ ] Página de créditos de los cuentos y las frases.
+- [ ] Copia del código en GitHub, base de datos en Supabase (en la UE) y web en Vercel. Los pasos exactos están en [DEPLOY.md](DEPLOY.md).
+- [x] Recuperar contraseña, invitaciones (con la IA pagada, si quieres), copias de seguridad, descargar datos y borrar cuenta. Probado en local; la copia se ha restaurado entera en una base de datos aparte.
+- [x] Avisos diarios. En iPhone solo llegan si la app está en la pantalla de inicio; la app explica cómo ponerla. Probado hasta el servicio que los entrega, con un móvil inventado.
+- [ ] Ver llegar un aviso a un móvil de verdad. Hace falta que la web esté publicada.
+- [x] Comando de análisis, sin nombres, con las instrucciones para el agente.
+- [ ] Primer informe del agente, cuando haya un par de semanas de uso.
+- [x] Página de créditos de los cuentos y las frases.
+- [x] Cabeceras de seguridad: la página solo puede hablar con nosotros, con la base de datos y con OpenRouter.
 
 **Hecha cuando:** haces una sesión desde tu móvil, fuera de casa.
 

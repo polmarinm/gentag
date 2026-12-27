@@ -36,7 +36,8 @@ The goal is not the perfect method for everyone, but a simple tool that implemen
 
 ## 2. Architecture
 
-- **Next.js (App Router, TypeScript) + Tailwind**, deployed on Vercel.
+- **Next.js (App Router, TypeScript) + Tailwind**, deployed on Vercel. Everything runs in the
+  browser except one small route, `/api/remind`, which signs and delivers the daily reminders.
 - **Supabase**: Postgres (with Row Level Security), Auth (email + password), Storage (media).
 - **OpenRouter** is the only AI provider, called **directly from the browser** with
   the user's own API key (OpenRouter allows CORS). The key lives in the browser's
@@ -53,7 +54,11 @@ The goal is not the perfect method for everyone, but a simple tool that implemen
 - **Media**: images made small in the browser (WebP, or JPEG on an iPhone), voices as AAC or Opus, stored in a
   private Supabase Storage bucket under `<user_id>/…`.
 - **Self-hosting**: anyone can deploy their own copy. On an instance, the **first user
-  becomes the owner**; everyone after needs an **invite code**, which the owner creates in Settings.
+  becomes the owner**; everyone after needs an **invitation**: a link the owner creates in Settings. It can include an
+  OpenRouter key with a spending limit, which is kept encrypted (Supabase Vault) and works on any
+  device of whoever came with it.
+- **Security headers** (`next.config.ts`): the page can only talk to itself, the database and
+  OpenRouter, so that a key kept in the browser has nowhere else to go.
 
 ### Working without a connection
 
@@ -82,7 +87,8 @@ stored under the learner's **local** day, which is what streaks and weekly goals
 | Table | Purpose |
 |---|---|
 | `profiles` | One per user: base and target language (ISO codes), level, weekly goal in minutes, data consent, owner flag, `settings` JSON. |
-| `invite_codes` | Codes created by the owner, with remaining uses. |
+| `invite_codes` | Codes created by the owner, with remaining uses and, if they include one, a reference to the encrypted AI key. |
+| `reminders`, `push_devices` | When to remind each learner, in their time zone, and the devices to tell. |
 | `collections` | Not used any more: your texts are one list. Kept for older data. |
 | `texts` | Title, source (paste / photo / video / audio / writing / catalog), media path, place in the path, status (`new` → `studied` → `memorized`). `content` is its sentences joined. |
 | `sentences` | **The unit of every text**: content, translation, reading aid, picture and sound. It sounds like its own `audio_path` or like a stretch (`start_s`–`end_s`) of the text's recording. `audio_path_2` is the same read by another voice. Those of the catalog also know when each word sounds. |
@@ -219,6 +225,23 @@ and retention with versus without a mnemonic.
   `coachEveryReviews` reviews since the last one. It analyzes your data, asks what isn't
   working, and may **propose** setting changes.
 - Each proposal shows the change and the reason; nothing applies until you accept it.
+
+### Daily reminders
+Offered once, at the end of a session, and always in Settings. Every five minutes the
+database looks for who is due (`take_reminders`), and hands them to `/api/remind`, which
+encrypts and signs each one (`src/lib/push.ts`) without knowing who it is for. Whoever has
+already practised today gets none; after a week away it comes once a week, and after two
+months it stops. On iPhone they only work once Gentag is on the home screen.
+
+### Your account
+Change the password or ask for a link if you forgot it, download everything in one file
+(`src/lib/account.ts`: the data, the cards as a table, the texts and every recording and
+picture), or delete the account, which erases all of it at once.
+
+### Learning from use
+Only from those who said yes. `npm run insights` gathers the numbers and what people wrote,
+with no names, next to the instructions for an agent that writes a report
+(`scripts/insights.md`). It proposes; it changes nothing.
 
 ### Words of the interface
 All of them live in `src/lib/strings.ts`, in English and Spanish, and a missing translation

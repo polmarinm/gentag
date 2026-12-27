@@ -1,6 +1,6 @@
 "use client";
 
-import { Camera, Check, Clapperboard, ClipboardPaste, RotateCcw, Upload } from "lucide-react";
+import { Camera, Check, Clapperboard, ClipboardPaste, RotateCcw, Route, Upload } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useApp } from "@/components/AppShell";
@@ -146,7 +146,7 @@ export default function NewTextPage() {
             placeholder={t("new.pasteHere", { language: langs.targetNative })} aria-label={t("new.pasteHere", { language: langs.targetNative })} />
           {segments && <p className="text-sm text-muted">{t("new.lines", { n: segments.length })}</p>}
           <input className="input min-h-14 text-lg font-extrabold" value={title} onChange={(e) => setTitle(e.target.value)} placeholder={titleOf(content) || t("text.title")} aria-label={t("text.title")} />
-          <Switch on={addToPath} label={t("path.add")} onChange={setAddToPath} />
+          <Switch on={addToPath} icon={Route} label={t("path.add")} onChange={setAddToPath} />
         </>
       )}
 

@@ -4,6 +4,13 @@ import { join } from "node:path";
 import { createClient } from "@supabase/supabase-js";
 import { ROOT } from "./format.mts";
 
+/** To copy it whole: Connect → Session pooler, with the password of the database inside. */
+export function databaseUrl(): string {
+  const url = process.env.SUPABASE_DB_URL;
+  if (!url) throw new Error("Write SUPABASE_DB_URL in .env.catalog");
+  return url;
+}
+
 /**
  * The database as its owner. The local one by default; with --remote, the one
  * in .env.catalog (SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY).

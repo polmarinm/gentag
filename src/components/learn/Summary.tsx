@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { useApp } from "@/components/AppShell";
 import Cactus from "@/components/Cactus";
 import { Confetti, Quests, Winnings } from "@/components/game";
+import { ReminderOffer } from "@/components/Reminder";
 import Ring from "@/components/Ring";
 import { chime } from "@/lib/chimes";
 import { loadGame, newsSince, type Game } from "@/lib/game";
@@ -87,6 +88,7 @@ export default function Summary({ before, scores, empty, home, onBack, onAgain }
         {!!streak?.current && <Fact icon={<Flame className="size-6 text-build" />} value={String(streak.current)} label={t("streak", { n: streak.current })} />}
       </div>
       {game && <div className="w-full"><Quests quests={game.quests} /></div>}
+      {!empty && <ReminderOffer />}
       <div className="mt-auto w-full space-y-3">{enough ? <>{leave}{again}</> : <>{again}{leave}</>}</div>
     </div>
   );

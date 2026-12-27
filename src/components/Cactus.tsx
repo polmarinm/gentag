@@ -2,7 +2,7 @@
  * Gentag's mascot: the cactus that repeats whatever you say. Few shapes, big and
  * without thin lines, so that it is still a cactus with a face at 16 pixels.
  */
-export default function Cactus({ className = "size-24", mood = "calm" }: { className?: string; mood?: "calm" | "happy" }) {
+export default function Cactus({ className = "size-24", mood = "calm" }: { className?: string; mood?: "calm" | "happy" | "sad" }) {
   const happy = mood === "happy";
   const arms = { stroke: BODY, strokeWidth: 19, strokeLinecap: "round", strokeLinejoin: "round", fill: "none" } as const;
   const ribs = { stroke: "#86e0a8", strokeWidth: 4, strokeLinecap: "round", fill: "none" } as const;
@@ -43,7 +43,7 @@ export default function Cactus({ className = "size-24", mood = "calm" }: { class
           <circle cx="71" cy="46" r="7.2" fill={INK} />
           <circle cx="51.6" cy="43.2" r="2.6" fill="#fff" />
           <circle cx="73.6" cy="43.2" r="2.6" fill="#fff" />
-          <path d="M53.5 61c3 4.8 10 4.8 13 0" strokeWidth="4.2" {...ink} />
+          <path d={mood === "sad" ? "M53.5 64c3-4.8 10-4.8 13 0" : "M53.5 61c3 4.8 10 4.8 13 0"} strokeWidth="4.2" {...ink} />
         </>
       )}
 

@@ -50,6 +50,16 @@ export function openOutbox(userId: string): Outbox {
   return box;
 }
 
+/** Nothing of someone who has deleted their account stays on the device. */
+export function eraseDevice(userId: string) {
+  current?.box.stop();
+  current = null;
+  try {
+    for (const k of Object.keys(localStorage))
+      if (k.startsWith("gentag.") && (k.endsWith(userId) || /^gentag\.(draft|place)\./.test(k))) localStorage.removeItem(k);
+  } catch {}
+}
+
 export function outbox(): Outbox {
   if (!current) throw new Error("No signed-in learner");
   return current.box;

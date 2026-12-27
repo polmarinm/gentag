@@ -1,10 +1,13 @@
 "use client";
 
-import { Check, ChevronDown, Copy, LoaderCircle, Minus, Plus, Ticket } from "lucide-react";
+import { ChartNoAxesColumn, Check, ChevronDown, LoaderCircle, Minus, Plus, Volume2 } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AiStatus } from "@/components/Ai";
 import { useApp } from "@/components/AppShell";
+import Reminder from "@/components/Reminder";
+import Account from "@/components/settings/Account";
+import Invites from "@/components/settings/Invites";
 import { ErrorNote, errText, Switch, TopBar } from "@/components/ui";
 import { consent } from "@/lib/consent";
 import { useT, type Key } from "@/lib/i18n";
@@ -15,7 +18,6 @@ import { supabase, must } from "@/lib/supabase";
 import type { Profile } from "@/lib/types";
 import type { VoiceChoice } from "@/lib/voices";
 
-type Invite = { code: string; uses_left: number; created_at: string };
 type Models = Settings["models"];
 
 function Field({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
@@ -131,6 +133,7 @@ export default function SettingsPage() {
         <span className="label">{t("ai.title")}</span>
         <AiStatus />
       </div>
+      <Reminder />
       <Field label={t("setup.speak")}>
         <select className="input" value={profile.base_language ?? "en"} onChange={(e) => changeBase(e.target.value)}>
           {LANGUAGES.filter((l) => l.code !== langs.targetCode).map((l) => <option key={l.code} value={l.code}>{l.native}</option>)}
@@ -152,7 +155,7 @@ export default function SettingsPage() {
           ))}
         </div>
       </div>
-      <Switch on={s.chimes} label={t("settings.chimes")} onChange={(chimes) => change({ chimes })} />
+      <Switch on={s.chimes} icon={Volume2} label={t("settings.chimes")} onChange={(chimes) => change({ chimes })} />
       <div>
         <span className="label">{t("mnemonics")}</span>
         <div className="grid gap-2" role="group" aria-label={t("mnemonics")}>
@@ -167,8 +170,11 @@ export default function SettingsPage() {
 
       <div>
         <span className="label">{t("data.yours")}</span>
-        <Switch on={!!profile.consent_at} label={t("data.share")} onChange={changeConsent} />
-        <Link href="/privacy" className="mt-2 block text-sm font-bold text-muted underline">{t("data.more")}</Link>
+        <Switch on={!!profile.consent_at} icon={ChartNoAxesColumn} label={t("data.share")} onChange={changeConsent} />
+        <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm font-bold text-muted">
+          <Link href="/privacy" className="underline">{t("data.more")}</Link>
+          <Link href="/credits" className="underline">{t("credits.title")}</Link>
+        </p>
       </div>
 
       <details className="panel group">
@@ -188,6 +194,10 @@ export default function SettingsPage() {
       </details>
 
       {profile.is_owner && <Invites />}
+      <section className="border-t-2 border-border pt-6">
+        <span className="label">{t("account.title")}</span>
+        <Account />
+      </section>
     </div>
   );
 }
@@ -223,61 +233,5 @@ function ModelFields({ models, onChange }: { models: Models; onChange: (k: keyof
         </div>
       ))}
     </>
-  );
-}
-
-/** Only for whoever runs this Gentag: how others get in. */
-function Invites() {
-  const t = useT();
-  const [invites, setInvites] = useState<Invite[]>([]);
-  const [uses, setUses] = useState(1);
-  const [copied, setCopied] = useState<string | null>(null);
-  const [err, setErr] = useState<string | null>(null);
-
-  const load = useCallback(async () => {
-    try {
-      setInvites(must(await supabase.from("invite_codes").select("*").order("created_at", { ascending: false })) as Invite[]);
-    } catch (e) {
-      setErr(errText(e));
-    }
-  }, []);
-  useEffect(() => {
-    void load();
-  }, [load]);
-
-  async function create() {
-    setErr(null);
-    try {
-      const code = Array.from(crypto.getRandomValues(new Uint8Array(6)), (b) => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[b % 32]).join("");
-      must(await supabase.from("invite_codes").insert({ code, uses_left: uses }));
-      await load();
-    } catch (e) {
-      setErr(errText(e));
-    }
-  }
-
-  return (
-    <section className="space-y-3 border-t-2 border-border pt-6">
-      <h2 className="h2 flex items-center gap-2"><Ticket className="size-6 text-accent" /> {t("invites")}</h2>
-      <p className="text-sm text-muted">{t("invites.what")}</p>
-      <div className="flex gap-2">
-        <select className="input w-auto" aria-label={t("invites.people", { n: 2 })} value={uses} onChange={(e) => setUses(Number(e.target.value))}>
-          {[1, 2, 5, 10].map((n) => <option key={n} value={n}>{t("invites.people", { n })}</option>)}
-        </select>
-        <button className="btn flex-1" onClick={create}>{t("invites.new")}</button>
-      </div>
-      <ErrorNote message={err} />
-      <ul className="grid gap-2">
-        {invites.map((i) => (
-          <li key={i.code} className={`panel flex items-center gap-3 py-2 ${i.uses_left ? "" : "opacity-50"}`}>
-            <code className="text-lg font-bold tracking-widest">{i.code}</code>
-            <span className="flex-1 text-sm text-muted">{t("invites.left", { n: i.uses_left })}</span>
-            <button className="btn btn-ghost btn-icon" aria-label={t("copy")} onClick={() => void navigator.clipboard?.writeText(i.code).then(() => setCopied(i.code), () => {})}>
-              {copied === i.code ? <Check className="size-5 text-accent" strokeWidth={3.5} /> : <Copy className="size-5" />}
-            </button>
-          </li>
-        ))}
-      </ul>
-    </section>
   );
 }

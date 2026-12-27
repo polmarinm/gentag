@@ -15,6 +15,8 @@ import Cactus from "./Cactus";
 import { Loading } from "./ui";
 import { resolveSettings, settingsToSave, type Settings } from "@/lib/settings";
 import { supabase } from "@/lib/supabase";
+import { keysOf, setGift } from "@/lib/openrouter";
+import { forgetDevice, refreshDevice } from "@/lib/reminders";
 import { openOutbox, outbox, retryNow } from "@/lib/sync";
 import { setTracking, track, trackErrors } from "@/lib/track";
 import type { Profile } from "@/lib/types";
@@ -37,8 +39,8 @@ export function useApp(): AppCtx {
 }
 
 const PUBLIC_ROUTES = ["/login"];
-/** Can be read signed in or not. */
-const OPEN_ROUTES = ["/privacy"];
+/** Can be opened signed in or not. */
+const OPEN_ROUTES = ["/privacy", "/password"];
 const SETUP_ROUTES = ["/setup"];
 /** Screens with one thing to do: nothing else to tap. */
 const FULL_SCREEN = ["/learn", "/setup", "/connect"];
@@ -63,6 +65,9 @@ function cachedProfile(uid: string): Profile | null {
 
 export async function signOut() {
   forgetDrafts();
+  // Without a connection it stays: whoever signs in next takes the device over.
+  await Promise.race([forgetDevice().catch(() => {}), new Promise((r) => setTimeout(r, 3000))]);
+  setGift(null);
   await supabase.auth.signOut({ scope: "local" });
 }
 
@@ -82,9 +87,11 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     const { data: sub } = supabase.auth.onAuthStateChange((event, s) => {
       if (s) setUserId(s.user.id);
       else if (event === "SIGNED_OUT") setUserId(null);
+      // The link of "I forgot it" may leave them on any page.
+      if (event === "PASSWORD_RECOVERY") router.replace("/password");
     });
     return () => sub.subscription.unsubscribe();
-  }, []);
+  }, [router]);
 
   const loadProfile = useCallback(async (uid: string) => {
     setFailed(false);
@@ -102,6 +109,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (!userId) return;
     openOutbox(userId);
+    keysOf(userId);
     setProfile((p) => (p?.id === userId ? p : cachedProfile(userId)));
     void loadProfile(userId);
   }, [userId, loadProfile]);
@@ -124,6 +132,13 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   const isOpen = OPEN_ROUTES.includes(pathname);
   const needsSetup = !!profile && (!profile.base_language || !profile.target_language || needsConsent(profile));
 
+  // Whoever invited them may be paying for their AI.
+  const invited = profile?.invite_code;
+  useEffect(() => {
+    if (!invited) return;
+    void supabase.rpc("gift_key").then(({ data }) => setGift(data ?? null));
+  }, [invited, userId]);
+
   const consented = !!profile?.consent_at;
   useEffect(() => {
     setTracking(consented);
@@ -131,6 +146,14 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     if (consented) track("screen", { screen: pathname.replace(/[0-9a-f]{8}-[0-9a-f-]{27}/g, "·") });
   }, [consented, pathname]);
   useEffect(trackErrors, []);
+  const ready = !!profile && !needsSetup;
+  useEffect(() => {
+    if (!ready) return;
+    refreshDevice().catch(() => {});
+    if (new URLSearchParams(location.search).get("from") !== "reminder") return;
+    track("reminder_open");
+    history.replaceState(null, "", location.pathname);
+  }, [ready]);
 
   const chimes = profile?.settings?.chimes ?? true;
   useEffect(() => setChimes(chimes), [chimes]);

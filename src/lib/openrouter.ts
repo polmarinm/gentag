@@ -1,6 +1,7 @@
 /**
  * Minimal OpenRouter client. Runs in the browser with the user's own key,
- * which is kept in localStorage and never sent to our server.
+ * which is kept in localStorage and never sent to our server. Each account has
+ * its own: whoever signs in next on this device doesn't spend someone else's.
  */
 
 import { tr } from "./i18n";
@@ -12,22 +13,53 @@ import { track } from "./track";
 const BASE = process.env.NEXT_PUBLIC_OPENROUTER_URL ?? "https://openrouter.ai/api/v1";
 const KEY_STORAGE = "gentag.openrouterKey";
 
-export function getApiKey(): string | null {
-  if (typeof window === "undefined") return null;
+/** The one that came with their invitation. Only in memory: the database gives it again. */
+let gift: string | null = null;
+const listeners = new Set<() => void>();
+const tell = () => listeners.forEach((f) => f());
+export const onApiKey = (f: () => void) => {
+  listeners.add(f);
+  return () => void listeners.delete(f);
+};
+
+let account: string | null = null;
+export function keysOf(userId: string) {
+  account = userId;
   try {
-    return localStorage.getItem(KEY_STORAGE);
+    // It used to be one for the whole device.
+    const old = localStorage.getItem(KEY_STORAGE);
+    if (old) localStorage.setItem(`${KEY_STORAGE}.${userId}`, old);
+    localStorage.removeItem(KEY_STORAGE);
+  } catch {}
+  tell();
+}
+
+function ownKey(): string | null {
+  if (!account) return null;
+  try {
+    return localStorage.getItem(`${KEY_STORAGE}.${account}`);
   } catch {
     return null;
   }
 }
 
+/** Theirs, if they have one; if not, the one they were given. */
+export const getApiKey = (): string | null => ownKey() ?? gift;
+export const hasGift = () => !ownKey() && !!gift;
+
+export function setGift(key: string | null) {
+  gift = key;
+  tell();
+}
+
 export function setApiKey(key: string | null) {
   try {
-    if (key) localStorage.setItem(KEY_STORAGE, key.trim());
-    else localStorage.removeItem(KEY_STORAGE);
+    if (key) localStorage.setItem(`${KEY_STORAGE}.${account}`, key.trim());
+    else localStorage.removeItem(`${KEY_STORAGE}.${account}`);
   } catch {
     /* storage unavailable */
   }
+  tell();
 }
 
 let missing = () => {};

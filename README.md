@@ -16,7 +16,7 @@ Read [docs/SPEC.md](docs/SPEC.md) for the method and how it works, and
 - **AI:** [OpenRouter](https://openrouter.ai), called straight from the browser with each
   user's own key (chat, images, text-to-speech, Whisper transcription). The key stays in
   the browser's `localStorage`; it never reaches the database or a server of ours.
-- **No backend code:** the whole app runs client-side against Supabase, protected by Row Level Security.
+- **Almost no backend:** the app runs client-side against Supabase, protected by Row Level Security. One small route sends the daily reminders.
 
 ## Run it locally
 
@@ -62,30 +62,36 @@ their own learners and delete them at the end.
 ## Accounts and invite codes
 
 - The **first account** created on an instance becomes its **owner** and needs no code.
-- Everyone after that needs an **invite code**. The owner creates codes in
-  **Settings → Invite codes** (each with a number of uses) and shares them with friends.
+- Everyone after that needs an **invitation**: a link the owner creates in **Settings → Invite someone**
+  (each for a number of people). It can include an OpenRouter key with a spending limit.
 - Every user connects their **own OpenRouter account** with a button (optional, only for the AI features),
   so friends using your instance don't spend your AI credits. They do share your Supabase storage.
 
 ## Deploy (Supabase cloud + Vercel, free tiers)
 
-1. Create a project at [supabase.com](https://supabase.com). Then link it and push the schema:
-   ```bash
-   npx supabase link --project-ref <your-project-ref>
-   npx supabase db push
-   ```
-2. In the Supabase dashboard → **Authentication → Providers → Email**, decide whether
-   to require email confirmation (local dev has it off).
-3. Import the repo in [Vercel](https://vercel.com) and set the two env vars
-   `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` (from Supabase →
-   Project Settings → API).
-4. Open the site and sign up first, so you become the owner.
+1. Create a project at [supabase.com](https://supabase.com), then `npx supabase link` and `npx supabase db push`.
+2. In **Authentication → Providers → Email**, turn off "Confirm email" unless you connect your own
+   SMTP: the built-in one only writes to the members of your project. Invitations already guard the door.
+3. `npm run online` writes `.env.online`. Fill in its first lines, import the repo in
+   [Vercel](https://vercel.com) and paste the file into its environment variables.
+4. Put `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` and `SUPABASE_DB_URL` in `.env.catalog` (git-ignored), then
+   `npm run catalog:publish -- da --remote` and `npm run online -- https://your-site --remote`.
+5. Open the site and sign up first, so you become the owner.
+
+| | |
+| --- | --- |
+| `npm run backup` / `npm run restore` | copy everything to `backups/`, and bring it back into an empty project |
+| `npm run recover` | a link for someone who forgot their password and gets no email |
+| `npm run insights` | how it is used, without names, ready for an agent to write a report |
+
+They work on the local database; add `-- --remote` for the one in `.env.catalog`.
 
 ## Project layout
 
 ```
 docs/SPEC.md                 the method and how it works today
 docs/PLAN.md                 the phases ahead (in Spanish)
+docs/DEPLOY.md               putting it online and looking after it, step by step (in Spanish)
 supabase/migrations/         database schema, RLS policies, storage bucket, auth triggers
 src/lib/                     supabase client, OpenRouter calls, prompts (ai.ts), FSRS (srs.ts), offline queue (outbox.ts), practice time, texts, media
 src/components/              app shell, shared UI, exercises (learn/), text study modes (text/), item editor

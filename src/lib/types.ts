@@ -19,6 +19,8 @@ export type Profile = {
   consent_version: string | null;
   consent_at: string | null;
   last_coach_checkin_at: string | null;
+  /** The one they came with. It may include the key for the AI. */
+  invite_code: string | null;
   created_at: string;
 };
 

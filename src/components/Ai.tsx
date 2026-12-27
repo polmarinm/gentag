@@ -1,12 +1,12 @@
 "use client";
 
-import { AudioLines, CreditCard, KeyRound, Languages, MessageCircleQuestion, Sparkles, Unplug, type LucideIcon } from "lucide-react";
+import { AudioLines, CreditCard, Gift, KeyRound, Languages, MessageCircleQuestion, Sparkles, Unplug, type LucideIcon } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { startConnect } from "@/lib/connect";
 import { useT, type Key } from "@/lib/i18n";
 import { onNotice } from "@/lib/notice";
-import { getApiKey, keyStatus, setApiKey, whenNoKey } from "@/lib/openrouter";
+import { getApiKey, hasGift, keyStatus, onApiKey, setApiKey, whenNoKey } from "@/lib/openrouter";
 import { ErrorNote, errText, Sheet } from "./ui";
 
 const GIVES: { icon: LucideIcon; label: Key; color: string }[] = [
@@ -65,32 +65,33 @@ export function ConnectAi({ onKey }: { onKey?: () => void }) {
 /** Settings: connected or not, and how much it has spent. */
 export function AiStatus() {
   const t = useT();
-  const [connected, setConnected] = useState(() => !!getApiKey());
+  const connected = useSyncExternalStore(onApiKey, () => !!getApiKey(), () => false);
+  const given = useSyncExternalStore(onApiKey, hasGift, () => false);
   const [status, setStatus] = useState<{ spent: number; limit: number | null } | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const load = useCallback(() => {
     if (!connected) return;
     setErr(null);
     keyStatus().then(setStatus, (e) => setErr(errText(e)));
-  }, [connected]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- another key, another account
+  }, [connected, given]);
   useEffect(load, [load]);
 
-  if (!connected) return <div className="panel"><ConnectAi onKey={() => setConnected(true)} /></div>;
+  if (!connected) return <div className="panel"><ConnectAi /></div>;
   const money = (n: number) => `$${n.toFixed(2)}`;
   return (
     <div className="panel flex items-center gap-3 p-3">
-      <Sparkles className="size-8 shrink-0 text-accent" />
+      {given ? <Gift className="size-8 shrink-0 text-build" /> : <Sparkles className="size-8 shrink-0 text-accent" />}
       <div className="min-w-0 flex-1 leading-tight">
-        <p className="font-extrabold">{t("ai.connected")}</p>
+        <p className="font-extrabold">{t(given ? "ai.gift" : "ai.connected")}</p>
         {status && <p className="text-sm text-muted">{t(status.limit ? "ai.spentOf" : "ai.spent", { spent: money(status.spent), limit: money(status.limit ?? 0) })}</p>}
         {err && <p role="alert" className="text-sm font-bold text-danger">{err}</p>}
       </div>
-      <button className="btn btn-ghost btn-icon" aria-label={t("ai.disconnect")} onClick={() => {
+      {!given && <button className="btn btn-ghost btn-icon" aria-label={t("ai.disconnect")} onClick={() => {
         if (!confirm(t("ai.disconnectAsk"))) return;
         setApiKey(null);
-        setConnected(false);
         setStatus(null);
-      }}><Unplug className="size-6" /></button>
+      }}><Unplug className="size-6" /></button>}
     </div>
   );
 }

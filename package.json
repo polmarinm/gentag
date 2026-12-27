@@ -13,7 +13,12 @@
     "catalog:import": "tsx scripts/catalog/import-stories.mts",
     "catalog:voice": "tsx scripts/catalog/voice.mts",
     "catalog:publish": "tsx scripts/catalog/publish.mts",
-    "icons": "tsx scripts/icons.mts"
+    "icons": "tsx scripts/icons.mts",
+    "online": "tsx scripts/online.mts",
+    "recover": "tsx scripts/recover.mts",
+    "backup": "tsx scripts/backup.mts",
+    "restore": "tsx scripts/restore.mts",
+    "insights": "tsx scripts/insights.mts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",
