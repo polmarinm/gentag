@@ -77,6 +77,8 @@ also failed "godmorgen", "godnat", "døde" and "stadig".
 **What it doesn't prove.** They are all synthetic voices, and both readers are
 Google's, so a mistake they share would go unnoticed. It takes a Dane to be sure.
 
+- A lone letter of another alphabet comes out as an exclamation, so the lessons that
+  teach to read are recited in rows and cut: see [content/README.md](../content/README.md).
 - Google lets a new account make some 20 requests a minute to each model, so
   recording everything takes about an hour and a half. With little credit it can
   take longer: OpenRouter asks to wait, and the script waits.

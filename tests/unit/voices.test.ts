@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { piecesOfRow, soundsLike } from "../../scripts/catalog/rows.mts";
 import { nextTake, takesOf } from "@/lib/voices";
 
 const two = (name: string) => ({ audio_path: `${name}/1`, audio_path_2: `${name}/2` });
@@ -27,5 +28,21 @@ describe("two voices", () => {
     const said = ["c", "d", "e"].map((n) => nextTake(takesOf(two(n), "both"))!.path.slice(-1));
     expect(said[1]).not.toBe(said[0]);
     expect(said[2]).toBe(said[0]);
+  });
+});
+
+describe("letters recited in a row", () => {
+  it("cuts the row by its silences, without the clicks", () => {
+    const [loud, quiet] = [(n: number) => Array(n).fill(0.3), (n: number) => Array(n).fill(0.001)];
+    const row = [...quiet(30), ...loud(40), ...quiet(80), ...loud(15), ...quiet(8), ...loud(20), ...quiet(60), ...loud(2), ...quiet(40)];
+    // A short pause inside a letter (きっ) doesn't cut it, and a click is not a letter.
+    expect(piecesOfRow(row)).toEqual([[24, 83], [144, 206]]);
+  });
+
+  it("judges by the sound, however it was written", () => {
+    for (const [sound, heard, lang] of [["サ", "さあ。", "ja"], ["ひ", "ひっ！", "ja"], ["そ", "そう。", "ja"], ["ん", "うん。", "ja"], ["わ", "は、", "ja"], ["ねこ", "ネコ", "ja"], ["아", "아...", "ko"], ["rì", "Rì.", "zh"], ["huǒshān", "huǒ shān", "zh"]])
+      expect(soundsLike(sound, heard, lang), `${sound} ${heard}`).toBe(1);
+    for (const [sound, heard, lang] of [["い", "え？", "ja"], ["は", "はい。", "ja"], ["ほ", "はあ。", "ja"], ["あ", "", "ja"], ["어", "오", "ko"], ["shì", "sì", "zh"], ["shān", "sān", "zh"], ["mǎi", "mài", "zh"]])
+      expect(soundsLike(sound, heard, lang), `${sound} ${heard}`).toBe(0);
   });
 });

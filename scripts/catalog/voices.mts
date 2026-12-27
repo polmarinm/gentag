@@ -3,7 +3,8 @@
  * content/<language>/_voices.json, who reads and how each clip turned out.
  */
 import { distances, likeness as likenessOf } from "../../src/lib/likeness";
-import { wordsOf } from "../../src/lib/words";
+import { asItSounds } from "../../src/lib/reading";
+import { lettersOf, wordsOf } from "../../src/lib/words";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -61,13 +62,22 @@ export function forgetUnused(lang: string, voices: Voices) {
   for (const f of readdirSync(join(AUDIO, lang))) if (/^[0-9a-f]{16}\.mp3$/.test(f) && !used.has(f)) unlinkSync(audioFile(lang, f));
 }
 
-/** `card`: it goes alone, so it is judged by its sound. `say`: what the voices are given to read, if it isn't the text. */
-export type Said = { text: string; card: boolean; phrase: boolean; say?: string };
+/**
+ * `card`: it goes alone, so it is judged by its sound. `say`: what the voices are given to read, if it isn't
+ * the text. In the lessons that teach to read, `sound` is how it is read and `row` the letters it is recited with.
+ */
+export type Said = { text: string; card: boolean; phrase: boolean; say?: string; sound?: string; row?: string };
 /** Everything that has to be said, in the order it is learned: sentences, and cards on their own. */
 export function toSay(texts: CatalogText[]): Said[] {
   const all = new Map<string, Said>();
   for (const t of texts) {
-    for (const s of t.sentences) all.set(s.text, { text: s.text, card: t.kind === "letters", phrase: t.kind === "phrases", ...(s.say && { say: s.say }) });
+    const letters = t.kind === "letters";
+    for (const s of t.sentences) {
+      const row = letters && s.page === 1 && lettersOf(s.text).length <= 2 ? t.slug : undefined;
+      // A letter seen again in a later lesson is already recited.
+      if (letters && all.has(s.text)) continue;
+      all.set(s.text, { text: s.text, card: letters, phrase: t.kind === "phrases", ...(s.say && { say: s.say }), ...(letters && { sound: s.say ?? asItSounds(s.text, s.reading) }), ...(row && { row }) });
+    }
     for (const i of t.items) if (!all.has(i.text)) all.set(i.text, { text: i.text, card: true, phrase: false });
   }
   return [...all.values()];

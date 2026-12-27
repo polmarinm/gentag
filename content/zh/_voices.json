@@ -1,0 +1,184 @@
+{
+  "readers": [
+    {"model":"google/gemini-3.8-flash-tts","voice":"Kore","speed":1},
+    {"model":"google/gemini-3.8-flash-lite-tts","voice":"Puck","speed":1}
+  ],
+  "clips": {
+    "一": [
+      {"file":"1435e05c42d8e7d2.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.94,"heard":"一","score":1},
+      {"file":"aa1d3d011945b488.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.97,"heard":"1。","score":1}
+    ],
+    "三": [
+      {"file":"dbc4b3f6643bdf90.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.06,"heard":"三","score":1},
+      {"file":"ec2846398299e500.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.58,"heard":"三","score":1}
+    ],
+    "三人": [
+      {"file":"9b1b661677897318.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.85,"heard":"三人","score":1},
+      {"file":"3cdd7c19e959e6be.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.82,"heard":"三人","score":1}
+    ],
+    "上": [
+      {"file":"c4b45be1903ea096.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.85,"heard":"上","score":1},
+      {"file":"9fb0f0be7be1fa38.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.99,"heard":"上","score":1}
+    ],
+    "上山": [
+      {"file":"42a7096e5f93522a.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.45,"heard":"上山","score":1},
+      {"file":"bfbb8106293cf183.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.38,"heard":"上山","score":1}
+    ],
+    "下": [
+      {"file":"8cf932295ecf55cc.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.14,"heard":"夏","score":1},
+      {"file":"ed1b6af0195c1686.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.63,"heard":"下","score":1}
+    ],
+    "不": [
+      {"file":"c6b9d3ae8290474b.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.34,"heard":"不","score":1},
+      {"file":"e01492d3a1f6e6b4.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.56,"heard":"不","score":1}
+    ],
+    "不是": [
+      {"file":"b5edab3037a847f2.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.11,"heard":"不是","score":1},
+      {"file":"57ede16f4b6e4d05.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.04,"heard":"不是","score":1}
+    ],
+    "二": [
+      {"file":"1ad87355de0763df.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.8,"heard":"R","score":0},
+      {"file":"c10e7770a86c50a8.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.58,"heard":"二。","score":1}
+    ],
+    "人": [
+      {"file":"2dff2b47afd06fa9.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.9,"heard":"人","score":1},
+      {"file":"f070d759ca7f3cc0.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.94,"heard":"人","score":1}
+    ],
+    "人口": [
+      {"file":"a96cd78040dd64df.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.47,"heard":"人口","score":1},
+      {"file":"3ae61277682d5c42.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.18,"heard":"人口","score":1}
+    ],
+    "你": [
+      {"file":"2ee5018c5801a7bb.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.82,"heard":"你","score":1},
+      {"file":"822bbd38d5be0368.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.11,"heard":"你","score":1}
+    ],
+    "你好": [
+      {"file":"140060fe8f5d0522.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.92,"heard":"你好","score":1},
+      {"file":"feab642d13c83a06.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.14,"heard":"你好","score":1}
+    ],
+    "再见": [
+      {"file":"7b4a6edfbd1fb83d.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.18,"heard":"再见","score":1},
+      {"file":"27960376c8b3d448.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.92,"heard":"再见","score":1}
+    ],
+    "十": [
+      {"file":"7a8de0b3f70db059.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.04,"heard":"十","score":1},
+      {"file":"de2a6f5c077ae957.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.7,"heard":"10.","score":1}
+    ],
+    "十二": [
+      {"file":"481bfe5376379954.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.73,"heard":"十二","score":1},
+      {"file":"47439ab4ad2e7d86.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.04,"heard":"十二","score":1}
+    ],
+    "口": [
+      {"file":"f80f9eecf4b2fdf1.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.78,"heard":"口","score":1},
+      {"file":"db794569fc121797.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.06,"heard":"口","score":1}
+    ],
+    "吃": [
+      {"file":"d09f778f73410d24.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.06,"heard":"吃","score":1},
+      {"file":"d48e7acb75a0619b.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.8,"heard":"吃","score":1}
+    ],
+    "喝": [
+      {"file":"0cff00cdc8da0484.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.66,"heard":"喝","score":1},
+      {"file":"5707b9e128610c94.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.18,"heard":"喝","score":1}
+    ],
+    "喝水": [
+      {"file":"d96f6715b2986b5a.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.06,"heard":"喝水","score":1},
+      {"file":"d61228fbe7e72b68.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.66,"heard":"喝水","score":1}
+    ],
+    "喝茶": [
+      {"file":"167b4d04d32b9aac.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.18,"heard":"喝茶","score":1},
+      {"file":"fc8b1d14ad5c67bc.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.85,"heard":"喝茶","score":1}
+    ],
+    "大": [
+      {"file":"50552a894a7e07df.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.82,"heard":"大","score":1},
+      {"file":"9e5d0a7e8defd0a7.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.9,"heard":"大","score":1}
+    ],
+    "大人": [
+      {"file":"955d866ea298b834.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.85,"heard":"大人","score":1},
+      {"file":"249c8d2d8c8fd562.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.94,"heard":"大人","score":1}
+    ],
+    "好": [
+      {"file":"dd29509a4e65aa29.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.56,"heard":"好","score":1},
+      {"file":"c5c2900c69e5e57a.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.85,"heard":"好","score":1}
+    ],
+    "好人": [
+      {"file":"b694c3dd61d39836.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.04,"heard":"好人","score":1},
+      {"file":"7e1548984b0c3860.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.3,"heard":"好人","score":1}
+    ],
+    "对不起": [
+      {"file":"7688b70744bd88ef.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.28,"heard":"对不起","score":1},
+      {"file":"3e8c784c488d11c0.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.16,"heard":"對不起","score":1}
+    ],
+    "小": [
+      {"file":"d1f9efc16675fd62.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.06,"heard":"小","score":1},
+      {"file":"9a3c173950e5f249.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.73,"heard":"小","score":1}
+    ],
+    "小心": [
+      {"file":"8b0442a4c814ceeb.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.3,"heard":"小心","score":1},
+      {"file":"6e7ad35c321fe369.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.8,"heard":"小心","score":1}
+    ],
+    "山": [
+      {"file":"dc3891cdfc92ce72.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.28,"heard":"山","score":1},
+      {"file":"d477341aef3422f7.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.09,"heard":"山。","score":1}
+    ],
+    "山水": [
+      {"file":"984ba8f55ce0f4f3.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.78,"heard":"山水","score":1},
+      {"file":"00cd93dce8f363de.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.94,"heard":"山水","score":1}
+    ],
+    "心": [
+      {"file":"d73985fa78704350.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.58,"heard":"心","score":1},
+      {"file":"1f5f10507734f719.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.16,"heard":"心。","score":1}
+    ],
+    "我": [
+      {"file":"210bb9c8954fc1d3.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.94,"heard":"我","score":1},
+      {"file":"39b9c3cd52aa0d19.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.92,"heard":"我","score":1}
+    ],
+    "手": [
+      {"file":"71c245f237ad58a7.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.11,"heard":"手","score":1},
+      {"file":"adf2dca0356f0054.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.35,"heard":"手","score":1}
+    ],
+    "日": [
+      {"file":"db84f238bdc88cca.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.04,"heard":"日","score":1},
+      {"file":"bbf07a4d837476a6.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.9,"heard":"日","score":1}
+    ],
+    "是": [
+      {"file":"7e736889e73afd70.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.8,"heard":"是","score":1},
+      {"file":"ff3d841fc2f84e89.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.39,"heard":"是","score":1}
+    ],
+    "月": [
+      {"file":"4d297093e2d5a8e8.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.02,"heard":"月","score":1},
+      {"file":"4b6beb6127910449.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.61,"heard":"月","score":1}
+    ],
+    "木": [
+      {"file":"d71dab1ed7210a74.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.87,"heard":"木。","score":1},
+      {"file":"be06b97a66eb0733.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.99,"heard":"木","score":1}
+    ],
+    "水": [
+      {"file":"42b134edabaaffd0.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.8,"heard":"水","score":1},
+      {"file":"1948e0f9a1bb760b.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.16,"heard":"水","score":1}
+    ],
+    "没关系": [
+      {"file":"67c9b645db5ade7c.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.9,"heard":"没关系","score":1},
+      {"file":"a77c90572c164e97.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.3,"heard":"没关系","score":1}
+    ],
+    "火": [
+      {"file":"08eb33419aa94d5b.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.02,"heard":"火","score":1},
+      {"file":"9c7ad257206f72af.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.94,"heard":"火","score":1}
+    ],
+    "火山": [
+      {"file":"3692fa51da591eb3.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.3,"heard":"火山","score":1},
+      {"file":"2a7f0e234e7e9154.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.16,"heard":"火山","score":1}
+    ],
+    "茶": [
+      {"file":"f9a61dfe563bf494.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.9,"heard":"茶","score":1},
+      {"file":"e114c3525a170e16.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.8,"heard":"茶","score":1}
+    ],
+    "请": [
+      {"file":"7e941e38f84ef556.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.21,"heard":"请","score":1},
+      {"file":"1836e259483e2557.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.02,"heard":"请","score":1}
+    ],
+    "谢谢": [
+      {"file":"b6c11269c0fd14b7.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.82,"heard":"谢谢","score":1},
+      {"file":"855bf9e75172fce8.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.11,"heard":"谢谢","score":1}
+    ]
+  }
+}

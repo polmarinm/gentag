@@ -6,7 +6,8 @@
  * order they are learned. Sentences are transcribed, to check that they say what
  * they should and to know when each word sounds. Cards and short sentences are
  * compared between voices, to check that they are well pronounced, and what
- * doesn't sound like the others is recorded again.
+ * doesn't sound like the others is recorded again. The letters of the lessons
+ * that teach to read are recited in rows (see rows.mts).
  *
  * It can be stopped at any moment: run it again and it goes on where it was.
  * --short leaves the sentences of the stories for later. --again gives the
@@ -22,15 +23,18 @@ import { join } from "node:path";
 import { language, whisperCode } from "../../src/lib/languages";
 import { levels, macSays, macVoice, placeOf, samples, shape, type Shape } from "./ear.mts";
 import { AUDIO, ROOT, readTexts } from "./format.mts";
+import { isSound, piecesOfRow, soundsLike, SYSTEM } from "./rows.mts";
 import {
   audioFile, clipBy, doubtful, forgetUnused, likeness, readerName, READERS, readVoices, saveAudio, timeWords, toSay, writeVoices,
   type Clip, type Reader, type Said, type Voices,
 } from "./voices.mts";
 
-const API = "https://openrouter.ai/api/v1/audio";
+const API = "https://openrouter.ai/api/v1";
 const CHECKER = "openai/whisper-large-v3";
 /** Understands lone words better, at seven times the price: only asked when the first one doubts. */
 const SECOND_OPINION = "elevenlabs/scribe-v3";
+/** Says how what was heard is read, in the languages where the same sound is written in many ways. */
+const READER = "openai/gpt-6-luna";
 /** Dollars per character, to say what it will cost before spending it. Google charges by the second. */
 const PRICE: Record<string, number> = {
   "google/gemini-3.8-flash-tts": 0.000016, "google/gemini-3.8-flash-lite-tts": 0.000011,
@@ -41,7 +45,7 @@ const KBPS = 48;
 const AT_ONCE = 8;
 const TRIES = 3;
 /** Google lets a new account make twenty requests a minute to each model. */
-const EVERY_MS: Record<string, number> = { google: 3100 };
+const EVERY_MS: Record<string, number> = { google: 3100, openai: 3100 };
 
 const [lang, ...flags] = process.argv.slice(2);
 if (!lang || lang.startsWith("-")) throw new Error("Usage: npm run catalog:voice -- <language code>");
@@ -124,29 +128,37 @@ async function turnOf(model: string) {
 /** The letters that a voice would read as something else, and what it is given instead. */
 const aloud = new Map<string, string>();
 
-async function record(text: string, reader: Reader) {
-  const google = reader.model.startsWith("google/");
-  const { english } = language(lang);
+const isGoogle = (reader: Reader) => reader.model.startsWith("google/");
+const { english } = language(lang);
+
+// A lone word gives no clue of its language: "man" could be English.
+async function speech(input: string, reader: Reader, instructions = `Speak in ${english} (${lang}), clearly, as a native ${english} speaker.`): Promise<Buffer> {
+  const google = isGoogle(reader);
   await turnOf(reader.model);
-  const res = await post("speech", {
+  const res = await post("audio/speech", {
     model: reader.model,
     voice: reader.voice,
-    input: aloud.get(text) ?? text,
+    input,
     response_format: google ? "pcm" : "mp3",
-    // A lone word gives no clue of its language: "man" could be English.
-    ...(google && { instructions: `Speak in ${english} (${lang}), clearly, as a native ${english} speaker.` }),
+    ...(google && { instructions }),
     ...(reader.model.startsWith("elevenlabs/") && { provider: { options: { elevenlabs: { language_code: lang } } } }),
     ...(reader.speed !== 1 && { speed: reader.speed }),
   });
-  const mp3 = compress(Buffer.from(await res.arrayBuffer()), google);
+  return Buffer.from(await res.arrayBuffer());
+}
+
+function toMp3(audio: Buffer, raw: boolean) {
+  const mp3 = compress(audio, raw);
   return { mp3, seconds: Math.round((mp3.length * 8) / KBPS / 10) / 100 };
 }
+
+const record = async (text: string, reader: Reader) => toMp3(await speech(aloud.get(text) ?? text, reader), isGoogle(reader));
 
 /** What Whisper makes up when it hears silence, learned from subtitles. */
 const INVENTED = /\s*(danske tekster af|undertekster af|subtitles by|subtítulos)\b.*$/i;
 
 async function listen(mp3: Buffer, model = CHECKER) {
-  const res = await post("transcriptions", {
+  const res = await post("audio/transcriptions", {
     model, input_audio: { data: mp3.toString("base64"), format: "mp3" }, language: whisperCode(lang),
     response_format: "verbose_json", timestamp_granularities: ["word"],
     // Together accepts the request for timestamps and then leaves them out.
@@ -172,13 +184,84 @@ async function check(text: string, mp3: Buffer, seconds: number, card: boolean) 
   return best;
 }
 
+const sounds = new Map<string, Promise<string>>();
+let waiting: { heard: string; tell: (sound: string) => void; fail: (e: unknown) => void }[] = [];
+/** How what was heard sounds: 4 is し, and 火 and 日 are both ひ. */
+function soundOf(heard: string): Promise<string> {
+  if (!heard || isSound(heard, lang)) return Promise.resolve(heard);
+  if (!sounds.has(heard))
+    sounds.set(heard, new Promise((tell, fail) => {
+      // All the ones that come up while waiting for a turn go together.
+      if (waiting.push({ heard, tell, fail }) === 1) void turnOf(READER).then(askSounds);
+    }));
+  return sounds.get(heard)!;
+}
+
+async function askSounds() {
+  const asked = waiting;
+  waiting = [];
+  try {
+    const res = await post("chat/completions", {
+      model: READER,
+      messages: [
+        { role: "system", content: `Each line is something heard in ${english}, however it was written down. "sounds": how each one is read aloud, in ${SYSTEM[lang] ?? "a simple romanization"}: digits, characters and Latin letters too, and nothing else. The lines have nothing to do with each other. Exactly one entry per line, same order.` },
+        { role: "user", content: JSON.stringify(asked.map((x) => x.heard)) },
+      ],
+      response_format: { type: "json_schema", json_schema: { name: "sounds", strict: true, schema: { type: "object", properties: { sounds: { type: "array", items: { type: "string" } } }, required: ["sounds"], additionalProperties: false } } },
+    });
+    const found = JSON.parse((await res.json()).choices[0].message.content).sounds as string[];
+    if (found.length !== asked.length) throw new Error(`${asked.length} sounds asked for, ${found.length} given`);
+    asked.forEach((x, i) => x.tell(found[i].trim()));
+  } catch (e) {
+    for (const x of asked) {
+      sounds.delete(x.heard);
+      x.fail(e);
+    }
+  }
+}
+
+/** What two listeners understand of something short, and whether it sounds as it should. */
+async function byEar(x: Said, mp3: Buffer) {
+  const both = await Promise.all([CHECKER, SECOND_OPINION].map(async (model) => {
+    const { heard } = await listen(mp3, model);
+    return { heard, score: soundsLike(x.sound!, await soundOf(heard), lang) };
+  }));
+  const [a, b] = both.sort((p, q) => q.score - p.score);
+  return { heard: a.heard, score: a.score, sure: a.score + b.score };
+}
+
+/** The letters of a lesson in one go, until each of them is well understood. */
+async function recite(row: Said[], reader: Reader): Promise<Map<string, Clip>> {
+  const best = new Map<string, { clip: Clip; sure: number }>();
+  const stop = language(lang).noSpaces ? "。" : ".";
+  for (let n = 0; n < TRIES + 1 && !row.every((x) => (best.get(x.text)?.sure ?? 0) >= 2); n++) {
+    const audio = await speech(
+      row.map((x) => (aloud.get(x.text) ?? x.text) + stop).join("\n"),
+      reader,
+      `You are a ${english} teacher reading a chart of letters aloud to a beginner. Say each one on its own, slowly and clearly, in a calm, flat, neutral tone, with a full second of silence after each. They are the sounds of letters, not words or exclamations.`,
+    );
+    const pcm = ffmpeg(audio, isGoogle(reader) ? RAW : [], RAW);
+    const pieces = piecesOfRow(levels(samples(ffmpeg(pcm, RAW, ["-f", "wav"]))));
+    if (pieces.length !== row.length) continue;
+    await Promise.all(row.map(async (x, i) => {
+      // Hundredths of a second, at 24000 samples of two bytes.
+      const { mp3, seconds } = toMp3(pcm.subarray(pieces[i][0] * 480, pieces[i][1] * 480), true);
+      const { sure, ...found } = await byEar(x, mp3);
+      if (sure <= (best.get(x.text)?.sure ?? -1)) return;
+      best.set(x.text, { sure, clip: { file: saveAudio(lang, mp3), by: readerName(reader), seconds, ...found } });
+    }));
+  }
+  return new Map([...best].map(([text, { clip }]) => [text, clip]));
+}
+
 /** Records it and, if it is a sentence, checks what is understood, up to three times. Keeps the best. */
-async function say({ text, card }: Said, reader: Reader): Promise<Clip> {
+async function say(x: Said, reader: Reader): Promise<Clip> {
+  const { text, card, sound } = x;
   let best: Clip | null = null;
-  for (let i = 0; i < (card ? 1 : TRIES) && (!best || doubtful(text, best)); i++) {
+  for (let i = 0; i < (card && !sound ? 1 : TRIES) && (!best || doubtful(text, best)); i++) {
     const { mp3, seconds } = await record(i === 0 ? text : asSentence(text), reader);
     // A card is judged by its sound, when all the voices have read it.
-    const found = card ? {} : await check(text, mp3, seconds, card);
+    const found = sound ? await byEar(x, mp3).then(({ heard, score }) => ({ heard, score })) : card ? {} : await check(text, mp3, seconds, card);
     if (best && (found.score ?? 0) <= (best.score ?? 0)) continue;
     best = { file: saveAudio(lang, mp3), by: readerName(reader), seconds, ...found };
   }
@@ -214,7 +297,7 @@ function place(text: string, clip: Shape, reader: Reader, voices: Voices, shared
 
 /** Judges by its sound everything short that all the voices have read, and records again what fails. */
 async function compare(voices: Voices, said: Said[], retake: boolean) {
-  const shared = said.map((x) => x.text).filter((t) => t.length <= SHORT && voices.readers.every((r) => clipBy(voices, t, r)));
+  const shared = said.filter((x) => !x.sound).map((x) => x.text).filter((t) => t.length <= SHORT && voices.readers.every((r) => clipBy(voices, t, r)));
   if (shared.length <= CONTRASTS || (voices.readers.length < 2 && !mac)) return;
   const judge = () => {
     for (const t of shared)
@@ -285,7 +368,7 @@ async function all() {
     const have = (text: string) => {
       const clip = clipBy(voices, text, reader);
       // The short ones get their second chance when they are compared.
-      const redo = flag("again") && clip && text.length > SHORT && doubtful(text, clip);
+      const redo = flag("again") && clip && (text.length > SHORT || !!said.find((x) => x.text === text)?.sound) && doubtful(text, clip);
       return !!clip && !redo && existsSync(audioFile(lang, clip.file));
     };
     return { reader, list: said.filter((x) => !have(x.text)).slice(0, Number(value("limit") ?? Infinity)) };
@@ -303,13 +386,24 @@ async function all() {
     process.exit(130);
   });
   try {
-    await Promise.all(pending.map(({ reader, list }) => inParallel(list, async (x) => {
-      const clip = await say(x, reader);
-      voices.clips[x.text] = [...(voices.clips[x.text] ?? []).filter((c) => c.by !== clip.by), clip];
+    const keep = (text: string, clip: Clip) => {
+      voices.clips[text] = [...(voices.clips[text] ?? []).filter((c) => c.by !== clip.by), clip];
       if (++done % 50) return;
       save();
       console.log(`  ${done}/${total}`);
-    }, AT_ONCE / 2)));
+    };
+    await Promise.all(pending.map(async ({ reader, list }) => {
+      // First whole rows of letters; whatever doesn't come out of them goes alone, like the rest.
+      const recited = new Set<string>();
+      await inParallel([...new Set(list.flatMap((x) => x.row ?? []))], async (row) => {
+        const clips = await recite(said.filter((x) => x.row === row), reader);
+        for (const { text } of list) if (clips.has(text) && !recited.has(text)) {
+          recited.add(text);
+          keep(text, clips.get(text)!);
+        }
+      }, 2);
+      await inParallel(list.filter((x) => !recited.has(x.text)), async (x) => keep(x.text, await say(x, reader)), AT_ONCE / 2);
+    }));
     save();
     await compare(voices, said, total > 0 || !!flag("again"));
   } finally {

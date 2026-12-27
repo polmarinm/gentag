@@ -63,6 +63,12 @@ compared by their sound with the other voice and, on a Mac, with the one it has 
 that language: a word that resembles others more than itself is recorded again.
 What is still doubtful after three attempts is listed for someone to listen to.
 
+The letters of `letters-*` are not recorded one by one: a voice makes an
+exclamation of a lone え ("eh?") and reads は as "hai". Each lesson is recited in a
+row, as in class, and cut by its silences (`scripts/catalog/rows.mts`). Two
+transcribers listen to each piece, and what counts is how it sounds, however they
+write it: 火 and 日 are both right for ひ.
+
 You can stop it at any moment and run it again: it goes on where it was. Publishing
 also updates the texts that learners have already started. The reasons for each
 model are in [docs/MODELS.md](../docs/MODELS.md).
