@@ -42,8 +42,8 @@ all its words into Chinese characters to check that a screen still makes sense.
 | Language | What is ready |
 | --- | --- |
 | Danish | A path from zero: 40 illustrated stories and 11 sets of everyday phrases |
-| English, Italian | 40 illustrated stories. Being prepared: they still have no voices |
-| Japanese | Short lessons that teach you to read. 40 illustrated stories are being prepared |
+| English, Italian | On hold until Danish is finished: 40 illustrated stories, still without voices |
+| Japanese | Short lessons that teach you to read. 40 illustrated stories are on hold, still without voices |
 | Korean, Chinese | Short lessons that teach you to read. After them, you bring your own texts |
 | 24 more | No path yet: you bring your own texts |
 
@@ -163,6 +163,7 @@ scripts/                recording and publishing texts, backups, reports
 ```
 
 ```bash
+npm run dev:free    # the app with a pretend AI: everything can be tried and nothing is spent
 npm test            # the logic and the texts
 npm run test:db     # the database, against the local one only
 npm run lint

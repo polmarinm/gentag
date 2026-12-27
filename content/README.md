@@ -40,7 +40,7 @@ npm run catalog:import -- nb     # the 40 stories, split and paired with their t
 ```
 
 ```bash
-npm run catalog:prepare -- nb    # fits the translations to each sentence, chooses cards and puts the stories in order
+npm run catalog:prepare -- nb --max=0.20    # fits the translations to each sentence, chooses cards and puts the stories in order
 ```
 
 `prepare` asks a model, which never touches the text itself, and checks each answer against it.
@@ -50,9 +50,9 @@ Then, by hand: go through the pages it lists, look over the cards, write the
 what is missing.
 
 ```bash
-npm run catalog:voice -- nb --sample=nb-NO-Harper:MAI-Voice-2.1-Flash   # hear other voices, if you want
-npm run catalog:voice -- nb --short   # record and check the cards and the everyday phrases
-npm run catalog:voice -- nb           # and then the sentences of the stories
+npm run catalog:voice -- nb --max=0.10 --sample=nb-NO-Harper:MAI-Voice-2.1-Flash   # hear other voices, if you want
+npm run catalog:voice -- nb --max=1 --short   # record and check the cards and the everyday phrases
+npm run catalog:voice -- nb --max=3           # and then the sentences of the stories
 npm run catalog:publish -- nb     # local database; --remote for the real one
 ```
 

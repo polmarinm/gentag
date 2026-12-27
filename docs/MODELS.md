@@ -26,6 +26,28 @@ A day of practice with a couple of questions and a correction stays under half a
 cent. Someone who brings two texts a week and draws ten cards a month would spend
 some $0.20 a month.
 
+## What building it has cost
+
+The development key had spent $7.59 on 27 December:
+
+| | |
+| --- | --- |
+| The two Danish voices that are in use, with their checks and second takes | ≈ $2.70 |
+| A first Danish voice, replaced because of its "goddag", and trying the app with it | ≈ $1.75 |
+| Japanese, Korean and Chinese letters, recorded up to three times (includes retaking a few Danish clips) | ≈ $1.65 |
+| One experiment: a model that listens, writing down in phonetics how each voice sounds | $0.96 |
+| English, Italian and Japanese stories: translations and cards | $0.29 |
+| Comparing models | $0.26 |
+
+The automatic tests never spent anything. What did was recording before having
+listened to a sample, and experiments with no limit. That is why:
+
+- `npm run dev:free` opens the app with a pretend AI, which costs nothing
+  (`scripts/fake-ai.mts`).
+- `catalog:voice` and `catalog:prepare` only say what they would cost until they are
+  given `--max=<dollars>`, and stop when the key has spent that much.
+- `npm run spend` shows what each run has cost.
+
 ## Text
 
 Two rounds of 12 Danish sentences: 18 with a typical learner's mistake and 6

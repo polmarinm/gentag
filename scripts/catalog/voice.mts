@@ -1,6 +1,9 @@
 /**
- * npm run catalog:voice -- da [--estimate] [--short] [--limit=20] [--again]
- * npm run catalog:voice -- da --sample=<voice>,<voice> [--model=elevenlabs/eleven-v4-turbo]
+ * npm run catalog:voice -- da [--max=0.50] [--short] [--limit=20] [--again]
+ * npm run catalog:voice -- da --max=0.10 --sample=<voice>,<voice> [--model=elevenlabs/eleven-v4-turbo]
+ *
+ * Without --max it only says what is missing and what it would cost. With it, it
+ * spends that many dollars at most (see spend.mts).
  *
  * Has every reader record every sentence and card they haven't read yet, in the
  * order they are learned. Sentences are transcribed, to check that they say what
@@ -22,8 +25,9 @@ import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { language, whisperCode } from "../../src/lib/languages";
 import { levels, macSays, macVoice, placeOf, samples, shape, type Shape } from "./ear.mts";
-import { AUDIO, ROOT, readTexts } from "./format.mts";
+import { AUDIO, readTexts } from "./format.mts";
 import { isSound, piecesOfRow, soundsLike, SYSTEM } from "./rows.mts";
+import { apiKey, Broke, maxOf, openBudget, type Budget } from "./spend.mts";
 import {
   audioFile, clipBy, doubtful, forgetUnused, likeness, readerName, READERS, readVoices, saveAudio, timeWords, toSay, writeVoices,
   type Clip, type Reader, type Said, type Voices,
@@ -52,22 +56,17 @@ if (!lang || lang.startsWith("-")) throw new Error("Usage: npm run catalog:voice
 const flag = (name: string) => flags.find((f) => f === `--${name}` || f.startsWith(`--${name}=`));
 const value = (name: string) => flag(name)?.split("=")[1];
 
-class Fatal extends Error {}
-
-function key(): string {
-  const file = join(ROOT, ".env.catalog");
-  if (existsSync(file)) process.loadEnvFile(file);
-  const k = process.env.OPENROUTER_API_KEY?.trim();
-  if (!k) throw new Fatal("No key. Write it in .env.catalog, after OPENROUTER_API_KEY=");
-  return k;
-}
+class Fatal extends Broke {}
+let budget: Budget | null = null;
 
 async function post(path: string, body: object) {
   let patience = 10;
   for (let wait = 2000; ; ) {
+    if (!budget) throw new Fatal("This costs money: --max is missing");
+    await budget.check();
     const res = await fetch(`${API}/${path}`, {
       method: "POST",
-      headers: { Authorization: `Bearer ${key()}`, "Content-Type": "application/json" },
+      headers: { Authorization: `Bearer ${apiKey()}`, "Content-Type": "application/json" },
       body: JSON.stringify(body),
       signal: AbortSignal.timeout(60_000),
     }).catch((e: Error) => e);
@@ -332,7 +331,7 @@ async function inParallel<T>(list: T[], work: (x: T) => Promise<void>, atOnce = 
     Array.from({ length: atOnce }, async () => {
       for (let x = queue.shift(); x !== undefined && !fatal; x = queue.shift())
         await work(x).catch((e) => {
-          if (e instanceof Fatal) fatal = e;
+          if (e instanceof Broke) fatal = e;
           else console.log(`  ✗ ${e.message}`);
         });
     }),
@@ -377,9 +376,14 @@ async function all() {
     const chars = list.reduce((n, x) => n + x.text.length, 0);
     console.log(`${readerName(reader)}: ${list.length} clips, ${chars} characters, about $${(chars * (PRICE[reader.model] ?? 0.0001) * 1.1).toFixed(2)}`);
   }
-  if (flag("estimate")) return;
   let done = 0;
   const total = pending.reduce((n, p) => n + p.list.length, 0);
+  // With nothing to record it only listens again to what there is, on this computer.
+  if (flag("estimate") || ((total > 0 || flag("again")) && maxOf(flags) === null)) {
+    console.log("Checks and second takes can add half as much again. To record: --max=<dollars it may spend>");
+    return;
+  }
+  if (total > 0 || flag("again")) budget = await openBudget(`voice ${lang}`, maxOf(flags));
   const save = () => writeVoices(lang, voices);
   process.on("SIGINT", () => {
     save();
@@ -435,10 +439,14 @@ function report(voices: Voices, wanted: Said[]) {
 
 try {
   const names = value("sample");
-  if (names) await sample(names.split(","));
-  else await all();
+  if (names) {
+    budget = await openBudget(`voice samples ${lang}`, maxOf(flags));
+    await sample(names.split(","));
+  } else await all();
 } catch (e) {
-  if (!(e instanceof Fatal)) throw e;
+  if (!(e instanceof Broke)) throw e;
   console.error(e.message);
   process.exitCode = 1;
+} finally {
+  await budget?.close();
 }

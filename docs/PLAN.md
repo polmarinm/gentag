@@ -188,7 +188,7 @@ Cada fase acaba con algo que puedes abrir y probar, y con un commit. No se empie
 Desde aquí ya puedes empezar con el danés.
 
 ### Fase 8. Más idiomas
-- [ ] Preparar los idiomas de las otras personas: danés, inglés, italiano y japonés. Los 40 cuentos de los tres nuevos ya tienen traducciones y tarjetas; faltan las voces y las frases de cada día.
+- [ ] **En pausa: primero el danés al 100 % (decisión de Pol, 27 de diciembre).** Inglés, italiano y japonés: los 40 cuentos de cada uno ya tienen traducciones y tarjetas; faltan las voces y las frases de cada día.
 - [x] Japonés, chino y coreano: aprender a leer desde cero (27 lecciones de japonés, 9 de coreano y 6 de chino), ayuda de lectura encima del texto, y dictado y recitado que cuenten bien.
 - [x] Lo mismo para textos propios en ruso, ucraniano, griego, árabe, hebreo, persa, hindi y tailandés: la IA dice cómo se lee cada palabra. No tienen lecciones de letras.
 - [x] Dos voces en esas lecciones: 840 audios. Las letras se recitan en fila, porque sueltas sonaban a exclamación. Quedan 6 dudosos (5 en coreano y 1 en chino), y en ellos solo suena la otra voz.

@@ -2,6 +2,7 @@
   "version": "0.0.1",
   "configurations": [
     { "name": "gentag", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 3000 },
-    { "name": "gentag-build", "runtimeExecutable": "npm", "runtimeArgs": ["run", "start"], "port": 3000 }
+    { "name": "gentag-build", "runtimeExecutable": "npm", "runtimeArgs": ["run", "start"], "port": 3000 },
+    { "name": "gentag-free", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev:free", "--", "-p", "3001"], "port": 3001 }
   ]
 }
