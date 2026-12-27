@@ -59,7 +59,8 @@ function key(): string {
 }
 
 async function post(path: string, body: object) {
-  for (let wait = 2000; ; wait *= 2) {
+  let patience = 10;
+  for (let wait = 2000; ; ) {
     const res = await fetch(`${API}/${path}`, {
       method: "POST",
       headers: { Authorization: `Bearer ${key()}`, "Content-Type": "application/json" },
@@ -71,9 +72,15 @@ async function post(path: string, body: object) {
     const detail = res instanceof Error ? res.message : (await res.text()).slice(0, 300);
     // Each call sets some balance aside until it ends: with little left, they take turns.
     const waiting = status === 402 && detail.includes("in-flight");
-    if ([401, 402, 403].includes(status) && !(waiting && wait <= 32_000)) throw new Fatal(`OpenRouter says ${status}: ${detail}`);
-    if ((status && !waiting && status !== 429 && status < 500) || wait > 32_000) throw new Error(`${path} ${status}: ${detail}`);
+    if (waiting && patience-- > 0) {
+      const asked = Number((res as Response).headers.get("retry-after")) * 1000;
+      await new Promise((r) => setTimeout(r, (asked || 60_000) * (0.25 + Math.random() * 0.75)));
+      continue;
+    }
+    if ([401, 402, 403].includes(status)) throw new Fatal(`OpenRouter says ${status}: ${detail}`);
+    if ((status && status !== 429 && status < 500) || wait > 32_000) throw new Error(`${path} ${status}: ${detail}`);
     await new Promise((r) => setTimeout(r, wait * (0.5 + Math.random() / 2)));
+    wait *= 2;
   }
 }
 
