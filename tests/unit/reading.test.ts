@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { closestDiff, wordDiff } from "@/lib/diff";
-import { asWritten } from "@/lib/heard";
+import { asWritten, judgeSaid } from "@/lib/heard";
 import { buildStep, judgeWriting, piecesOf, spellIsRight, STEPS } from "@/lib/lesson";
 import { asItSounds, blockOf, cutReading, makeReading, romaji, withHelp, type Aid } from "@/lib/reading";
 import type { Item } from "@/lib/types";
@@ -115,6 +115,35 @@ describe("writing and saying without spaces", () => {
     expect(await asWritten("我是學生", "我是学生。", "zh")).toBe("我是学生");
     expect(await asWritten("我是学生", "我是學生。", "yue")).toBe("我是學生");
     expect(await asWritten("Jeg er her", "Jeg er her", "da")).toBe("Jeg er her");
+  });
+
+  describe("what is said counts by its sound", () => {
+    /** Stands for the AI: how each character sounds. */
+    const ear = (sounds: Record<string, string>) => async (lines: string[]) =>
+      lines.map((l) => [...l.replace(/[。\s]/g, "")].map((text) => ({ text, reading: sounds[text] ?? text })));
+    const never = async () => {
+      throw new Error("not needed");
+    };
+    const right = async (said: string, content: string, lang: string, listen: Parameters<typeof judgeSaid>[3] = never) =>
+      (await judgeSaid(said, [{ content }], lang, listen)).accuracy === 1;
+
+    it("in Japanese, however it is written down", async () => {
+      expect(await right("赤", "あか", "ja", ear({ 赤: "あか" }))).toBe(true);
+      expect(await right("秋", "あか", "ja", ear({ 秋: "あき" }))).toBe(false);
+      expect(await right("てれび", "テレビ", "ja")).toBe(true);
+    });
+
+    it("in Chinese, with its tone", async () => {
+      const sounds = ear({ 是: "shì", 事: "shì", 四: "sì" });
+      expect(await right("是", "事", "zh", sounds)).toBe(true);
+      expect(await right("四", "事", "zh", sounds)).toBe(false);
+    });
+
+    it("asks nobody in the other languages, and does without when nobody answers", async () => {
+      expect(await right("Jeg er her", "Jeg er her.", "da")).toBe(true);
+      expect(await right("Jeg er der", "Jeg er her.", "da")).toBe(false);
+      expect(await right("赤", "あか", "ja")).toBe(false);
+    });
   });
 });
 

@@ -4,14 +4,14 @@ import { Mic, Square, Star } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useApp } from "@/components/AppShell";
 import { BlobAudio, DiffView, ErrorNote, errText, useRecorder } from "@/components/ui";
-import { accuracyOf, closestDiff, type DiffToken } from "@/lib/diff";
-import { asWritten } from "@/lib/heard";
+import { soundsOf } from "@/lib/ai";
+import { accuracyOf, type DiffToken } from "@/lib/diff";
+import { judgeSaid } from "@/lib/heard";
 import { useT } from "@/lib/i18n";
 import { audioExt } from "@/lib/media";
 import { whisperCode } from "@/lib/languages";
 import { transcribe } from "@/lib/openrouter";
 import { usePractice } from "@/lib/practice";
-import { asItSounds } from "@/lib/reading";
 import { supabase } from "@/lib/supabase";
 import { completeStep } from "@/lib/texts";
 import type { TextProps } from "./props";
@@ -48,8 +48,7 @@ export default function Recite({ text, update }: TextProps) {
       const said = await transcribe(settings.models.stt, rec.blob, `recital.${audioExt(rec.blob)}`, {
         language: whisperCode(langs.targetCode),
       });
-      const heard = await asWritten(said.text, text.content, langs.targetCode);
-      const d = closestDiff([text.content, text.sentences.map((s) => asItSounds(s.content, s.reading)).join(" ")], heard, langs.targetCode);
+      const d = await judgeSaid(said.text, text.sentences, langs.targetCode, (lines) => soundsOf(settings.models.chat, lines, langs));
       const id = crypto.randomUUID();
       setResult({ id, ...d });
       await supabase.from("recitations").insert({

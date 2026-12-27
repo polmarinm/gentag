@@ -80,6 +80,50 @@ And "words": the words of the line in order, each copied exactly as written in "
   }));
 }
 
+export type Sounds = { text: string; reading: string }[];
+
+/**
+ * How each line sounds, bit by bit. It is not told which one is the text and which
+ * one was heard, so that it doesn't hide a mistake out of kindness.
+ */
+export async function soundsOf(model: string, lines: string[], langs: Langs): Promise<Sounds[]> {
+  const { reads } = language(langs.targetCode);
+  const bits = langs.targetCode === "ja" ? "words" : "single characters";
+  const out = await chatJSON<{ lines: { bits: Sounds }[] }>(
+    model,
+    [
+      {
+        role: "system",
+        content: `Each line is something said in ${langs.target}. For each one, "bits": its ${bits} in order, each copied exactly as written in "text", with how it is read in "reading", in ${reads}. Digits are also read. Leave punctuation out. The lines have nothing to do with each other and can be odd: never correct them. Exactly one entry per line, same order.`,
+      },
+      { role: "user", content: JSON.stringify(lines) },
+    ],
+    "sounds",
+    {
+      type: "object",
+      properties: {
+        lines: {
+          type: "array",
+          items: {
+            type: "object",
+            properties: {
+              bits: {
+                type: "array",
+                items: { type: "object", properties: { text: { type: "string" }, reading: { type: "string" } }, required: ["text", "reading"], additionalProperties: false },
+              },
+            },
+            required: ["bits"],
+            additionalProperties: false,
+          },
+        },
+      },
+      required: ["lines"],
+      additionalProperties: false,
+    },
+  );
+  return lines.map((_, i) => out.lines[i]?.bits ?? []);
+}
+
 // ───────────── chunks ─────────────
 
 export type ChunkSuggestion = {

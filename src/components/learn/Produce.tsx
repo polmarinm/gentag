@@ -5,14 +5,14 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useApp } from "@/components/AppShell";
 import { Read } from "@/components/Read";
 import { DiffView, ErrorNote, errText, useRecorder } from "@/components/ui";
-import { accuracyOf, closestDiff, tokenize, wordDiff, type DiffToken } from "@/lib/diff";
-import { asWritten } from "@/lib/heard";
+import { soundsOf } from "@/lib/ai";
+import { accuracyOf, tokenize, wordDiff, type DiffToken } from "@/lib/diff";
+import { judgeSaid } from "@/lib/heard";
 import { useT } from "@/lib/i18n";
 import { textDir, whisperCode } from "@/lib/languages";
 import { hintOf, judgeWriting, specialLetters } from "@/lib/lesson";
 import { audioExt } from "@/lib/media";
 import { getApiKey, transcribe } from "@/lib/openrouter";
-import { asItSounds } from "@/lib/reading";
 import { playUrl } from "@/lib/sound";
 import { hasSound } from "@/lib/texts";
 import { Answer, Ask, Cue, Footer, Meaning, Speakers, Target, type ExerciseProps } from "./parts";
@@ -119,8 +119,8 @@ export function Say({ sentences, s, player, onNext, onMute }: ExerciseProps & { 
         setBusy(true);
         try {
           const said = await transcribe(settings.models.stt, blob, `say.${audioExt(blob)}`, { language: whisperCode(langs.targetCode) });
-          const text = await asWritten(said.text, sentence.content, langs.targetCode);
-          if (alive) setHeard(closestDiff([sentence.content, asItSounds(sentence.content, sentence.reading)], text, langs.targetCode));
+          const verdict = await judgeSaid(said.text, [sentence], langs.targetCode, (lines) => soundsOf(settings.models.chat, lines, langs));
+          if (alive) setHeard(verdict);
         } catch (e) {
           if (alive) setErr(errText(e));
         }
@@ -138,7 +138,7 @@ export function Say({ sentences, s, player, onNext, onMute }: ExerciseProps & { 
       alive = false;
       URL.revokeObjectURL(url);
     };
-  }, [blob, langs.targetCode, play, s, sentence.content, sentence.reading, settings.models.stt]);
+  }, [blob, langs, play, s, sentence, settings.models]);
 
   const good = !!heard && heard.accuracy >= GOOD_ENOUGH;
   const tries = blob && !rec.recording && !busy;
