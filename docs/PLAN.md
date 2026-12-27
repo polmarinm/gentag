@@ -44,7 +44,7 @@ Comprobado el 26 de diciembre:
 
 Lo que hay que saber:
 
-- **Voz.** La web de los cuentos anuncia audio en danés, pero no lo hay. Lo ponemos nosotros una sola vez y sirve para todos. Son unos 58.000 caracteres con las frases y las tarjetas: costó 1,50 dólares, con las repeticiones y la comprobación. Las pruebas y los motivos de cada modelo están en [MODELS.md](MODELS.md).
+- **Voz.** La web de los cuentos anuncia audio en danés, pero no lo hay. Lo ponemos nosotros una sola vez y sirve para todos. Son unos 58.000 caracteres con las frases y las tarjetas: con dos voces cuesta unos 3 dólares, con las repeticiones y la comprobación, y ocupa 56 MB. Las pruebas y los motivos de cada modelo están en [MODELS.md](MODELS.md).
 - **Licencia.** Se pueden usar citando a los autores. 11 de los 40 cuentos no permiten uso comercial: si algún día cobraras por Gentag, habría que quitarlos.
 - **Idiomas.** Están los 40 en inglés, francés, alemán, italiano, portugués, noruego, sueco, danés, polaco, ucraniano, griego, turco, árabe, persa, hindi, vietnamita, japonés, coreano, chino y cantonés. Hay 27 en ruso, 20 en neerlandés y 7 en catalán. No he encontrado finés, checo, islandés, hebreo, tailandés ni indonesio: ahí se empieza con frases y textos propios.
 - **Techo.** Con esto se llega a leer cuentos sencillos. Para seguir hasta un nivel alto hacen falta tus propios textos, y la app te irá animando a meterlos.
@@ -115,8 +115,8 @@ Cada fase acaba con algo que puedes abrir y probar, y con un commit. No se empie
 - [x] 11 paradas de frases de cada día, con su fuente.
 - [x] Traducción frase a frase al inglés y al español, y 747 tarjetas elegidas a mano.
 - [x] La palabra se marca mientras suena.
-- [x] Grabar las voces: 1.800 audios, 62 minutos.
-- [x] Comprobar la voz: cada audio se transcribe y se compara con el texto. Quedan 7 dudosos por escuchar.
+- [x] Grabar las voces: 3.600 audios, 1.800 por voz. Son 2 horas y 20 minutos.
+- [x] Comprobar la voz: cada audio se transcribe y se compara con el texto. Quedan 6 dudosos, y en ellos solo suena la otra voz.
 - [ ] Que alguien que sepa danés escuche cinco minutos y repase las frases.
 
 **Hecha cuando:** todo el camino en danés está completo, con voz, y añadir otro idioma es repetir un comando y revisar.
@@ -141,7 +141,7 @@ Cada fase acaba con algo que puedes abrir y probar, y con un commit. No se empie
 - [x] Dos voces que se turnan. La de antes decía mal «goddag» y otras palabras: ver [MODELS.md](MODELS.md).
 - [x] Un cactus en lugar del loro.
 - [x] Los ajustes se guardan solos.
-- [ ] Las frases de los cuentos, con las dos voces nuevas. Las tarjetas y las frases de cada día ya las tienen.
+- [x] Todo el camino con las dos voces nuevas, también los cuentos.
 - [ ] «Escribe y dilo» con la voz de Pol.
 
 ### Fase 4. El alta (hecha el 27 de diciembre)

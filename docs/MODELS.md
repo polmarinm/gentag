@@ -78,7 +78,8 @@ also failed "godmorgen", "godnat", "døde" and "stadig".
 Google's, so a mistake they share would go unnoticed. It takes a Dane to be sure.
 
 - Google lets a new account make some 20 requests a minute to each model, so
-  recording everything takes about an hour and a half.
+  recording everything takes about an hour and a half. With little credit it can
+  take longer: OpenRouter asks to wait, and the script waits.
 - Google's voices only come as raw sound (`pcm`), about 7 dB louder than Grant.
   The script levels them, trims the silence and saves them as mp3.
 - No voice gives word timings. They come from transcribing each sentence.
