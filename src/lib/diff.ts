@@ -7,7 +7,7 @@ import { lettersOf } from "./words";
 
 export type DiffToken = { word: string; status: "ok" | "missing" | "extra" };
 
-const normalize = (w: string) =>
+export const normalize = (w: string) =>
   w
     .toLocaleLowerCase()
     .normalize("NFC")

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Ear } from "@/lib/ai";
 import { closestDiff, wordDiff } from "@/lib/diff";
-import { asWritten, judgeSaid } from "@/lib/heard";
+import { asWritten, judgeSaid, toneOf } from "@/lib/heard";
 import { buildStep, judgeWriting, piecesOf, spellIsRight, STEPS } from "@/lib/lesson";
 import { asItSounds, blockOf, cutReading, makeReading, romaji, withHelp, type Aid } from "@/lib/reading";
 import type { Item } from "@/lib/types";
@@ -147,6 +147,22 @@ describe("writing and saying without spaces", () => {
       expect(await right("Jeg har 3 katte", "Jeg har tre katte.", "da", counting)).toBe(true);
       expect(await right("Jeg har tre katte", "Jeg har 3 katte.", "da", counting)).toBe(true);
       expect(await right("Jeg har 4 katte", "Jeg har tre katte.", "da", counting)).toBe(false);
+    });
+
+    it("whatever spaces it is written with", async () => {
+      expect(await right("God dag.", "Goddag!", "da")).toBe(true);
+      expect(await right("Hejhej, mor", "Hej hej, mor!", "da")).toBe(true);
+      expect(await right("사과 세개 주세요", "사과 세 개 주세요.", "ko")).toBe(true);
+      expect(await right("God nat", "Goddag!", "da")).toBe(false);
+    });
+
+    it("and says so when it was something else", async () => {
+      const tone = async (said: string, content: string) => toneOf(await judgeSaid(said, [{ content }], "da", never));
+      expect(await tone("Godmorgen", "Godmorgen!")).toBe("right");
+      expect(await tone("Godmorn", "Godmorgen!")).toBe("close");
+      expect(await tone("Godnat", "Godmorgen!")).toBe("wrong");
+      expect(await tone("Godnat", "Godaften!")).toBe("wrong");
+      expect(await tone("Jeg har en hund", "Jeg har to katte.")).toBe("close");
     });
 
     it("asks nobody in the other languages, and does without when nobody answers", async () => {

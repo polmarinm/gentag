@@ -7,7 +7,7 @@ import { Read } from "@/components/Read";
 import { DiffView, ErrorNote, errText, useRecorder } from "@/components/ui";
 import { earOf } from "@/lib/ai";
 import { accuracyOf, tokenize, wordDiff, type DiffToken } from "@/lib/diff";
-import { judgeSaid } from "@/lib/heard";
+import { judgeSaid, toneOf } from "@/lib/heard";
 import { useT } from "@/lib/i18n";
 import { textDir, whisperCode } from "@/lib/languages";
 import { hintOf, judgeWriting, specialLetters } from "@/lib/lesson";
@@ -88,8 +88,6 @@ export function Write({ sentences, s, player, onNext }: ExerciseProps) {
   );
 }
 
-const GOOD_ENOUGH = 0.7;
-
 /**
  * Say it out loud. With a key, the recording is transcribed and compared;
  * without one you hear yourself next to the original, and you decide.
@@ -140,7 +138,8 @@ export function Say({ sentences, s, player, onNext, onMute }: ExerciseProps & { 
     };
   }, [blob, langs, play, s, sentence, settings.models]);
 
-  const good = !!heard && heard.accuracy >= GOOD_ENOUGH;
+  const tone = heard ? toneOf(heard) : undefined;
+  const good = tone === "right";
   const tries = blob && !rec.recording && !busy;
   return (
     <>
@@ -165,7 +164,7 @@ export function Say({ sentences, s, player, onNext, onMute }: ExerciseProps & { 
         <ErrorNote message={rec.error ?? err} />
       </div>
       {tries && heard ? (
-        <Footer tone={good ? "right" : "close"} note={<DiffView tokens={heard.tokens} onAccept={(tokens) => setHeard({ tokens, accuracy: accuracyOf(tokens) })} />} onClick={() => onNext(good)}>
+        <Footer tone={tone} note={<DiffView tokens={heard.tokens} onAccept={(tokens) => setHeard({ tokens, accuracy: accuracyOf(tokens) })} />} onClick={() => onNext(good)}>
           {!good && (
             <div className="grid grid-cols-2 gap-3">
               <button className="btn btn-big" onClick={rec.reset}><RotateCcw className="size-5" /> {t("again")}</button>

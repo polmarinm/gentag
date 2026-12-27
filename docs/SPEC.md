@@ -155,7 +155,7 @@ the text itself (`src/lib/lesson.ts`), with no network and no AI:
 4. **Write and say**: write what you hear, and say it out loud. With a key, what you say is
    transcribed and compared; without one you hear yourself next to the original and you
    decide. "Can't speak now" leaves the spoken ones out. If the transcription only writes it
-   in another way (3 for "tre", 赤 for あか, 是 for 事), it counts as right: what is judged is
+   in another way (3 for "tre", 赤 for あか, 是 for 事), it counts as right, and so do words it joins or splits ("God dag"): what is judged is
    the sound (`src/lib/heard.ts`).
 5. **By heart**: say it from memory with the picture as the only help. It is optional: it
    doesn't hold up the path.

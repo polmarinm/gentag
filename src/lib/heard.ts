@@ -1,5 +1,7 @@
 import type { Ear, Sounds } from "./ai";
-import { closestDiff, type DiffToken } from "./diff";
+import { closestDiff, normalize, tokenize, type DiffToken } from "./diff";
+import { language } from "./languages";
+import { likeness } from "./likeness";
 import { asItSounds, hiragana } from "./reading";
 
 /** Languages where the same sounds can be written in several ways. */
@@ -18,6 +20,37 @@ export async function asWritten(said: string, text: string, lang: string): Promi
   // The way this text writes each character, whichever of the two it is.
   const here = new Map([...text].map((c) => [plain(c), c]));
   return [...said].map((c) => here.get(plain(c)) ?? c).join("");
+}
+
+/**
+ * Nobody hears the spaces: "God dag" is "Goddag", and the other way round. This cuts
+ * what was heard into the words of the text wherever the letters are the same.
+ */
+export function asSpaced(said: string, text: string, lang: string): string {
+  if (language(lang).noSpaces) return said;
+  const words = tokenize(text, lang).map(normalize);
+  const known = new Set(words);
+  /** Several words of the text that somebody could write as one. */
+  const split = new Map<string, string>();
+  for (let i = 0; i < words.length; i++)
+    for (let n = 2; n <= 4 && i + n <= words.length; n++) split.set(words.slice(i, i + n).join(""), words.slice(i, i + n).join(" "));
+
+  const heard = tokenize(said, lang);
+  const out: string[] = [];
+  for (let i = 0; i < heard.length; ) {
+    const together = [4, 3, 2].find((n) => i + n <= heard.length && known.has(heard.slice(i, i + n).map(normalize).join("")));
+    if (together) out.push(heard.slice(i, i + together).join(""));
+    else out.push((!known.has(normalize(heard[i])) && split.get(normalize(heard[i]))) || heard[i]);
+    i += together ?? 1;
+  }
+  return out.join(" ");
+}
+
+/** Enough to go on; something of it was there; or it was something else. */
+export function toneOf({ tokens, accuracy }: { tokens: DiffToken[]; accuracy: number }): "right" | "close" | "wrong" {
+  if (accuracy >= 0.7) return "right";
+  const letters = (not: DiffToken["status"]) => tokens.filter((t) => t.status !== not).map((t) => normalize(t.word)).join("");
+  return accuracy > 0 || likeness(letters("extra"), letters("missing")) >= 0.65 ? "close" : "wrong";
 }
 
 const digits = (s: string) => (s.match(/\d+/g) ?? []).join(" ");
@@ -42,7 +75,7 @@ export async function judgeSaid(
 ): Promise<{ tokens: DiffToken[]; accuracy: number }> {
   const text = sentences.map((s) => s.content).join(" ");
   const read = sentences.map((s) => asItSounds(s.content, s.reading ?? null)).join(" ");
-  const heard = await asWritten(said, text, lang);
+  const heard = asSpaced(await asWritten(said, text, lang), text, lang);
   const better = (a: ReturnType<typeof closestDiff>, b: typeof a) => (b.accuracy > a.accuracy ? b : a);
   let byLetters = closestDiff([text, read], heard, lang);
   // テレビ and てれび: the two alphabets of Japanese say the same.
@@ -52,7 +85,7 @@ export async function judgeSaid(
   if (!MANY_WAYS.includes(lang)) {
     if (digits(text) === digits(heard)) return byLetters;
     const spelt = await ear.inWords([text, heard]).catch(() => null);
-    return spelt ? better(byLetters, closestDiff([spelt[0]], spelt[1], lang)) : byLetters;
+    return spelt ? better(byLetters, closestDiff([spelt[0]], asSpaced(spelt[1], spelt[0], lang), lang)) : byLetters;
   }
   const [ours, theirs] = await ear.sounds([text, heard]).catch(() => [[], []] as Sounds[]);
   if (!ours?.length || !theirs?.length) return byLetters;
