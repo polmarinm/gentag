@@ -1,6 +1,8 @@
 @import "tailwindcss";
 
 :root {
+  /* What the browser draws by itself, like the clock of a time box, also goes dark. */
+  color-scheme: light dark;
   --background: #fffdf8;
   --surface: #ffffff;
   --foreground: #2b2a33;

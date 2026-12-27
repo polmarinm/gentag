@@ -75,7 +75,7 @@ their own learners and delete them at the end.
 3. `npm run online` writes `.env.online`. Fill in its first lines, import the repo in
    [Vercel](https://vercel.com) and paste the file into its environment variables.
 4. Put `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` and `SUPABASE_DB_URL` in `.env.catalog` (git-ignored), then
-   `npm run catalog:publish -- da --remote` and `npm run online -- https://your-site --remote`.
+   `npm run catalog:publish -- da --remote` (and `ja`, `ko`, `zh` for the lessons that teach to read) and `npm run online -- https://your-site --remote`.
 5. Open the site and sign up first, so you become the owner.
 
 | | |

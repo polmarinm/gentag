@@ -83,7 +83,7 @@ export default function Summary({ before, scores, empty, home, onBack, onAgain }
       </Ring>
       <div className="flex flex-wrap justify-center gap-2">
         {!!news?.points && <Fact icon={<Star className="size-6 fill-recite text-recite" />} value={`+${news.points}`} label={t("points", { n: news.points })} />}
-        <Fact icon={<Clock className="size-6 text-listen" />} value={`${minutes} min`} label={t("summary.minutes")} />
+        <Fact icon={<Clock className="size-6 text-listen" />} value={`${minutes || "<1"} min`} label={t("summary.minutes")} />
         {best !== null && <Fact icon={<Aim className="size-6 text-produce" />} value={`${best} %`} label={t("summary.first")} />}
         {!!streak?.current && <Fact icon={<Flame className="size-6 text-build" />} value={String(streak.current)} label={t("streak", { n: streak.current })} />}
       </div>
