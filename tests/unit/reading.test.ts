@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Ear } from "@/lib/ai";
 import { closestDiff, wordDiff } from "@/lib/diff";
-import { asWritten, judgeSaid, toneOf } from "@/lib/heard";
+import { asWritten, forgive, judgeSaid, toneOf } from "@/lib/heard";
 import { buildStep, judgeWriting, piecesOf, spellIsRight, STEPS } from "@/lib/lesson";
 import { asItSounds, blockOf, cutReading, makeReading, romaji, withHelp, type Aid } from "@/lib/reading";
 import type { Item } from "@/lib/types";
@@ -165,6 +165,13 @@ describe("writing and saying without spaces", () => {
       expect(await tone("Godnat", "Godmorgen!")).toBe("wrong");
       expect(await tone("Godnat", "Godaften!")).toBe("wrong");
       expect(await tone("Jeg har en hund", "Jeg har to katte.")).toBe("close");
+    });
+
+    it("by heart, forgives how a name is spelt but not a word left out", async () => {
+      const recital = async (said: string) => forgive((await judgeSaid(said, [{ content: "Khalai taler med planter." }, { content: "Hun er syv år." }], "da", never)).tokens);
+      expect((await recital("Kalai taler med planter. Hun er syv år.")).accuracy).toBe(1);
+      const short = await recital("Khalai taler med. Hun er syv år.");
+      expect(short.tokens.filter((t) => t.status !== "ok")).toEqual([{ word: "planter.", status: "missing" }]);
     });
 
     it("asks nobody in the other languages, and does without when nobody answers", async () => {

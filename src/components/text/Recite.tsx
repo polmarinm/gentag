@@ -6,7 +6,7 @@ import { useApp } from "@/components/AppShell";
 import { BlobAudio, DiffView, ErrorNote, errText, useRecorder } from "@/components/ui";
 import { earOf } from "@/lib/ai";
 import { accuracyOf, type DiffToken } from "@/lib/diff";
-import { judgeSaid } from "@/lib/heard";
+import { forgive, judgeSaid } from "@/lib/heard";
 import { useT } from "@/lib/i18n";
 import { audioExt } from "@/lib/media";
 import { whisperCode } from "@/lib/languages";
@@ -48,7 +48,7 @@ export default function Recite({ text, update }: TextProps) {
       const said = await transcribe(settings.models.stt, rec.blob, `recital.${audioExt(rec.blob)}`, {
         language: whisperCode(langs.targetCode),
       });
-      const d = await judgeSaid(said.text, text.sentences, langs.targetCode, earOf(settings.models.chat, langs));
+      const d = forgive((await judgeSaid(said.text, text.sentences, langs.targetCode, earOf(settings.models.chat, langs))).tokens);
       const id = crypto.randomUUID();
       setResult({ id, ...d });
       await supabase.from("recitations").insert({

@@ -1,5 +1,5 @@
 import type { Ear, Sounds } from "./ai";
-import { closestDiff, normalize, tokenize, type DiffToken } from "./diff";
+import { accuracyOf, closestDiff, normalize, tokenize, type DiffToken } from "./diff";
 import { language } from "./languages";
 import { likeness } from "./likeness";
 import { asItSounds, hiragana } from "./reading";
@@ -58,6 +58,26 @@ export function toneOf({ tokens, accuracy }: { tokens: DiffToken[]; accuracy: nu
   const alike = likeness(letters("extra"), letters("missing"));
   if (accuracy >= 0.7 || alike >= 0.7) return "right";
   return accuracy > 0 || alike > 0.5 ? "close" : "wrong";
+}
+
+/**
+ * By heart, what counts is knowing the text: words that only look a little different
+ * (Kalei for Khalai) are the transcriber's, and the ones that are missing stay.
+ */
+export function forgive(tokens: DiffToken[]): { tokens: DiffToken[]; accuracy: number } {
+  const out: DiffToken[] = [];
+  for (let i = 0; i < tokens.length; ) {
+    let end = i;
+    while (end < tokens.length && tokens[end].status !== "ok") end++;
+    if (end === i) out.push(tokens[i++]);
+    else {
+      const run = tokens.slice(i, end);
+      const letters = (status: DiffToken["status"]) => run.filter((t) => t.status === status).map((t) => normalize(t.word)).join("");
+      out.push(...(likeness(letters("missing"), letters("extra")) >= 0.65 ? run.filter((t) => t.status === "missing").map((t) => ({ ...t, status: "ok" as const })) : run));
+      i = end;
+    }
+  }
+  return { tokens: out, accuracy: accuracyOf(out) };
 }
 
 const digits = (s: string) => (s.match(/\d+/g) ?? []).join(" ");
