@@ -147,7 +147,7 @@ function StopFace({ stop, state }: { stop: Stop; state: "done" | "now" | "open" 
       <StepRing steps={stop.steps} />
       <span className={`absolute inset-[11%] overflow-hidden rounded-full border-b-4 border-black/10 bg-accent-soft ${state === "later" ? "opacity-45 grayscale" : ""}`}>
         {stop.cover_path ? (
-          <MediaImage path={stop.cover_path} alt="" className="h-full w-full rounded-none bg-white" />
+          <MediaImage lazy path={stop.cover_path} alt="" className="h-full w-full rounded-none bg-white" />
         ) : (
           <span aria-hidden className={`flex h-full w-full items-center justify-center ${state === "now" ? "text-5xl" : "text-4xl"}`}>{stop.emoji}</span>
         )}

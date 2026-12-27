@@ -100,7 +100,8 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     // The account no longer exists, or the session is no longer valid: sign in
     // again. Drafts stay on the device, in case it was only the session.
     if (!data) return void supabase.auth.signOut({ scope: "local" });
-    setProfile(data as Profile);
+    // The same as the one kept on the device: nothing has to load again.
+    setProfile((p) => (JSON.stringify(p) === JSON.stringify(data) ? p : (data as Profile)));
     try {
       localStorage.setItem(profileKey(uid), JSON.stringify(data));
     } catch {}

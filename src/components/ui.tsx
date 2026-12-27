@@ -64,12 +64,13 @@ export function AudioButton({ of: said, autoPlay = false, big = false }: { of: P
   );
 }
 
-export function MediaImage({ path, alt, className = "" }: { path: string | null | undefined; alt: string; className?: string }) {
+/** `lazy` for long lists: each picture waits until it is about to be seen. */
+export function MediaImage({ path, alt, className = "", lazy = false }: { path: string | null | undefined; alt: string; className?: string; lazy?: boolean }) {
   const url = useMediaUrl(path);
   if (!path) return null;
   if (!url) return <div className={`animate-pulse rounded-2xl bg-foreground/5 ${className}`} />;
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src={url} alt={alt} className={`rounded-2xl object-cover ${className}`} />;
+  return <img loading={lazy ? "lazy" : undefined} src={url} alt={alt} className={`rounded-2xl object-cover ${className}`} />;
 }
 
 /** Microphone recorder. */

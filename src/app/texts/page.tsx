@@ -105,7 +105,7 @@ function Tile({ title, sub, cover, emoji, steps }: { title: string; sub?: string
     <span className="block space-y-1.5">
       <span className="relative block">
         {cover ? (
-          <MediaImage path={cover} alt="" className="aspect-square w-full border-2 border-border bg-white" />
+          <MediaImage lazy path={cover} alt="" className="aspect-square w-full border-2 border-border bg-white" />
         ) : (
           <span aria-hidden className="flex aspect-square w-full items-center justify-center rounded-2xl bg-accent-soft text-6xl">{emoji}</span>
         )}
