@@ -167,3 +167,14 @@ export function blockOf(letter: string): string[] {
   if (letter.length !== 1 || n < 0 || n > 11171) return [];
   return [LEADS[Math.floor(n / 588)], VOWELS[Math.floor((n % 588) / 28)], TAILS[n % 28]].filter((x) => x !== " ");
 }
+
+/** Vowels nobody tells apart any more (애 and 에; 왜, 외 and 웨), and the final consonants that close the same way (옷, 옫). */
+export const sameInKorean = (hangul: string) =>
+  hangul
+    .normalize("NFD")
+    .replace(/\u1162/g, "\u1166")
+    .replace(/[\u116b\u116c]/g, "\u1170")
+    .replace(/[\u11ba\u11bb\u11bd\u11be\u11c0\u11c2]/g, "\u11ae")
+    .replace(/[\u11a9\u11bf]/g, "\u11a8")
+    .replace(/\u11c1/g, "\u11b8")
+    .normalize("NFC");

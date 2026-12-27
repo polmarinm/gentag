@@ -4,7 +4,7 @@
  * in class, each one sounds like what it is, and the row is cut by its silences.
  */
 import { likeness } from "../../src/lib/likeness";
-import { hiragana, romaji } from "../../src/lib/reading";
+import { asItSounds, hiragana, romaji, sameInKorean } from "../../src/lib/reading";
 
 /** Shorter silences are part of a letter, and shorter sounds are a click. In hundredths of a second. */
 const SILENCE = 16;
@@ -26,9 +26,13 @@ export function piecesOfRow(levels: number[]): [number, number][] {
 /** What whoever listens writes for a letter that is no word by itself. */
 const WRITTEN_AS: Record<string, string[]> = { わ: ["は"], ん: ["うん", "んん"], お: ["を"] };
 
+/** What a lesson's word sounds like, written so that it can be compared. Hangul is already how it sounds; its reading is for us. */
+export const soundIn = (lang: string, text: string, reading: string | null | undefined) => (lang === "ko" ? text : asItSounds(text, reading));
+
 /** The same for all the ways of writing one sound: さあ, サ and さっ. */
 function plain(sound: string, lang: string): string {
   const letters = sound.normalize("NFC").toLocaleLowerCase().replace(/[^\p{L}\p{M}\p{N}ー]/gu, "");
+  if (lang === "ko") return sameInKorean(letters);
   if (lang !== "ja") return letters;
   return romaji(hiragana(letters).replace(/[っぁぃぅぇぉー]+$/, ""), true).replace(/ou/g, "o").replace(/ei/g, "e").replace(/([aeiou])\1+/g, "$1");
 }

@@ -191,6 +191,7 @@ Desde aquí ya puedes empezar con el danés.
 - [ ] Preparar los idiomas concretos de las otras personas.
 - [x] Japonés, chino y coreano: aprender a leer desde cero (27 lecciones de japonés, 9 de coreano y 6 de chino), ayuda de lectura encima del texto, y dictado y recitado que cuenten bien.
 - [x] Lo mismo para textos propios en ruso, ucraniano, griego, árabe, hebreo, persa, hindi y tailandés: la IA dice cómo se lee cada palabra. No tienen lecciones de letras.
+- [x] Dos voces en esas lecciones: 840 audios. Las letras se recitan en fila, porque sueltas sonaban a exclamación. Quedan 6 dudosos (5 en coreano y 1 en chino), y en ellos solo suena la otra voz.
 - [ ] Que alguien que hable japonés, coreano y chino repase las palabras y las voces de esas lecciones.
 
 **Hecha cuando:** alguien que no sabe leer japonés termina su primera parada.

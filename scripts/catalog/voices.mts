@@ -3,12 +3,12 @@
  * content/<language>/_voices.json, who reads and how each clip turned out.
  */
 import { distances, likeness as likenessOf } from "../../src/lib/likeness";
-import { asItSounds } from "../../src/lib/reading";
 import { lettersOf, wordsOf } from "../../src/lib/words";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { AUDIO, textPath, type CatalogText } from "./format.mts";
+import { soundIn } from "./rows.mts";
 
 export type Word = { t: string; s: number; e: number };
 export type Clip = {
@@ -68,7 +68,7 @@ export function forgetUnused(lang: string, voices: Voices) {
  */
 export type Said = { text: string; card: boolean; phrase: boolean; say?: string; sound?: string; row?: string };
 /** Everything that has to be said, in the order it is learned: sentences, and cards on their own. */
-export function toSay(texts: CatalogText[]): Said[] {
+export function toSay(texts: CatalogText[], lang: string): Said[] {
   const all = new Map<string, Said>();
   for (const t of texts) {
     const letters = t.kind === "letters";
@@ -76,7 +76,7 @@ export function toSay(texts: CatalogText[]): Said[] {
       const row = letters && s.page === 1 && lettersOf(s.text).length <= 2 ? t.slug : undefined;
       // A letter seen again in a later lesson is already recited.
       if (letters && all.has(s.text)) continue;
-      all.set(s.text, { text: s.text, card: letters, phrase: t.kind === "phrases", ...(s.say && { say: s.say }), ...(letters && { sound: s.say ?? asItSounds(s.text, s.reading) }), ...(row && { row }) });
+      all.set(s.text, { text: s.text, card: letters, phrase: t.kind === "phrases", ...(s.say && { say: s.say }), ...(letters && { sound: s.say ?? soundIn(lang, s.text, s.reading) }), ...(row && { row }) });
     }
     for (const i of t.items) if (!all.has(i.text)) all.set(i.text, { text: i.text, card: true, phrase: false });
   }

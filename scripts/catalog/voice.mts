@@ -341,7 +341,7 @@ async function inParallel<T>(list: T[], work: (x: T) => Promise<void>, atOnce = 
 }
 
 const texts = readTexts(lang);
-for (const { text, say } of toSay(texts)) if (say) aloud.set(text, say);
+for (const { text, say } of toSay(texts, lang)) if (say) aloud.set(text, say);
 const saved = readVoices(lang);
 const readers = saved?.readers.length ? saved.readers : READERS;
 
@@ -362,7 +362,7 @@ async function sample(names: string[]) {
 
 async function all() {
   const voices: Voices = { readers, clips: saved?.clips ?? {} };
-  const wanted = toSay(texts);
+  const wanted = toSay(texts, lang);
   const said = wanted.filter((x) => !flag("short") || x.card || x.phrase);
   const pending = readers.map((reader) => {
     const have = (text: string) => {

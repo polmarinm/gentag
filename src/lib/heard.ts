@@ -2,16 +2,43 @@ import type { Ear, Sounds } from "./ai";
 import { accuracyOf, closestDiff, normalize, tokenize, type DiffToken } from "./diff";
 import { language } from "./languages";
 import { likeness } from "./likeness";
-import { asItSounds, hiragana } from "./reading";
+import { asItSounds, hiragana, sameInKorean } from "./reading";
 
 /** Languages where the same sounds can be written in several ways. */
 const MANY_WAYS = ["ja", "zh", "yue"];
+/** Vowels of Korean, when whoever listens takes them for letters. */
+const LATIN: Record<string, string> = { a: "에", e: "이", o: "오", u: "유" };
+
+const DIGITS = "〇一二三四五六七八九";
+/** 12 in characters: 十二. Only up to 99: from there on Chinese and Japanese count differently. */
+function inCharacters(n: number): string {
+  if (n < 10) return DIGITS[n];
+  const [tens, ones] = [Math.floor(n / 10), n % 10];
+  return `${tens > 1 ? DIGITS[tens] : ""}十${ones ? DIGITS[ones] : ""}`;
+}
 
 /**
  * Whoever transcribes a voice chooses how to write it. This puts it in the
  * characters of the text, so that a different spelling isn't a mistake.
  */
 export async function asWritten(said: string, text: string, lang: string): Promise<string> {
+  if (lang === "ko") {
+    // 애 and 에 are said the same, and a lone 이 can come back as "E" or as 이이.
+    const lone = [...normalize(text)].length === 1;
+    const plain = (w: string) => {
+      const sounds = sameInKorean(LATIN[normalize(w)] ?? normalize(w));
+      return lone ? sounds.normalize("NFD").replace(/([\u1161-\u1175])\u110b\1/g, "$1").normalize("NFC") : sounds;
+    };
+    const words = tokenize(text, lang);
+    const as = new Set(words.map(normalize));
+    const here = new Map(words.map((w) => [plain(w), w]));
+    return tokenize(said, lang).map((w) => (as.has(normalize(w)) ? w : here.get(plain(w)) ?? w)).join(" ");
+  }
+  if (MANY_WAYS.includes(lang))
+    said = said.replace(/\d+/g, (d) => {
+      const number = d.length < 3 ? inCharacters(Number(d)) : d;
+      return !text.includes(d) && text.includes(number) ? number : d;
+    });
   if (lang !== "zh" && lang !== "yue") return said;
   const { HANT, HANS } = await import("./hans");
   const [hant, hans] = [[...HANT], [...HANS]];

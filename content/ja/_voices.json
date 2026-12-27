@@ -1,0 +1,1172 @@
+{
+  "readers": [
+    {"model":"google/gemini-3.8-flash-tts","voice":"Kore","speed":1},
+    {"model":"google/gemini-3.8-flash-lite-tts","voice":"Puck","speed":1}
+  ],
+  "clips": {
+    "あ": [
+      {"file":"f3650ede759062af.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.46,"heard":"あ","score":1},
+      {"file":"570951f39f9adb1f.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.51,"heard":"あ","score":1}
+    ],
+    "あい": [
+      {"file":"0d93959dd5427039.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.58,"heard":"あい","score":1},
+      {"file":"27dff56a72a6cb35.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.11,"heard":"あい","score":1}
+    ],
+    "あお": [
+      {"file":"ea1570b486190f6f.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.04,"heard":"あおー","score":1},
+      {"file":"50d02c64a8a4108c.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.58,"heard":"青","score":1}
+    ],
+    "あか": [
+      {"file":"4ff84f93b2c6b937.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.92,"heard":"赤","score":1},
+      {"file":"cbddceef9800b8c3.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.9,"heard":"あか…","score":1}
+    ],
+    "あき": [
+      {"file":"f475b90002f9b7b2.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.46,"heard":"秋","score":1},
+      {"file":"2ba8d2aa5eacb489.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.54,"heard":"秋","score":1}
+    ],
+    "あめ": [
+      {"file":"9f2afdecad146f7c.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.73,"heard":"アメ","score":1},
+      {"file":"7e9f0aaabb07e8d7.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.49,"heard":"あめ。","score":1}
+    ],
+    "ありがとう": [
+      {"file":"2300c5e8d2606ba8.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.16,"heard":"ありがとう","score":1},
+      {"file":"90dff97842eaa4a7.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.18,"heard":"ありがと","score":1}
+    ],
+    "い": [
+      {"file":"d3fe72615dd2f8c2.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.46,"heard":"いい","score":1},
+      {"file":"b9389875ff3b6627.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.46,"heard":"い","score":1}
+    ],
+    "いいえ": [
+      {"file":"2c50e5dc350422bb.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.54,"heard":"いいえ","score":1},
+      {"file":"c574df83a1ce15cb.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.54,"heard":"いいえ","score":1}
+    ],
+    "いえ": [
+      {"file":"5aabedd22bb02161.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.63,"heard":"イエーイ","score":1},
+      {"file":"f2fc1b50549beada.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.68,"heard":"いいえ","score":1}
+    ],
+    "いしゃ": [
+      {"file":"da46c0be8169c4b5.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.51,"heard":"医者","score":1},
+      {"file":"4b53076e36572619.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.82,"heard":"いっしゃ","score":0.8}
+    ],
+    "いす": [
+      {"file":"8ae81c2cb2af964c.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.82,"heard":"椅子","score":1},
+      {"file":"2efada6d52db8790.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.46,"heard":"椅子","score":1}
+    ],
+    "いぬ": [
+      {"file":"f28c4347c8a5bb8f.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.51,"heard":"犬","score":1},
+      {"file":"d1551b936bf1fdb9.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.73,"heard":"犬","score":1}
+    ],
+    "う": [
+      {"file":"f6e130be81d1df97.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.49,"heard":"うっ","score":1},
+      {"file":"e651086748368bfd.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.49,"heard":"う","score":1}
+    ],
+    "うえ": [
+      {"file":"283dd3cc821f75a4.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.26,"heard":"うーえ","score":1},
+      {"file":"41f4eaca71ca3c70.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.51,"heard":"うえ","score":1}
+    ],
+    "うみ": [
+      {"file":"768a4b5ce2a754ba.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.39,"heard":"海","score":1},
+      {"file":"6cc0f6a078c84ff8.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.9,"heard":"海","score":1}
+    ],
+    "え": [
+      {"file":"131e73402f534293.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.49,"heard":"え","score":1},
+      {"file":"7c9b1cfcb89a303a.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.54,"heard":"え?","score":1}
+    ],
+    "えき": [
+      {"file":"69af064ed47a3136.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.73,"heard":"駅","score":1},
+      {"file":"8728ff7ef61142fa.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.49,"heard":"えき","score":1}
+    ],
+    "えんぴつ": [
+      {"file":"03845ecfc4b30aad.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.02,"heard":"鉛筆","score":1},
+      {"file":"6cfe0182467889b1.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.28,"heard":"鉛筆","score":1}
+    ],
+    "お": [
+      {"file":"d360e77366d0ca37.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.44,"heard":"お","score":1},
+      {"file":"43f44dd572a7913a.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.49,"heard":"お","score":1}
+    ],
+    "おいしい": [
+      {"file":"08655a468de00215.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.06,"heard":"おいしい","score":1},
+      {"file":"289e2cb958b30175.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.78,"heard":"おいしい","score":1}
+    ],
+    "おおきい": [
+      {"file":"cfb022e1c56970c3.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.26,"heard":"大きい","score":1},
+      {"file":"7df904f19d3656a5.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.42,"heard":"大きい","score":1}
+    ],
+    "おかね": [
+      {"file":"90750755b696ed2a.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.87,"heard":"お金","score":1},
+      {"file":"04353bfb90701342.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.61,"heard":"お金","score":1}
+    ],
+    "おちゃ": [
+      {"file":"025a2cd17a25ef7c.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.56,"heard":"お茶","score":1},
+      {"file":"bf4e4c4c2616a3a3.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.44,"heard":"お茶","score":1}
+    ],
+    "か": [
+      {"file":"9f34d805f9b5fff5.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.51,"heard":"か","score":1},
+      {"file":"1babdf3442d88ad0.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.42,"heard":"か","score":1}
+    ],
+    "かお": [
+      {"file":"23947db6f3298edd.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.7,"heard":"顔","score":1},
+      {"file":"8f50a703a3403c57.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.04,"heard":"かお","score":1}
+    ],
+    "かぎ": [
+      {"file":"ed300068dba21ad0.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.46,"heard":"鍵","score":1},
+      {"file":"b303ef4b117780c4.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.92,"heard":"かんぎ","score":0.8}
+    ],
+    "かさ": [
+      {"file":"4a2ba025caf42d76.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.78,"heard":"傘","score":1},
+      {"file":"e5e76807e1672995.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.42,"heard":"傘","score":1}
+    ],
+    "かぜ": [
+      {"file":"0e8b18a3eb17c0ba.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.61,"heard":"風","score":1},
+      {"file":"66f98861d589399b.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.97,"heard":"風","score":1}
+    ],
+    "かばん": [
+      {"file":"0e31d7e745e1e534.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.68,"heard":"カバン","score":1},
+      {"file":"0eae9fdcb1316372.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.7,"heard":"カバン","score":1}
+    ],
+    "かんぱい": [
+      {"file":"91a484a8d695b3f8.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.18,"heard":"乾杯","score":1},
+      {"file":"e24c19b5bd280bef.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.11,"heard":"乾杯","score":1}
+    ],
+    "が": [
+      {"file":"ce86266b95f97274.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.44,"heard":"が","score":1},
+      {"file":"358d946f40244156.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.46,"heard":"が","score":1}
+    ],
+    "がっこう": [
+      {"file":"e299bd45fc0e7572.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.97,"heard":"学校","score":1},
+      {"file":"74619cd2d9445844.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.87,"heard":"学校","score":1}
+    ],
+    "き": [
+      {"file":"3069610e72b1aa0e.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.56,"heard":"キー","score":1},
+      {"file":"d33dd34f72e3c05c.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.61,"heard":"キー","score":1}
+    ],
+    "きっぷ": [
+      {"file":"29c792c105220dd3.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.68,"heard":"切符","score":1},
+      {"file":"a54c1f498a93b802.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.63,"heard":"切符","score":1}
+    ],
+    "きゃ": [
+      {"file":"d4e04788b287ce02.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.39,"heard":"キャー","score":1},
+      {"file":"e7944acf2e3ad26e.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.49,"heard":"キャー","score":1}
+    ],
+    "きゅ": [
+      {"file":"e174a15bee69bd61.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.54,"heard":"9","score":1},
+      {"file":"2fd1f9d08e83f74b.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.49,"heard":"9","score":1}
+    ],
+    "きょ": [
+      {"file":"79083acf11c4309c.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.51,"heard":"今日","score":1},
+      {"file":"b4dd634cc269cc7e.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.49,"heard":"今日","score":1}
+    ],
+    "きょう": [
+      {"file":"96db51897ed6dc8c.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.58,"heard":"今日","score":1},
+      {"file":"02b151a66ecd085f.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.04,"heard":"今日","score":1}
+    ],
+    "ぎ": [
+      {"file":"a6530b4c5c798266.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.51,"heard":"ぎっ","score":1},
+      {"file":"b726dd27a31b122f.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.56,"heard":"ぎ","score":1}
+    ],
+    "く": [
+      {"file":"de0a157180e82b1d.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.49,"heard":"く。","score":1},
+      {"file":"41c8a687ee1c2a9c.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.61,"heard":"く。","score":1}
+    ],
+    "くだもの": [
+      {"file":"f99a98f31c2361e4.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.82,"heard":"果物","score":1},
+      {"file":"e500d93806bfe73a.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.26,"heard":"果物","score":1}
+    ],
+    "くち": [
+      {"file":"7c694ba834039786.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.99,"heard":"口","score":1},
+      {"file":"e541609d8b16e829.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.58,"heard":"口","score":1}
+    ],
+    "くつ": [
+      {"file":"61affe3a6fd92b6b.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.87,"heard":"靴","score":1},
+      {"file":"1f62391e0044dbf5.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.02,"heard":"靴","score":1}
+    ],
+    "くるま": [
+      {"file":"1f8e6d830d52d1ba.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.97,"heard":"車","score":1},
+      {"file":"d1dafe6f799aad7e.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.02,"heard":"車","score":1}
+    ],
+    "くろ": [
+      {"file":"2af915bdab555ccc.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.42,"heard":"黒","score":1},
+      {"file":"9140c13515c66596.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.58,"heard":"黒","score":1}
+    ],
+    "ぐ": [
+      {"file":"2e44f9e40d6eb664.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.49,"heard":"グ","score":1},
+      {"file":"de4a1d020ca323ce.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.58,"heard":"グー","score":1}
+    ],
+    "け": [
+      {"file":"31a6a19032b64d28.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.54,"heard":"け","score":1},
+      {"file":"a102668569b6783c.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.56,"heard":"け","score":1}
+    ],
+    "げ": [
+      {"file":"dfa2406813e9fdfa.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.51,"heard":"げ","score":1},
+      {"file":"e098cc4ba2e91e83.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.56,"heard":"げ","score":1}
+    ],
+    "こ": [
+      {"file":"4fa3fa86a98cea62.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.42,"heard":"子","score":1},
+      {"file":"26bba577bca1620b.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.54,"heard":"こ","score":1}
+    ],
+    "ご": [
+      {"file":"23b112acb7db42ab.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.42,"heard":"5","score":1},
+      {"file":"a96c1129f2e62af9.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.44,"heard":"5","score":1}
+    ],
+    "ごはん": [
+      {"file":"b1701942872e92f6.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.04,"heard":"ご飯","score":1},
+      {"file":"ca9de408b8184e79.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.94,"heard":"ご飯","score":1}
+    ],
+    "さ": [
+      {"file":"0058920069927d2c.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.49,"heard":"さあ","score":1},
+      {"file":"b6e0888100cee8b4.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.56,"heard":"さ","score":1}
+    ],
+    "さかな": [
+      {"file":"16e7e9d253daacf4.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.21,"heard":"魚","score":1},
+      {"file":"ff9ded4c755ad9c4.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.85,"heard":"さかな","score":1}
+    ],
+    "さんぽ": [
+      {"file":"28972a24c3cc1537.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.06,"heard":"散歩","score":1},
+      {"file":"6f98cdfa13f4cbfc.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.9,"heard":"散歩","score":1}
+    ],
+    "ざ": [
+      {"file":"223f31e9a92885a0.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.46,"heard":"ザ","score":1},
+      {"file":"cdffb11a4dfc526b.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.56,"heard":"ザ・","score":1}
+    ],
+    "し": [
+      {"file":"d316ea7d7ff36a13.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.63,"heard":"し","score":1},
+      {"file":"1288a0f9b5591e46.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.68,"heard":"死","score":1}
+    ],
+    "しお": [
+      {"file":"0ca2f94fe4e04a19.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.7,"heard":"塩","score":1},
+      {"file":"5b36107a3b44da23.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.75,"heard":"塩","score":1}
+    ],
+    "しずか": [
+      {"file":"9469f158c3c13dd8.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.99,"heard":"静か","score":1},
+      {"file":"e1c1bacab7c3a2cf.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.92,"heard":"静か","score":1}
+    ],
+    "しゃ": [
+      {"file":"9c7f5e125e142a72.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.63,"heard":"しゃ","score":1},
+      {"file":"5f402ce761504511.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.61,"heard":"シャア","score":1}
+    ],
+    "しゅ": [
+      {"file":"3d5211f441f1c53d.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.58,"heard":"週","score":1},
+      {"file":"4eb949990e066951.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.61,"heard":"シュ。","score":1}
+    ],
+    "しょ": [
+      {"file":"37f2a183dbcebeaa.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.42,"heard":"しょ","score":1},
+      {"file":"3d5de040bbf28cca.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.61,"heard":"しょ","score":1}
+    ],
+    "しろ": [
+      {"file":"9c6c9f4736ab83ae.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.51,"heard":"白","score":1},
+      {"file":"d31177b0971b1a58.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.63,"heard":"しろ","score":1}
+    ],
+    "じ": [
+      {"file":"3c50ede695423558.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.46,"heard":"じ","score":1},
+      {"file":"cac8fbcf45d92c25.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.66,"heard":"g","score":1}
+    ],
+    "じかん": [
+      {"file":"450cb6a09594b9fe.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.02,"heard":"時間","score":1},
+      {"file":"c387d933f2ffe474.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.14,"heard":"時間","score":1}
+    ],
+    "じしょ": [
+      {"file":"9011505e135bed12.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.46,"heard":"辞書","score":1},
+      {"file":"d6000eb23c798d1a.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.92,"heard":"辞書","score":1}
+    ],
+    "じゃ": [
+      {"file":"30da1301a7e0683b.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.49,"heard":"じゃ","score":1},
+      {"file":"3b5994b1b6b2fff4.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.58,"heard":"じゃ","score":1}
+    ],
+    "じゅ": [
+      {"file":"6a9cee05a6a300d1.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.61,"heard":"10","score":1},
+      {"file":"4ef945a2188e6f0d.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.54,"heard":"10","score":1}
+    ],
+    "じゅう": [
+      {"file":"ba7139be54a650c9.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.75,"heard":"10","score":1},
+      {"file":"aa2e85f339f428e0.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.46,"heard":"10","score":1}
+    ],
+    "じょ": [
+      {"file":"ec00b6628ab6a4a1.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.56,"heard":"序","score":1},
+      {"file":"1c2295d4fe3b4c4c.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.54,"heard":"ジョー","score":1}
+    ],
+    "す": [
+      {"file":"8ea9c943f9d13693.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.63,"heard":"す","score":1},
+      {"file":"0dcd810fc1f2623d.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.66,"heard":"す","score":1}
+    ],
+    "すし": [
+      {"file":"dc4e4e15744c6872.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.06,"heard":"すし","score":1},
+      {"file":"468d9dfb89442718.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.92,"heard":"寿司","score":1}
+    ],
+    "ず": [
+      {"file":"a1ae1bc516ee0ca5.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.44,"heard":"ず","score":1},
+      {"file":"d76e3531fd8ba2a8.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.66,"heard":"ず","score":1}
+    ],
+    "せ": [
+      {"file":"fe99c2f7aec1b778.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.58,"heard":"せ","score":1},
+      {"file":"96ea41fdfc7c7713.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.63,"heard":"せ","score":1}
+    ],
+    "せんせい": [
+      {"file":"70d621001349e155.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.99,"heard":"先生","score":1},
+      {"file":"1b7e0dc6959e972d.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.9,"heard":"先生","score":1}
+    ],
+    "ぜ": [
+      {"file":"84c2298fd8a60877.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.51,"heard":"ぜ","score":1},
+      {"file":"ca9e48bb5471b7df.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.63,"heard":"ぜ","score":1}
+    ],
+    "そ": [
+      {"file":"04e17763638a640c.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.54,"heard":"そう","score":1},
+      {"file":"2f9c02b85c9be7e6.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.68,"heard":"そ","score":1}
+    ],
+    "そら": [
+      {"file":"23fe53e6bff6a59d.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.92,"heard":"そらー","score":1},
+      {"file":"eeadb3ddfc788516.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.68,"heard":"ソーラー","score":1}
+    ],
+    "ぞ": [
+      {"file":"c638a7da713637bd.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.46,"heard":"ぞ","score":1},
+      {"file":"87f9f6dea85a5627.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.56,"heard":"ぞ","score":1}
+    ],
+    "ぞう": [
+      {"file":"e174c91d92f13d7a.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.82,"heard":"ぞー","score":1},
+      {"file":"d62a6123d1dfc87f.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.66,"heard":"ぞー","score":1}
+    ],
+    "た": [
+      {"file":"0e33f5c98c51bb63.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.44,"heard":"た","score":1},
+      {"file":"d32f540b6bf1c20f.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.44,"heard":"た","score":1}
+    ],
+    "たべもの": [
+      {"file":"02608d08bb0deee7.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.21,"heard":"食べ物","score":1},
+      {"file":"8faed0185c9ac718.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.75,"heard":"食べ物","score":1}
+    ],
+    "だ": [
+      {"file":"6a2ed2a4a6e099a2.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.42,"heard":"だ","score":1},
+      {"file":"4e11d4ca945637bc.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.54,"heard":"だ","score":1}
+    ],
+    "ち": [
+      {"file":"6029f8e0397ebf10.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.58,"heard":"ち","score":1},
+      {"file":"52add46db733006c.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.49,"heard":"ち","score":1}
+    ],
+    "ちかてつ": [
+      {"file":"8e6274929917c99e.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.28,"heard":"地下鉄","score":1},
+      {"file":"215d3c852b2c0447.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.21,"heard":"地下鉄","score":1}
+    ],
+    "ちゃ": [
+      {"file":"a52f326d4af995f0.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.49,"heard":"ちゃっ","score":1},
+      {"file":"2aac69157ba5034f.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.54,"heard":"ちゃっ","score":1}
+    ],
+    "ちゅ": [
+      {"file":"b755c7da906551f2.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.51,"heard":"ちゅ","score":1},
+      {"file":"24242fcd94613126.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.54,"heard":"ちゅ","score":1}
+    ],
+    "ちょ": [
+      {"file":"9c02f52f27642e59.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.49,"heard":"ちょ","score":1},
+      {"file":"8644c4c1e5944686.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.49,"heard":"ちょ","score":1}
+    ],
+    "ちょっと": [
+      {"file":"bc37ec3acc4655e1.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.68,"heard":"ちょっと","score":1},
+      {"file":"056df18f1c5a2ab4.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.58,"heard":"ちょっと","score":1}
+    ],
+    "ぢ": [
+      {"file":"07116c53e72141c5.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.44,"heard":"じ","score":1},
+      {"file":"afd9474b53a1ee92.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.63,"heard":"じ","score":1}
+    ],
+    "つ": [
+      {"file":"b0f6247ce4d7cd18.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.58,"heard":"つ","score":1},
+      {"file":"5dfde0721962a497.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.54,"heard":"つ","score":1}
+    ],
+    "つき": [
+      {"file":"5cf571ec9fa9fca8.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.42,"heard":"月。","score":1},
+      {"file":"bcc46e12671c2fb9.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.85,"heard":"次","score":0.8}
+    ],
+    "づ": [
+      {"file":"3bf5b678b1a7ca8d.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.51,"heard":"ず","score":1},
+      {"file":"2dabe31dd9349d23.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.49,"heard":"ず","score":1}
+    ],
+    "て": [
+      {"file":"80363b29dc4b9204.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.51,"heard":"て","score":1},
+      {"file":"272bd55ea05d4162.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.39,"heard":"て","score":1}
+    ],
+    "てんぷら": [
+      {"file":"40b28e7489e1c6b0.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.09,"heard":"天ぷら","score":1},
+      {"file":"278213193791c412.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.18,"heard":"天ぷら","score":1}
+    ],
+    "で": [
+      {"file":"7c0b82f714dcbc34.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.51,"heard":"で","score":1},
+      {"file":"58d1411b4889c6f6.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.44,"heard":"で","score":1}
+    ],
+    "でんしゃ": [
+      {"file":"f6a96a0064dea996.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.11,"heard":"電車","score":1},
+      {"file":"ae4e242dbbb33d1e.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.78,"heard":"電車","score":1}
+    ],
+    "でんわ": [
+      {"file":"f403014aea076bb7.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.04,"heard":"電話","score":1},
+      {"file":"be219c41b4a04800.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.3,"heard":"電話","score":1}
+    ],
+    "と": [
+      {"file":"545d99b3d5f891f0.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.44,"heard":"と","score":1},
+      {"file":"2e1b2e16ebdacfad.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.39,"heard":"と","score":1}
+    ],
+    "とけい": [
+      {"file":"a427e62d1ae07e61.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.7,"heard":"ポケー","score":0.75},
+      {"file":"9650ed778c0278c7.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.75,"heard":"時計","score":1}
+    ],
+    "ともだち": [
+      {"file":"f43490f88cc92434.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.99,"heard":"友達","score":1},
+      {"file":"981049ef2e0d002a.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.06,"heard":"友達","score":1}
+    ],
+    "とり": [
+      {"file":"303227ff6124007c.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.94,"heard":"鳥","score":1},
+      {"file":"67a1270a16b818ab.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.9,"heard":"通り","score":1}
+    ],
+    "ど": [
+      {"file":"9e82cf4ef2887a33.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.46,"heard":"どう？","score":1},
+      {"file":"b19d90472f9438a3.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.51,"heard":"ど","score":1}
+    ],
+    "どうぞ": [
+      {"file":"aabb08f70660355a.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.94,"heard":"どうぞ","score":1},
+      {"file":"15ce0a8c52cd3fe3.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.92,"heard":"どうぞ","score":1}
+    ],
+    "な": [
+      {"file":"ef6fb811e9bd5e9f.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.49,"heard":"な","score":1},
+      {"file":"8bbf44a5f2074066.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.51,"heard":"な","score":1}
+    ],
+    "なまえ": [
+      {"file":"d38e4bbd71b4ab1f.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.73,"heard":"名前","score":1},
+      {"file":"e47be229ec682d7b.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.38,"heard":"名前","score":1}
+    ],
+    "に": [
+      {"file":"5d9bdee65404be52.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.54,"heard":"2","score":1},
+      {"file":"cfc537b118eeadce.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.56,"heard":"2","score":1}
+    ],
+    "にく": [
+      {"file":"fbafc5b69365c1d2.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.54,"heard":"肉","score":1},
+      {"file":"2d0b69acc3d3f71d.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.75,"heard":"肉","score":1}
+    ],
+    "にんじゃ": [
+      {"file":"1ecf518681b5e6d1.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.99,"heard":"忍者","score":1},
+      {"file":"7d893a8de130b903.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.87,"heard":"忍者","score":1}
+    ],
+    "ぬ": [
+      {"file":"f7926e5b212284f9.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.51,"heard":"ぬ","score":1},
+      {"file":"4e45c2b15a7b17c1.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.61,"heard":"ぬ","score":1}
+    ],
+    "ね": [
+      {"file":"931b48fbfab68de1.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.49,"heard":"ね","score":1},
+      {"file":"e831675605fc8711.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.58,"heard":"ね","score":1}
+    ],
+    "ねこ": [
+      {"file":"268c9fd906fc00be.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.85,"heard":"猫","score":1},
+      {"file":"0e094553e67c8ec9.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.11,"heard":"猫","score":1}
+    ],
+    "の": [
+      {"file":"81c4ded5c4b053b7.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.42,"heard":"の","score":1},
+      {"file":"c1a3e599f25cc4f9.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.54,"heard":"の","score":1}
+    ],
+    "は": [
+      {"file":"d4b290015b382f41.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.49,"heard":"は","score":1},
+      {"file":"949ae2b142e4f234.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.61,"heard":"は","score":1}
+    ],
+    "はし": [
+      {"file":"4d8c35d0eb8bf282.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.75,"heard":"橋","score":1},
+      {"file":"b2bc6eef375b04be.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.73,"heard":"はし","score":1}
+    ],
+    "はな": [
+      {"file":"8615630941d45021.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.78,"heard":"花","score":1},
+      {"file":"d78ccc7b24798543.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.7,"heard":"花","score":1}
+    ],
+    "ば": [
+      {"file":"25c53c82851ebbb5.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.51,"heard":"ば","score":1},
+      {"file":"f0da2939fe21f12f.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.44,"heard":"ば","score":1}
+    ],
+    "ぱ": [
+      {"file":"86d94681404155d5.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.39,"heard":"パー","score":1},
+      {"file":"e644e5ff0a903c95.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.39,"heard":"パー","score":1}
+    ],
+    "ひ": [
+      {"file":"71fcd0a792c16fbc.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.49,"heard":"日","score":1},
+      {"file":"c8ef19dfeb99655f.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.54,"heard":"日","score":1}
+    ],
+    "ひと": [
+      {"file":"cfd661aff5c0d5c3.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.92,"heard":"人","score":1},
+      {"file":"5a0c0ef3b1ee4ff5.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.56,"heard":"人","score":1}
+    ],
+    "び": [
+      {"file":"21cfc92a63048092.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.49,"heard":"B","score":1},
+      {"file":"72171ace579af116.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.39,"heard":"B","score":1}
+    ],
+    "ぴ": [
+      {"file":"1cf5ff2be518be1d.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.44,"heard":"ピー","score":1},
+      {"file":"8daa4fea36e49e93.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.42,"heard":"ピー","score":1}
+    ],
+    "ふ": [
+      {"file":"7cf921df2265ce33.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.49,"heard":"ふ","score":1},
+      {"file":"2dbd3a48bd27221d.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.56,"heard":"ふ","score":1}
+    ],
+    "ふね": [
+      {"file":"cee238c9f5f445c8.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.87,"heard":"船","score":1},
+      {"file":"64764cbbed398266.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.75,"heard":"船","score":1}
+    ],
+    "ぶ": [
+      {"file":"f4a1e8aec05da28d.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.49,"heard":"ぶ","score":1},
+      {"file":"1ba1ce22669f3418.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.56,"heard":"ぶ","score":1}
+    ],
+    "ぶどう": [
+      {"file":"ba424132f75d9d83.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.73,"heard":"ぶどう","score":1},
+      {"file":"cdace64d8c1e84eb.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.8,"heard":"ぶどう","score":1}
+    ],
+    "ぷ": [
+      {"file":"86e94f9cf0f20dc8.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.51,"heard":"ぷ","score":1},
+      {"file":"822403ac219b0b10.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.46,"heard":"プー","score":1}
+    ],
+    "へ": [
+      {"file":"831e84225aaa45ad.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.49,"heard":"へ","score":1},
+      {"file":"96171cba0a5c19fd.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.49,"heard":"へっ","score":1}
+    ],
+    "へび": [
+      {"file":"f769ed2641d1d639.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.68,"heard":"ヘビー","score":1},
+      {"file":"a2b4c96e6ebdbeff.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.73,"heard":"ヘビー","score":1}
+    ],
+    "べ": [
+      {"file":"a7b8831120490c1c.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.42,"heard":"べっ","score":1},
+      {"file":"9fc50ee54314128f.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.56,"heard":"べ","score":1}
+    ],
+    "ぺ": [
+      {"file":"291cc2b3e05bf891.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.44,"heard":"ぺ","score":1},
+      {"file":"613f4f35a62102ca.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.44,"heard":"ぺ","score":1}
+    ],
+    "ほ": [
+      {"file":"090a02aa8ab5d841.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.34,"heard":"ほ","score":1},
+      {"file":"0eaf7e44e369c867.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.42,"heard":"ほ","score":1}
+    ],
+    "ほし": [
+      {"file":"2d1ca24c5a4439c2.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.66,"heard":"星","score":1},
+      {"file":"424755bc8d6c5c31.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.75,"heard":"星","score":1}
+    ],
+    "ほん": [
+      {"file":"352a069052b6a121.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.42,"heard":"本","score":1},
+      {"file":"658636c0eed89425.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.61,"heard":"本","score":1}
+    ],
+    "ぼ": [
+      {"file":"44095cd13a4b13be.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.49,"heard":"ぼ","score":1},
+      {"file":"417852959bdaeb9f.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.49,"heard":"ぼっ","score":1}
+    ],
+    "ぼうし": [
+      {"file":"9d0ef04076f4b466.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.87,"heard":"帽子","score":1},
+      {"file":"75071d3790bd7295.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.73,"heard":"帽子","score":1}
+    ],
+    "ぽ": [
+      {"file":"d08790c213f49451.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.39,"heard":"ポ","score":1},
+      {"file":"d2f468ad05343d80.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.44,"heard":"ポ","score":1}
+    ],
+    "ま": [
+      {"file":"7d592112e418494c.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.51,"heard":"まっ","score":1},
+      {"file":"d2fae5381a220677.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.49,"heard":"ま","score":1}
+    ],
+    "まど": [
+      {"file":"e87395a52bd6fd1a.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.51,"heard":"窓","score":1},
+      {"file":"1fbffe25e47e000c.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.46,"heard":"窓","score":1}
+    ],
+    "み": [
+      {"file":"bd38703d4015316f.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.46,"heard":"み","score":1},
+      {"file":"3da89adc68e2ab0e.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.54,"heard":"み","score":1}
+    ],
+    "みかん": [
+      {"file":"0dba56c8fcbddeb6.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.87,"heard":"みかん","score":1},
+      {"file":"7500b14aeedd0afd.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.66,"heard":"みかん","score":1}
+    ],
+    "みず": [
+      {"file":"4b89633d9b286d83.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.68,"heard":"水","score":1},
+      {"file":"8c7c490422caebc4.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.56,"heard":"水","score":1}
+    ],
+    "みみ": [
+      {"file":"0e928aa839352aa1.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.61,"heard":"耳","score":1},
+      {"file":"b480bd5533c89e3b.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.82,"heard":"耳","score":1}
+    ],
+    "む": [
+      {"file":"0bbc9c351f32030e.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.54,"heard":"む","score":1},
+      {"file":"f9a8c48d8b106a8a.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.51,"heard":"む","score":1}
+    ],
+    "め": [
+      {"file":"f962f13527bb804b.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.51,"heard":"目","score":1},
+      {"file":"951c1c3a862b1345.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.46,"heard":"目","score":1}
+    ],
+    "めがね": [
+      {"file":"7b5b1d2a8bb795d5.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.66,"heard":"メガネ","score":1},
+      {"file":"94ea030a4526c9a9.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.54,"heard":"メガネ","score":1}
+    ],
+    "も": [
+      {"file":"52653200765d3e30.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.49,"heard":"も","score":1},
+      {"file":"b2757904cb728172.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.49,"heard":"も","score":1}
+    ],
+    "もも": [
+      {"file":"ff851b54849b0d97.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.44,"heard":"桃","score":1},
+      {"file":"cc0177ed199847cc.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.78,"heard":"桃","score":1}
+    ],
+    "や": [
+      {"file":"a309735c1eb5cc14.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.49,"heard":"やっ","score":1},
+      {"file":"9b694b568b8cceae.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.54,"heard":"や","score":1}
+    ],
+    "やきゅう": [
+      {"file":"8a55fd57a0bd1a24.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.97,"heard":"野球","score":1},
+      {"file":"61d43a9774c40dec.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.94,"heard":"野球","score":1}
+    ],
+    "やま": [
+      {"file":"75f3f58c20943772.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.82,"heard":"山","score":1},
+      {"file":"5759a6867327be18.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.99,"heard":"山","score":1}
+    ],
+    "ゆ": [
+      {"file":"acf63821ad8e8251.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.56,"heard":"ゆ","score":1},
+      {"file":"7a4d93a46f00eac1.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.61,"heard":"ゆ","score":1}
+    ],
+    "ゆき": [
+      {"file":"61a5cd9d7aff192d.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.92,"heard":"ゆき","score":1},
+      {"file":"115b5c457352ba4f.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.11,"heard":"ゆき","score":1}
+    ],
+    "よ": [
+      {"file":"98af75bc394ff96c.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.54,"heard":"よ","score":1},
+      {"file":"50f0db79732f2072.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.51,"heard":"よ","score":1}
+    ],
+    "ら": [
+      {"file":"fa73efc7cb41b268.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.49,"heard":"لا.","score":1},
+      {"file":"3441a7dac0e29964.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.44,"heard":"ラ","score":1}
+    ],
+    "り": [
+      {"file":"61db481f3ece0196.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.49,"heard":"理","score":1},
+      {"file":"c92de69ade8b65ae.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.49,"heard":"理","score":1}
+    ],
+    "りんご": [
+      {"file":"d525a1c823fbd28f.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.16,"heard":"りんご","score":1},
+      {"file":"640a67e6fa514e95.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.66,"heard":"りんご","score":1}
+    ],
+    "る": [
+      {"file":"bf556b7fe970ff71.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.49,"heard":"る","score":1},
+      {"file":"a09b01adccbd4d66.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.54,"heard":"る","score":1}
+    ],
+    "れ": [
+      {"file":"93e010d14db0edba.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.46,"heard":"れ","score":1},
+      {"file":"9f32a8887354b2c9.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.51,"heard":"れ","score":1}
+    ],
+    "ろ": [
+      {"file":"50e681820141ed7e.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.46,"heard":"ろ","score":1},
+      {"file":"1c7731bbd6530f53.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.49,"heard":"ろ","score":1}
+    ],
+    "わ": [
+      {"file":"afbfde173e557d06.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.46,"heard":"は","score":1},
+      {"file":"387c9cf0de5398ca.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.51,"heard":"は","score":1}
+    ],
+    "を": [
+      {"file":"d9d081f1c9124728.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.46,"heard":"お","score":1},
+      {"file":"015b710c6d041d4f.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.44,"heard":"お","score":1}
+    ],
+    "ん": [
+      {"file":"01bdfe2d7d90a71a.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.42,"heard":"うん","score":1},
+      {"file":"e5ab61284888f776.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.42,"heard":"ん","score":1}
+    ],
+    "ア": [
+      {"file":"20c003d242a34d76.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.42,"heard":"あ","score":1},
+      {"file":"473ae0f05fe065c9.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.44,"heard":"あ","score":1}
+    ],
+    "アイス": [
+      {"file":"f6d1ee219e4f4581.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.68,"heard":"アイス","score":1},
+      {"file":"f13556343135f00b.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.14,"heard":"アイス","score":1}
+    ],
+    "アイスクリーム": [
+      {"file":"c4196f2905d3bded.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.23,"heard":"アイスクリーム","score":1},
+      {"file":"273dab8c6cc945ac.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.59,"heard":"アイスクリーム","score":1}
+    ],
+    "イ": [
+      {"file":"24d237ffc7f45a5c.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.42,"heard":"い","score":1},
+      {"file":"2932ccf862193db1.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.44,"heard":"い","score":1}
+    ],
+    "ウ": [
+      {"file":"286f3ab1b4c0d93d.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.42,"heard":"う","score":1},
+      {"file":"fcb51350e5c9d04b.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.44,"heard":"う","score":1}
+    ],
+    "エ": [
+      {"file":"abf22c61ca4384b7.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.37,"heard":"え","score":1},
+      {"file":"09979803737a7e9e.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.39,"heard":"え?","score":1}
+    ],
+    "エアコン": [
+      {"file":"267e25d90cd3ba1b.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.99,"heard":"エアコン","score":1},
+      {"file":"5a86e8bc4ec27292.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.11,"heard":"エアコン","score":1}
+    ],
+    "オ": [
+      {"file":"807b3baca1217f1d.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.37,"heard":"お","score":1},
+      {"file":"2ec77b766f77ee66.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.46,"heard":"お","score":1}
+    ],
+    "オレンジ": [
+      {"file":"b7a0741ffdf3894e.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.11,"heard":"オレンジ","score":1},
+      {"file":"238614888e0e465b.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.06,"heard":"オレンジ","score":1}
+    ],
+    "カ": [
+      {"file":"0d7dc11dfe442d1d.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.46,"heard":"か","score":1},
+      {"file":"380d1a76491e803a.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.46,"heard":"か","score":1}
+    ],
+    "カヌー": [
+      {"file":"7c9c60f7a3114b48.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.92,"heard":"カヌー","score":1},
+      {"file":"1b9853b2d041ae56.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.92,"heard":"カーヌー","score":1}
+    ],
+    "カメラ": [
+      {"file":"c41c06ff0377ece0.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.66,"heard":"カメラ","score":1},
+      {"file":"c65cc80fbd4870b0.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.06,"heard":"カメラ","score":1}
+    ],
+    "カラオケ": [
+      {"file":"afe84189aa5d9e76.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.61,"heard":"カラオケ","score":1},
+      {"file":"f550139195db8c68.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.59,"heard":"カラオケ","score":1}
+    ],
+    "ガ": [
+      {"file":"f299cc0bd31a0cb0.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.51,"heard":"が","score":1},
+      {"file":"96d3b856d45f1206.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.51,"heard":"が","score":1}
+    ],
+    "キ": [
+      {"file":"1313be144566f9be.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.44,"heard":"キ","score":1},
+      {"file":"d386fd5ae6da6a24.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.42,"heard":"キー","score":1}
+    ],
+    "ギ": [
+      {"file":"ef14c3164118ad5d.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.42,"heard":"ぎ","score":1},
+      {"file":"6c1f9587d95f6735.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.54,"heard":"ぎっ","score":1}
+    ],
+    "ギター": [
+      {"file":"1202b12b28cf5e7f.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.06,"heard":"ギター","score":1},
+      {"file":"6f7d54ee17e7d789.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.21,"heard":"ギター","score":1}
+    ],
+    "ク": [
+      {"file":"3cebd1c02b4a1f8e.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.49,"heard":"く","score":1},
+      {"file":"978127738da446a3.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.49,"heard":"く。","score":1}
+    ],
+    "クリスマス": [
+      {"file":"194dccca4093a7c6.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.06,"heard":"クリスマス","score":1},
+      {"file":"5bfcff4d45962276.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.11,"heard":"クリスマス","score":1}
+    ],
+    "クリーム": [
+      {"file":"436aba8409178503.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.09,"heard":"クリーム","score":1},
+      {"file":"4b53e009f50eeb2f.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.09,"heard":"クリーム","score":1}
+    ],
+    "グ": [
+      {"file":"4356aa470cccbf9e.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.42,"heard":"グ","score":1},
+      {"file":"c1507572c32de218.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.49,"heard":"グ","score":1}
+    ],
+    "ケ": [
+      {"file":"1c656064c0f2f020.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.42,"heard":"け","score":1},
+      {"file":"401d589f099d4f8a.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.51,"heard":"け","score":1}
+    ],
+    "ケーキ": [
+      {"file":"6bb18e7569352060.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.56,"heard":"ケーキ","score":1},
+      {"file":"7211a6df8976fa7f.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.87,"heard":"ケーキ","score":1}
+    ],
+    "ゲ": [
+      {"file":"439af0cb630edfe8.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.49,"heard":"げ","score":1},
+      {"file":"d33f083f78834d5b.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.51,"heard":"げ","score":1}
+    ],
+    "ゲーム": [
+      {"file":"7797d9c7505e1571.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.78,"heard":"ゲーム","score":1},
+      {"file":"4ee1e5c82b30026b.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.66,"heard":"ゲーム","score":1}
+    ],
+    "コ": [
+      {"file":"cb12d2e8646fa1ae.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.44,"heard":"子","score":1},
+      {"file":"1f8d74d7e70985b6.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.49,"heard":"こ","score":1}
+    ],
+    "コート": [
+      {"file":"2e4db385b7af2bb6.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.06,"heard":"コート","score":1},
+      {"file":"a7aaa09789478275.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.14,"heard":"コート","score":1}
+    ],
+    "コーヒー": [
+      {"file":"0467c8e7d1926b2d.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.06,"heard":"コーヒー","score":1},
+      {"file":"80175bad0ff17385.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.8,"heard":"コーヒー","score":1}
+    ],
+    "ゴ": [
+      {"file":"9fac921818c59da7.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.51,"heard":"5","score":1},
+      {"file":"1a1a80a9f47ca4f8.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.37,"heard":"5","score":1}
+    ],
+    "ゴルフ": [
+      {"file":"e2e7cb1330e95f5c.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.97,"heard":"ゴルフ","score":1},
+      {"file":"9ff5dd796e4edae4.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.58,"heard":"ゴルフ","score":1}
+    ],
+    "サ": [
+      {"file":"77379d53f78e4202.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.58,"heard":"さあ","score":1},
+      {"file":"837f98e10efca162.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.73,"heard":"さあ","score":1}
+    ],
+    "サッカー": [
+      {"file":"af9778f39295256a.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.33,"heard":"サッカー","score":1},
+      {"file":"436af18cc3367edc.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.8,"heard":"サッカー","score":1}
+    ],
+    "サラダ": [
+      {"file":"7cc5c0ee2a97ec0d.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.75,"heard":"サラダ","score":1},
+      {"file":"171a007fb1fc2478.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.9,"heard":"サラダ","score":1}
+    ],
+    "ザ": [
+      {"file":"c2fe822c48f54b72.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.56,"heard":"ザ","score":1},
+      {"file":"dc8dda081f8862b7.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.56,"heard":"ザ・","score":1}
+    ],
+    "シ": [
+      {"file":"7926811d76cf913b.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.58,"heard":"し","score":1},
+      {"file":"dc5130d17db67154.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.68,"heard":"死","score":1}
+    ],
+    "シャ": [
+      {"file":"1531951d3b93cd9b.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.56,"heard":"しゃ","score":1},
+      {"file":"d15e4c794703a8c9.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.61,"heard":"シャア","score":1}
+    ],
+    "シャツ": [
+      {"file":"ff7a1c94c4319bf1.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.56,"heard":"シャツ","score":1},
+      {"file":"ce828951663f69f0.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.66,"heard":"シャツ","score":1}
+    ],
+    "シャワー": [
+      {"file":"1aa4bd2f8301fb81.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.78,"heard":"シャワー","score":1},
+      {"file":"f5b0fd622a09e323.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.7,"heard":"さわー","score":0.8}
+    ],
+    "シュ": [
+      {"file":"27b8bd375eb3d1fe.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.63,"heard":"しゅ","score":1},
+      {"file":"2db2a4caaae04523.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.63,"heard":"しゅ","score":1}
+    ],
+    "ショ": [
+      {"file":"14b6703b219908ac.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.56,"heard":"書","score":1},
+      {"file":"7e752f4d8b6caad0.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.58,"heard":"しょ","score":1}
+    ],
+    "ジ": [
+      {"file":"fb64aef31cbb32e8.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.58,"heard":"じ","score":1},
+      {"file":"d60e6cedb220cb66.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.61,"heard":"じ","score":1}
+    ],
+    "ジュ": [
+      {"file":"fdda4452b92a3a8a.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.54,"heard":"10","score":1},
+      {"file":"0932f5560a124037.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.49,"heard":"10","score":1}
+    ],
+    "ジュース": [
+      {"file":"cd376a6fd9b0559a.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.8,"heard":"ジュース","score":1},
+      {"file":"9b36f0fce89d97c0.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.92,"heard":"ジュース","score":1}
+    ],
+    "ス": [
+      {"file":"87b5e1b43e37e955.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.56,"heard":"す","score":1},
+      {"file":"2af0569dd2a29fb7.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.66,"heard":"す","score":1}
+    ],
+    "スカート": [
+      {"file":"49f18daef7533fd9.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.9,"heard":"スカート","score":1},
+      {"file":"6efe9c68effe81f7.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.04,"heard":"スカート","score":1}
+    ],
+    "スキー": [
+      {"file":"612ada65b2231e54.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.66,"heard":"好き","score":1},
+      {"file":"93bc3b655117f1b7.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.97,"heard":"好き","score":1}
+    ],
+    "スポーツ": [
+      {"file":"771b8845b9259753.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.82,"heard":"スポーツ","score":1},
+      {"file":"d5c9de42681c50fd.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.14,"heard":"スポーツ","score":1}
+    ],
+    "スーツ": [
+      {"file":"58bc9f5851479608.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.14,"heard":"スーツ","score":1},
+      {"file":"a644a535e9346281.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.09,"heard":"スーツ","score":1}
+    ],
+    "ズ": [
+      {"file":"9fd8c64531f4c383.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.49,"heard":"ず","score":1},
+      {"file":"5be870aeee8f5f23.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.56,"heard":"図","score":1}
+    ],
+    "セ": [
+      {"file":"71ad29778c74b86f.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.61,"heard":"せ","score":1},
+      {"file":"269405ab0365d80c.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.63,"heard":"せ","score":1}
+    ],
+    "セーター": [
+      {"file":"1d258af72f72b9ce.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.99,"heard":"セーター","score":1},
+      {"file":"1e6c528302d3f734.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.16,"heard":"せーたー","score":1}
+    ],
+    "ゼ": [
+      {"file":"815e3b6ba4ee5d7a.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.49,"heard":"ぜ","score":1},
+      {"file":"d95dfe1a2d663e3e.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.61,"heard":"ぜ","score":1}
+    ],
+    "ソ": [
+      {"file":"34e7d6ec62c931f9.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.61,"heard":"そう","score":1},
+      {"file":"289e897aa126c028.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.61,"heard":"そう","score":1}
+    ],
+    "ゾ": [
+      {"file":"77477293536ad70f.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.68,"heard":"ぞ","score":1},
+      {"file":"07992d5aa0ef0eff.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.56,"heard":"ぞ","score":1}
+    ],
+    "タ": [
+      {"file":"83972ce082366c71.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.46,"heard":"た","score":1},
+      {"file":"a6ad876d94c67be1.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.51,"heard":"た","score":1}
+    ],
+    "タイヤ": [
+      {"file":"f1424d502087a4dd.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.66,"heard":"タイヤ","score":1},
+      {"file":"ad2f934965961b75.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.66,"heard":"タイヤ","score":1}
+    ],
+    "タクシー": [
+      {"file":"2f7d873867b18ded.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.11,"heard":"タクシー","score":1},
+      {"file":"9d12e38685794400.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.18,"heard":"タクシー","score":1}
+    ],
+    "ダ": [
+      {"file":"2cf019c37128c0b2.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.58,"heard":"だ","score":1},
+      {"file":"e11d5e28b0f19b83.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.54,"heard":"だ","score":1}
+    ],
+    "チ": [
+      {"file":"ed9b803fd66277e0.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.58,"heard":"ち","score":1},
+      {"file":"08806bc268bbb6cb.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.54,"heard":"チ","score":1}
+    ],
+    "チョ": [
+      {"file":"2b43ba3b5deaf9e2.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.44,"heard":"ちょ","score":1},
+      {"file":"7ea51a4b66d7a8dc.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.44,"heard":"ちょ","score":1}
+    ],
+    "チョコレート": [
+      {"file":"039b4965a5903fde.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.4,"heard":"チョコレート","score":1},
+      {"file":"534e5d1d4c7ea5ec.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.5,"heard":"チョコレート","score":1}
+    ],
+    "チーズ": [
+      {"file":"9a6f69afc018593f.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.58,"heard":"チーズ","score":1},
+      {"file":"a3ee8ae7d8dfcd1f.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.8,"heard":"チーズ","score":1}
+    ],
+    "ツ": [
+      {"file":"ae8d1aafbead38ea.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.51,"heard":"つ","score":1},
+      {"file":"c0eaf53615cd1ed5.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.58,"heard":"つ","score":1}
+    ],
+    "テ": [
+      {"file":"23f9ea991479d9cd.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.44,"heard":"て","score":1},
+      {"file":"f334725e51b6a82a.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.51,"heard":"て","score":1}
+    ],
+    "テニス": [
+      {"file":"fd2ec8084aacbc33.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.11,"heard":"テニス","score":1},
+      {"file":"c1a70a9fd33a2d3b.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.92,"heard":"テニス","score":1}
+    ],
+    "テレビ": [
+      {"file":"479f6b346f0379f0.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.85,"heard":"テレビ","score":1},
+      {"file":"c51d7a0f9710ddcb.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.61,"heard":"テレビ","score":1}
+    ],
+    "テーブル": [
+      {"file":"1389ade5c5664072.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.09,"heard":"テーブル","score":1},
+      {"file":"b8c8a85d02418d42.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.94,"heard":"テーブル","score":1}
+    ],
+    "デ": [
+      {"file":"35e8b535e44e0d02.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.42,"heard":"で","score":1},
+      {"file":"e083338131daae9c.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.54,"heard":"で","score":1}
+    ],
+    "デザート": [
+      {"file":"7cbacc0fdbb176d0.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.68,"heard":"デザート","score":1},
+      {"file":"c8fc2491e7d9d594.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.47,"heard":"デザート","score":1}
+    ],
+    "ト": [
+      {"file":"068d97c8bfee592b.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.44,"heard":"と","score":1},
+      {"file":"ab96ae0dae565496.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.42,"heard":"と、","score":1}
+    ],
+    "トイレ": [
+      {"file":"d7078774e6ccb7d8.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.7,"heard":"トイレ","score":1},
+      {"file":"1e60488e65377113.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.02,"heard":"トイレ","score":1}
+    ],
+    "トマト": [
+      {"file":"2d18f795e38fc9f0.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.75,"heard":"トマト","score":1},
+      {"file":"4c79576069e9ab5d.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.99,"heard":"トマト","score":1}
+    ],
+    "ド": [
+      {"file":"c039ca1b3a8dbd1d.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.44,"heard":"ど","score":1},
+      {"file":"a37f96f1d26dcf1c.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.42,"heard":"ド","score":1}
+    ],
+    "ドア": [
+      {"file":"9678e108b86c1839.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.63,"heard":"ドア","score":1},
+      {"file":"d849af427c17dee5.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.9,"heard":"ドア。","score":1}
+    ],
+    "ナ": [
+      {"file":"1735a92fc765c8b3.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.46,"heard":"な","score":1},
+      {"file":"eea6644c6f556ce5.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.49,"heard":"な","score":1}
+    ],
+    "ナイフ": [
+      {"file":"adb0181ad3fab474.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.63,"heard":"ナイフ","score":1},
+      {"file":"96ddae6b487f311f.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.94,"heard":"ナイフ","score":1}
+    ],
+    "ニ": [
+      {"file":"12da8d203efb6bcb.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.56,"heard":"2","score":1},
+      {"file":"4a11da23352aaa70.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.49,"heard":"2","score":1}
+    ],
+    "ニュ": [
+      {"file":"1d07073226967796.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.46,"heard":"にゅ","score":1},
+      {"file":"29afa0db38b0e106.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.44,"heard":"ニュー","score":1}
+    ],
+    "ニュース": [
+      {"file":"34fed5168b4c0f18.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.68,"heard":"ニュース","score":1},
+      {"file":"b17733fd07be431b.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.9,"heard":"ニュース","score":1}
+    ],
+    "ヌ": [
+      {"file":"7f4a50782b5b9fbd.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.56,"heard":"ぬ","score":1},
+      {"file":"45510e45c3ac2bc1.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.54,"heard":"ぬ","score":1}
+    ],
+    "ネ": [
+      {"file":"ffe65a6d2f761570.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.46,"heard":"ね","score":1},
+      {"file":"c723e0af5869b760.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.54,"heard":"ね","score":1}
+    ],
+    "ネクタイ": [
+      {"file":"490e6adfd84d0c50.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.06,"heard":"ネクタイ","score":1},
+      {"file":"1e31a6557429658b.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.66,"heard":"ネクタイ","score":1}
+    ],
+    "ノ": [
+      {"file":"895318832b8015ad.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.49,"heard":"の","score":1},
+      {"file":"6720e757e526268c.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.51,"heard":"の","score":1}
+    ],
+    "ノート": [
+      {"file":"f627bdc37a881f02.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.92,"heard":"ノート","score":1},
+      {"file":"1a84ec0bdf8ab512.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.87,"heard":"ノート","score":1}
+    ],
+    "ハ": [
+      {"file":"ed857bfd0782fb6d.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.44,"heard":"は","score":1},
+      {"file":"f23c602205099679.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.56,"heard":"は","score":1}
+    ],
+    "ハム": [
+      {"file":"3c6164acfd32cff4.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.7,"heard":"ハム","score":1},
+      {"file":"05e6b2448c943033.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.94,"heard":"ハム","score":1}
+    ],
+    "バ": [
+      {"file":"7eff70bfc7ae3cc9.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.58,"heard":"ば","score":1},
+      {"file":"48c5e109be094635.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.49,"heard":"ば","score":1}
+    ],
+    "バス": [
+      {"file":"20c4c2ba306555b3.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.9,"heard":"バス","score":1},
+      {"file":"c0f16b2e2a953af8.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.7,"heard":"バス","score":1}
+    ],
+    "パ": [
+      {"file":"29bf0002bbed58a6.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.49,"heard":"パー","score":1},
+      {"file":"a94c54985c4996d0.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.39,"heard":"パー","score":1}
+    ],
+    "パン": [
+      {"file":"f7ad2e88232da584.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.7,"heard":"パン","score":1},
+      {"file":"8f3eb099007c3b85.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.37,"heard":"パン","score":1}
+    ],
+    "ヒ": [
+      {"file":"225fcacc60433a13.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.49,"heard":"火","score":1},
+      {"file":"d8f4e89cd31f5cbd.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.56,"heard":"火","score":1}
+    ],
+    "ビ": [
+      {"file":"04a790ae38f1424d.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.66,"heard":"B","score":1},
+      {"file":"80754dd772c8e4da.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.56,"heard":"B","score":1}
+    ],
+    "ビール": [
+      {"file":"08ae466dbac667e4.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.54,"heard":"ビール","score":1},
+      {"file":"ea9868d7dbbdf22a.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.68,"heard":"ビール","score":1}
+    ],
+    "ピ": [
+      {"file":"3a7c078f8f606de8.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.46,"heard":"ぴ","score":1},
+      {"file":"26d8572f7bfe882a.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.44,"heard":"P","score":1}
+    ],
+    "ピザ": [
+      {"file":"acf74c1557edf3a2.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.75,"heard":"ピザ","score":1},
+      {"file":"7bb3b6ec338f6abf.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.61,"heard":"ピザ","score":1}
+    ],
+    "フ": [
+      {"file":"b7aca468a26738c1.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.54,"heard":"ふ","score":1},
+      {"file":"ab2f198583c7ac3e.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.54,"heard":"ふ","score":1}
+    ],
+    "ブ": [
+      {"file":"8f030cf4473ee3b7.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.61,"heard":"ブッ","score":1},
+      {"file":"cfdb2cfacbbe5501.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.54,"heard":"ぶ","score":1}
+    ],
+    "プ": [
+      {"file":"94914222c8baca73.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.46,"heard":"ぷ","score":1},
+      {"file":"10ffc6efa4a54513.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.42,"heard":"プ","score":1}
+    ],
+    "プール": [
+      {"file":"95370fb5584535c9.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.58,"heard":"プール","score":1},
+      {"file":"7b4849193385fb14.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.06,"heard":"プール","score":1}
+    ],
+    "ヘ": [
+      {"file":"8ab237c56b5168ee.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.46,"heard":"へっ","score":1},
+      {"file":"0d0fbf783dc23877.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.56,"heard":"へっ","score":1}
+    ],
+    "ベ": [
+      {"file":"e922a1c3b6d59e4a.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.46,"heard":"べ","score":1},
+      {"file":"322271b6221b598d.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.49,"heard":"べ","score":1}
+    ],
+    "ペ": [
+      {"file":"81a96bdca5207a82.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.49,"heard":"ぺ","score":1},
+      {"file":"c93a89acb0fde4d6.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.42,"heard":"ぺ","score":1}
+    ],
+    "ペン": [
+      {"file":"de8b0b7a3c14b486.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.37,"heard":"ペン。","score":1},
+      {"file":"9bbc3f487f8d5bac.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.39,"heard":"ぺん","score":1}
+    ],
+    "ホ": [
+      {"file":"1d09a118e5e96fdc.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.39,"heard":"ほ","score":1},
+      {"file":"20a04aca3e94bed8.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.49,"heard":"ほ","score":1}
+    ],
+    "ホテル": [
+      {"file":"1f37183be78cba2d.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.66,"heard":"ホテル","score":1},
+      {"file":"6b5ad15f17c0c98c.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.58,"heard":"ホテル","score":1}
+    ],
+    "ボ": [
+      {"file":"4bd202a797a31392.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.51,"heard":"ぼ","score":1},
+      {"file":"1c2a05726a497d70.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.51,"heard":"ぼ","score":1}
+    ],
+    "ボール": [
+      {"file":"857000f0c578d790.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.85,"heard":"ボール","score":1},
+      {"file":"6bdad99be3d0c4c8.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.82,"heard":"ボール","score":1}
+    ],
+    "ポ": [
+      {"file":"15ad5f7ebbf37635.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.44,"heard":"ポー","score":1},
+      {"file":"41650e6974c6768c.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.46,"heard":"ポッ","score":1}
+    ],
+    "マ": [
+      {"file":"931a28de08926cb6.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.54,"heard":"ま","score":1},
+      {"file":"5fb7cd65746703a2.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.54,"heard":"ま","score":1}
+    ],
+    "ミ": [
+      {"file":"9badcec5bdee3f03.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.54,"heard":"み","score":1},
+      {"file":"fe9296f02b9ceed2.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.51,"heard":"み","score":1}
+    ],
+    "ミルク": [
+      {"file":"a9a65661710239e7.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.61,"heard":"ミルク","score":1},
+      {"file":"dff10d5d98a16321.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.66,"heard":"ミルク","score":1}
+    ],
+    "ム": [
+      {"file":"8f2ce21a2a42695e.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.42,"heard":"む","score":1},
+      {"file":"afcfbb300e1db112.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.51,"heard":"無","score":1}
+    ],
+    "メ": [
+      {"file":"1892c2d338622b46.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.56,"heard":"目","score":1},
+      {"file":"b889b9089251ad60.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.51,"heard":"目","score":1}
+    ],
+    "メロン": [
+      {"file":"8a1ab418fb16a589.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.54,"heard":"メロン","score":1},
+      {"file":"531c16fa31a440ac.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.46,"heard":"メロン","score":1}
+    ],
+    "モ": [
+      {"file":"54bf3fe9530322eb.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.39,"heard":"も","score":1},
+      {"file":"6dc979ca3ace4152.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.51,"heard":"も","score":1}
+    ],
+    "ヤ": [
+      {"file":"ae7e209334078eff.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.61,"heard":"や","score":1},
+      {"file":"071dafd931f431bb.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.54,"heard":"やっ","score":1}
+    ],
+    "ユ": [
+      {"file":"1f6ecc9697f1dcb6.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.54,"heard":"ゆう","score":1},
+      {"file":"58866578ece08607.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.51,"heard":"ゆ","score":1}
+    ],
+    "ヨ": [
+      {"file":"a174ade61fe590f8.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.51,"heard":"よ","score":1},
+      {"file":"3fb4fb34fedd5c2a.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.49,"heard":"よ","score":1}
+    ],
+    "ヨット": [
+      {"file":"628213109479634d.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.73,"heard":"よっと","score":1},
+      {"file":"f0a8182c3ef084f1.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.16,"heard":"ヨット","score":1}
+    ],
+    "ラ": [
+      {"file":"7e84cf044e4c5857.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.46,"heard":"ら","score":1},
+      {"file":"732202759c31f632.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.54,"heard":"ラ","score":1}
+    ],
+    "リ": [
+      {"file":"78d525dbea094a63.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.54,"heard":"理","score":1},
+      {"file":"3e3c7f69dece2f52.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.49,"heard":"理","score":1}
+    ],
+    "ル": [
+      {"file":"1ebb7ac274debc58.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.49,"heard":"る","score":1},
+      {"file":"042b8bdbab009726.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.51,"heard":"る","score":1}
+    ],
+    "レ": [
+      {"file":"64abf32a2d4768a0.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.51,"heard":"れ","score":1},
+      {"file":"5607266e00976750.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.54,"heard":"れ","score":1}
+    ],
+    "レモン": [
+      {"file":"829b66eff8ee4e95.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.75,"heard":"レモン","score":1},
+      {"file":"a08be22135277cb3.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.61,"heard":"レモン","score":1}
+    ],
+    "ロ": [
+      {"file":"248a2118acbef7c3.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.46,"heard":"ろ","score":1},
+      {"file":"508b61208c47c6a9.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.49,"heard":"ろ","score":1}
+    ],
+    "ワ": [
+      {"file":"23b1791dac6be5bf.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.49,"heard":"は","score":1},
+      {"file":"9948b46e0ad220ed.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.49,"heard":"わっ","score":1}
+    ],
+    "ワイン": [
+      {"file":"40acd2784cfacc77.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.56,"heard":"ワイン","score":1},
+      {"file":"98cebfe0c9d73cba.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.14,"heard":"ワイン","score":1}
+    ],
+    "ン": [
+      {"file":"99e8160defccdbc0.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.46,"heard":"ん","score":1},
+      {"file":"370e8c6bbf46d194.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.51,"heard":"ん","score":1}
+    ]
+  }
+}

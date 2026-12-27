@@ -27,8 +27,8 @@ const voices = readVoices(lang);
 const clips = (text: string) => clipsOf(voices, text).filter((c) => existsSync(audioFile(lang, c.file)));
 
 const wrong = problems(texts, path, !language(lang).noSpaces);
-const mute = toSay(texts).filter((x) => !clips(x.text).length).length;
-const alone = toSay(texts).filter((x) => clips(x.text).length === 1).length;
+const mute = toSay(texts, lang).filter((x) => !clips(x.text).length).length;
+const alone = toSay(texts, lang).filter((x) => clips(x.text).length === 1).length;
 if (!texts.length) wrong.push(`there is nothing in content/${lang}`);
 if (mute && !flags.includes("--silent")) wrong.push(`${mute} sentences or cards have no voice: npm run catalog:voice -- ${lang}`);
 if (wrong.length) {
@@ -93,7 +93,7 @@ async function files() {
   const ids = [...new Set(texts.flatMap((t) => [t.cover, ...t.sentences.map((s) => s.image)]).filter((x): x is string => !!x))];
   const newPictures = ids.filter((id) => !pictures.has(pictureName(id).split("/")[1]));
   await inParallel(newPictures, async (id) => upload(pictureName(id), await picture(id), "image/webp"));
-  const sound = [...new Set(toSay(texts).flatMap((x) => clips(x.text).map((c) => c.file)))].filter((f) => !sounds.has(f));
+  const sound = [...new Set(toSay(texts, lang).flatMap((x) => clips(x.text).map((c) => c.file)))].filter((f) => !sounds.has(f));
   await inParallel(sound, (f) => upload(`${lang}/${f}`, readFileSync(audioFile(lang, f)), "audio/mpeg"));
   console.log(`${ids.length} pictures (${newPictures.length} new), ${sound.length} new voices`);
 }

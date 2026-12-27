@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { piecesOfRow, soundsLike } from "../../scripts/catalog/rows.mts";
+import { piecesOfRow, soundIn, soundsLike } from "../../scripts/catalog/rows.mts";
 import { nextTake, takesOf } from "@/lib/voices";
 
 const two = (name: string) => ({ audio_path: `${name}/1`, audio_path_2: `${name}/2` });
@@ -39,10 +39,16 @@ describe("letters recited in a row", () => {
     expect(piecesOfRow(row)).toEqual([[24, 83], [144, 206]]);
   });
 
+  it("compares with how it sounds: the kana of a kanji, and Hangul as it is", () => {
+    expect(soundIn("ja", "火", "{火|ひ}")).toBe("ひ");
+    expect(soundIn("ko", "가", "{가|ga}")).toBe("가");
+    expect(soundIn("zh", "三人", "{三|sān}{人|rén}")).toBe("sānrén");
+  });
+
   it("judges by the sound, however it was written", () => {
-    for (const [sound, heard, lang] of [["サ", "さあ。", "ja"], ["ひ", "ひっ！", "ja"], ["そ", "そう。", "ja"], ["ん", "うん。", "ja"], ["わ", "は、", "ja"], ["ねこ", "ネコ", "ja"], ["아", "아...", "ko"], ["rì", "Rì.", "zh"], ["huǒshān", "huǒ shān", "zh"]])
+    for (const [sound, heard, lang] of [["サ", "さあ。", "ja"], ["ひ", "ひっ！", "ja"], ["そ", "そう。", "ja"], ["ん", "うん。", "ja"], ["わ", "は、", "ja"], ["ねこ", "ネコ", "ja"], ["아", "아...", "ko"], ["애", "에", "ko"], ["외", "왜.", "ko"], ["옷", "옫", "ko"], ["안녕하세요", "안녕하세요.", "ko"], ["rì", "Rì.", "zh"], ["huǒshān", "huǒ shān", "zh"]])
       expect(soundsLike(sound, heard, lang), `${sound} ${heard}`).toBe(1);
-    for (const [sound, heard, lang] of [["い", "え？", "ja"], ["は", "はい。", "ja"], ["ほ", "はあ。", "ja"], ["あ", "", "ja"], ["어", "오", "ko"], ["shì", "sì", "zh"], ["shān", "sān", "zh"], ["mǎi", "mài", "zh"]])
+    for (const [sound, heard, lang] of [["い", "え？", "ja"], ["は", "はい。", "ja"], ["ほ", "はあ。", "ja"], ["あ", "", "ja"], ["어", "오", "ko"], ["차", "자", "ko"], ["가", "까", "ko"], ["shì", "sì", "zh"], ["shān", "sān", "zh"], ["mǎi", "mài", "zh"]])
       expect(soundsLike(sound, heard, lang), `${sound} ${heard}`).toBe(0);
   });
 });

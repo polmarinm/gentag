@@ -1,0 +1,348 @@
+{
+  "readers": [
+    {"model":"google/gemini-3.8-flash-tts","voice":"Kore","speed":1},
+    {"model":"google/gemini-3.8-flash-lite-tts","voice":"Puck","speed":1}
+  ],
+  "clips": {
+    "가": [
+      {"file":"6812347ebcd62ac0.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.51,"heard":"가","score":1},
+      {"file":"f1f4fcd42fb7f74f.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.85,"heard":"가","score":1}
+    ],
+    "가수": [
+      {"file":"af2939e7b20b4e5f.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.06,"heard":"가수","score":1},
+      {"file":"783a737c3bb67fa0.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.73,"heard":"가수","score":1}
+    ],
+    "가위": [
+      {"file":"f4c141c05f9e6995.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.73,"heard":"가위","score":1},
+      {"file":"ea395016e2d5bc21.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.82,"heard":"가위","score":1}
+    ],
+    "감사합니다": [
+      {"file":"6ffead236b46efd6.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.92,"heard":"감사합니다.","score":1},
+      {"file":"3305e521b0b11186.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.4,"heard":"감사합니다.","score":1}
+    ],
+    "강": [
+      {"file":"c131e6f0267c49d9.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.75,"heard":"강","score":1},
+      {"file":"af80103965d3d1a8.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.99,"heard":"강","score":1}
+    ],
+    "개": [
+      {"file":"356045ab36eaacd4.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.68,"heard":"개","score":1},
+      {"file":"a4a85744ff0930d4.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.42,"heard":"개","score":1}
+    ],
+    "곰": [
+      {"file":"56b19de8bf6463f2.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.61,"heard":"곰","score":1},
+      {"file":"0fcc807ddd1e89f2.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.04,"heard":"콤","score":0}
+    ],
+    "괜찮아요": [
+      {"file":"b5197a17c754fd71.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.99,"heard":"괜찮아요.","score":1},
+      {"file":"79908be16d56fbef.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.33,"heard":"괜찮아요.","score":1}
+    ],
+    "기차": [
+      {"file":"e8f555b084c43052.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.09,"heard":"기차","score":1},
+      {"file":"ce1110c0ab32733d.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.7,"heard":"기차","score":1}
+    ],
+    "까": [
+      {"file":"36db426bf45bdf86.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.61,"heard":"까","score":1},
+      {"file":"096b59fab0d2a0f1.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.58,"heard":"까","score":1}
+    ],
+    "꽃": [
+      {"file":"e74fa8d4e697d91e.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.82,"heard":"꽃","score":1},
+      {"file":"133313987611b0ad.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.37,"heard":"꽃.","score":1}
+    ],
+    "나": [
+      {"file":"68a28ea99c49e9e3.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.73,"heard":"나","score":1},
+      {"file":"6e36663611de74f2.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.7,"heard":"나","score":1}
+    ],
+    "나무": [
+      {"file":"9fe028fae63fbc4c.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.66,"heard":"나무","score":1},
+      {"file":"6e9665add0e4cc3f.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.61,"heard":"나무","score":1}
+    ],
+    "나비": [
+      {"file":"7bf06067858526c8.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.87,"heard":"나비","score":1},
+      {"file":"68fa8dd18f065a7b.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.78,"heard":"나비","score":1}
+    ],
+    "네": [
+      {"file":"265817a9befbcfa1.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.56,"heard":"네","score":1},
+      {"file":"4e0936fec1bd94a9.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.02,"heard":"네.","score":1}
+    ],
+    "다": [
+      {"file":"33b17b80c7ee2b0c.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.66,"heard":"다","score":1},
+      {"file":"426bf5bd4d21f316.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.66,"heard":"다","score":1}
+    ],
+    "따": [
+      {"file":"0b3ae7992ab6e467.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.58,"heard":"따","score":1},
+      {"file":"b4935f894362db93.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.58,"heard":"따","score":1}
+    ],
+    "딸기": [
+      {"file":"63f499d13f413efa.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.82,"heard":"딸기","score":1},
+      {"file":"b97011be71c6aca1.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.7,"heard":"딸기","score":1}
+    ],
+    "라": [
+      {"file":"b98a899c27981812.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.73,"heard":"라","score":1},
+      {"file":"2b333c3ac59f1266.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.68,"heard":"라","score":1}
+    ],
+    "마": [
+      {"file":"9c28ab65493d3eda.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.73,"heard":"마","score":1},
+      {"file":"1e93b76bec6cbee1.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.68,"heard":"마","score":1}
+    ],
+    "머리": [
+      {"file":"d1a1fee6f83e0e16.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.61,"heard":"머리","score":1},
+      {"file":"27b70abefba29565.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.99,"heard":"머리","score":1}
+    ],
+    "모자": [
+      {"file":"9988b2e0901caedd.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.94,"heard":"모자","score":1},
+      {"file":"296b004eb4bfdfbe.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.58,"heard":"모자","score":1}
+    ],
+    "물": [
+      {"file":"4641ad1b0458c987.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.97,"heard":"물","score":1},
+      {"file":"33d1e605749453be.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.49,"heard":"물","score":1}
+    ],
+    "바": [
+      {"file":"be650d7635329f9e.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.66,"heard":"바","score":1},
+      {"file":"50e5a1ba673ab682.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.85,"heard":"바","score":1}
+    ],
+    "바다": [
+      {"file":"181463b6148a047b.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.97,"heard":"바다","score":1},
+      {"file":"ce64378b3f29a08d.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.06,"heard":"바다","score":1}
+    ],
+    "밥": [
+      {"file":"54165d88aaa8e075.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.32,"heard":"밥","score":1},
+      {"file":"1b08e3c32d316c17.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.32,"heard":"밥","score":1}
+    ],
+    "별": [
+      {"file":"c00f94380975b1d4.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.58,"heard":"별","score":1},
+      {"file":"ef085f3e7229af11.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.51,"heard":"별","score":1}
+    ],
+    "빠": [
+      {"file":"cad5d90f4290f63a.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.56,"heard":"빠","score":1},
+      {"file":"812a604b10a45ad6.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.58,"heard":"빠","score":1}
+    ],
+    "빵": [
+      {"file":"490225ff94d904de.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.97,"heard":"빵","score":1},
+      {"file":"b97f13eb77a34592.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.68,"heard":"빵","score":1}
+    ],
+    "사": [
+      {"file":"9590c56a5c0879aa.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.75,"heard":"4.","score":1},
+      {"file":"8c8a0d88e0f5a93b.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.51,"heard":"4.","score":1}
+    ],
+    "사과": [
+      {"file":"ff2bf7ff5aa9a8eb.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.63,"heard":"사과","score":1},
+      {"file":"16059559804698c6.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.8,"heard":"사과","score":1}
+    ],
+    "사람": [
+      {"file":"a7c672af7d1b432d.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.85,"heard":"사람.","score":1},
+      {"file":"ebb767b27bd8d1ef.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.66,"heard":"사람","score":1}
+    ],
+    "산": [
+      {"file":"76dad49e3be8c329.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.11,"heard":"산","score":1},
+      {"file":"1127807892ae901e.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.61,"heard":"산","score":1}
+    ],
+    "새": [
+      {"file":"6d4d9a6ab5951e69.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.8,"heard":"새","score":1},
+      {"file":"c7c12ecf7d10dac8.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.54,"heard":"새","score":1}
+    ],
+    "싸": [
+      {"file":"b3198ed144776d88.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.73,"heard":"싸","score":1},
+      {"file":"e1d7f9ab1110c727.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.8,"heard":"싸","score":1}
+    ],
+    "아": [
+      {"file":"7cfd74a794748d25.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.58,"heard":"아","score":1},
+      {"file":"87e3a307519ba94a.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.73,"heard":"아","score":1}
+    ],
+    "아니요": [
+      {"file":"48252af4e1c9da8f.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.85,"heard":"아니요.","score":1},
+      {"file":"db35e610bf8b0e3a.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.7,"heard":"아니요.","score":1}
+    ],
+    "아빠": [
+      {"file":"13fb5a6f4a02f27c.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.68,"heard":"아빠","score":1},
+      {"file":"138b61fc6612b67e.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.63,"heard":"아빠","score":1}
+    ],
+    "아이": [
+      {"file":"398ce50927fb5aec.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.23,"heard":"아이유","score":0.67},
+      {"file":"aa8a22c6f10423d1.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.9,"heard":"아이","score":1}
+    ],
+    "악": [
+      {"file":"f0a4863fc7ea2a5a.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.37,"heard":"악","score":1},
+      {"file":"7e9b2aef03635e17.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.37,"heard":"악.","score":1}
+    ],
+    "안": [
+      {"file":"347fd4f64887b534.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.68,"heard":"안","score":1},
+      {"file":"aef989c96d94f7fd.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.63,"heard":"안","score":1}
+    ],
+    "안녕하세요": [
+      {"file":"83ccf80094bf6954.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.28,"heard":"안녕하세요.","score":1},
+      {"file":"0baf60422a2d8c6a.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.3,"heard":"안녕하세요.","score":1}
+    ],
+    "알": [
+      {"file":"41c3557b182c49f3.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.56,"heard":"알","score":1},
+      {"file":"172626db99e0b1fe.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.7,"heard":"알","score":1}
+    ],
+    "암": [
+      {"file":"a440e1ab71247e7e.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.73,"heard":"암","score":1},
+      {"file":"9f5636a52143a837.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.7,"heard":"암","score":1}
+    ],
+    "압": [
+      {"file":"701e39354f4bfa3d.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.39,"heard":"앞","score":1},
+      {"file":"033019f4366df570.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.44,"heard":"앞","score":1}
+    ],
+    "앗": [
+      {"file":"6253b0b09c6cd287.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.39,"heard":"앗","score":1},
+      {"file":"4b67661a22ca398f.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.32,"heard":"아","score":0}
+    ],
+    "앙": [
+      {"file":"753daa9ece3a646f.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.7,"heard":"앙","score":1},
+      {"file":"eda582c621e75ece.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.68,"heard":"앙","score":1}
+    ],
+    "애": [
+      {"file":"94fc7b423f0d84c6.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.61,"heard":"에","score":1},
+      {"file":"5f3b90f18e61fd79.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.61,"heard":"에.","score":1}
+    ],
+    "야": [
+      {"file":"ebc1d7ad51f2f7b5.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.61,"heard":"야","score":1},
+      {"file":"4b5db0beaf0af940.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.68,"heard":"야","score":1}
+    ],
+    "약": [
+      {"file":"122f22f54ea53f7e.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.3,"heard":"약","score":1},
+      {"file":"a07ff4a4b8934219.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.44,"heard":"약","score":1}
+    ],
+    "어": [
+      {"file":"3c43378b020bcdfb.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.56,"heard":"어.","score":1},
+      {"file":"3611af9b40db53d9.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.78,"heard":"어","score":1}
+    ],
+    "에": [
+      {"file":"c5fc2e15567e812d.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.61,"heard":"에","score":1},
+      {"file":"0159a3839adf7da8.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.78,"heard":"에","score":1}
+    ],
+    "여": [
+      {"file":"b5c9946b642b4cba.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.58,"heard":"여","score":1},
+      {"file":"244b15f84e34669c.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.7,"heard":"여","score":1}
+    ],
+    "여우": [
+      {"file":"569a058675c62c96.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.68,"heard":"여우","score":1},
+      {"file":"7cf7f322ab2ce0c3.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.06,"heard":"여우","score":1}
+    ],
+    "오": [
+      {"file":"a8bad5f7b9d6eaeb.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.58,"heard":"5.","score":1},
+      {"file":"5af472b5f0b73d87.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.68,"heard":"5","score":1}
+    ],
+    "오이": [
+      {"file":"3268b451f3729243.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.04,"heard":"오이","score":1},
+      {"file":"680cb15ae0d9f8dd.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.73,"heard":"오이.","score":1}
+    ],
+    "옷": [
+      {"file":"f2e9ae13ddcf6648.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.8,"heard":"옷","score":1},
+      {"file":"40ce44f34eddeacd.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.39,"heard":"옷","score":1}
+    ],
+    "와": [
+      {"file":"a42ba870a08ac12b.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.82,"heard":"와","score":1},
+      {"file":"45f8f610443ef661.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.78,"heard":"와","score":1}
+    ],
+    "외": [
+      {"file":"5295196faac87146.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.66,"heard":"왜","score":1},
+      {"file":"d922fd78cabb8d42.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.82,"heard":"왜","score":1}
+    ],
+    "요": [
+      {"file":"72f7a802ffa9625c.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.61,"heard":"요","score":1},
+      {"file":"6669078bc4ab9b40.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.94,"heard":"요","score":1}
+    ],
+    "우": [
+      {"file":"6d478792c86e5533.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.61,"heard":"우","score":1},
+      {"file":"b9e5f2c3ab27b095.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.85,"heard":"우","score":1}
+    ],
+    "우유": [
+      {"file":"9a9377ef792d4df4.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.75,"heard":"우유","score":1},
+      {"file":"de218c390917f8a1.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.06,"heard":"우유","score":1}
+    ],
+    "워": [
+      {"file":"feb76cb2ab6c2baa.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.75,"heard":"와","score":0},
+      {"file":"b272ec8b3a608e4b.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.78,"heard":"워","score":1}
+    ],
+    "위": [
+      {"file":"e1b5ee5af22aef29.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.73,"heard":"위","score":1},
+      {"file":"d0268fd5a8ae9c4d.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.8,"heard":"위","score":1}
+    ],
+    "유": [
+      {"file":"d893de0ccde3dd7e.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.61,"heard":"유","score":1},
+      {"file":"2fffda3b6482bcdf.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.7,"heard":"유","score":1}
+    ],
+    "으": [
+      {"file":"02d867028f09fe42.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.58,"heard":"으","score":1},
+      {"file":"5a21d325d3dd40e8.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.58,"heard":"으","score":1}
+    ],
+    "의": [
+      {"file":"ccce97e81c561d95.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.66,"heard":"의","score":1},
+      {"file":"b71953124e486399.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.58,"heard":"의","score":1}
+    ],
+    "의사": [
+      {"file":"07a6895e40a3d4e2.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.63,"heard":"의사","score":1},
+      {"file":"f95f83528ddc1e4b.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.66,"heard":"의사","score":1}
+    ],
+    "이": [
+      {"file":"ff6328935f3e7a52.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.51,"heard":"E","score":1},
+      {"file":"8da9023abaa5ac3c.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.61,"heard":"이","score":1}
+    ],
+    "자": [
+      {"file":"1c282117170c7d1e.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.63,"heard":"자","score":1},
+      {"file":"ba5b1118580c50d8.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.78,"heard":"자","score":1}
+    ],
+    "주세요": [
+      {"file":"dd2fb6d36709e653.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.06,"heard":"주세요.","score":1},
+      {"file":"ae3ed6fd8301c5fc.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.06,"heard":"주세요","score":1}
+    ],
+    "집": [
+      {"file":"ef4dd57abca42546.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.7,"heard":"집...","score":1},
+      {"file":"363bd3c70103a1fb.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.42,"heard":"집","score":1}
+    ],
+    "짜": [
+      {"file":"1220d788c12f9b12.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.58,"heard":"자","score":0},
+      {"file":"963c445ae0caaab8.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.56,"heard":"짜!","score":1}
+    ],
+    "차": [
+      {"file":"18930448217711a6.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.61,"heard":"차","score":1},
+      {"file":"be5fe48d2900353a.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.75,"heard":"차","score":1}
+    ],
+    "책": [
+      {"file":"91cdbc83a278d613.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.9,"heard":"책","score":1},
+      {"file":"d769a83765fa39e2.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.51,"heard":"책","score":1}
+    ],
+    "카": [
+      {"file":"4b7ff6bbc1d04170.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.58,"heard":"카","score":1},
+      {"file":"ca43415aedb9097e.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.73,"heard":"카","score":1}
+    ],
+    "커피": [
+      {"file":"b46356a081610548.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.58,"heard":"커피","score":1},
+      {"file":"e512b88d6d5acf5d.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.11,"heard":"커피","score":1}
+    ],
+    "타": [
+      {"file":"b8d27b6101c33a10.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.54,"heard":"타","score":1},
+      {"file":"d0eb8f6a910cf5e2.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.68,"heard":"타","score":1}
+    ],
+    "토끼": [
+      {"file":"1e11f6d40d24c3ac.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.63,"heard":"토끼","score":1},
+      {"file":"2a688c3317762d8c.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.94,"heard":"토끼","score":1}
+    ],
+    "토마토": [
+      {"file":"15680b15c100c70d.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.97,"heard":"토마토","score":1},
+      {"file":"21f311a2c010ea68.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.8,"heard":"토마토","score":1}
+    ],
+    "파": [
+      {"file":"98636efc7b9c575f.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.54,"heard":"파","score":1},
+      {"file":"9d705b8a90ea732f.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.68,"heard":"파","score":1}
+    ],
+    "포도": [
+      {"file":"a1a0286fa283629a.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.02,"heard":"포도","score":1},
+      {"file":"90db3f2ac9c7b584.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.51,"heard":"포도","score":1}
+    ],
+    "하": [
+      {"file":"399db59f17e768c0.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.54,"heard":"하","score":1},
+      {"file":"f02277f54a245319.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.63,"heard":"하","score":1}
+    ],
+    "한국": [
+      {"file":"d7d759c26c41a604.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.94,"heard":"한국","score":1},
+      {"file":"c4a4984fa2c70393.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.85,"heard":"한국","score":1}
+    ],
+    "회사": [
+      {"file":"b264632ea0a30b2e.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.97,"heard":"회사.","score":1},
+      {"file":"54352917142b91bf.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.92,"heard":"회사","score":1}
+    ]
+  }
+}

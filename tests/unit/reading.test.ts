@@ -116,6 +116,14 @@ describe("writing and saying without spaces", () => {
     expect(await asWritten("我是學生", "我是学生。", "zh")).toBe("我是学生");
     expect(await asWritten("我是学生", "我是學生。", "yue")).toBe("我是學生");
     expect(await asWritten("Jeg er her", "Jeg er her", "da")).toBe("Jeg er her");
+    for (const [said, text] of [["10", "十"], ["12", "十二"], ["3人", "三人"], ["25", "二十五"]]) expect(await asWritten(said, text, "zh")).toBe(text);
+    expect(await asWritten("今日は10日", "今日は十日", "ja")).toBe("今日は十日");
+    for (const [said, text] of [["10", "10"], ["3", "二"], ["100", "百"]]) expect(await asWritten(said, text, "zh")).toBe(said);
+    // In Korean, vowels and final consonants that nobody tells apart, and a lone letter taken for one of ours.
+    for (const [said, text] of [["에", "애"], ["왜?", "외"], ["앞", "압"], ["의의.", "의"], ["E", "이"], ["차아~", "차"], ["게", "개"], ["옫", "옷"]]) expect(await asWritten(said, text, "ko"), `${said} ${text}`).toBe(text);
+    for (const [said, text] of [["자", "차"], ["아", "어"], ["나아", "나비"], ["아이", "아이유"]]) expect(await asWritten(said, text, "ko"), `${said} ${text}`).toBe(said);
+    // "I" and "you" sound the same, and each one stays where it was.
+    expect(await asWritten("내가 네가", "내가 하고 네가 한다", "ko")).toBe("내가 네가");
   });
 
   describe("what is said counts by its sound", () => {
