@@ -1,4 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
+import { originOf } from "./origin";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -20,7 +21,7 @@ const fetchWithTimeout: typeof fetch = (input, init) => {
 
 // The whole app runs client-side: data access is protected by Row Level
 // Security, so the browser client is all we need.
-export const supabase = createClient(url ?? "http://localhost:54321", anonKey ?? "missing-key", {
+export const supabase = createClient(url ? originOf(url) : "http://localhost:54321", anonKey ?? "missing-key", {
   auth: { persistSession: true, autoRefreshToken: true },
   global: { fetch: fetchWithTimeout },
   // Its silent retries add up to a minute of waiting. Ours are visible: a button,

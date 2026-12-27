@@ -10,7 +10,7 @@
   "emoji": "口",
   "source": "Gentag",
   "source_url": "https://en.wikipedia.org/wiki/Chinese_characters",
-  "license": "MIT",
+  "license": "Apache 2.0",
   "credits": {
     "author": "The Gentag contributors"
   },

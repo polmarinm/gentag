@@ -22,7 +22,7 @@ git push -u origin main
 1. 👤 Crea un proyecto en [supabase.com](https://supabase.com), en una región de la UE (por
    ejemplo, Fráncfort). Guarda la contraseña de la base de datos en tu gestor.
 2. 👤 Añade tres líneas a `.env.catalog`. Es el mismo archivo donde ya está tu clave de OpenRouter:
-   - `SUPABASE_URL`: en *Project Settings → Data API*.
+   - `SUPABASE_URL`: en *Project Settings → Data API*. Da igual si acaba en `/rest/v1/`.
    - `SUPABASE_SERVICE_ROLE_KEY`: la **secreta**, en *Project Settings → API Keys*. Lo puede todo: solo va aquí.
    - `SUPABASE_DB_URL`: en *Connect → Session pooler*, con la contraseña puesta en su sitio.
 3. Crea las tablas:
@@ -33,8 +33,9 @@ git push -u origin main
    npx supabase link
    ```
    ```bash
-   npx supabase db push
+   npx supabase db push --remote
    ```
+   Sin `--remote` las crea en tu ordenador, no en internet. Tiene que acabar diciendo el nombre de tu proyecto.
 4. 👤 En *Authentication*:
    - *Sign In / Providers → Email*: **desactiva «Confirm email»**. El correo de Supabase solo
      escribe a los miembros de tu proyecto, y nadie más podría terminar de crear su cuenta. La
@@ -99,7 +100,7 @@ npm run online -- https://TU-WEB.vercel.app --remote
 | **Volver de una copia**, a un proyecto nuevo y vacío | `npm run restore -- backups/…/data-….sql --remote` |
 | **Alguien ha olvidado su contraseña** y no le llega el correo: le das el enlace que sale | `npm run recover -- su@correo https://TU-WEB --remote` |
 | **Cómo se usa Gentag**: prepara los datos sin nombres y un agente escribe el informe | `npm run insights -- --remote` |
-| **Publicar un cambio** | `npx supabase db push` si hay tablas nuevas, y `git push` |
+| **Publicar un cambio** | `npx supabase db push --remote` si hay tablas nuevas, y `git push` |
 
 Las copias llevan datos personales: no salen de tu ordenador, y lo que alguien borra desaparece
 también de ellas a los 30 días. Llevan las cuentas, pero no las claves: después de volver de una

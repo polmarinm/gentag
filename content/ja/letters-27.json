@@ -10,7 +10,7 @@
   "emoji": "シャ",
   "source": "Gentag",
   "source_url": "https://en.wikipedia.org/wiki/Katakana",
-  "license": "MIT",
+  "license": "Apache 2.0",
   "credits": {
     "author": "The Gentag contributors"
   },

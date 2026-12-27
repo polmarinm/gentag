@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { createClient } from "@supabase/supabase-js";
+import { originOf } from "../../src/lib/origin";
 import { ROOT } from "./format.mts";
 
 /** To copy it whole: Connect → Session pooler, with the password of the database inside. */
@@ -29,5 +30,6 @@ export function owner(remote: boolean) {
     [url, key] = [read("API_URL"), read("SERVICE_ROLE_KEY")];
     if (!url || !key) throw new Error("The local database is not running. Start it with: npx supabase start");
   }
+  url = originOf(url);
   return { url, db: createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } }) };
 }

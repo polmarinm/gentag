@@ -2,7 +2,7 @@
  * npm run restore -- backups/<site>/data-….sql [--remote]
  *
  * Puts a backup into an EMPTY Gentag: a new project that already has its tables
- * (npx supabase db push) and where nobody has signed up yet. Afterwards, turn the
+ * (npx supabase db push --remote) and where nobody has signed up yet. Afterwards, turn the
  * reminders on again (npm run online) and make new invitations if they included
  * a key for the AI: keys are never copied.
  */

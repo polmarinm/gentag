@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
+import { originOf } from "./src/lib/origin";
 
 const dev = process.env.NODE_ENV === "development";
-const origin = (url: string | undefined) => (url ? new URL(url).origin : "");
+const origin = (url: string | undefined) => (url ? originOf(url) : "");
 const database = origin(process.env.NEXT_PUBLIC_SUPABASE_URL);
 const ai = `https://openrouter.ai ${origin(process.env.NEXT_PUBLIC_OPENROUTER_URL)}`;
 

@@ -1,111 +1,186 @@
-# Gentag
+<p align="center">
+  <img src="public/icon-512.png" width="128" alt="The Gentag cactus" />
+</p>
 
-> *Gentag* (Danish/Norwegian): "repeat".
+<h1 align="center">Gentag</h1>
 
-A small, open-source language learning web app. You learn from **texts you choose** (a
-textbook dialogue, a movie scene, a kids' story), listen and repeat them until you know
-them by heart, and turn their chunks into **spaced-repetition cards** that you encode
-yourself (audio, image, mnemonic). An LLM corrects your writing, explains the "why?"
-on demand, and a **coach** reads your real numbers and proposes setting changes you
-approve.
+<p align="center">Learn a language from real texts: listen to them, say them, know them by heart.</p>
 
-Read [docs/SPEC.md](docs/SPEC.md) for the method and how it works, and
-[docs/PLAN.md](docs/PLAN.md) (in Spanish) for what is coming and in what order.
+*Gentag* is Danish for "repeat". It is a web app for learning a language on your phone, a few
+minutes a day, even if you start from zero. You open it, press **Start**, and it knows what
+comes next.
 
-- **Stack:** Next.js (App Router) + Tailwind, Supabase (Postgres + RLS, Auth, Storage), FSRS via [`ts-fsrs`](https://github.com/open-spaced-repetition/ts-fsrs).
-- **AI:** [OpenRouter](https://openrouter.ai), called straight from the browser with each
-  user's own key (chat, images, text-to-speech, Whisper transcription). The key stays in
-  the browser's `localStorage`; it never reaches the database or a server of ours.
-- **Almost no backend:** the app runs client-side against Supabase, protected by Row Level Security. One small route sends the daily reminders.
+It is free, open source and self-hosted: you run your own copy and invite whoever you want.
+This is an early version.
 
-## Run it locally
+## How it works
 
-You need Node 20+, and Docker for the local Supabase (Docker Desktop, or
-[Colima](https://github.com/abiosoft/colima) on macOS: `colima start --disk 40`).
+Everything you learn comes from a text: a children's story, some everyday phrases, or anything
+you bring yourself by pasting it, taking a photo, or uploading audio or video. The AI never
+makes up the texts.
+
+Each text is learned in five short steps:
+
+1. **Listen** to it sentence by sentence, with pictures and translation.
+2. **Understand** it: hear a sentence and pick what it means.
+3. **Build** its sentences by putting the words in order.
+4. **Write and say** what you hear.
+5. Say it **by heart**. This one is optional.
+
+The words and phrases of a text become cards, and [FSRS](https://github.com/open-spaced-repetition/ts-fsrs)
+decides when you see each one again. When a card keeps failing you, Gentag asks you to make up a
+trick to remember it, and can draw it for you.
+
+There are points, streaks, quests and medals, but no lives, no penalties and no rankings. The
+weekly goal is minutes of real practice, not minutes with the app open.
+
+The interface is in English and Spanish, and it is meant to work without reading it: you can turn
+all its words into Chinese characters to check that a screen still makes sense.
+
+## What it teaches today
+
+| Language | What is ready |
+| --- | --- |
+| Danish | A path from zero: 40 illustrated stories and 11 sets of everyday phrases |
+| Japanese, Korean, Chinese | Short lessons that teach you to read. After them, you bring your own texts |
+| 26 more | No path yet: you bring your own texts |
+
+The texts are translated into English and Spanish, and read by two artificial voices, so that you
+don't depend on how one of them says a word. No native speaker has reviewed the recordings yet.
+**If you speak one of these languages and something sounds wrong, please open an issue.**
+
+Adding a language is mostly careful reading, not code: see [content/README.md](content/README.md).
+
+## AI is optional
+
+The path, the exercises and the cards work without any AI. With your own
+[OpenRouter](https://openrouter.ai) account, which you connect with a button, Gentag can also:
+
+- check what you say and correct what you write
+- explain why something is said the way it is
+- translate and read aloud the texts you bring, and suggest cards for them
+- draw your memory tricks
+- look at your numbers and suggest changes, which you accept or not
+
+An ordinary day of practice costs less than one cent. The models, their prices and how they were
+chosen are in [docs/MODELS.md](docs/MODELS.md).
+
+## Your data
+
+- Your OpenRouter key stays in your browser. If whoever invited you gave you one, it is
+  kept encrypted in the database.
+- Each person can only read their own data, and the database itself enforces it.
+- How you use the app is only recorded if you say yes. Voice recordings, photos, your name and your
+  email are never part of it.
+- In Settings you can download everything you have, or delete your account and all that is in it.
+
+## Run it on your computer
+
+You need Node 22.12 or later, and Docker for the local database (Docker Desktop, or
+[Colima](https://github.com/abiosoft/colima) on a Mac: `colima start --disk 40`).
 
 ```bash
+git clone https://github.com/polmarinm/gentag.git
+cd gentag
 npm install
-npx supabase start          # starts Postgres, Auth, Storage locally and applies supabase/migrations
+npx supabase start
 ```
 
-`supabase start` prints an **API URL** and an **anon key**. Put them in `.env.local`:
+The last command prints an API URL and an anon key. Put them in a file called `.env.local`:
 
 ```bash
 NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321
-NEXT_PUBLIC_SUPABASE_ANON_KEY=<anon key from supabase start>
+NEXT_PUBLIC_SUPABASE_ANON_KEY=<the anon key>
 ```
 
-Then:
+Load the Danish texts and start the app at [localhost:3000](http://localhost:3000):
 
 ```bash
-npm run dev                 # http://localhost:3000
+npm run catalog:publish -- da
+npm run dev
 ```
 
-To try it on a phone or for a long time, `npm run build && npm start` is faster and steadier.
+The first account you create becomes the owner of your copy. Everyone after that needs an
+invitation, which the owner makes in Settings.
 
-Supabase Studio (to browse the database) is at http://127.0.0.1:54323.
-`npx supabase db reset` wipes the local database and re-applies the migrations.
+## Put it online
 
-## Tests
+It fits in the free plans of [Supabase](https://supabase.com) and [Vercel](https://vercel.com)
+(Vercel's is for personal, non-commercial use).
 
-```bash
-npm test                    # logic: exercises, reviews, practice time, streaks, sentences, offline queue
-npm run test:db             # database functions and permissions, against the local Supabase
-```
+1. Create a Supabase project and give it the tables. Without `--remote` they go to your local database.
+   ```bash
+   npx supabase login
+   npx supabase link
+   npx supabase db push --remote
+   ```
+2. In Supabase, under *Authentication → Sign In / Providers → Email*, turn off "Confirm email" unless
+   you connect your own email service. The built-in one only writes to members of your project, and
+   invitations already guard the door.
+3. Run `npm run online`. It writes `.env.online`: fill in its first lines, import the repository in
+   Vercel and paste the whole file into its environment variables.
+4. Put `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` and `SUPABASE_DB_URL` in `.env.catalog`, then load
+   the texts and turn on the reminders. Git ignores both files: never commit them.
+   ```bash
+   npm run catalog:publish -- da --remote
+   npm run online -- https://your-site.vercel.app --remote
+   ```
+5. In Supabase, under *Authentication → URL Configuration*, write the address of your site.
+6. **Sign up right away.** Whoever creates the first account owns the site.
 
-The stories and phrases everyone learns with live in [content/](content/README.md).
-To put them in the local database, without voice: `npm run catalog:publish -- da --silent`.
+There is a more detailed guide, in Spanish, in [docs/DEPLOY.md](docs/DEPLOY.md).
 
-The database tests refuse to run against anything but your own computer. They create
-their own learners and delete them at the end.
+Looking after it:
 
-## Accounts and invite codes
-
-- The **first account** created on an instance becomes its **owner** and needs no code.
-- Everyone after that needs an **invitation**: a link the owner creates in **Settings → Invite someone**
-  (each for a number of people). It can include an OpenRouter key with a spending limit.
-- Every user connects their **own OpenRouter account** with a button (optional, only for the AI features),
-  so friends using your instance don't spend your AI credits. They do share your Supabase storage.
-
-## Deploy (Supabase cloud + Vercel, free tiers)
-
-1. Create a project at [supabase.com](https://supabase.com), then `npx supabase link` and `npx supabase db push`.
-2. In **Authentication → Providers → Email**, turn off "Confirm email" unless you connect your own
-   SMTP: the built-in one only writes to the members of your project. Invitations already guard the door.
-3. `npm run online` writes `.env.online`. Fill in its first lines, import the repo in
-   [Vercel](https://vercel.com) and paste the file into its environment variables.
-4. Put `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` and `SUPABASE_DB_URL` in `.env.catalog` (git-ignored), then
-   `npm run catalog:publish -- da --remote` (and `ja`, `ko`, `zh` for the lessons that teach to read) and `npm run online -- https://your-site --remote`.
-5. Open the site and sign up first, so you become the owner.
-
-| | |
+| Command | What it does |
 | --- | --- |
-| `npm run backup` / `npm run restore` | copy everything to `backups/`, and bring it back into an empty project |
-| `npm run recover` | a link for someone who forgot their password and gets no email |
-| `npm run insights` | how it is used, without names, ready for an agent to write a report |
+| `npm run backup` | Copies everything to `backups/` |
+| `npm run restore` | Brings a copy back into an empty project |
+| `npm run recover` | Makes a link for someone who forgot their password and gets no email |
+| `npm run insights` | Gathers how the app is used, without names, so that an agent can write a report |
 
-They work on the local database; add `-- --remote` for the one in `.env.catalog`.
+They work on the local database. Add `-- --remote` for the one online.
 
-## Project layout
+## For developers
+
+Next.js, React and Tailwind, with Supabase behind (Postgres, accounts and files). Almost everything
+runs in the browser, protected by Row Level Security. The only server code is a small route that
+sends the daily reminders.
 
 ```
-docs/SPEC.md                 the method and how it works today
-docs/PLAN.md                 the phases ahead (in Spanish)
-docs/DEPLOY.md               putting it online and looking after it, step by step (in Spanish)
-supabase/migrations/         database schema, RLS policies, storage bucket, auth triggers
-src/lib/                     supabase client, OpenRouter calls, prompts (ai.ts), FSRS (srs.ts), offline queue (outbox.ts), practice time, texts, media
-src/components/              app shell, shared UI, exercises (learn/), text study modes (text/), item editor
-src/app/                     pages: today, learn (the session), texts, practice, me, items, writing, coach, stats, settings
-tests/                       unit tests and database tests
+src/app/                pages
+src/components/         interface, exercises and study modes
+src/lib/                everything else: lessons, cards, voices, AI, offline queue
+src/lib/strings.ts      every word of the interface, in English and Spanish
+src/lib/ai.ts           the prompts
+supabase/migrations/    tables, permissions and database functions
+content/                the texts everyone learns with, and their recordings
+scripts/                recording and publishing texts, backups, reports
 ```
 
-Every word of the interface lives in `src/lib/strings.ts`, in English and Spanish. Open any page
-with `?ui=zz` to see it in Chinese characters and check that it is understood without reading
-(`?ui=en` goes back). `npm run icons` redraws the app icons from the mascot.
+```bash
+npm test            # the logic and the texts
+npm run test:db     # the database, against the local one only
+npm run lint
+```
 
-All LLM prompts live in `src/lib/ai.ts`. Default models and settings live in `src/lib/settings.ts`.
-Users can change models in Settings.
+Add `?ui=zz` to any address to see the interface in Chinese characters, and `?ui=en` to go back.
+
+- [docs/SPEC.md](docs/SPEC.md): the method, and how everything works today
+- [docs/PLAN.md](docs/PLAN.md): what is coming (in Spanish)
+
+## Thanks to
+
+- [Global Storybooks](https://globalstorybooks.net) and [African Storybook](https://www.africanstorybook.org),
+  for the stories and their pictures. The app names the authors, illustrators and translators of each one.
+- [Wikivoyage](https://en.wikivoyage.org/wiki/Danish_phrasebook) and [Tatoeba](https://tatoeba.org),
+  for the everyday phrases.
 
 ## License
 
-[MIT](LICENSE).
+The code and the reading lessons are under the [Apache License 2.0](LICENSE).
+
+The stories and phrases in `content/` are not: each keeps the license of its authors, written in its
+file. They are Creative Commons licenses that ask you to name the authors, and **11 of the
+40 stories can't be used commercially** (CC BY-NC). If you want to make money with Gentag, take
+those out first.
