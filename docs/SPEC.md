@@ -158,6 +158,8 @@ the text itself (`src/lib/lesson.ts`), with no network and no AI:
    in another way (3 for "tre", 赤 for あか, 是 for 事), it counts as right, and so do words it joins or splits ("God dag"): what is judged is
    the sound (`src/lib/heard.ts`). Whoever listens is not always right either, above all with
    short words: it is enough that the letters look alike, and an ear shows what was heard.
+   A lone letter counts however it was drawn out or cut short (さあ, へっ): said by the voices
+   of the course, 311 of 314 are accepted in Japanese and 79 of 84 in Korean.
 5. **By heart**: say it from memory with the picture as the only help. It is optional: it
    doesn't hold up the path.
 

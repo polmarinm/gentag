@@ -178,3 +178,33 @@ export const sameInKorean = (hangul: string) =>
     .replace(/[\u11a9\u11bf]/g, "\u11a8")
     .replace(/\u11c1/g, "\u11b8")
     .normalize("NFC");
+
+/** A letter said alone, when whoever listens takes it for a word or for one of our letters or numbers. */
+const TAKEN_FOR: Record<string, Record<string, string[]>> = {
+  ja: {
+    わ: ["は"], ん: ["うん", "んん"], え: ["a"], び: ["b"], し: ["c", "4"], い: ["e"], じ: ["g"], け: ["k"], お: ["o"],
+    ぴ: ["p"], ゆ: ["u"], に: ["2"], ご: ["5"], く: ["9"], きゅ: ["q", "9"], じゅ: ["10"],
+  },
+  ko: { 에: ["a"], 이: ["e"], 오: ["o", "5"], 유: ["u"], 사: ["4"] },
+};
+const onlyLetters = (s: string) => s.normalize("NFC").toLowerCase().replace(/[^\p{L}\p{M}\p{N}ー]/gu, "");
+
+/** Kana by its sound: ぞう and ゾー are the same, and so are づ and ず. */
+export const soundOfKana = (s: string) => romaji(onlyLetters(s), true).replace(/ou/g, "oo").replace(/ei/g, "ee");
+
+/**
+ * Whether what was heard is that one letter. Alone it gets drawn out (さあ), cut
+ * short (へっ) or repeated, and none of that makes it another one.
+ */
+export function isLetter(letter: string, heard: string, lang: string): boolean {
+  if (lang === "ko") {
+    const [a, b] = [letter, heard].map((s) => sameInKorean(onlyLetters(s)));
+    if ([...a].length !== 1 || !blockOf(a).length) return false;
+    return a === b.normalize("NFD").replace(/([\u1161-\u1175])(\u110b\1)+/g, "$1").normalize("NFC") || !!TAKEN_FOR.ko[a]?.includes(b);
+  }
+  const [a, b] = [letter, heard].map((s) => hiragana(onlyLetters(s)));
+  if (lang !== "ja" || !/^[ぁ-ゖ][ゃゅょ]?$/.test(a)) return false;
+  const once = b.replace(/^(.[ゃゅょ]?)\1+$/, "$1").replace(/[っぁぃぅぇぉー]+$/, "");
+  const short = (s: string) => soundOfKana(s).replace(/([aeiou])\1+$/, "$1");
+  return short(a) === short(once) || !!TAKEN_FOR.ja[a]?.includes(b);
+}

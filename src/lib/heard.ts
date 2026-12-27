@@ -2,12 +2,10 @@ import type { Ear, Sounds } from "./ai";
 import { accuracyOf, closestDiff, normalize, tokenize, type DiffToken } from "./diff";
 import { language } from "./languages";
 import { likeness } from "./likeness";
-import { asItSounds, hiragana, sameInKorean } from "./reading";
+import { asItSounds, hiragana, isLetter, sameInKorean, soundOfKana } from "./reading";
 
 /** Languages where the same sounds can be written in several ways. */
 const MANY_WAYS = ["ja", "zh", "yue"];
-/** Vowels of Korean, when whoever listens takes them for letters. */
-const LATIN: Record<string, string> = { a: "에", e: "이", o: "오", u: "유" };
 
 const DIGITS = "〇一二三四五六七八九";
 /** 12 in characters: 十二. Only up to 99: from there on Chinese and Japanese count differently. */
@@ -23,12 +21,8 @@ function inCharacters(n: number): string {
  */
 export async function asWritten(said: string, text: string, lang: string): Promise<string> {
   if (lang === "ko") {
-    // 애 and 에 are said the same, and a lone 이 can come back as "E" or as 이이.
-    const lone = [...normalize(text)].length === 1;
-    const plain = (w: string) => {
-      const sounds = sameInKorean(LATIN[normalize(w)] ?? normalize(w));
-      return lone ? sounds.normalize("NFD").replace(/([\u1161-\u1175])\u110b\1/g, "$1").normalize("NFC") : sounds;
-    };
+    // 애 and 에 are said the same.
+    const plain = (w: string) => sameInKorean(normalize(w));
     const words = tokenize(text, lang);
     const as = new Set(words.map(normalize));
     const here = new Map(words.map((w) => [plain(w), w]));
@@ -129,7 +123,9 @@ export async function judgeSaid(
 ): Promise<{ tokens: DiffToken[]; accuracy: number }> {
   const text = sentences.map((s) => s.content).join(" ");
   const read = sentences.map((s) => asItSounds(s.content, s.reading ?? null)).join(" ");
-  const heard = asSpaced(await asWritten(said, text, lang), text, lang);
+  // A lone letter is hard to write down, and さあ or へっ are not another one. ぞー and ぞう are the same too.
+  const same = [text, read].some((letter) => isLetter(letter, said, lang)) || (lang === "ja" && !!said && soundOfKana(read) === soundOfKana(said));
+  const heard = same ? text : asSpaced(await asWritten(said, text, lang), text, lang);
   const better = (a: ReturnType<typeof closestDiff>, b: typeof a) => (b.accuracy > a.accuracy ? b : a);
   let byLetters = closestDiff([text, read], heard, lang);
   // テレビ and てれび: the two alphabets of Japanese say the same.

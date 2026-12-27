@@ -4,7 +4,7 @@
  * in class, each one sounds like what it is, and the row is cut by its silences.
  */
 import { likeness } from "../../src/lib/likeness";
-import { asItSounds, hiragana, romaji, sameInKorean } from "../../src/lib/reading";
+import { asItSounds, hiragana, isLetter, romaji, sameInKorean } from "../../src/lib/reading";
 
 /** Shorter silences are part of a letter, and shorter sounds are a click. In hundredths of a second. */
 const SILENCE = 16;
@@ -22,9 +22,6 @@ export function piecesOfRow(levels: number[]): [number, number][] {
   });
   return out.filter(([a, b]) => b - a >= CLICK).map(([a, b]) => [Math.max(0, a - 6), Math.min(levels.length, b + 14)]);
 }
-
-/** What whoever listens writes for a letter that is no word by itself. */
-const WRITTEN_AS: Record<string, string[]> = { わ: ["は"], ん: ["うん", "んん"], お: ["を"] };
 
 /** What a lesson's word sounds like, written so that it can be compared. Hangul is already how it sounds; its reading is for us. */
 export const soundIn = (lang: string, text: string, reading: string | null | undefined) => (lang === "ko" ? text : asItSounds(text, reading));
@@ -45,8 +42,7 @@ export function soundsLike(sound: string, heard: string, lang: string): number {
   const [a, b] = [plain(sound, lang), plain(heard, lang)];
   if (!b) return 0;
   if (a === b) return 1;
-  const letter = hiragana(sound);
-  if (lang === "ja" && WRITTEN_AS[letter]?.includes(hiragana(heard.replace(/[^\p{L}ー]/gu, "")))) return 1;
+  if (isLetter(sound, heard, lang)) return 1;
   // One syllable for another is another word: shān is not sān. In longer ones a tone may be written in other ways: bù and bu.
   if (SYLLABLES.includes(lang)) return a.length > 6 && toneless(a) === toneless(b) ? 0.8 : 0;
   return [...sound].length === 1 ? 0 : likeness(a, b);

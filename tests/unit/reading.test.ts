@@ -120,7 +120,7 @@ describe("writing and saying without spaces", () => {
     expect(await asWritten("今日は10日", "今日は十日", "ja")).toBe("今日は十日");
     for (const [said, text] of [["10", "10"], ["3", "二"], ["100", "百"]]) expect(await asWritten(said, text, "zh")).toBe(said);
     // In Korean, vowels and final consonants that nobody tells apart, and a lone letter taken for one of ours.
-    for (const [said, text] of [["에", "애"], ["왜?", "외"], ["앞", "압"], ["의의.", "의"], ["E", "이"], ["차아~", "차"], ["게", "개"], ["옫", "옷"]]) expect(await asWritten(said, text, "ko"), `${said} ${text}`).toBe(text);
+    for (const [said, text] of [["에", "애"], ["왜?", "외"], ["앞", "압"], ["게", "개"], ["옫", "옷"]]) expect(await asWritten(said, text, "ko"), `${said} ${text}`).toBe(text);
     for (const [said, text] of [["자", "차"], ["아", "어"], ["나아", "나비"], ["아이", "아이유"]]) expect(await asWritten(said, text, "ko"), `${said} ${text}`).toBe(said);
     // "I" and "you" sound the same, and each one stays where it was.
     expect(await asWritten("내가 네가", "내가 하고 네가 한다", "ko")).toBe("내가 네가");
@@ -142,6 +142,16 @@ describe("writing and saying without spaces", () => {
       expect(await right("赤", "あか", "ja", ear({ 赤: "あか" }))).toBe(true);
       expect(await right("秋", "あか", "ja", ear({ 秋: "あき" }))).toBe(false);
       expect(await right("てれび", "テレビ", "ja")).toBe(true);
+    });
+
+    it("a lone letter, however it was drawn out or cut short", async () => {
+      for (const [said, text] of [["さあ。", "さ"], ["へっ", "へ"], ["ピー", "ピ"], ["B", "び"], ["9", "ク"], ["は、", "わ"], ["うん。", "ん"], ["ザ・ザ・ザ。", "ざ"], ["ず", "づ"], ["10", "じゅ"], ["ぞー", "ぞう"]])
+        expect(await right(said, text, "ja"), `${said} ${text}`).toBe(true);
+      for (const [said, text] of [["はい", "は"], ["え？", "い"], ["", "あ"], ["いや", "や"], ["すき", "スキー"]]) expect(await right(said, text, "ja"), `${said} ${text}`).toBe(false);
+      for (const [said, text] of [["의의.", "의"], ["E", "이"], ["차아~", "차"], ["왜?", "외"], ["4.", "사"]]) expect(await right(said, text, "ko"), `${said} ${text}`).toBe(true);
+      // As the lessons have it, with its reading in our letters.
+      expect((await judgeSaid("E", [{ content: "이", reading: "{이|i}" }], "ko", never)).accuracy).toBe(1);
+      for (const [said, text] of [["자", "차"], ["아이", "아"]]) expect(await right(said, text, "ko"), `${said} ${text}`).toBe(false);
     });
 
     it("in Chinese, with its tone", async () => {
