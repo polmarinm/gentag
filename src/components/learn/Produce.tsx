@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Lightbulb, Mic, MicOff, RotateCcw, Square } from "lucide-react";
+import { Check, Ear, Lightbulb, Mic, MicOff, RotateCcw, Square } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useApp } from "@/components/AppShell";
 import { Read } from "@/components/Read";
@@ -99,7 +99,7 @@ export function Say({ sentences, s, player, onNext, onMute }: ExerciseProps & { 
   const rec = useRecorder();
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
-  const [heard, setHeard] = useState<{ tokens: DiffToken[]; accuracy: number } | null>(null);
+  const [heard, setHeard] = useState<{ tokens: DiffToken[]; accuracy: number; said?: string } | null>(null);
   const { play } = player;
   useEffect(() => void play(s).catch(() => {}), [play, s]);
 
@@ -118,7 +118,7 @@ export function Say({ sentences, s, player, onNext, onMute }: ExerciseProps & { 
         try {
           const said = await transcribe(settings.models.stt, blob, `say.${audioExt(blob)}`, { language: whisperCode(langs.targetCode) });
           const verdict = await judgeSaid(said.text, [sentence], langs.targetCode, earOf(settings.models.chat, langs));
-          if (alive) setHeard(verdict);
+          if (alive) setHeard({ ...verdict, said: said.text.trim() });
         } catch (e) {
           if (alive) setErr(errText(e));
         }
@@ -164,7 +164,15 @@ export function Say({ sentences, s, player, onNext, onMute }: ExerciseProps & { 
         <ErrorNote message={rec.error ?? err} />
       </div>
       {tries && heard ? (
-        <Footer tone={tone} note={<DiffView tokens={heard.tokens} onAccept={(tokens) => setHeard({ tokens, accuracy: accuracyOf(tokens) })} />} onClick={() => onNext(good)}>
+        <Footer tone={tone} note={good ? (
+          <>
+            <Read {...sentence} />
+            {/* The ear is never quite sure: it says what it heard. */}
+            {heard.accuracy < 1 && heard.said && <p className="flex items-center gap-1.5 text-sm text-muted"><Ear className="size-4 shrink-0" aria-hidden /> <span lang={langs.targetCode}>{heard.said}</span></p>}
+          </>
+        ) : (
+          <DiffView tokens={heard.tokens} onAccept={(tokens) => setHeard({ tokens, accuracy: accuracyOf(tokens) })} />
+        )} onClick={() => onNext(good)}>
           {!good && (
             <div className="grid grid-cols-2 gap-3">
               <button className="btn btn-big" onClick={rec.reset}><RotateCcw className="size-5" /> {t("again")}</button>

@@ -159,7 +159,9 @@ describe("writing and saying without spaces", () => {
     it("and says so when it was something else", async () => {
       const tone = async (said: string, content: string) => toneOf(await judgeSaid(said, [{ content }], "da", never));
       expect(await tone("Godmorgen", "Godmorgen!")).toBe("right");
-      expect(await tone("Godmorn", "Godmorgen!")).toBe("close");
+      // What the transcriber wrote for voices that said it perfectly.
+      for (const [said, content] of [["Hacker.", "hakker"], ["Osos.", "hos os"], ["Bli ved med at...", "blev ved med at"], ["Godmorn", "Godmorgen!"]]) expect(await tone(said, content)).toBe("right");
+      expect(await tone("Godmor", "Godmorgen!")).toBe("close");
       expect(await tone("Godnat", "Godmorgen!")).toBe("wrong");
       expect(await tone("Godnat", "Godaften!")).toBe("wrong");
       expect(await tone("Jeg har en hund", "Jeg har to katte.")).toBe("close");
