@@ -1,0 +1,41 @@
+{
+  "slug": "letters-06",
+  "kind": "letters",
+  "level": 1,
+  "title": "は ひ ふ へ ほ",
+  "titles": {
+    "en": "ha hi fu he ho",
+    "es": "ha hi fu he ho"
+  },
+  "emoji": "は",
+  "source": "Gentag",
+  "source_url": "https://en.wikipedia.org/wiki/Hiragana",
+  "license": "MIT",
+  "credits": {
+    "author": "The Gentag contributors"
+  },
+  "sentences": [
+    {"page":1,"text":"は","en":"ha","es":"ha","say":"ハ"},
+    {"page":1,"text":"ひ","en":"hi","es":"hi"},
+    {"page":1,"text":"ふ","en":"fu","es":"fu"},
+    {"page":1,"text":"へ","en":"he","es":"he","say":"ヘ"},
+    {"page":1,"text":"ほ","en":"ho","es":"ho"},
+    {"page":2,"text":"はな","en":"flower","es":"flor","emoji":"🌸","reading":"{はな|はな}"},
+    {"page":3,"text":"ふね","en":"ship","es":"barco","emoji":"🚢","reading":"{ふね|ふね}"},
+    {"page":4,"text":"ほし","en":"star","es":"estrella","emoji":"⭐","reading":"{ほし|ほし}"},
+    {"page":5,"text":"ひと","en":"person","es":"persona","emoji":"🧍","reading":"{ひと|ひと}"},
+    {"page":6,"text":"はし","en":"chopsticks","es":"palillos","emoji":"🥢","reading":"{はし|はし}"}
+  ],
+  "items": [
+    {"s":0,"text":"は","en":"ha","es":"ha","kind":"word"},
+    {"s":1,"text":"ひ","en":"hi","es":"hi","kind":"word"},
+    {"s":2,"text":"ふ","en":"fu","es":"fu","kind":"word"},
+    {"s":3,"text":"へ","en":"he","es":"he","kind":"word"},
+    {"s":4,"text":"ほ","en":"ho","es":"ho","kind":"word"},
+    {"s":5,"text":"はな","en":"flower","es":"flor","kind":"word","reading":"{はな|はな}"},
+    {"s":6,"text":"ふね","en":"ship","es":"barco","kind":"word","reading":"{ふね|ふね}"},
+    {"s":7,"text":"ほし","en":"star","es":"estrella","kind":"word","reading":"{ほし|ほし}"},
+    {"s":8,"text":"ひと","en":"person","es":"persona","kind":"word","reading":"{ひと|ひと}"},
+    {"s":9,"text":"はし","en":"chopsticks","es":"palillos","kind":"word","reading":"{はし|はし}"}
+  ]
+}

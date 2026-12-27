@@ -162,6 +162,19 @@ What you get wrong comes back at the end of the step, up to three times. If you 
 way, "Listen" remembers the sentence; the other steps take two minutes and start again.
 Finishing "Listen" marks the text **studied** and unlocks its cards.
 
+### Languages with other letters
+- **How each word is read** goes on top of it: our letters, kana (in Japanese) or nothing, with
+  one button that changes it everywhere. It is stored in `sentences.reading` as
+  `{私|わたし}は{学生|がくせい}です`; for your own texts the AI writes it along with the translation
+  (`src/lib/reading.ts`). A word whose reading doesn't match the text goes without help.
+- **Learning to read**: the path of Japanese, Korean and Chinese starts with short lessons, letters
+  first and then words that only use those letters. They are texts like any other, so they have
+  the same steps, cards and voices.
+- **Writing without that keyboard**: short words are written by tapping their letters.
+- **Without spaces** (Japanese, Chinese, Thai), words are cut by the browser (`src/lib/words.ts`)
+  and what you write or say is compared letter by letter. Writing 私 or わたし is the same, and so
+  are simplified and traditional characters.
+
 ### The game
 Everything is worked out from what you practised (`src/lib/game.ts`); nothing is stored, so
 nothing can get out of step.

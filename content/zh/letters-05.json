@@ -1,0 +1,37 @@
+{
+  "slug": "letters-05",
+  "kind": "letters",
+  "level": 1,
+  "title": "上 下 吃",
+  "titles": {
+    "en": "up, down, to eat",
+    "es": "arriba, abajo, comer"
+  },
+  "emoji": "上",
+  "source": "Gentag",
+  "source_url": "https://en.wikipedia.org/wiki/Chinese_characters",
+  "license": "MIT",
+  "credits": {
+    "author": "The Gentag contributors"
+  },
+  "sentences": [
+    {"page":2,"text":"上","en":"up","es":"arriba","emoji":"⬆️","reading":"{上|shàng}"},
+    {"page":3,"text":"下","en":"down","es":"abajo","emoji":"⬇️","reading":"{下|xià}"},
+    {"page":4,"text":"吃","en":"to eat","es":"comer","emoji":"🍽️","reading":"{吃|chī}"},
+    {"page":5,"text":"喝","en":"to drink","es":"beber","emoji":"🥤","reading":"{喝|hē}"},
+    {"page":6,"text":"茶","en":"tea","es":"té","emoji":"🍵","reading":"{茶|chá}"},
+    {"page":7,"text":"喝茶","en":"to drink tea","es":"beber té","emoji":"🫖","reading":"{喝茶|hē chá}"},
+    {"page":8,"text":"喝水","en":"to drink water","es":"beber agua","emoji":"🚰","reading":"{喝水|hē shuǐ}"},
+    {"page":9,"text":"上山","en":"to go up the mountain","es":"subir a la montaña","emoji":"🧗","reading":"{上山|shàng shān}"}
+  ],
+  "items": [
+    {"s":0,"text":"上","en":"up","es":"arriba","kind":"word","reading":"{上|shàng}"},
+    {"s":1,"text":"下","en":"down","es":"abajo","kind":"word","reading":"{下|xià}"},
+    {"s":2,"text":"吃","en":"to eat","es":"comer","kind":"word","reading":"{吃|chī}"},
+    {"s":3,"text":"喝","en":"to drink","es":"beber","kind":"word","reading":"{喝|hē}"},
+    {"s":4,"text":"茶","en":"tea","es":"té","kind":"word","reading":"{茶|chá}"},
+    {"s":5,"text":"喝茶","en":"to drink tea","es":"beber té","kind":"word","reading":"{喝茶|hē chá}"},
+    {"s":6,"text":"喝水","en":"to drink water","es":"beber agua","kind":"word","reading":"{喝水|hē shuǐ}"},
+    {"s":7,"text":"上山","en":"to go up the mountain","es":"subir a la montaña","kind":"word","reading":"{上山|shàng shān}"}
+  ]
+}

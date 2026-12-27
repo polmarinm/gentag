@@ -1,7 +1,9 @@
 "use client";
 
+import { Over, useAid } from "@/components/Read";
 import { MediaImage } from "@/components/ui";
 import { textDir } from "@/lib/languages";
+import { withHelp } from "@/lib/reading";
 import type { Sentence } from "@/lib/types";
 
 /** The text, sentence by sentence, with its pictures. Tapping one plays it. */
@@ -9,15 +11,15 @@ export default function TextBody({
   sentences,
   lang,
   playing = null,
-  word = null,
+  span = null,
   showTranslation = false,
   onPick,
 }: {
   sentences: Sentence[];
   lang: string;
   playing?: number | null;
-  /** Word of the sentence that is sounding. */
-  word?: number | null;
+  /** Where the word that is sounding starts and ends. */
+  span?: { from: number; to: number } | null;
   showTranslation?: boolean;
   onPick?: (index: number) => void;
 }) {
@@ -35,7 +37,7 @@ export default function TextBody({
               {indexes.map((i) => {
                 const s = sentences[i];
                 const cls = `rounded px-0.5 text-start ${playing === i ? "bg-accent-soft" : ""}`;
-                const content = playing === i && word !== null ? <Spoken text={s.content} word={word} /> : s.content;
+                const content = <Words of={s} lang={lang} span={playing === i ? span : null} />;
                 return (
                   <span key={s.id}>
                     {onPick ? (
@@ -57,11 +59,11 @@ export default function TextBody({
   );
 }
 
-/** Colour only: bold letters are wider and would make the line jump at every word. */
-function Spoken({ text, word }: { text: string; word: number }) {
-  let n = -1;
-  return text.split(/(\s+)/).map((part, i) => {
-    if (part.trim()) n++;
-    return part.trim() && n === word ? <span key={i} className="rounded bg-accent text-on-accent">{part}</span> : part;
+/** The one sounding is only coloured: bold letters are wider and would make the line jump at every word. */
+function Words({ of: { content, reading }, lang, span }: { of: Sentence; lang: string; span: { from: number; to: number } | null }) {
+  const [aid] = useAid();
+  return withHelp(content, reading, lang, aid).map((b, i) => {
+    const text = <Over key={i} over={b.over}>{b.text}</Over>;
+    return b.word && span && span.from < b.to && span.to > b.from ? <span key={i} className="rounded bg-accent text-on-accent">{text}</span> : text;
   });
 }

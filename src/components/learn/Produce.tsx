@@ -3,13 +3,16 @@
 import { Check, Lightbulb, Mic, MicOff, RotateCcw, Square } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useApp } from "@/components/AppShell";
+import { Read } from "@/components/Read";
 import { DiffView, ErrorNote, errText, useRecorder } from "@/components/ui";
-import { accuracyOf, tokenize, wordDiff, type DiffToken } from "@/lib/diff";
+import { accuracyOf, closestDiff, tokenize, wordDiff, type DiffToken } from "@/lib/diff";
+import { asWritten } from "@/lib/heard";
 import { useT } from "@/lib/i18n";
 import { textDir, whisperCode } from "@/lib/languages";
 import { hintOf, judgeWriting, specialLetters } from "@/lib/lesson";
 import { audioExt } from "@/lib/media";
 import { getApiKey, transcribe } from "@/lib/openrouter";
+import { asItSounds } from "@/lib/reading";
 import { playUrl } from "@/lib/sound";
 import { Answer, Ask, Cue, Footer, Meaning, Speakers, Target, type ExerciseProps } from "./parts";
 
@@ -35,7 +38,7 @@ export function Write({ sentences, s, player, onNext }: ExerciseProps) {
     requestAnimationFrame(() => b.setSelectionRange(at + letter.length, at + letter.length));
   }
   function check() {
-    setResult(judgeWriting(sentence.content, answer));
+    setResult(judgeWriting(sentence.content, answer, langs.targetCode, sentence.reading));
     box.current?.blur();
     void play(s).catch(() => {});
   }
@@ -78,7 +81,7 @@ export function Write({ sentences, s, player, onNext }: ExerciseProps) {
         <Footer label="check" onClick={check} disabled={!answer.trim()} />
       ) : (
         <Footer tone={result} onClick={() => onNext(result !== "wrong")}
-          note={result === "right" ? <Answer sentence={sentence} /> : <DiffView tokens={wordDiff(sentence.content, answer).tokens} />} />
+          note={result === "right" ? <Answer sentence={sentence} /> : <DiffView tokens={wordDiff(sentence.content, answer, langs.targetCode).tokens} />} />
       )}
     </>
   );
@@ -115,7 +118,8 @@ export function Say({ sentences, s, player, onNext, onMute }: ExerciseProps & { 
         setBusy(true);
         try {
           const said = await transcribe(settings.models.stt, blob, `say.${audioExt(blob)}`, { language: whisperCode(langs.targetCode) });
-          if (alive) setHeard(wordDiff(sentence.content, said.text));
+          const text = await asWritten(said.text, sentence.content, langs.targetCode);
+          if (alive) setHeard(closestDiff([sentence.content, asItSounds(sentence.content, sentence.reading)], text, langs.targetCode));
         } catch (e) {
           if (alive) setErr(errText(e));
         }
@@ -133,7 +137,7 @@ export function Say({ sentences, s, player, onNext, onMute }: ExerciseProps & { 
       alive = false;
       URL.revokeObjectURL(url);
     };
-  }, [blob, langs.targetCode, play, s, sentence.content, settings.models.stt]);
+  }, [blob, langs.targetCode, play, s, sentence.content, sentence.reading, settings.models.stt]);
 
   const good = !!heard && heard.accuracy >= GOOD_ENOUGH;
   const tries = blob && !rec.recording && !busy;
@@ -142,7 +146,7 @@ export function Say({ sentences, s, player, onNext, onMute }: ExerciseProps & { 
       <div className="flex flex-1 flex-col justify-center gap-5 py-4">
         <Ask label="ask.say" />
         <Cue sentence={sentence} size="small" />
-        <Target>{sentence.content}</Target>
+        <Target><Read {...sentence} /></Target>
         {sentence.translation && <Meaning>{sentence.translation}</Meaning>}
         <Speakers s={s} sentences={sentences} player={player} />
         <button
@@ -165,7 +169,7 @@ export function Say({ sentences, s, player, onNext, onMute }: ExerciseProps & { 
             <div className="grid grid-cols-2 gap-3">
               <button className="btn btn-big" onClick={rec.reset}><RotateCcw className="size-5" /> {t("again")}</button>
               {/* The one listening is not always right. */}
-              <button className="btn btn-big" onClick={() => setHeard({ tokens: tokenize(sentence.content).map((word) => ({ word, status: "ok" })), accuracy: 1 })}><Check className="size-5" strokeWidth={3} /> {t("saidIt")}</button>
+              <button className="btn btn-big" onClick={() => setHeard({ tokens: tokenize(sentence.content, langs.targetCode).map((word) => ({ word, status: "ok" })), accuracy: 1 })}><Check className="size-5" strokeWidth={3} /> {t("saidIt")}</button>
             </div>
           )}
         </Footer>

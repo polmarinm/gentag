@@ -10,8 +10,10 @@ here, by hand, and then published to the database.
 | --- | --- | --- |
 | `gsn-*` | [Global Storybooks](https://globalstorybooks.net), from [African Storybook](https://www.africanstorybook.org), with its pictures | CC BY or CC BY-NC, in each file |
 | `phrases-*` | [Wikivoyage](https://en.wikivoyage.org/wiki/Danish_phrasebook) and [Tatoeba](https://tatoeba.org); each phrase says which in `from` | CC BY-SA 4.0 · CC BY 2.0 FR |
+| `letters-*` | Lessons that teach to read Japanese, Korean and Chinese: the letters of the language and everyday words that use them, written for Gentag | MIT |
 
-No text is written by an AI. Spelling mistakes in the originals and translations
+No text is written by an AI, except the word lists of `letters-*`, which nobody who
+speaks those languages has reviewed yet. Spelling mistakes in the originals and translations
 that said something else have been corrected, and every file says so in `credits`.
 The app shows the credits under each text.
 
@@ -23,6 +25,11 @@ The stories marked CC BY-NC can't be used to make money.
   picture (`image`) or an emoji.
 - `items`: the cards. `s` is the sentence they come from, and `text` must appear
   in it as it is written. A card is taught only once in the whole path.
+- `reading`, in languages with other letters: how each word is read, as in
+  `{私|わたし}は{学生|がくせい}です`. Kana is turned into our letters by the app.
+- In `letters-*`, each letter is a sentence whose translation is its sound, and
+  the words after them only use letters already taught. `say` is what the voices
+  are given when they would read the letter as something else.
 
 `npm test` checks all of this.
 

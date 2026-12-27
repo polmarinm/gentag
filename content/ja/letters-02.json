@@ -1,0 +1,41 @@
+{
+  "slug": "letters-02",
+  "kind": "letters",
+  "level": 1,
+  "title": "か き く け こ",
+  "titles": {
+    "en": "ka ki ku ke ko",
+    "es": "ka ki ku ke ko"
+  },
+  "emoji": "か",
+  "source": "Gentag",
+  "source_url": "https://en.wikipedia.org/wiki/Hiragana",
+  "license": "MIT",
+  "credits": {
+    "author": "The Gentag contributors"
+  },
+  "sentences": [
+    {"page":1,"text":"か","en":"ka","es":"ka"},
+    {"page":1,"text":"き","en":"ki","es":"ki"},
+    {"page":1,"text":"く","en":"ku","es":"ku"},
+    {"page":1,"text":"け","en":"ke","es":"ke"},
+    {"page":1,"text":"こ","en":"ko","es":"ko"},
+    {"page":2,"text":"かお","en":"face","es":"cara","emoji":"😀","reading":"{かお|かお}"},
+    {"page":3,"text":"えき","en":"station","es":"estación","emoji":"🚉","reading":"{えき|えき}"},
+    {"page":4,"text":"あか","en":"red","es":"rojo","emoji":"🔴","reading":"{あか|あか}"},
+    {"page":5,"text":"あき","en":"autumn","es":"otoño","emoji":"🍂","reading":"{あき|あき}"},
+    {"page":6,"text":"おおきい","en":"big","es":"grande","emoji":"🐘","reading":"{おおきい|おおきい}"}
+  ],
+  "items": [
+    {"s":0,"text":"か","en":"ka","es":"ka","kind":"word"},
+    {"s":1,"text":"き","en":"ki","es":"ki","kind":"word"},
+    {"s":2,"text":"く","en":"ku","es":"ku","kind":"word"},
+    {"s":3,"text":"け","en":"ke","es":"ke","kind":"word"},
+    {"s":4,"text":"こ","en":"ko","es":"ko","kind":"word"},
+    {"s":5,"text":"かお","en":"face","es":"cara","kind":"word","reading":"{かお|かお}"},
+    {"s":6,"text":"えき","en":"station","es":"estación","kind":"word","reading":"{えき|えき}"},
+    {"s":7,"text":"あか","en":"red","es":"rojo","kind":"word","reading":"{あか|あか}"},
+    {"s":8,"text":"あき","en":"autumn","es":"otoño","kind":"word","reading":"{あき|あき}"},
+    {"s":9,"text":"おおきい","en":"big","es":"grande","kind":"word","reading":"{おおきい|おおきい}"}
+  ]
+}

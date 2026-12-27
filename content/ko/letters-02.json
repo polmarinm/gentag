@@ -1,0 +1,35 @@
+{
+  "slug": "letters-02",
+  "kind": "letters",
+  "level": 1,
+  "title": "야 여 요 유 으",
+  "titles": {
+    "en": "ya yeo yo yu eu",
+    "es": "ya yeo yo yu eu"
+  },
+  "emoji": "야",
+  "source": "Gentag",
+  "source_url": "https://en.wikipedia.org/wiki/Hangul",
+  "license": "MIT",
+  "credits": {
+    "author": "The Gentag contributors"
+  },
+  "sentences": [
+    {"page":1,"text":"야","en":"ya","es":"ya","reading":"{야|ya}"},
+    {"page":1,"text":"여","en":"yeo","es":"yeo","reading":"{여|yeo}"},
+    {"page":1,"text":"요","en":"yo","es":"yo","reading":"{요|yo}"},
+    {"page":1,"text":"유","en":"yu","es":"yu","reading":"{유|yu}"},
+    {"page":1,"text":"으","en":"eu","es":"eu","reading":"{으|eu}"},
+    {"page":2,"text":"우유","en":"milk","es":"leche","emoji":"🥛","reading":"{우유|uyu}"},
+    {"page":3,"text":"여우","en":"fox","es":"zorro","emoji":"🦊","reading":"{여우|yeou}"}
+  ],
+  "items": [
+    {"s":0,"text":"야","en":"ya","es":"ya","kind":"word","reading":"{야|ya}"},
+    {"s":1,"text":"여","en":"yeo","es":"yeo","kind":"word","reading":"{여|yeo}"},
+    {"s":2,"text":"요","en":"yo","es":"yo","kind":"word","reading":"{요|yo}"},
+    {"s":3,"text":"유","en":"yu","es":"yu","kind":"word","reading":"{유|yu}"},
+    {"s":4,"text":"으","en":"eu","es":"eu","kind":"word","reading":"{으|eu}"},
+    {"s":5,"text":"우유","en":"milk","es":"leche","kind":"word","reading":"{우유|uyu}"},
+    {"s":6,"text":"여우","en":"fox","es":"zorro","kind":"word","reading":"{여우|yeou}"}
+  ]
+}

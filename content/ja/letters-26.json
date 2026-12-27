@@ -1,0 +1,41 @@
+{
+  "slug": "letters-26",
+  "kind": "letters",
+  "level": 2,
+  "title": "パ ピ プ ペ ポ",
+  "titles": {
+    "en": "pa pi pu pe po",
+    "es": "pa pi pu pe po"
+  },
+  "emoji": "パ",
+  "source": "Gentag",
+  "source_url": "https://en.wikipedia.org/wiki/Katakana",
+  "license": "MIT",
+  "credits": {
+    "author": "The Gentag contributors"
+  },
+  "sentences": [
+    {"page":1,"text":"パ","en":"pa","es":"pa"},
+    {"page":1,"text":"ピ","en":"pi","es":"pi"},
+    {"page":1,"text":"プ","en":"pu","es":"pu"},
+    {"page":1,"text":"ペ","en":"pe","es":"pe"},
+    {"page":1,"text":"ポ","en":"po","es":"po"},
+    {"page":2,"text":"パン","en":"bread","es":"pan","emoji":"🍞","reading":"{パン|パン}"},
+    {"page":3,"text":"ピザ","en":"pizza","es":"pizza","emoji":"🍕","reading":"{ピザ|ピザ}"},
+    {"page":4,"text":"ペン","en":"pen","es":"bolígrafo","emoji":"🖊️","reading":"{ペン|ペン}"},
+    {"page":5,"text":"スポーツ","en":"sport","es":"deporte","emoji":"🏅","reading":"{スポーツ|スポーツ}"},
+    {"page":6,"text":"プール","en":"swimming pool","es":"piscina","emoji":"🏊","reading":"{プール|プール}"}
+  ],
+  "items": [
+    {"s":0,"text":"パ","en":"pa","es":"pa","kind":"word"},
+    {"s":1,"text":"ピ","en":"pi","es":"pi","kind":"word"},
+    {"s":2,"text":"プ","en":"pu","es":"pu","kind":"word"},
+    {"s":3,"text":"ペ","en":"pe","es":"pe","kind":"word"},
+    {"s":4,"text":"ポ","en":"po","es":"po","kind":"word"},
+    {"s":5,"text":"パン","en":"bread","es":"pan","kind":"word","reading":"{パン|パン}"},
+    {"s":6,"text":"ピザ","en":"pizza","es":"pizza","kind":"word","reading":"{ピザ|ピザ}"},
+    {"s":7,"text":"ペン","en":"pen","es":"bolígrafo","kind":"word","reading":"{ペン|ペン}"},
+    {"s":8,"text":"スポーツ","en":"sport","es":"deporte","kind":"word","reading":"{スポーツ|スポーツ}"},
+    {"s":9,"text":"プール","en":"swimming pool","es":"piscina","kind":"word","reading":"{プール|プール}"}
+  ]
+}

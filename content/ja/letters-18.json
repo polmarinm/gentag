@@ -1,0 +1,45 @@
+{
+  "slug": "letters-18",
+  "kind": "letters",
+  "level": 2,
+  "title": "ト マ ラ ン コ ケ キ",
+  "titles": {
+    "en": "to ma ra n ko ke ki",
+    "es": "to ma ra n ko ke ki"
+  },
+  "emoji": "ト",
+  "source": "Gentag",
+  "source_url": "https://en.wikipedia.org/wiki/Katakana",
+  "license": "MIT",
+  "credits": {
+    "author": "The Gentag contributors"
+  },
+  "sentences": [
+    {"page":1,"text":"ト","en":"to","es":"to"},
+    {"page":1,"text":"マ","en":"ma","es":"ma"},
+    {"page":1,"text":"ラ","en":"ra","es":"ra"},
+    {"page":1,"text":"ン","en":"n","es":"n"},
+    {"page":1,"text":"コ","en":"ko","es":"ko"},
+    {"page":1,"text":"ケ","en":"ke","es":"ke"},
+    {"page":1,"text":"キ","en":"ki","es":"ki"},
+    {"page":2,"text":"トマト","en":"tomato","es":"tomate","emoji":"🍅","reading":"{トマト|トマト}"},
+    {"page":3,"text":"ケーキ","en":"cake","es":"pastel","emoji":"🍰","reading":"{ケーキ|ケーキ}"},
+    {"page":4,"text":"コート","en":"coat","es":"abrigo","emoji":"🧥","reading":"{コート|コート}"},
+    {"page":5,"text":"スキー","en":"skiing","es":"esquí","emoji":"⛷️","reading":"{スキー|スキー}"},
+    {"page":6,"text":"クリスマス","en":"Christmas","es":"Navidad","emoji":"🎄","reading":"{クリスマス|クリスマス}"}
+  ],
+  "items": [
+    {"s":0,"text":"ト","en":"to","es":"to","kind":"word"},
+    {"s":1,"text":"マ","en":"ma","es":"ma","kind":"word"},
+    {"s":2,"text":"ラ","en":"ra","es":"ra","kind":"word"},
+    {"s":3,"text":"ン","en":"n","es":"n","kind":"word"},
+    {"s":4,"text":"コ","en":"ko","es":"ko","kind":"word"},
+    {"s":5,"text":"ケ","en":"ke","es":"ke","kind":"word"},
+    {"s":6,"text":"キ","en":"ki","es":"ki","kind":"word"},
+    {"s":7,"text":"トマト","en":"tomato","es":"tomate","kind":"word","reading":"{トマト|トマト}"},
+    {"s":8,"text":"ケーキ","en":"cake","es":"pastel","kind":"word","reading":"{ケーキ|ケーキ}"},
+    {"s":9,"text":"コート","en":"coat","es":"abrigo","kind":"word","reading":"{コート|コート}"},
+    {"s":10,"text":"スキー","en":"skiing","es":"esquí","kind":"word","reading":"{スキー|スキー}"},
+    {"s":11,"text":"クリスマス","en":"Christmas","es":"Navidad","kind":"word","reading":"{クリスマス|クリスマス}"}
+  ]
+}

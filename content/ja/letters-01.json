@@ -1,0 +1,41 @@
+{
+  "slug": "letters-01",
+  "kind": "letters",
+  "level": 1,
+  "title": "あ い う え お",
+  "titles": {
+    "en": "a i u e o",
+    "es": "a i u e o"
+  },
+  "emoji": "あ",
+  "source": "Gentag",
+  "source_url": "https://en.wikipedia.org/wiki/Hiragana",
+  "license": "MIT",
+  "credits": {
+    "author": "The Gentag contributors"
+  },
+  "sentences": [
+    {"page":1,"text":"あ","en":"a","es":"a"},
+    {"page":1,"text":"い","en":"i","es":"i"},
+    {"page":1,"text":"う","en":"u","es":"u"},
+    {"page":1,"text":"え","en":"e","es":"e"},
+    {"page":1,"text":"お","en":"o","es":"o"},
+    {"page":2,"text":"あお","en":"blue","es":"azul","emoji":"🔵","reading":"{あお|あお}"},
+    {"page":3,"text":"いえ","en":"house","es":"casa","emoji":"🏠","reading":"{いえ|いえ}"},
+    {"page":4,"text":"うえ","en":"up","es":"arriba","emoji":"⬆️","reading":"{うえ|うえ}"},
+    {"page":5,"text":"いいえ","en":"no","es":"no","emoji":"❌","reading":"{いいえ|いいえ}"},
+    {"page":6,"text":"あい","en":"love","es":"amor","emoji":"❤️","reading":"{あい|あい}"}
+  ],
+  "items": [
+    {"s":0,"text":"あ","en":"a","es":"a","kind":"word"},
+    {"s":1,"text":"い","en":"i","es":"i","kind":"word"},
+    {"s":2,"text":"う","en":"u","es":"u","kind":"word"},
+    {"s":3,"text":"え","en":"e","es":"e","kind":"word"},
+    {"s":4,"text":"お","en":"o","es":"o","kind":"word"},
+    {"s":5,"text":"あお","en":"blue","es":"azul","kind":"word","reading":"{あお|あお}"},
+    {"s":6,"text":"いえ","en":"house","es":"casa","kind":"word","reading":"{いえ|いえ}"},
+    {"s":7,"text":"うえ","en":"up","es":"arriba","kind":"word","reading":"{うえ|うえ}"},
+    {"s":8,"text":"いいえ","en":"no","es":"no","kind":"word","reading":"{いいえ|いいえ}"},
+    {"s":9,"text":"あい","en":"love","es":"amor","kind":"word","reading":"{あい|あい}"}
+  ]
+}

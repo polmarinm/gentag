@@ -1,6 +1,7 @@
 import { removeMedia, shrink, uploadMedia } from "./media";
 import { generateImage, getApiKey } from "./openrouter";
 import { meaningImagePrompt, mnemonicImagePrompt } from "./ai";
+import { cutReading } from "./reading";
 import { supabase, must } from "./supabase";
 import type { Settings } from "./settings";
 import type { Item, Sentence } from "./types";
@@ -14,6 +15,7 @@ export type NewChunk = {
   context?: string | null;
   kind?: string | null;
   sentence_id?: string | null;
+  reading?: string | null;
 };
 
 /** Finds the sentence each chunk comes from, and uses it as context. */
@@ -22,7 +24,8 @@ export function linkToSentences(chunks: NewChunk[], sentences: Sentence[]): NewC
     const needle = target.trim().toLocaleLowerCase();
     const sentence =
       sentences.find((s) => s.content === context) ?? sentences.find((s) => s.content.toLocaleLowerCase().includes(needle));
-    return { id, target, meaning, kind: kind ?? null, context: context ?? sentence?.content ?? null, sentence_id: sentence?.id ?? null };
+    return { id, target, meaning, kind: kind ?? null, context: context ?? sentence?.content ?? null, sentence_id: sentence?.id ?? null,
+      reading: sentence ? cutReading(sentence.content, sentence.reading, target.trim()) : null };
   });
 }
 

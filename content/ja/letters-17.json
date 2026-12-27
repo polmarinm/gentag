@@ -1,0 +1,39 @@
+{
+  "slug": "letters-17",
+  "kind": "letters",
+  "level": 2,
+  "title": "ア イ ス ク リ ム",
+  "titles": {
+    "en": "a i su ku ri mu",
+    "es": "a i su ku ri mu"
+  },
+  "emoji": "ア",
+  "source": "Gentag",
+  "source_url": "https://en.wikipedia.org/wiki/Katakana",
+  "license": "MIT",
+  "credits": {
+    "author": "The Gentag contributors"
+  },
+  "sentences": [
+    {"page":1,"text":"ア","en":"a","es":"a"},
+    {"page":1,"text":"イ","en":"i","es":"i"},
+    {"page":1,"text":"ス","en":"su","es":"su"},
+    {"page":1,"text":"ク","en":"ku","es":"ku"},
+    {"page":1,"text":"リ","en":"ri","es":"ri"},
+    {"page":1,"text":"ム","en":"mu","es":"mu"},
+    {"page":2,"text":"アイス","en":"ice cream (short)","es":"helado (corto)","emoji":"🍦","reading":"{アイス|アイス}"},
+    {"page":3,"text":"クリーム","en":"cream","es":"crema","emoji":"🧁","reading":"{クリーム|クリーム}"},
+    {"page":4,"text":"アイスクリーム","en":"ice cream","es":"helado","emoji":"🍨","reading":"{アイスクリーム|アイスクリーム}"}
+  ],
+  "items": [
+    {"s":0,"text":"ア","en":"a","es":"a","kind":"word"},
+    {"s":1,"text":"イ","en":"i","es":"i","kind":"word"},
+    {"s":2,"text":"ス","en":"su","es":"su","kind":"word"},
+    {"s":3,"text":"ク","en":"ku","es":"ku","kind":"word"},
+    {"s":4,"text":"リ","en":"ri","es":"ri","kind":"word"},
+    {"s":5,"text":"ム","en":"mu","es":"mu","kind":"word"},
+    {"s":6,"text":"アイス","en":"ice cream (short)","es":"helado (corto)","kind":"word","reading":"{アイス|アイス}"},
+    {"s":7,"text":"クリーム","en":"cream","es":"crema","kind":"word","reading":"{クリーム|クリーム}"},
+    {"s":8,"text":"アイスクリーム","en":"ice cream","es":"helado","kind":"word","reading":"{アイスクリーム|アイスクリーム}"}
+  ]
+}

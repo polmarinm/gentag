@@ -1,0 +1,41 @@
+{
+  "slug": "letters-06",
+  "kind": "letters",
+  "level": 1,
+  "title": "안 암 앙 알",
+  "titles": {
+    "en": "an am ang al",
+    "es": "an am ang al"
+  },
+  "emoji": "안",
+  "source": "Gentag",
+  "source_url": "https://en.wikipedia.org/wiki/Hangul",
+  "license": "MIT",
+  "credits": {
+    "author": "The Gentag contributors"
+  },
+  "sentences": [
+    {"page":1,"text":"안","en":"an","es":"an","reading":"{안|an}"},
+    {"page":1,"text":"암","en":"am","es":"am","reading":"{암|am}"},
+    {"page":1,"text":"앙","en":"ang","es":"ang","reading":"{앙|ang}"},
+    {"page":1,"text":"알","en":"al","es":"al","reading":"{알|al}"},
+    {"page":2,"text":"산","en":"mountain","es":"montaña","emoji":"⛰️","reading":"{산|san}"},
+    {"page":3,"text":"물","en":"water","es":"agua","emoji":"💧","reading":"{물|mul}"},
+    {"page":4,"text":"강","en":"river","es":"río","emoji":"🏞️","reading":"{강|gang}"},
+    {"page":5,"text":"곰","en":"bear","es":"oso","emoji":"🐻","reading":"{곰|gom}"},
+    {"page":6,"text":"별","en":"star","es":"estrella","emoji":"⭐","reading":"{별|byeol}"},
+    {"page":7,"text":"사람","en":"person","es":"persona","emoji":"🧍","reading":"{사람|saram}"}
+  ],
+  "items": [
+    {"s":0,"text":"안","en":"an","es":"an","kind":"word","reading":"{안|an}"},
+    {"s":1,"text":"암","en":"am","es":"am","kind":"word","reading":"{암|am}"},
+    {"s":2,"text":"앙","en":"ang","es":"ang","kind":"word","reading":"{앙|ang}"},
+    {"s":3,"text":"알","en":"al","es":"al","kind":"word","reading":"{알|al}"},
+    {"s":4,"text":"산","en":"mountain","es":"montaña","kind":"word","reading":"{산|san}"},
+    {"s":5,"text":"물","en":"water","es":"agua","kind":"word","reading":"{물|mul}"},
+    {"s":6,"text":"강","en":"river","es":"río","kind":"word","reading":"{강|gang}"},
+    {"s":7,"text":"곰","en":"bear","es":"oso","kind":"word","reading":"{곰|gom}"},
+    {"s":8,"text":"별","en":"star","es":"estrella","kind":"word","reading":"{별|byeol}"},
+    {"s":9,"text":"사람","en":"person","es":"persona","kind":"word","reading":"{사람|saram}"}
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "slug": "letters-15",
+  "kind": "letters",
+  "level": 1,
+  "title": "きゃ きゅ きょ しゃ しゅ しょ",
+  "titles": {
+    "en": "kya kyu kyo sha shu sho",
+    "es": "kya kyu kyo sha shu sho"
+  },
+  "emoji": "きゃ",
+  "source": "Gentag",
+  "source_url": "https://en.wikipedia.org/wiki/Hiragana",
+  "license": "MIT",
+  "credits": {
+    "author": "The Gentag contributors"
+  },
+  "sentences": [
+    {"page":1,"text":"きゃ","en":"kya","es":"kya"},
+    {"page":1,"text":"きゅ","en":"kyu","es":"kyu"},
+    {"page":1,"text":"きょ","en":"kyo","es":"kyo"},
+    {"page":1,"text":"しゃ","en":"sha","es":"sha"},
+    {"page":1,"text":"しゅ","en":"shu","es":"shu"},
+    {"page":1,"text":"しょ","en":"sho","es":"sho"},
+    {"page":2,"text":"きょう","en":"today","es":"hoy","emoji":"📅","reading":"{きょう|きょう}"},
+    {"page":3,"text":"いしゃ","en":"doctor","es":"médico","emoji":"🧑‍⚕️","reading":"{いしゃ|いしゃ}"},
+    {"page":4,"text":"でんしゃ","en":"train","es":"tren","emoji":"🚆","reading":"{でんしゃ|でんしゃ}"},
+    {"page":5,"text":"じしょ","en":"dictionary","es":"diccionario","emoji":"📕","reading":"{じしょ|じしょ}"},
+    {"page":6,"text":"やきゅう","en":"baseball","es":"béisbol","emoji":"⚾","reading":"{やきゅう|やきゅう}"}
+  ],
+  "items": [
+    {"s":0,"text":"きゃ","en":"kya","es":"kya","kind":"word"},
+    {"s":1,"text":"きゅ","en":"kyu","es":"kyu","kind":"word"},
+    {"s":2,"text":"きょ","en":"kyo","es":"kyo","kind":"word"},
+    {"s":3,"text":"しゃ","en":"sha","es":"sha","kind":"word"},
+    {"s":4,"text":"しゅ","en":"shu","es":"shu","kind":"word"},
+    {"s":5,"text":"しょ","en":"sho","es":"sho","kind":"word"},
+    {"s":6,"text":"きょう","en":"today","es":"hoy","kind":"word","reading":"{きょう|きょう}"},
+    {"s":7,"text":"いしゃ","en":"doctor","es":"médico","kind":"word","reading":"{いしゃ|いしゃ}"},
+    {"s":8,"text":"でんしゃ","en":"train","es":"tren","kind":"word","reading":"{でんしゃ|でんしゃ}"},
+    {"s":9,"text":"じしょ","en":"dictionary","es":"diccionario","kind":"word","reading":"{じしょ|じしょ}"},
+    {"s":10,"text":"やきゅう","en":"baseball","es":"béisbol","kind":"word","reading":"{やきゅう|やきゅう}"}
+  ]
+}

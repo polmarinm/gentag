@@ -1,0 +1,47 @@
+{
+  "slug": "letters-05",
+  "kind": "letters",
+  "level": 1,
+  "title": "애 에 와 워 위 외 의",
+  "titles": {
+    "en": "ae e wa wo wi oe ui",
+    "es": "ae e wa wo wi oe ui"
+  },
+  "emoji": "애",
+  "source": "Gentag",
+  "source_url": "https://en.wikipedia.org/wiki/Hangul",
+  "license": "MIT",
+  "credits": {
+    "author": "The Gentag contributors"
+  },
+  "sentences": [
+    {"page":1,"text":"애","en":"ae","es":"ae","reading":"{애|ae}"},
+    {"page":1,"text":"에","en":"e","es":"e","reading":"{에|e}"},
+    {"page":1,"text":"와","en":"wa","es":"wa","reading":"{와|wa}"},
+    {"page":1,"text":"워","en":"wo","es":"wo","reading":"{워|wo}"},
+    {"page":1,"text":"위","en":"wi","es":"wi","reading":"{위|wi}"},
+    {"page":1,"text":"외","en":"oe","es":"oe","reading":"{외|oe}"},
+    {"page":1,"text":"의","en":"ui","es":"ui","reading":"{의|ui}"},
+    {"page":2,"text":"개","en":"dog","es":"perro","emoji":"🐶","reading":"{개|gae}"},
+    {"page":3,"text":"새","en":"bird","es":"pájaro","emoji":"🐦","reading":"{새|sae}"},
+    {"page":4,"text":"사과","en":"apple","es":"manzana","emoji":"🍎","reading":"{사과|sagwa}"},
+    {"page":5,"text":"의사","en":"doctor","es":"médico","emoji":"🧑‍⚕️","reading":"{의사|uisa}"},
+    {"page":6,"text":"가위","en":"scissors","es":"tijeras","emoji":"✂️","reading":"{가위|gawi}"},
+    {"page":7,"text":"회사","en":"company","es":"empresa","emoji":"🏢","reading":"{회사|hoesa}"}
+  ],
+  "items": [
+    {"s":0,"text":"애","en":"ae","es":"ae","kind":"word","reading":"{애|ae}"},
+    {"s":1,"text":"에","en":"e","es":"e","kind":"word","reading":"{에|e}"},
+    {"s":2,"text":"와","en":"wa","es":"wa","kind":"word","reading":"{와|wa}"},
+    {"s":3,"text":"워","en":"wo","es":"wo","kind":"word","reading":"{워|wo}"},
+    {"s":4,"text":"위","en":"wi","es":"wi","kind":"word","reading":"{위|wi}"},
+    {"s":5,"text":"외","en":"oe","es":"oe","kind":"word","reading":"{외|oe}"},
+    {"s":6,"text":"의","en":"ui","es":"ui","kind":"word","reading":"{의|ui}"},
+    {"s":7,"text":"개","en":"dog","es":"perro","kind":"word","reading":"{개|gae}"},
+    {"s":8,"text":"새","en":"bird","es":"pájaro","kind":"word","reading":"{새|sae}"},
+    {"s":9,"text":"사과","en":"apple","es":"manzana","kind":"word","reading":"{사과|sagwa}"},
+    {"s":10,"text":"의사","en":"doctor","es":"médico","kind":"word","reading":"{의사|uisa}"},
+    {"s":11,"text":"가위","en":"scissors","es":"tijeras","kind":"word","reading":"{가위|gawi}"},
+    {"s":12,"text":"회사","en":"company","es":"empresa","kind":"word","reading":"{회사|hoesa}"}
+  ]
+}

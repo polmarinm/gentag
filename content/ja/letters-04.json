@@ -1,0 +1,41 @@
+{
+  "slug": "letters-04",
+  "kind": "letters",
+  "level": 1,
+  "title": "た ち つ て と",
+  "titles": {
+    "en": "ta chi tsu te to",
+    "es": "ta chi tsu te to"
+  },
+  "emoji": "た",
+  "source": "Gentag",
+  "source_url": "https://en.wikipedia.org/wiki/Hiragana",
+  "license": "MIT",
+  "credits": {
+    "author": "The Gentag contributors"
+  },
+  "sentences": [
+    {"page":1,"text":"た","en":"ta","es":"ta"},
+    {"page":1,"text":"ち","en":"chi","es":"chi"},
+    {"page":1,"text":"つ","en":"tsu","es":"tsu"},
+    {"page":1,"text":"て","en":"te","es":"te"},
+    {"page":1,"text":"と","en":"to","es":"to"},
+    {"page":2,"text":"くち","en":"mouth","es":"boca","emoji":"👄","reading":"{くち|くち}"},
+    {"page":3,"text":"つき","en":"moon","es":"luna","emoji":"🌙","reading":"{つき|つき}"},
+    {"page":4,"text":"とけい","en":"clock","es":"reloj","emoji":"⏰","reading":"{とけい|とけい}"},
+    {"page":5,"text":"くつ","en":"shoes","es":"zapatos","emoji":"👟","reading":"{くつ|くつ}"},
+    {"page":6,"text":"ちかてつ","en":"underground","es":"metro","emoji":"🚇","reading":"{ちかてつ|ちかてつ}"}
+  ],
+  "items": [
+    {"s":0,"text":"た","en":"ta","es":"ta","kind":"word"},
+    {"s":1,"text":"ち","en":"chi","es":"chi","kind":"word"},
+    {"s":2,"text":"つ","en":"tsu","es":"tsu","kind":"word"},
+    {"s":3,"text":"て","en":"te","es":"te","kind":"word"},
+    {"s":4,"text":"と","en":"to","es":"to","kind":"word"},
+    {"s":5,"text":"くち","en":"mouth","es":"boca","kind":"word","reading":"{くち|くち}"},
+    {"s":6,"text":"つき","en":"moon","es":"luna","kind":"word","reading":"{つき|つき}"},
+    {"s":7,"text":"とけい","en":"clock","es":"reloj","kind":"word","reading":"{とけい|とけい}"},
+    {"s":8,"text":"くつ","en":"shoes","es":"zapatos","kind":"word","reading":"{くつ|くつ}"},
+    {"s":9,"text":"ちかてつ","en":"underground","es":"metro","kind":"word","reading":"{ちかてつ|ちかてつ}"}
+  ]
+}

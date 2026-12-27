@@ -1,0 +1,45 @@
+{
+  "slug": "letters-21",
+  "kind": "letters",
+  "level": 2,
+  "title": "ハ ヒ フ ヘ ホ ナ モ",
+  "titles": {
+    "en": "wa hi fu e ho na mo",
+    "es": "wa hi fu e ho na mo"
+  },
+  "emoji": "ハ",
+  "source": "Gentag",
+  "source_url": "https://en.wikipedia.org/wiki/Katakana",
+  "license": "MIT",
+  "credits": {
+    "author": "The Gentag contributors"
+  },
+  "sentences": [
+    {"page":1,"text":"ハ","en":"wa","es":"wa"},
+    {"page":1,"text":"ヒ","en":"hi","es":"hi"},
+    {"page":1,"text":"フ","en":"fu","es":"fu"},
+    {"page":1,"text":"ヘ","en":"e","es":"e"},
+    {"page":1,"text":"ホ","en":"ho","es":"ho"},
+    {"page":1,"text":"ナ","en":"na","es":"na"},
+    {"page":1,"text":"モ","en":"mo","es":"mo"},
+    {"page":2,"text":"ホテル","en":"hotel","es":"hotel","emoji":"🏨","reading":"{ホテル|ホテル}"},
+    {"page":3,"text":"レモン","en":"lemon","es":"limón","emoji":"🍋","reading":"{レモン|レモン}"},
+    {"page":4,"text":"ナイフ","en":"knife","es":"cuchillo","emoji":"🔪","reading":"{ナイフ|ナイフ}"},
+    {"page":5,"text":"コーヒー","en":"coffee","es":"café","emoji":"☕","reading":"{コーヒー|コーヒー}"},
+    {"page":6,"text":"ハム","en":"ham","es":"jamón","emoji":"🥓","reading":"{ハム|ハム}"}
+  ],
+  "items": [
+    {"s":0,"text":"ハ","en":"wa","es":"wa","kind":"word"},
+    {"s":1,"text":"ヒ","en":"hi","es":"hi","kind":"word"},
+    {"s":2,"text":"フ","en":"fu","es":"fu","kind":"word"},
+    {"s":3,"text":"ヘ","en":"e","es":"e","kind":"word"},
+    {"s":4,"text":"ホ","en":"ho","es":"ho","kind":"word"},
+    {"s":5,"text":"ナ","en":"na","es":"na","kind":"word"},
+    {"s":6,"text":"モ","en":"mo","es":"mo","kind":"word"},
+    {"s":7,"text":"ホテル","en":"hotel","es":"hotel","kind":"word","reading":"{ホテル|ホテル}"},
+    {"s":8,"text":"レモン","en":"lemon","es":"limón","kind":"word","reading":"{レモン|レモン}"},
+    {"s":9,"text":"ナイフ","en":"knife","es":"cuchillo","kind":"word","reading":"{ナイフ|ナイフ}"},
+    {"s":10,"text":"コーヒー","en":"coffee","es":"café","kind":"word","reading":"{コーヒー|コーヒー}"},
+    {"s":11,"text":"ハム","en":"ham","es":"jamón","kind":"word","reading":"{ハム|ハム}"}
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "slug": "letters-07",
+  "kind": "letters",
+  "level": 1,
+  "title": "악 압 앗",
+  "titles": {
+    "en": "ak ap at",
+    "es": "ak ap at"
+  },
+  "emoji": "악",
+  "source": "Gentag",
+  "source_url": "https://en.wikipedia.org/wiki/Hangul",
+  "license": "MIT",
+  "credits": {
+    "author": "The Gentag contributors"
+  },
+  "sentences": [
+    {"page":1,"text":"악","en":"ak","es":"ak","reading":"{악|ak}"},
+    {"page":1,"text":"압","en":"ap","es":"ap","reading":"{압|ap}"},
+    {"page":1,"text":"앗","en":"at","es":"at","reading":"{앗|at}"},
+    {"page":2,"text":"밥","en":"rice, meal","es":"arroz, comida","emoji":"🍚","reading":"{밥|bap}"},
+    {"page":3,"text":"책","en":"book","es":"libro","emoji":"📖","reading":"{책|chaek}"},
+    {"page":4,"text":"집","en":"house","es":"casa","emoji":"🏠","reading":"{집|jip}"},
+    {"page":5,"text":"옷","en":"clothes","es":"ropa","emoji":"👕","reading":"{옷|ot}"},
+    {"page":6,"text":"약","en":"medicine","es":"medicina","emoji":"💊","reading":"{약|yak}"},
+    {"page":7,"text":"한국","en":"Korea","es":"Corea","emoji":"🇰🇷","reading":"{한국|hanguk}"}
+  ],
+  "items": [
+    {"s":0,"text":"악","en":"ak","es":"ak","kind":"word","reading":"{악|ak}"},
+    {"s":1,"text":"압","en":"ap","es":"ap","kind":"word","reading":"{압|ap}"},
+    {"s":2,"text":"앗","en":"at","es":"at","kind":"word","reading":"{앗|at}"},
+    {"s":3,"text":"밥","en":"rice, meal","es":"arroz, comida","kind":"word","reading":"{밥|bap}"},
+    {"s":4,"text":"책","en":"book","es":"libro","kind":"word","reading":"{책|chaek}"},
+    {"s":5,"text":"집","en":"house","es":"casa","kind":"word","reading":"{집|jip}"},
+    {"s":6,"text":"옷","en":"clothes","es":"ropa","kind":"word","reading":"{옷|ot}"},
+    {"s":7,"text":"약","en":"medicine","es":"medicina","kind":"word","reading":"{약|yak}"},
+    {"s":8,"text":"한국","en":"Korea","es":"Corea","kind":"word","reading":"{한국|hanguk}"}
+  ]
+}

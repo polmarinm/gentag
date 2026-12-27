@@ -1,0 +1,31 @@
+{
+  "slug": "letters-06",
+  "kind": "letters",
+  "level": 1,
+  "title": "谢谢 请 再见",
+  "titles": {
+    "en": "thank you, please, goodbye",
+    "es": "gracias, por favor, adiós"
+  },
+  "emoji": "谢谢",
+  "source": "Gentag",
+  "source_url": "https://en.wikipedia.org/wiki/Chinese_characters",
+  "license": "MIT",
+  "credits": {
+    "author": "The Gentag contributors"
+  },
+  "sentences": [
+    {"page":2,"text":"谢谢","en":"thank you","es":"gracias","emoji":"🙏","reading":"{谢谢|xièxie}"},
+    {"page":3,"text":"请","en":"please","es":"por favor","emoji":"🤲","reading":"{请|qǐng}"},
+    {"page":4,"text":"再见","en":"goodbye","es":"adiós","emoji":"🙌","reading":"{再见|zàijiàn}"},
+    {"page":5,"text":"对不起","en":"sorry","es":"perdón","emoji":"🙇","reading":"{对不起|duìbuqǐ}"},
+    {"page":6,"text":"没关系","en":"it doesn't matter","es":"no pasa nada","emoji":"👌","reading":"{没关系|méi guānxi}"}
+  ],
+  "items": [
+    {"s":0,"text":"谢谢","en":"thank you","es":"gracias","kind":"word","reading":"{谢谢|xièxie}"},
+    {"s":1,"text":"请","en":"please","es":"por favor","kind":"word","reading":"{请|qǐng}"},
+    {"s":2,"text":"再见","en":"goodbye","es":"adiós","kind":"word","reading":"{再见|zàijiàn}"},
+    {"s":3,"text":"对不起","en":"sorry","es":"perdón","kind":"word","reading":"{对不起|duìbuqǐ}"},
+    {"s":4,"text":"没关系","en":"it doesn't matter","es":"no pasa nada","kind":"word","reading":"{没关系|méi guānxi}"}
+  ]
+}

@@ -3,6 +3,7 @@
 import { AudioLines, Eye, EyeOff, NotebookPen, Play, Snail, Square } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useApp } from "@/components/AppShell";
+import { AidButton } from "@/components/Read";
 import { ErrorNote, errText, useMediaUrl } from "@/components/ui";
 import { useDraft } from "@/lib/drafts";
 import { useT } from "@/lib/i18n";
@@ -36,7 +37,7 @@ export default function ReadListen({ text, update, patch }: TextProps & {
     setErr(null);
     setBusy(t("busy.translating"));
     try {
-      update(merge(await translateSentences(text.sentences, settings, langs), "translation", "emoji"));
+      update(merge(await translateSentences(text.sentences, settings, langs), "translation", "emoji", "reading"));
       setShowTranslation(true);
     } catch (e) {
       setErr(errText(e));
@@ -90,12 +91,13 @@ export default function ReadListen({ text, update, patch }: TextProps & {
         <button className={`btn btn-icon ${showTranslation ? "text-accent" : ""}`} onClick={toggleTranslation} disabled={!!busy} aria-pressed={showTranslation} aria-label={t("translation")}>
           {showTranslation ? <Eye className="size-6" /> : <EyeOff className="size-6" />}
         </button>
+        <AidButton />
       </div>
       {silent > 0 && !voicing && <button className="btn w-full" onClick={addVoice}><AudioLines className="size-5" /> {t("text.addVoice", { n: silent })}</button>}
       {(busy ?? voicing) && <p role="status" className="text-center text-sm font-bold text-muted">{busy ?? voicing}</p>}
       <ErrorNote message={err} />
 
-      <TextBody sentences={text.sentences} lang={langs.targetCode} playing={player.playing} word={player.word} showTranslation={showTranslation} onPick={(i) => void player.play(i)} />
+      <TextBody sentences={text.sentences} lang={langs.targetCode} playing={player.playing} span={player.span} showTranslation={showTranslation} onPick={(i) => void player.play(i)} />
 
       <details className="panel" open={!!notes || undefined}>
         <summary className="flex cursor-pointer items-center gap-2 font-extrabold text-muted"><NotebookPen className="size-5" /> {t("text.notes")}</summary>

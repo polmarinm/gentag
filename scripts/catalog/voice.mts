@@ -114,6 +114,9 @@ async function turnOf(model: string) {
   await new Promise((r) => setTimeout(r, at - Date.now()));
 }
 
+/** The letters that a voice would read as something else, and what it is given instead. */
+const aloud = new Map<string, string>();
+
 async function record(text: string, reader: Reader) {
   const google = reader.model.startsWith("google/");
   const { english } = language(lang);
@@ -121,7 +124,7 @@ async function record(text: string, reader: Reader) {
   const res = await post("speech", {
     model: reader.model,
     voice: reader.voice,
-    input: text,
+    input: aloud.get(text) ?? text,
     response_format: google ? "pcm" : "mp3",
     // A lone word gives no clue of its language: "man" could be English.
     ...(google && { instructions: `Speak in ${english} (${lang}), clearly, as a native ${english} speaker.` }),
@@ -198,7 +201,7 @@ function place(text: string, clip: Shape, reader: Reader, voices: Voices, shared
   const all = [text, ...near];
   return placeOf(clip, [
     ...others.map((r) => all.map((t) => shapeOf(audioFile(lang, clipBy(voices, t, r)!.file)))),
-    ...(mac ? [all.map((t) => shapeOf(macSays(lang, mac, t)))] : []),
+    ...(mac ? [all.map((t) => shapeOf(macSays(lang, mac, aloud.get(t) ?? t)))] : []),
   ]);
 }
 
@@ -248,6 +251,7 @@ async function inParallel<T>(list: T[], work: (x: T) => Promise<void>, atOnce = 
 }
 
 const texts = readTexts(lang);
+for (const { text, say } of toSay(texts)) if (say) aloud.set(text, say);
 const saved = readVoices(lang);
 const readers = saved?.readers.length ? saved.readers : READERS;
 

@@ -1,0 +1,41 @@
+{
+  "slug": "letters-09",
+  "kind": "letters",
+  "level": 1,
+  "title": "ら り る れ ろ",
+  "titles": {
+    "en": "ra ri ru re ro",
+    "es": "ra ri ru re ro"
+  },
+  "emoji": "ら",
+  "source": "Gentag",
+  "source_url": "https://en.wikipedia.org/wiki/Hiragana",
+  "license": "MIT",
+  "credits": {
+    "author": "The Gentag contributors"
+  },
+  "sentences": [
+    {"page":1,"text":"ら","en":"ra","es":"ra"},
+    {"page":1,"text":"り","en":"ri","es":"ri"},
+    {"page":1,"text":"る","en":"ru","es":"ru"},
+    {"page":1,"text":"れ","en":"re","es":"re"},
+    {"page":1,"text":"ろ","en":"ro","es":"ro"},
+    {"page":2,"text":"とり","en":"bird","es":"pájaro","emoji":"🐦","reading":"{とり|とり}"},
+    {"page":3,"text":"くるま","en":"car","es":"coche","emoji":"🚗","reading":"{くるま|くるま}"},
+    {"page":4,"text":"そら","en":"sky","es":"cielo","emoji":"🌤️","reading":"{そら|そら}"},
+    {"page":5,"text":"しろ","en":"white","es":"blanco","emoji":"⚪","reading":"{しろ|しろ}"},
+    {"page":6,"text":"くろ","en":"black","es":"negro","emoji":"⚫","reading":"{くろ|くろ}"}
+  ],
+  "items": [
+    {"s":0,"text":"ら","en":"ra","es":"ra","kind":"word"},
+    {"s":1,"text":"り","en":"ri","es":"ri","kind":"word"},
+    {"s":2,"text":"る","en":"ru","es":"ru","kind":"word"},
+    {"s":3,"text":"れ","en":"re","es":"re","kind":"word"},
+    {"s":4,"text":"ろ","en":"ro","es":"ro","kind":"word"},
+    {"s":5,"text":"とり","en":"bird","es":"pájaro","kind":"word","reading":"{とり|とり}"},
+    {"s":6,"text":"くるま","en":"car","es":"coche","kind":"word","reading":"{くるま|くるま}"},
+    {"s":7,"text":"そら","en":"sky","es":"cielo","kind":"word","reading":"{そら|そら}"},
+    {"s":8,"text":"しろ","en":"white","es":"blanco","kind":"word","reading":"{しろ|しろ}"},
+    {"s":9,"text":"くろ","en":"black","es":"negro","kind":"word","reading":"{くろ|くろ}"}
+  ]
+}

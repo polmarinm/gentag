@@ -1,0 +1,41 @@
+{
+  "slug": "letters-11",
+  "kind": "letters",
+  "level": 1,
+  "title": "ざ じ ず ぜ ぞ",
+  "titles": {
+    "en": "za ji zu ze zo",
+    "es": "za ji zu ze zo"
+  },
+  "emoji": "ざ",
+  "source": "Gentag",
+  "source_url": "https://en.wikipedia.org/wiki/Hiragana",
+  "license": "MIT",
+  "credits": {
+    "author": "The Gentag contributors"
+  },
+  "sentences": [
+    {"page":1,"text":"ざ","en":"za","es":"za"},
+    {"page":1,"text":"じ","en":"ji","es":"ji"},
+    {"page":1,"text":"ず","en":"zu","es":"zu"},
+    {"page":1,"text":"ぜ","en":"ze","es":"ze"},
+    {"page":1,"text":"ぞ","en":"zo","es":"zo"},
+    {"page":2,"text":"みず","en":"water","es":"agua","emoji":"💧","reading":"{みず|みず}"},
+    {"page":3,"text":"かぜ","en":"wind","es":"viento","emoji":"🌬️","reading":"{かぜ|かぜ}"},
+    {"page":4,"text":"ぞう","en":"elephant","es":"elefante","emoji":"🐘","reading":"{ぞう|ぞう}"},
+    {"page":5,"text":"じかん","en":"time","es":"tiempo","emoji":"⏳","reading":"{じかん|じかん}"},
+    {"page":6,"text":"しずか","en":"quiet","es":"tranquilo","emoji":"🤫","reading":"{しずか|しずか}"}
+  ],
+  "items": [
+    {"s":0,"text":"ざ","en":"za","es":"za","kind":"word"},
+    {"s":1,"text":"じ","en":"ji","es":"ji","kind":"word"},
+    {"s":2,"text":"ず","en":"zu","es":"zu","kind":"word"},
+    {"s":3,"text":"ぜ","en":"ze","es":"ze","kind":"word"},
+    {"s":4,"text":"ぞ","en":"zo","es":"zo","kind":"word"},
+    {"s":5,"text":"みず","en":"water","es":"agua","kind":"word","reading":"{みず|みず}"},
+    {"s":6,"text":"かぜ","en":"wind","es":"viento","kind":"word","reading":"{かぜ|かぜ}"},
+    {"s":7,"text":"ぞう","en":"elephant","es":"elefante","kind":"word","reading":"{ぞう|ぞう}"},
+    {"s":8,"text":"じかん","en":"time","es":"tiempo","kind":"word","reading":"{じかん|じかん}"},
+    {"s":9,"text":"しずか","en":"quiet","es":"tranquilo","kind":"word","reading":"{しずか|しずか}"}
+  ]
+}

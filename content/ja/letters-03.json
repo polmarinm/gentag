@@ -1,0 +1,41 @@
+{
+  "slug": "letters-03",
+  "kind": "letters",
+  "level": 1,
+  "title": "さ し す せ そ",
+  "titles": {
+    "en": "sa shi su se so",
+    "es": "sa shi su se so"
+  },
+  "emoji": "さ",
+  "source": "Gentag",
+  "source_url": "https://en.wikipedia.org/wiki/Hiragana",
+  "license": "MIT",
+  "credits": {
+    "author": "The Gentag contributors"
+  },
+  "sentences": [
+    {"page":1,"text":"さ","en":"sa","es":"sa"},
+    {"page":1,"text":"し","en":"shi","es":"shi"},
+    {"page":1,"text":"す","en":"su","es":"su"},
+    {"page":1,"text":"せ","en":"se","es":"se"},
+    {"page":1,"text":"そ","en":"so","es":"so"},
+    {"page":2,"text":"すし","en":"sushi","es":"sushi","emoji":"🍣","reading":"{すし|すし}"},
+    {"page":3,"text":"いす","en":"chair","es":"silla","emoji":"🪑","reading":"{いす|いす}"},
+    {"page":4,"text":"かさ","en":"umbrella","es":"paraguas","emoji":"☂️","reading":"{かさ|かさ}"},
+    {"page":5,"text":"しお","en":"salt","es":"sal","emoji":"🧂","reading":"{しお|しお}"},
+    {"page":6,"text":"おいしい","en":"delicious","es":"delicioso","emoji":"😋","reading":"{おいしい|おいしい}"}
+  ],
+  "items": [
+    {"s":0,"text":"さ","en":"sa","es":"sa","kind":"word"},
+    {"s":1,"text":"し","en":"shi","es":"shi","kind":"word"},
+    {"s":2,"text":"す","en":"su","es":"su","kind":"word"},
+    {"s":3,"text":"せ","en":"se","es":"se","kind":"word"},
+    {"s":4,"text":"そ","en":"so","es":"so","kind":"word"},
+    {"s":5,"text":"すし","en":"sushi","es":"sushi","kind":"word","reading":"{すし|すし}"},
+    {"s":6,"text":"いす","en":"chair","es":"silla","kind":"word","reading":"{いす|いす}"},
+    {"s":7,"text":"かさ","en":"umbrella","es":"paraguas","kind":"word","reading":"{かさ|かさ}"},
+    {"s":8,"text":"しお","en":"salt","es":"sal","kind":"word","reading":"{しお|しお}"},
+    {"s":9,"text":"おいしい","en":"delicious","es":"delicioso","kind":"word","reading":"{おいしい|おいしい}"}
+  ]
+}

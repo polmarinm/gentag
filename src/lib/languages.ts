@@ -2,9 +2,10 @@
  * Languages, by ISO code. Profiles store the code; prompts use `english`. The
  * interface shows `native`: everyone recognises their own language in its own
  * words, with a flag from one of the places where it is spoken, only to find it
- * at a glance. `whisper` is the transcription hint when it differs.
+ * at a glance. `whisper` is the transcription hint when it differs. `reads` says,
+ * where the letters are others, what help to read them is written like.
  */
-export type Language = { code: string; english: string; native: string; flag: string; whisper?: string; rtl?: boolean; noSpaces?: boolean };
+export type Language = { code: string; english: string; native: string; flag: string; whisper?: string; rtl?: boolean; noSpaces?: boolean; reads?: string };
 
 export const LANGUAGES: Language[] = [
   { code: "en", english: "English", native: "English", flag: "🇬🇧" },
@@ -22,20 +23,20 @@ export const LANGUAGES: Language[] = [
   { code: "is", english: "Icelandic", native: "Íslenska", flag: "🇮🇸" },
   { code: "pl", english: "Polish", native: "Polski", flag: "🇵🇱" },
   { code: "cs", english: "Czech", native: "Čeština", flag: "🇨🇿" },
-  { code: "ru", english: "Russian", native: "Русский", flag: "🇷🇺" },
-  { code: "uk", english: "Ukrainian", native: "Українська", flag: "🇺🇦" },
-  { code: "el", english: "Greek", native: "Ελληνικά", flag: "🇬🇷" },
+  { code: "ru", english: "Russian", native: "Русский", flag: "🇷🇺", reads: "a simple romanization, with an acute accent on the stressed vowel" },
+  { code: "uk", english: "Ukrainian", native: "Українська", flag: "🇺🇦", reads: "a simple romanization, with an acute accent on the stressed vowel" },
+  { code: "el", english: "Greek", native: "Ελληνικά", flag: "🇬🇷", reads: "a simple romanization, with an acute accent on the stressed vowel" },
   { code: "tr", english: "Turkish", native: "Türkçe", flag: "🇹🇷" },
-  { code: "ar", english: "Arabic", native: "العربية", flag: "🇸🇦", rtl: true },
-  { code: "he", english: "Hebrew", native: "עברית", flag: "🇮🇱", rtl: true },
-  { code: "fa", english: "Persian", native: "فارسی", flag: "🇮🇷", rtl: true },
-  { code: "hi", english: "Hindi", native: "हिन्दी", flag: "🇮🇳" },
-  { code: "ja", english: "Japanese", native: "日本語", flag: "🇯🇵", noSpaces: true },
-  { code: "ko", english: "Korean", native: "한국어", flag: "🇰🇷" },
-  { code: "zh", english: "Mandarin Chinese", native: "中文", flag: "🇨🇳", noSpaces: true },
-  { code: "yue", english: "Cantonese", native: "廣東話", flag: "🇭🇰", whisper: "zh", noSpaces: true },
+  { code: "ar", english: "Arabic", native: "العربية", flag: "🇸🇦", rtl: true, reads: "a simple romanization with all the vowels" },
+  { code: "he", english: "Hebrew", native: "עברית", flag: "🇮🇱", rtl: true, reads: "a simple romanization with all the vowels" },
+  { code: "fa", english: "Persian", native: "فارسی", flag: "🇮🇷", rtl: true, reads: "a simple romanization with all the vowels" },
+  { code: "hi", english: "Hindi", native: "हिन्दी", flag: "🇮🇳", reads: "a simple romanization" },
+  { code: "ja", english: "Japanese", native: "日本語", flag: "🇯🇵", noSpaces: true, reads: "hiragana, exactly as it sounds in this sentence" },
+  { code: "ko", english: "Korean", native: "한국어", flag: "🇰🇷", reads: "Revised Romanization, as the word sounds in this sentence" },
+  { code: "zh", english: "Mandarin Chinese", native: "中文", flag: "🇨🇳", noSpaces: true, reads: "pinyin with tone marks, as the word sounds in this sentence" },
+  { code: "yue", english: "Cantonese", native: "廣東話", flag: "🇭🇰", whisper: "zh", noSpaces: true, reads: "Jyutping with tone numbers" },
   { code: "vi", english: "Vietnamese", native: "Tiếng Việt", flag: "🇻🇳" },
-  { code: "th", english: "Thai", native: "ไทย", flag: "🇹🇭", noSpaces: true },
+  { code: "th", english: "Thai", native: "ไทย", flag: "🇹🇭", noSpaces: true, reads: "a simple romanization with tone marks" },
   { code: "id", english: "Indonesian", native: "Bahasa Indonesia", flag: "🇮🇩" },
 ];
 

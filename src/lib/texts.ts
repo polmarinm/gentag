@@ -153,7 +153,7 @@ export async function translateSentences(sentences: Sentence[], settings: Settin
   const out = await translateSegments(settings.models.chat, missing.map((s) => s.content), langs);
   if (out.length !== missing.length || out.some((x) => !x.translation)) throw new Error(tr("err.translation"));
   // A picture says it faster than words: until there is one, an emoji will do.
-  const byId = new Map(missing.map((s, i) => [s.id, { translation: out[i].translation, emoji: s.emoji ?? (s.image_path ? null : out[i].emoji) }]));
+  const byId = new Map(missing.map((s, i) => [s.id, { translation: out[i].translation, emoji: s.emoji ?? (s.image_path ? null : out[i].emoji), reading: s.reading ?? out[i].reading }]));
   await eachOf([...byId], 6, async ([id, fields]) => {
     must(await supabase.from("sentences").update(fields).eq("id", id));
   });

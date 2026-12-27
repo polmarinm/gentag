@@ -1,0 +1,37 @@
+{
+  "slug": "letters-02",
+  "kind": "letters",
+  "level": 1,
+  "title": "日 月 山",
+  "titles": {
+    "en": "sun, moon, mountain",
+    "es": "sol, luna, montaña"
+  },
+  "emoji": "日",
+  "source": "Gentag",
+  "source_url": "https://en.wikipedia.org/wiki/Chinese_characters",
+  "license": "MIT",
+  "credits": {
+    "author": "The Gentag contributors"
+  },
+  "sentences": [
+    {"page":2,"text":"日","en":"sun, day","es":"sol, día","emoji":"☀️","reading":"{日|rì}"},
+    {"page":3,"text":"月","en":"moon, month","es":"luna, mes","emoji":"🌙","reading":"{月|yuè}"},
+    {"page":4,"text":"山","en":"mountain","es":"montaña","emoji":"⛰️","reading":"{山|shān}"},
+    {"page":5,"text":"水","en":"water","es":"agua","emoji":"💧","reading":"{水|shuǐ}"},
+    {"page":6,"text":"火","en":"fire","es":"fuego","emoji":"🔥","reading":"{火|huǒ}"},
+    {"page":7,"text":"木","en":"tree, wood","es":"árbol, madera","emoji":"🌳","reading":"{木|mù}"},
+    {"page":8,"text":"火山","en":"volcano","es":"volcán","emoji":"🌋","reading":"{火山|huǒshān}"},
+    {"page":9,"text":"山水","en":"landscape","es":"paisaje","emoji":"🏞️","reading":"{山水|shānshuǐ}"}
+  ],
+  "items": [
+    {"s":0,"text":"日","en":"sun, day","es":"sol, día","kind":"word","reading":"{日|rì}"},
+    {"s":1,"text":"月","en":"moon, month","es":"luna, mes","kind":"word","reading":"{月|yuè}"},
+    {"s":2,"text":"山","en":"mountain","es":"montaña","kind":"word","reading":"{山|shān}"},
+    {"s":3,"text":"水","en":"water","es":"agua","kind":"word","reading":"{水|shuǐ}"},
+    {"s":4,"text":"火","en":"fire","es":"fuego","kind":"word","reading":"{火|huǒ}"},
+    {"s":5,"text":"木","en":"tree, wood","es":"árbol, madera","kind":"word","reading":"{木|mù}"},
+    {"s":6,"text":"火山","en":"volcano","es":"volcán","kind":"word","reading":"{火山|huǒshān}"},
+    {"s":7,"text":"山水","en":"landscape","es":"paisaje","kind":"word","reading":"{山水|shānshuǐ}"}
+  ]
+}

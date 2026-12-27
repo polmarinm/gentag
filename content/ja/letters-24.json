@@ -1,0 +1,47 @@
+{
+  "slug": "letters-24",
+  "kind": "letters",
+  "level": 2,
+  "title": "ザ ジ ズ ゼ ゾ ダ デ ド",
+  "titles": {
+    "en": "za ji zu ze zo da de do",
+    "es": "za ji zu ze zo da de do"
+  },
+  "emoji": "ザ",
+  "source": "Gentag",
+  "source_url": "https://en.wikipedia.org/wiki/Katakana",
+  "license": "MIT",
+  "credits": {
+    "author": "The Gentag contributors"
+  },
+  "sentences": [
+    {"page":1,"text":"ザ","en":"za","es":"za"},
+    {"page":1,"text":"ジ","en":"ji","es":"ji"},
+    {"page":1,"text":"ズ","en":"zu","es":"zu"},
+    {"page":1,"text":"ゼ","en":"ze","es":"ze"},
+    {"page":1,"text":"ゾ","en":"zo","es":"zo"},
+    {"page":1,"text":"ダ","en":"da","es":"da"},
+    {"page":1,"text":"デ","en":"de","es":"de"},
+    {"page":1,"text":"ド","en":"do","es":"do"},
+    {"page":2,"text":"オレンジ","en":"orange","es":"naranja","emoji":"🍊","reading":"{オレンジ|オレンジ}"},
+    {"page":3,"text":"チーズ","en":"cheese","es":"queso","emoji":"🧀","reading":"{チーズ|チーズ}"},
+    {"page":4,"text":"サラダ","en":"salad","es":"ensalada","emoji":"🥗","reading":"{サラダ|サラダ}"},
+    {"page":5,"text":"ドア","en":"door","es":"puerta","emoji":"🚪","reading":"{ドア|ドア}"},
+    {"page":6,"text":"デザート","en":"dessert","es":"postre","emoji":"🍮","reading":"{デザート|デザート}"}
+  ],
+  "items": [
+    {"s":0,"text":"ザ","en":"za","es":"za","kind":"word"},
+    {"s":1,"text":"ジ","en":"ji","es":"ji","kind":"word"},
+    {"s":2,"text":"ズ","en":"zu","es":"zu","kind":"word"},
+    {"s":3,"text":"ゼ","en":"ze","es":"ze","kind":"word"},
+    {"s":4,"text":"ゾ","en":"zo","es":"zo","kind":"word"},
+    {"s":5,"text":"ダ","en":"da","es":"da","kind":"word"},
+    {"s":6,"text":"デ","en":"de","es":"de","kind":"word"},
+    {"s":7,"text":"ド","en":"do","es":"do","kind":"word"},
+    {"s":8,"text":"オレンジ","en":"orange","es":"naranja","kind":"word","reading":"{オレンジ|オレンジ}"},
+    {"s":9,"text":"チーズ","en":"cheese","es":"queso","kind":"word","reading":"{チーズ|チーズ}"},
+    {"s":10,"text":"サラダ","en":"salad","es":"ensalada","kind":"word","reading":"{サラダ|サラダ}"},
+    {"s":11,"text":"ドア","en":"door","es":"puerta","kind":"word","reading":"{ドア|ドア}"},
+    {"s":12,"text":"デザート","en":"dessert","es":"postre","kind":"word","reading":"{デザート|デザート}"}
+  ]
+}

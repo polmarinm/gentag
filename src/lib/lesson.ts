@@ -1,6 +1,9 @@
 import { likeness } from "./likeness";
 import { tokenize } from "./diff";
+import { language } from "./languages";
+import { asItSounds, bare, hiragana, wordsIn, wordsWith } from "./reading";
 import type { Item, Sentence, TextStep } from "./types";
+import { glueOf, lettersOf, wordsOf } from "./words";
 
 /**
  * Turns a text into exercises. Everything comes from the text itself: its
@@ -15,6 +18,8 @@ export type Exercise =
   /** Which word is missing? */
   | { kind: "gap"; s: number; at: number; options: string[] }
   | { kind: "order"; s: number; tiles: string[] }
+  /** Write it letter by letter, without a keyboard of that language. */
+  | { kind: "spell"; s: number; tiles: string[] }
   /** Write what you hear. */
   | { kind: "write"; s: number }
   | { kind: "say"; s: number }
@@ -30,11 +35,14 @@ const PER_STEP = 8;
 const MAX_TILES = 7;
 /** Below this, "order the words" has nothing to order. */
 const MIN_WORDS = 3;
+/** What fits on the screen to spell with, and how many of them don't belong. */
+const MAX_LETTERS = 8;
+const DECOYS = 3;
 
-type Source = Pick<Sentence, "content" | "translation" | "image_path" | "emoji">;
+type Source = Pick<Sentence, "content" | "translation" | "image_path" | "emoji"> & Partial<Pick<Sentence, "reading">>;
 type Random = () => number;
 
-export function buildStep(step: TextStep, sentences: Source[], random: Random = Math.random): Exercise[] {
+export function buildStep(step: TextStep, sentences: Source[], lang: string, random: Random = Math.random): Exercise[] {
   const all = sentences.map((_, i) => i);
   switch (step) {
     case "listen":
@@ -42,46 +50,73 @@ export function buildStep(step: TextStep, sentences: Source[], random: Random = 
     case "recite":
       return all.map((s) => ({ kind: "recall", s }));
     case "understand":
-      return sample(distinct(sentences), PER_STEP, random).map((s, n) => understand(sentences, s, n, random));
+      return sample(distinct(sentences), PER_STEP, random).map((s, n) => understand(sentences, s, n, lang, random));
     case "build":
-      return sample(distinct(sentences), PER_STEP, random).map((s, n) => build(sentences, s, n, random));
+      return sample(distinct(sentences), PER_STEP, random).map((s, n) => build(sentences, s, n, lang, random));
     case "produce":
-      return sample(distinct(sentences), PER_STEP - 2, random).map((s, n) => ({ kind: n % 2 ? "say" : "write", s }));
+      return sample(distinct(sentences), PER_STEP - 2, random).map((s, n) => produce(sentences, s, n, lang, random));
   }
 }
 
-function understand(sentences: Source[], s: number, n: number, random: Random): Exercise {
-  const pictures = others(sentences, s, (x) => x.image_path);
-  if (sentences[s].image_path && pictures.length >= 3 && n % 2 === 0)
-    return { kind: "choose", s, ask: "sound", show: "picture", options: shuffle([s, ...pick(pictures, 3, random)], random) };
-  const meanings = others(sentences, s, (x) => x.translation);
-  return { kind: "choose", s, ask: "sound", show: "meaning", options: shuffle([s, ...pick(meanings, 2, random)], random) };
+/** Languages written with other letters: reading them is half the work. */
+const otherLetters = (lang: string) => !!language(lang).reads;
+
+function understand(sentences: Source[], s: number, n: number, lang: string, random: Random): Exercise {
+  if (otherLetters(lang) && n % 2) {
+    return { kind: "choose", s, ask: "sound", show: "sentence", options: among(sentences, s, (x) => x.content, 2, random) };
+  }
+  if (sentences[s].image_path && n % 2 === 0 && others(sentences, s, (x) => x.image_path).length >= 3)
+    return { kind: "choose", s, ask: "sound", show: "picture", options: among(sentences, s, (x) => x.image_path, 3, random) };
+  return { kind: "choose", s, ask: "sound", show: "meaning", options: among(sentences, s, (x) => x.translation, 2, random) };
 }
 
-function build(sentences: Source[], s: number, n: number, random: Random): Exercise {
-  const words = sentences[s].content.split(/\s+/).filter(Boolean);
+function build(sentences: Source[], s: number, n: number, lang: string, random: Random): Exercise {
+  const words = wordsIn(sentences[s], lang);
   if (words.length < MIN_WORDS) {
-    const rest = others(sentences, s, (x) => x.content);
-    return { kind: "choose", s, ask: "meaning", show: "sentence", options: shuffle([s, ...pick(rest, 2, random)], random) };
+    const letters = lettersOf(sentences[s].content);
+    if (otherLetters(lang) && n % 2 && letters.length > 1 && letters.length <= MAX_LETTERS) return spell(sentences, s, random);
+    return { kind: "choose", s, ask: "meaning", show: "sentence", options: among(sentences, s, (x) => x.content, 2, random) };
   }
   if (n % 2) {
-    const gap = missingWord(sentences, s, random);
+    const gap = missingWord(sentences, s, lang, random);
     if (gap) return gap;
   }
-  return { kind: "order", s, tiles: shuffleApart(tilesOf(sentences[s].content), random) };
+  return order(sentences, s, lang, random);
 }
 
+const order = (sentences: Source[], s: number, lang: string, random: Random): Exercise =>
+  ({ kind: "order", s, tiles: shuffleApart(tilesOf(sentences[s], lang), random) });
+
+/** Writing needs a keyboard with those letters, and few phones have one: here they are tapped. */
+function produce(sentences: Source[], s: number, n: number, lang: string, random: Random): Exercise {
+  const letters = lettersOf(sentences[s].content);
+  // A lone letter is too short for whoever listens.
+  if (n % 2 && letters.length > 1) return { kind: "say", s };
+  if (!otherLetters(lang)) return { kind: "write", s };
+  if (letters.length <= MAX_LETTERS) return spell(sentences, s, random);
+  return wordsIn(sentences[s], lang).length >= MIN_WORDS ? order(sentences, s, lang, random) : { kind: "write", s };
+}
+
+/** Its letters and a few more from the same text. */
+function spell(sentences: Source[], s: number, random: Random): Exercise {
+  const right = lettersOf(sentences[s].content);
+  const more = [...new Set(sentences.flatMap((x) => lettersOf(x.content)))].filter((l) => !right.includes(l));
+  return { kind: "spell", s, tiles: shuffleApart([...right, ...pick(more, DECOYS, random)], random) };
+}
+
+export const spellIsRight = (content: string, tiles: string[]) => lettersOf(content).join("") === tiles.join("");
+
 /** Hides a word worth thinking about, among others of the same text. */
-function missingWord(sentences: Source[], s: number, random: Random): Exercise | null {
-  const words = sentences[s].content.split(/\s+/).filter(Boolean);
+function missingWord(sentences: Source[], s: number, lang: string, random: Random): Exercise | null {
+  const words = wordsIn(sentences[s], lang);
   const longest = Math.max(...words.map((w) => bare(w).length));
   const good = words.flatMap((w, i) => (bare(w).length >= Math.min(3, longest) ? [i] : []));
   if (!good.length) return null;
   const at = good[Math.floor(random() * good.length)];
   const right = bare(words[at]);
   const here = new Set(words.map((w) => same(w)));
-  const candidates = [...new Map(sentences.flatMap((x) => tokenize(x.content)).map((w) => [same(w), bare(w)])).entries()]
-    .filter(([key, w]) => !here.has(key) && w.length > 1)
+  const candidates = [...new Map(sentences.flatMap((x) => wordsIn(x, lang)).map((w) => [same(w), bare(w)])).entries()]
+    .filter(([key, w]) => key && !here.has(key) && (w.length > 1 || longest < 2))
     // The closest in length: a very short or very long one gives the answer away.
     .sort(([, a], [, b]) => Math.abs(a.length - right.length) - Math.abs(b.length - right.length))
     .slice(0, 6)
@@ -91,19 +126,24 @@ function missingWord(sentences: Source[], s: number, random: Random): Exercise |
 }
 
 /** The words, without punctuation. Long sentences come in pieces of two or more. */
-export function tilesOf(content: string): string[] {
-  const words = content.split(/\s+/).map(bare).filter(Boolean);
+export function tilesOf(sentence: Pick<Source, "content" | "reading">, lang: string): string[] {
+  const words = wordsIn(sentence, lang).map(bare).filter(Boolean);
   const size = Math.max(1, Math.ceil(words.length / MAX_TILES));
-  return Array.from({ length: Math.ceil(words.length / size) }, (_, i) => words.slice(i * size, (i + 1) * size).join(" "));
+  return Array.from({ length: Math.ceil(words.length / size) }, (_, i) => words.slice(i * size, (i + 1) * size).join(glueOf(lang)));
 }
 
-export const orderIsRight = (content: string, tiles: string[]) => same(tilesOf(content).join(" ")) === same(tiles.join(" "));
+export const orderIsRight = (sentence: Pick<Source, "content" | "reading">, tiles: string[], lang: string) => same(tilesOf(sentence, lang).join(" ")) === same(tiles.join(" "));
 
-/** Accents and spelling count, capitals and full stops don't. "close" is a slip, not a mistake. */
-export function judgeWriting(content: string, answer: string): "right" | "close" | "wrong" {
-  const [a, b] = [tokenize(content).map(same).join(" "), tokenize(answer).map(same).join(" ")];
-  if (a === b) return "right";
-  return likeness(a, b) >= 0.85 ? "close" : "wrong";
+/**
+ * Accents and spelling count, capitals and full stops don't. "close" is a slip,
+ * not a mistake. Written as it sounds is also right: わたし for 私.
+ */
+export function judgeWriting(content: string, answer: string, lang: string, reading: string | null = null): "right" | "close" | "wrong" {
+  const clean = (x: string) => tokenize(x, lang).map(same).join(language(lang).noSpaces ? "" : " ");
+  const ways = [content, ...(lang === "ja" ? [asItSounds(content, reading)] : [])].map(clean);
+  const b = clean(answer);
+  if (ways.includes(b) || (lang === "ja" && ways.some((w) => hiragana(w) === hiragana(b)))) return "right";
+  return Math.max(...ways.map((w) => likeness(w, b))) >= 0.85 ? "close" : "wrong";
 }
 
 /** The first letter of each word: "H___ v_____." */
@@ -116,15 +156,19 @@ export function specialLetters(sentences: Pick<Sentence, "content">[]): string[]
   return found.size > 12 ? [] : [...found].sort((a, b) => a.localeCompare(b));
 }
 
-export type Piece = { text: string; item: Item | null };
+export type Piece = { text: string; item: Item | null; word: boolean };
 
 /** The sentence cut into words and spaces, each knowing the card it belongs to. */
-export function piecesOf(content: string, items: Item[]): Piece[] {
-  const pieces: Piece[] = content.split(/(\s+)/).filter(Boolean).map((text) => ({ text, item: null }));
-  const words = pieces.flatMap((p, i) => (p.text.trim() ? [{ at: i, key: same(p.text) }] : []));
+export function piecesOf({ content, reading }: Pick<Sentence, "content" | "reading">, items: Item[], lang: string): Piece[] {
+  const pieces: Piece[] = wordsWith(content, reading, lang).map((b) => ({ ...b, item: null }));
+  const words = pieces.flatMap((p, i) => (p.word ? [{ at: i, key: same(p.text) }] : []));
   // The longest first: "god morgen" before "god".
   for (const item of [...items].sort((a, b) => b.target.length - a.target.length)) {
-    const wanted = tokenize(item.target).map(same);
+    if (language(lang).noSpaces) {
+      claim(pieces, content.indexOf(item.target), item);
+      continue;
+    }
+    const wanted = wordsOf(item.target, lang).map(same).filter(Boolean);
     if (!wanted.length) continue;
     const start = words.findIndex((_, i) => wanted.every((w, j) => words[i + j]?.key === w && !pieces[words[i + j].at].item));
     if (start < 0) continue;
@@ -133,8 +177,19 @@ export function piecesOf(content: string, items: Item[]): Piece[] {
   return pieces;
 }
 
-const bare = (w: string) => w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "");
-const same = (w: string) => w.normalize("NFC").toLocaleLowerCase().replace(/[^\p{L}\p{N}\s]/gu, "").trim();
+/** Without spaces there are no words to compare: the card is a stretch of the sentence. */
+function claim(pieces: Piece[], from: number, item: Item) {
+  if (from < 0) return;
+  let at = 0;
+  const mine = pieces.filter((p) => {
+    const start = at;
+    at += p.text.length;
+    return start < from + item.target.length && at > from;
+  });
+  if (mine.every((p) => !p.item)) mine.forEach((p) => (p.item = item));
+}
+
+const same = (w: string) => w.normalize("NFC").toLocaleLowerCase().replace(/[^\p{L}\p{M}\p{N}\s]/gu, "").trim();
 const startsBig = (w: string) => w[0] !== w[0]?.toLocaleLowerCase();
 
 /** One of each: a story can repeat a sentence, and asking twice is no exercise. */
@@ -146,6 +201,14 @@ function distinct(sentences: Source[]): number[] {
     seen.add(key);
     return [i];
   });
+}
+
+/** The right one and `n` more, shuffled. A letter goes with letters and a word with words: the odd one out would give it away. */
+function among(sentences: Source[], s: number, field: (x: Source) => string | null, n: number, random: Random): number[] {
+  const rest = others(sentences, s, field);
+  const pictured = (i: number) => !!(sentences[i].image_path ?? sentences[i].emoji);
+  const [alike, odd] = [rest.filter((i) => pictured(i) === pictured(s)), rest.filter((i) => pictured(i) !== pictured(s))];
+  return shuffle([s, ...[...shuffle(alike, random), ...shuffle(odd, random)].slice(0, n)], random);
 }
 
 /** Sentences that can't be mistaken for this one, neither by what they say nor by `field`. */

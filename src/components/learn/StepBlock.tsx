@@ -53,12 +53,13 @@ export default function StepBlock({ block, top, onProgress, onDone }: {
   /** `score`: how many were right the first time, from 0 to 1. */
   onDone: (score: number) => void;
 }) {
-  const { step, text, items } = block;
-  const { sentences } = text;
+  const { step, text, items, late } = block;
+  const [sentences, setSentences] = useState(text.sentences);
+  useEffect(() => late?.((voiced) => setSentences((all) => all.map((s) => (s.id === voiced.id ? voiced : s)))), [late]);
   const practice = usePractice(KIND[step], text.id);
-  const { voices } = useApp().settings;
+  const { settings: { voices }, langs } = useApp();
   const player = useSentencePlayer(sentences, text.media_path, { voices, onPlaying: practice.handsFree });
-  const [turns, setTurns] = useState<Turn[]>(() => buildStep(step, sentences).map((e, i) => ({ id: `${i}`, e, tries: 0 })));
+  const [turns, setTurns] = useState<Turn[]>(() => buildStep(step, sentences, langs.targetCode).map((e, i) => ({ id: `${i}`, e, tries: 0 })));
   const [start] = useState(() => (step === "listen" ? savedPlace(text.id, sentences.length) : 0));
   /** The first one not done yet: all of them, when the step is over. */
   const [reached, setReached] = useState(start);
@@ -128,7 +129,8 @@ export default function StepBlock({ block, top, onProgress, onDone }: {
     switch (e.kind) {
       case "meet": return <Meet {...props} />;
       case "choose": return <Choose e={e} {...props} />;
-      case "order": return <Order e={e} {...props} />;
+      case "order":
+      case "spell": return <Order e={e} {...props} />;
       case "gap": return <Gap e={e} {...props} />;
       case "write": return <Write {...props} />;
       case "say": return <Say {...props} onMute={mute} />;

@@ -1,0 +1,43 @@
+{
+  "slug": "letters-08",
+  "kind": "letters",
+  "level": 1,
+  "title": "や ゆ よ わ を ん",
+  "titles": {
+    "en": "ya yu yo wa o n",
+    "es": "ya yu yo wa o n"
+  },
+  "emoji": "や",
+  "source": "Gentag",
+  "source_url": "https://en.wikipedia.org/wiki/Hiragana",
+  "license": "MIT",
+  "credits": {
+    "author": "The Gentag contributors"
+  },
+  "sentences": [
+    {"page":1,"text":"や","en":"ya","es":"ya"},
+    {"page":1,"text":"ゆ","en":"yu","es":"yu"},
+    {"page":1,"text":"よ","en":"yo","es":"yo"},
+    {"page":1,"text":"わ","en":"wa","es":"wa"},
+    {"page":1,"text":"を","en":"o","es":"o","say":"オ"},
+    {"page":1,"text":"ん","en":"n","es":"n"},
+    {"page":2,"text":"やま","en":"mountain","es":"montaña","emoji":"⛰️","reading":"{やま|やま}"},
+    {"page":3,"text":"ゆき","en":"snow","es":"nieve","emoji":"❄️","reading":"{ゆき|ゆき}"},
+    {"page":4,"text":"ほん","en":"book","es":"libro","emoji":"📖","reading":"{ほん|ほん}"},
+    {"page":5,"text":"みかん","en":"mandarin","es":"mandarina","emoji":"🍊","reading":"{みかん|みかん}"},
+    {"page":6,"text":"せんせい","en":"teacher","es":"profesor","emoji":"🧑‍🏫","reading":"{せんせい|せんせい}"}
+  ],
+  "items": [
+    {"s":0,"text":"や","en":"ya","es":"ya","kind":"word"},
+    {"s":1,"text":"ゆ","en":"yu","es":"yu","kind":"word"},
+    {"s":2,"text":"よ","en":"yo","es":"yo","kind":"word"},
+    {"s":3,"text":"わ","en":"wa","es":"wa","kind":"word"},
+    {"s":4,"text":"を","en":"o","es":"o","kind":"word"},
+    {"s":5,"text":"ん","en":"n","es":"n","kind":"word"},
+    {"s":6,"text":"やま","en":"mountain","es":"montaña","kind":"word","reading":"{やま|やま}"},
+    {"s":7,"text":"ゆき","en":"snow","es":"nieve","kind":"word","reading":"{ゆき|ゆき}"},
+    {"s":8,"text":"ほん","en":"book","es":"libro","kind":"word","reading":"{ほん|ほん}"},
+    {"s":9,"text":"みかん","en":"mandarin","es":"mandarina","kind":"word","reading":"{みかん|みかん}"},
+    {"s":10,"text":"せんせい","en":"teacher","es":"profesor","kind":"word","reading":"{せんせい|せんせい}"}
+  ]
+}

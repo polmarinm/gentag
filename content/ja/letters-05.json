@@ -1,0 +1,41 @@
+{
+  "slug": "letters-05",
+  "kind": "letters",
+  "level": 1,
+  "title": "な に ぬ ね の",
+  "titles": {
+    "en": "na ni nu ne no",
+    "es": "na ni nu ne no"
+  },
+  "emoji": "な",
+  "source": "Gentag",
+  "source_url": "https://en.wikipedia.org/wiki/Hiragana",
+  "license": "MIT",
+  "credits": {
+    "author": "The Gentag contributors"
+  },
+  "sentences": [
+    {"page":1,"text":"な","en":"na","es":"na"},
+    {"page":1,"text":"に","en":"ni","es":"ni"},
+    {"page":1,"text":"ぬ","en":"nu","es":"nu"},
+    {"page":1,"text":"ね","en":"ne","es":"ne"},
+    {"page":1,"text":"の","en":"no","es":"no"},
+    {"page":2,"text":"ねこ","en":"cat","es":"gato","emoji":"🐱","reading":"{ねこ|ねこ}"},
+    {"page":3,"text":"いぬ","en":"dog","es":"perro","emoji":"🐶","reading":"{いぬ|いぬ}"},
+    {"page":4,"text":"さかな","en":"fish","es":"pescado","emoji":"🐟","reading":"{さかな|さかな}"},
+    {"page":5,"text":"にく","en":"meat","es":"carne","emoji":"🥩","reading":"{にく|にく}"},
+    {"page":6,"text":"おかね","en":"money","es":"dinero","emoji":"💰","reading":"{おかね|おかね}"}
+  ],
+  "items": [
+    {"s":0,"text":"な","en":"na","es":"na","kind":"word"},
+    {"s":1,"text":"に","en":"ni","es":"ni","kind":"word"},
+    {"s":2,"text":"ぬ","en":"nu","es":"nu","kind":"word"},
+    {"s":3,"text":"ね","en":"ne","es":"ne","kind":"word"},
+    {"s":4,"text":"の","en":"no","es":"no","kind":"word"},
+    {"s":5,"text":"ねこ","en":"cat","es":"gato","kind":"word","reading":"{ねこ|ねこ}"},
+    {"s":6,"text":"いぬ","en":"dog","es":"perro","kind":"word","reading":"{いぬ|いぬ}"},
+    {"s":7,"text":"さかな","en":"fish","es":"pescado","kind":"word","reading":"{さかな|さかな}"},
+    {"s":8,"text":"にく","en":"meat","es":"carne","kind":"word","reading":"{にく|にく}"},
+    {"s":9,"text":"おかね","en":"money","es":"dinero","kind":"word","reading":"{おかね|おかね}"}
+  ]
+}

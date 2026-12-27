@@ -1,0 +1,37 @@
+{
+  "slug": "letters-03",
+  "kind": "letters",
+  "level": 1,
+  "title": "口 手 心",
+  "titles": {
+    "en": "mouth, hand, heart",
+    "es": "boca, mano, corazón"
+  },
+  "emoji": "口",
+  "source": "Gentag",
+  "source_url": "https://en.wikipedia.org/wiki/Chinese_characters",
+  "license": "MIT",
+  "credits": {
+    "author": "The Gentag contributors"
+  },
+  "sentences": [
+    {"page":2,"text":"口","en":"mouth","es":"boca","emoji":"👄","reading":"{口|kǒu}"},
+    {"page":3,"text":"手","en":"hand","es":"mano","emoji":"✋","reading":"{手|shǒu}"},
+    {"page":4,"text":"心","en":"heart","es":"corazón","emoji":"❤️","reading":"{心|xīn}"},
+    {"page":5,"text":"大","en":"big","es":"grande","emoji":"🐘","reading":"{大|dà}"},
+    {"page":6,"text":"小","en":"small","es":"pequeño","emoji":"🐜","reading":"{小|xiǎo}"},
+    {"page":7,"text":"大人","en":"adult","es":"adulto","emoji":"🧑","reading":"{大人|dàrén}"},
+    {"page":8,"text":"小心","en":"careful","es":"cuidado","emoji":"⚠️","reading":"{小心|xiǎoxīn}"},
+    {"page":9,"text":"人口","en":"population","es":"población","emoji":"👥","reading":"{人口|rénkǒu}"}
+  ],
+  "items": [
+    {"s":0,"text":"口","en":"mouth","es":"boca","kind":"word","reading":"{口|kǒu}"},
+    {"s":1,"text":"手","en":"hand","es":"mano","kind":"word","reading":"{手|shǒu}"},
+    {"s":2,"text":"心","en":"heart","es":"corazón","kind":"word","reading":"{心|xīn}"},
+    {"s":3,"text":"大","en":"big","es":"grande","kind":"word","reading":"{大|dà}"},
+    {"s":4,"text":"小","en":"small","es":"pequeño","kind":"word","reading":"{小|xiǎo}"},
+    {"s":5,"text":"大人","en":"adult","es":"adulto","kind":"word","reading":"{大人|dàrén}"},
+    {"s":6,"text":"小心","en":"careful","es":"cuidado","kind":"word","reading":"{小心|xiǎoxīn}"},
+    {"s":7,"text":"人口","en":"population","es":"población","kind":"word","reading":"{人口|rénkǒu}"}
+  ]
+}

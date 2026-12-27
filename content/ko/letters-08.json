@@ -1,0 +1,41 @@
+{
+  "slug": "letters-08",
+  "kind": "letters",
+  "level": 1,
+  "title": "까 따 빠 싸 짜",
+  "titles": {
+    "en": "kka tta ppa ssa jja",
+    "es": "kka tta ppa ssa jja"
+  },
+  "emoji": "까",
+  "source": "Gentag",
+  "source_url": "https://en.wikipedia.org/wiki/Hangul",
+  "license": "MIT",
+  "credits": {
+    "author": "The Gentag contributors"
+  },
+  "sentences": [
+    {"page":1,"text":"까","en":"kka","es":"kka","reading":"{까|kka}"},
+    {"page":1,"text":"따","en":"tta","es":"tta","reading":"{따|tta}"},
+    {"page":1,"text":"빠","en":"ppa","es":"ppa","reading":"{빠|ppa}"},
+    {"page":1,"text":"싸","en":"ssa","es":"ssa","reading":"{싸|ssa}"},
+    {"page":1,"text":"짜","en":"jja","es":"jja","reading":"{짜|jja}"},
+    {"page":2,"text":"토끼","en":"rabbit","es":"conejo","emoji":"🐰","reading":"{토끼|tokki}"},
+    {"page":3,"text":"빵","en":"bread","es":"pan","emoji":"🍞","reading":"{빵|ppang}"},
+    {"page":4,"text":"딸기","en":"strawberry","es":"fresa","emoji":"🍓","reading":"{딸기|ttalgi}"},
+    {"page":5,"text":"꽃","en":"flower","es":"flor","emoji":"🌸","reading":"{꽃|kkot}"},
+    {"page":6,"text":"아빠","en":"dad","es":"papá","emoji":"👨","reading":"{아빠|appa}"}
+  ],
+  "items": [
+    {"s":0,"text":"까","en":"kka","es":"kka","kind":"word","reading":"{까|kka}"},
+    {"s":1,"text":"따","en":"tta","es":"tta","kind":"word","reading":"{따|tta}"},
+    {"s":2,"text":"빠","en":"ppa","es":"ppa","kind":"word","reading":"{빠|ppa}"},
+    {"s":3,"text":"싸","en":"ssa","es":"ssa","kind":"word","reading":"{싸|ssa}"},
+    {"s":4,"text":"짜","en":"jja","es":"jja","kind":"word","reading":"{짜|jja}"},
+    {"s":5,"text":"토끼","en":"rabbit","es":"conejo","kind":"word","reading":"{토끼|tokki}"},
+    {"s":6,"text":"빵","en":"bread","es":"pan","kind":"word","reading":"{빵|ppang}"},
+    {"s":7,"text":"딸기","en":"strawberry","es":"fresa","kind":"word","reading":"{딸기|ttalgi}"},
+    {"s":8,"text":"꽃","en":"flower","es":"flor","kind":"word","reading":"{꽃|kkot}"},
+    {"s":9,"text":"아빠","en":"dad","es":"papá","kind":"word","reading":"{아빠|appa}"}
+  ]
+}

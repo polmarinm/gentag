@@ -4,14 +4,17 @@ import { Check, Eye, Lightbulb, Pencil, RotateCcw, Zap } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useApp } from "@/components/AppShell";
 import ItemEditor from "@/components/ItemEditor";
+import { Read } from "@/components/Read";
 import { AudioButton, MediaImage, Sheet, WhyButton } from "@/components/ui";
 import { useT, type Key } from "@/lib/i18n";
+import { language } from "@/lib/languages";
 import { answer, cardAt, ended, position, takenBack, type Line } from "@/lib/line";
 import { usePractice } from "@/lib/practice";
 import { prepare } from "@/lib/sound";
 import { isLeech, previewIntervals, Rating, submitReview, undoReview, type Grade, type QueueCard } from "@/lib/srs";
 import type { Item } from "@/lib/types";
 import { takesOf } from "@/lib/voices";
+import { lettersOf } from "@/lib/words";
 import { Footer, Meaning, Target, type Top } from "./parts";
 
 /** "Hard" still works from the keyboard (2), but three buttons are enough. */
@@ -33,7 +36,7 @@ export default function ReviewBlock({ cards, top, onProgress, onDone }: {
   onDone: () => void;
 }) {
   const t = useT();
-  const { settings } = useApp();
+  const { settings, langs } = useApp();
   const { count } = usePractice("review");
   const [line, setLine] = useState<Line>({ done: [], queue: cards, at: 0 });
   // Belongs to one showing of one card, so it resets by itself.
@@ -99,6 +102,8 @@ export default function ReviewBlock({ cards, top, onProgress, onDone }: {
   if (!card) return top(null);
   const { item } = card;
   const production = card.direction === "production";
+  /** A letter or two of another script: that is the picture. */
+  const short = !!language(langs.targetCode).reads && lettersOf(item.target).length < 3;
   const intervals = previewIntervals(card);
   const leech = isLeech(card);
   const mnemonics = !item.mnemonic && settings.mnemonicMode !== "off";
@@ -129,12 +134,12 @@ export default function ReviewBlock({ cards, top, onProgress, onDone }: {
             {picture}
             <Meaning>{item.meaning}</Meaning>
             {!revealed && <p className="text-center font-black">{t("ask.howToSay")}</p>}
-            {revealed && <div className="animate-pop"><Target>{item.target}</Target></div>}
+            {revealed && <div className="animate-pop"><Target className={short ? "text-8xl" : ""}><Read content={item.target} reading={item.reading} meaning={item.meaning} /></Target></div>}
           </>
         ) : (
           <>
-            <Target className="text-4xl">{item.target}</Target>
-            {revealed && <div className="animate-pop space-y-4">{picture}<Meaning>{item.meaning}</Meaning></div>}
+            <Target className={short ? "text-8xl" : "text-4xl"}>{revealed ? <Read content={item.target} reading={item.reading} meaning={item.meaning} /> : item.target}</Target>
+            {revealed && <div className="animate-pop space-y-4">{picture}<Meaning big={short && !item.sentence?.emoji}>{item.meaning}</Meaning></div>}
           </>
         )}
         {(revealed || !production) && (

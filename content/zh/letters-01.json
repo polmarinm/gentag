@@ -1,0 +1,35 @@
+{
+  "slug": "letters-01",
+  "kind": "letters",
+  "level": 1,
+  "title": "一 二 三",
+  "titles": {
+    "en": "one, two, three",
+    "es": "uno, dos, tres"
+  },
+  "emoji": "一",
+  "source": "Gentag",
+  "source_url": "https://en.wikipedia.org/wiki/Chinese_characters",
+  "license": "MIT",
+  "credits": {
+    "author": "The Gentag contributors"
+  },
+  "sentences": [
+    {"page":2,"text":"一","en":"one","es":"uno","emoji":"1️⃣","reading":"{一|yī}"},
+    {"page":3,"text":"二","en":"two","es":"dos","emoji":"2️⃣","reading":"{二|èr}"},
+    {"page":4,"text":"三","en":"three","es":"tres","emoji":"3️⃣","reading":"{三|sān}"},
+    {"page":5,"text":"十","en":"ten","es":"diez","emoji":"🔟","reading":"{十|shí}"},
+    {"page":6,"text":"人","en":"person","es":"persona","emoji":"🧍","reading":"{人|rén}"},
+    {"page":7,"text":"三人","en":"three people","es":"tres personas","emoji":"👨‍👩‍👦","reading":"{三人|sān rén}"},
+    {"page":8,"text":"十二","en":"twelve","es":"doce","emoji":"🕛","reading":"{十二|shí'èr}"}
+  ],
+  "items": [
+    {"s":0,"text":"一","en":"one","es":"uno","kind":"word","reading":"{一|yī}"},
+    {"s":1,"text":"二","en":"two","es":"dos","kind":"word","reading":"{二|èr}"},
+    {"s":2,"text":"三","en":"three","es":"tres","kind":"word","reading":"{三|sān}"},
+    {"s":3,"text":"十","en":"ten","es":"diez","kind":"word","reading":"{十|shí}"},
+    {"s":4,"text":"人","en":"person","es":"persona","kind":"word","reading":"{人|rén}"},
+    {"s":5,"text":"三人","en":"three people","es":"tres personas","kind":"word","reading":"{三人|sān rén}"},
+    {"s":6,"text":"十二","en":"twelve","es":"doce","kind":"word","reading":"{十二|shí'èr}"}
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "slug": "letters-19",
+  "kind": "letters",
+  "level": 2,
+  "title": "カ サ シ ツ タ テ ニ",
+  "titles": {
+    "en": "ka sa shi tsu ta te ni",
+    "es": "ka sa shi tsu ta te ni"
+  },
+  "emoji": "カ",
+  "source": "Gentag",
+  "source_url": "https://en.wikipedia.org/wiki/Katakana",
+  "license": "MIT",
+  "credits": {
+    "author": "The Gentag contributors"
+  },
+  "sentences": [
+    {"page":1,"text":"カ","en":"ka","es":"ka"},
+    {"page":1,"text":"サ","en":"sa","es":"sa"},
+    {"page":1,"text":"シ","en":"shi","es":"shi"},
+    {"page":1,"text":"ツ","en":"tsu","es":"tsu"},
+    {"page":1,"text":"タ","en":"ta","es":"ta"},
+    {"page":1,"text":"テ","en":"te","es":"te"},
+    {"page":1,"text":"ニ","en":"ni","es":"ni"},
+    {"page":2,"text":"タクシー","en":"taxi","es":"taxi","emoji":"🚕","reading":"{タクシー|タクシー}"},
+    {"page":3,"text":"テニス","en":"tennis","es":"tenis","emoji":"🎾","reading":"{テニス|テニス}"},
+    {"page":4,"text":"スカート","en":"skirt","es":"falda","emoji":"👗","reading":"{スカート|スカート}"},
+    {"page":5,"text":"サッカー","en":"football","es":"fútbol","emoji":"⚽","reading":"{サッカー|サッカー}"},
+    {"page":6,"text":"スーツ","en":"suit","es":"traje","emoji":"🕴️","reading":"{スーツ|スーツ}"}
+  ],
+  "items": [
+    {"s":0,"text":"カ","en":"ka","es":"ka","kind":"word"},
+    {"s":1,"text":"サ","en":"sa","es":"sa","kind":"word"},
+    {"s":2,"text":"シ","en":"shi","es":"shi","kind":"word"},
+    {"s":3,"text":"ツ","en":"tsu","es":"tsu","kind":"word"},
+    {"s":4,"text":"タ","en":"ta","es":"ta","kind":"word"},
+    {"s":5,"text":"テ","en":"te","es":"te","kind":"word"},
+    {"s":6,"text":"ニ","en":"ni","es":"ni","kind":"word"},
+    {"s":7,"text":"タクシー","en":"taxi","es":"taxi","kind":"word","reading":"{タクシー|タクシー}"},
+    {"s":8,"text":"テニス","en":"tennis","es":"tenis","kind":"word","reading":"{テニス|テニス}"},
+    {"s":9,"text":"スカート","en":"skirt","es":"falda","kind":"word","reading":"{スカート|スカート}"},
+    {"s":10,"text":"サッカー","en":"football","es":"fútbol","kind":"word","reading":"{サッカー|サッカー}"},
+    {"s":11,"text":"スーツ","en":"suit","es":"traje","kind":"word","reading":"{スーツ|スーツ}"}
+  ]
+}

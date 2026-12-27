@@ -1,0 +1,43 @@
+{
+  "slug": "letters-04",
+  "kind": "letters",
+  "level": 1,
+  "title": "자 차 카 타 파 하",
+  "titles": {
+    "en": "ja cha ka ta pa ha",
+    "es": "ja cha ka ta pa ha"
+  },
+  "emoji": "자",
+  "source": "Gentag",
+  "source_url": "https://en.wikipedia.org/wiki/Hangul",
+  "license": "MIT",
+  "credits": {
+    "author": "The Gentag contributors"
+  },
+  "sentences": [
+    {"page":1,"text":"자","en":"ja","es":"ja","reading":"{자|ja}"},
+    {"page":1,"text":"차","en":"cha","es":"cha","reading":"{차|cha}"},
+    {"page":1,"text":"카","en":"ka","es":"ka","reading":"{카|ka}"},
+    {"page":1,"text":"타","en":"ta","es":"ta","reading":"{타|ta}"},
+    {"page":1,"text":"파","en":"pa","es":"pa","reading":"{파|pa}"},
+    {"page":1,"text":"하","en":"ha","es":"ha","reading":"{하|ha}"},
+    {"page":2,"text":"모자","en":"hat","es":"sombrero","emoji":"🎩","reading":"{모자|moja}"},
+    {"page":3,"text":"기차","en":"train","es":"tren","emoji":"🚆","reading":"{기차|gicha}"},
+    {"page":4,"text":"커피","en":"coffee","es":"café","emoji":"☕","reading":"{커피|keopi}"},
+    {"page":5,"text":"토마토","en":"tomato","es":"tomate","emoji":"🍅","reading":"{토마토|tomato}"},
+    {"page":6,"text":"포도","en":"grapes","es":"uvas","emoji":"🍇","reading":"{포도|podo}"}
+  ],
+  "items": [
+    {"s":0,"text":"자","en":"ja","es":"ja","kind":"word","reading":"{자|ja}"},
+    {"s":1,"text":"차","en":"cha","es":"cha","kind":"word","reading":"{차|cha}"},
+    {"s":2,"text":"카","en":"ka","es":"ka","kind":"word","reading":"{카|ka}"},
+    {"s":3,"text":"타","en":"ta","es":"ta","kind":"word","reading":"{타|ta}"},
+    {"s":4,"text":"파","en":"pa","es":"pa","kind":"word","reading":"{파|pa}"},
+    {"s":5,"text":"하","en":"ha","es":"ha","kind":"word","reading":"{하|ha}"},
+    {"s":6,"text":"모자","en":"hat","es":"sombrero","kind":"word","reading":"{모자|moja}"},
+    {"s":7,"text":"기차","en":"train","es":"tren","kind":"word","reading":"{기차|gicha}"},
+    {"s":8,"text":"커피","en":"coffee","es":"café","kind":"word","reading":"{커피|keopi}"},
+    {"s":9,"text":"토마토","en":"tomato","es":"tomate","kind":"word","reading":"{토마토|tomato}"},
+    {"s":10,"text":"포도","en":"grapes","es":"uvas","kind":"word","reading":"{포도|podo}"}
+  ]
+}

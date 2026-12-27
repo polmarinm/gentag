@@ -2,7 +2,8 @@
  * Every LLM task in Gentag lives here, so prompts are easy to find and tweak.
  */
 import { chat, chatJSON, type ChatMessage } from "./openrouter";
-import type { Langs } from "./languages";
+import { language, type Langs } from "./languages";
+import { makeReading } from "./reading";
 import { COACH_EDITABLE, type Settings } from "./settings";
 import type { Reason } from "./types";
 
@@ -31,14 +32,16 @@ export function firstEmoji(s: string): string | null {
   return null;
 }
 
-export async function translateSegments(model: string, segments: string[], langs: Langs): Promise<{ translation: string; emoji: string | null }[]> {
-  const out = await chatJSON<{ translations: { translation: string; emoji: string }[] }>(
+export async function translateSegments(model: string, segments: string[], langs: Langs): Promise<{ translation: string; emoji: string | null; reading: string | null }[]> {
+  const { reads } = language(langs.targetCode);
+  const out = await chatJSON<{ translations: { translation: string; emoji: string; words?: { text: string; reading: string }[] }[] }>(
     model,
     [
       {
         role: "system",
         content: `Translate each ${langs.target} line into natural ${langs.base}. The lines are consecutive sentences of one text: use the others as context. Return exactly one entry per input line, same order, same count (${segments.length}).
-With each one, the single emoji that best pictures what that line says, so that someone who doesn't read ${langs.target} can tell the lines apart: different lines, different emojis whenever possible.`,
+With each one, the single emoji that best pictures what that line says, so that someone who doesn't read ${langs.target} can tell the lines apart: different lines, different emojis whenever possible.${reads ? `
+And "words": the words of the line in order, each copied exactly as written in "text", with how it is read in "reading", in ${reads}.` : ""}`,
       },
       { role: "user", content: JSON.stringify(segments) },
     ],
@@ -50,8 +53,17 @@ With each one, the single emoji that best pictures what that line says, so that 
           type: "array",
           items: {
             type: "object",
-            properties: { translation: { type: "string" }, emoji: { type: "string" } },
-            required: ["translation", "emoji"],
+            properties: {
+              translation: { type: "string" },
+              emoji: { type: "string" },
+              ...(reads && {
+                words: {
+                  type: "array",
+                  items: { type: "object", properties: { text: { type: "string" }, reading: { type: "string" } }, required: ["text", "reading"], additionalProperties: false },
+                },
+              }),
+            },
+            required: ["translation", "emoji", ...(reads ? ["words"] : [])],
             additionalProperties: false,
           },
         },
@@ -61,7 +73,11 @@ With each one, the single emoji that best pictures what that line says, so that 
     },
   );
   // Only an emoji: some models add a word next to it.
-  return out.translations.map(({ translation, emoji }) => ({ translation: translation.trim(), emoji: firstEmoji(emoji) }));
+  return out.translations.map(({ translation, emoji, words }, i) => ({
+    translation: translation.trim(),
+    emoji: firstEmoji(emoji),
+    reading: words ? makeReading(segments[i] ?? "", words) : null,
+  }));
 }
 
 // ───────────── chunks ─────────────

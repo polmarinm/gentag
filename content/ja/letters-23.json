@@ -1,0 +1,51 @@
+{
+  "slug": "letters-23",
+  "kind": "letters",
+  "level": 2,
+  "title": "エ ウ ヌ ノ ガ ギ グ ゲ ゴ",
+  "titles": {
+    "en": "e u nu no ga gi gu ge go",
+    "es": "e u nu no ga gi gu ge go"
+  },
+  "emoji": "エ",
+  "source": "Gentag",
+  "source_url": "https://en.wikipedia.org/wiki/Katakana",
+  "license": "MIT",
+  "credits": {
+    "author": "The Gentag contributors"
+  },
+  "sentences": [
+    {"page":1,"text":"エ","en":"e","es":"e"},
+    {"page":1,"text":"ウ","en":"u","es":"u"},
+    {"page":1,"text":"ヌ","en":"nu","es":"nu"},
+    {"page":1,"text":"ノ","en":"no","es":"no"},
+    {"page":1,"text":"ガ","en":"ga","es":"ga"},
+    {"page":1,"text":"ギ","en":"gi","es":"gi"},
+    {"page":1,"text":"グ","en":"gu","es":"gu"},
+    {"page":1,"text":"ゲ","en":"ge","es":"ge"},
+    {"page":1,"text":"ゴ","en":"go","es":"go"},
+    {"page":2,"text":"ノート","en":"notebook","es":"cuaderno","emoji":"📓","reading":"{ノート|ノート}"},
+    {"page":3,"text":"カヌー","en":"canoe","es":"canoa","emoji":"🛶","reading":"{カヌー|カヌー}"},
+    {"page":4,"text":"エアコン","en":"air conditioning","es":"aire acondicionado","emoji":"❄️","reading":"{エアコン|エアコン}"},
+    {"page":5,"text":"ゲーム","en":"game","es":"juego","emoji":"🎮","reading":"{ゲーム|ゲーム}"},
+    {"page":6,"text":"ギター","en":"guitar","es":"guitarra","emoji":"🎸","reading":"{ギター|ギター}"},
+    {"page":7,"text":"ゴルフ","en":"golf","es":"golf","emoji":"⛳","reading":"{ゴルフ|ゴルフ}"}
+  ],
+  "items": [
+    {"s":0,"text":"エ","en":"e","es":"e","kind":"word"},
+    {"s":1,"text":"ウ","en":"u","es":"u","kind":"word"},
+    {"s":2,"text":"ヌ","en":"nu","es":"nu","kind":"word"},
+    {"s":3,"text":"ノ","en":"no","es":"no","kind":"word"},
+    {"s":4,"text":"ガ","en":"ga","es":"ga","kind":"word"},
+    {"s":5,"text":"ギ","en":"gi","es":"gi","kind":"word"},
+    {"s":6,"text":"グ","en":"gu","es":"gu","kind":"word"},
+    {"s":7,"text":"ゲ","en":"ge","es":"ge","kind":"word"},
+    {"s":8,"text":"ゴ","en":"go","es":"go","kind":"word"},
+    {"s":9,"text":"ノート","en":"notebook","es":"cuaderno","kind":"word","reading":"{ノート|ノート}"},
+    {"s":10,"text":"カヌー","en":"canoe","es":"canoa","kind":"word","reading":"{カヌー|カヌー}"},
+    {"s":11,"text":"エアコン","en":"air conditioning","es":"aire acondicionado","kind":"word","reading":"{エアコン|エアコン}"},
+    {"s":12,"text":"ゲーム","en":"game","es":"juego","kind":"word","reading":"{ゲーム|ゲーム}"},
+    {"s":13,"text":"ギター","en":"guitar","es":"guitarra","kind":"word","reading":"{ギター|ギター}"},
+    {"s":14,"text":"ゴルフ","en":"golf","es":"golf","kind":"word","reading":"{ゴルフ|ゴルフ}"}
+  ]
+}

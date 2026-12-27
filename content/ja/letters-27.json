@@ -1,0 +1,43 @@
+{
+  "slug": "letters-27",
+  "kind": "letters",
+  "level": 2,
+  "title": "シャ シュ ショ チョ ジュ ニュ",
+  "titles": {
+    "en": "sha shu sho cho ju nyu",
+    "es": "sha shu sho cho ju nyu"
+  },
+  "emoji": "シャ",
+  "source": "Gentag",
+  "source_url": "https://en.wikipedia.org/wiki/Katakana",
+  "license": "MIT",
+  "credits": {
+    "author": "The Gentag contributors"
+  },
+  "sentences": [
+    {"page":1,"text":"シャ","en":"sha","es":"sha"},
+    {"page":1,"text":"シュ","en":"shu","es":"shu"},
+    {"page":1,"text":"ショ","en":"sho","es":"sho"},
+    {"page":1,"text":"チョ","en":"cho","es":"cho"},
+    {"page":1,"text":"ジュ","en":"ju","es":"ju"},
+    {"page":1,"text":"ニュ","en":"nyu","es":"nyu"},
+    {"page":2,"text":"シャツ","en":"shirt","es":"camisa","emoji":"👕","reading":"{シャツ|シャツ}"},
+    {"page":3,"text":"シャワー","en":"shower","es":"ducha","emoji":"🚿","reading":"{シャワー|シャワー}"},
+    {"page":4,"text":"ジュース","en":"juice","es":"zumo","emoji":"🧃","reading":"{ジュース|ジュース}"},
+    {"page":5,"text":"チョコレート","en":"chocolate","es":"chocolate","emoji":"🍫","reading":"{チョコレート|チョコレート}"},
+    {"page":6,"text":"ニュース","en":"news","es":"noticias","emoji":"📰","reading":"{ニュース|ニュース}"}
+  ],
+  "items": [
+    {"s":0,"text":"シャ","en":"sha","es":"sha","kind":"word"},
+    {"s":1,"text":"シュ","en":"shu","es":"shu","kind":"word"},
+    {"s":2,"text":"ショ","en":"sho","es":"sho","kind":"word"},
+    {"s":3,"text":"チョ","en":"cho","es":"cho","kind":"word"},
+    {"s":4,"text":"ジュ","en":"ju","es":"ju","kind":"word"},
+    {"s":5,"text":"ニュ","en":"nyu","es":"nyu","kind":"word"},
+    {"s":6,"text":"シャツ","en":"shirt","es":"camisa","kind":"word","reading":"{シャツ|シャツ}"},
+    {"s":7,"text":"シャワー","en":"shower","es":"ducha","kind":"word","reading":"{シャワー|シャワー}"},
+    {"s":8,"text":"ジュース","en":"juice","es":"zumo","kind":"word","reading":"{ジュース|ジュース}"},
+    {"s":9,"text":"チョコレート","en":"chocolate","es":"chocolate","kind":"word","reading":"{チョコレート|チョコレート}"},
+    {"s":10,"text":"ニュース","en":"news","es":"noticias","kind":"word","reading":"{ニュース|ニュース}"}
+  ]
+}

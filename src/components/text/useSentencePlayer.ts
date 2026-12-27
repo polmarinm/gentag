@@ -8,7 +8,7 @@ import { afterChime } from "@/lib/chimes";
 import { finished, isTurn, loudspeaker, silence, takeTurn } from "@/lib/sound";
 import { hasSound } from "@/lib/texts";
 import type { Sentence } from "@/lib/types";
-import { nextTake, takesOf, type Take, type VoiceChoice } from "@/lib/voices";
+import { nextTake, spanOf, takesOf, type Take, type VoiceChoice } from "@/lib/voices";
 
 /** Room to take in a sentence before the next one starts. */
 const BREATH_MS = 450;
@@ -97,5 +97,7 @@ export function useSentencePlayer(
   }, [words, playing]);
 
   useEffect(() => () => silence(turn.current), []);
-  return { play, stop, playing, word: spoken && spoken.sentence === playing ? spoken.word : null };
+  /** Where the word that is sounding starts and ends. */
+  const span = words && spoken && spoken.sentence === playing ? spanOf(sentences[playing]?.content ?? "", words, spoken.word) : null;
+  return { play, stop, playing, span };
 }

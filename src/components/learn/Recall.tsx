@@ -2,8 +2,9 @@
 
 import { Check, Eye, EyeOff, X } from "lucide-react";
 import { useEffect, useState } from "react";
+import { Read } from "@/components/Read";
 import { useT } from "@/lib/i18n";
-import { Ask, Cue, Footer, Meaning, Speakers, Target, type ExerciseProps } from "./parts";
+import { Ask, Cue, Footer, isLetter, Meaning, Speakers, Target, type ExerciseProps } from "./parts";
 
 /** Say it from memory with only the picture, then see whether it was right. */
 export default function Recall({ sentences, s, player, onNext }: ExerciseProps) {
@@ -34,13 +35,13 @@ export default function Recall({ sentences, s, player, onNext }: ExerciseProps) 
         <Ask label="ask.recall" />
         <Cue sentence={sentence} />
         {(meaning || shown) && sentence.translation ? (
-          <Meaning>{sentence.translation}</Meaning>
+          <Meaning big={isLetter(sentence)}>{sentence.translation}</Meaning>
         ) : (
           sentence.translation && <button className="btn btn-icon mx-auto" onClick={() => setMeaning(true)} aria-label={t("translation")}><EyeOff className="size-6" /></button>
         )}
         {shown && (
           <div className="animate-pop space-y-4">
-            <Target>{sentence.content}</Target>
+            <Target className={isLetter(sentence) ? "text-8xl" : ""}><Read {...sentence} meaning={sentence.translation} /></Target>
             <Speakers s={s} sentences={sentences} player={player} />
           </div>
         )}

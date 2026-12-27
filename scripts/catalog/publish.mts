@@ -109,7 +109,7 @@ async function publish(t: CatalogText, position: number) {
   const sentences = ok(await db.from("catalog_sentences").upsert(
     t.sentences.map((s, i) => ({
       text_id: id, position: i, paragraph: s.page, content: s.text, translations: bases(s),
-      image_path: s.image ? inBucket(pictureName(s.image)) : null, emoji: s.emoji ?? null,
+      image_path: s.image ? inBucket(pictureName(s.image)) : null, emoji: s.emoji ?? null, reading: s.reading ?? null,
       ...voiced(s.text), ...timed(s.text),
     })),
     { onConflict: "text_id,position" },
@@ -117,7 +117,7 @@ async function publish(t: CatalogText, position: number) {
   const idAt = new Map(sentences.map((s) => [s.position, s.id]));
   ok(await db.from("catalog_items").upsert(
     t.items.map((it, i) => ({
-      text_id: id, sentence_id: idAt.get(it.s), position: i, target: it.text, meanings: bases(it), kind: it.kind,
+      text_id: id, sentence_id: idAt.get(it.s), position: i, target: it.text, meanings: bases(it), kind: it.kind, reading: it.reading ?? null,
       ...voiced(it.text),
     })),
     { onConflict: "text_id,position" },

@@ -1,0 +1,45 @@
+{
+  "slug": "letters-03",
+  "kind": "letters",
+  "level": 1,
+  "title": "가 나 다 라 마 바 사",
+  "titles": {
+    "en": "ga na da ra ma ba sa",
+    "es": "ga na da ra ma ba sa"
+  },
+  "emoji": "가",
+  "source": "Gentag",
+  "source_url": "https://en.wikipedia.org/wiki/Hangul",
+  "license": "MIT",
+  "credits": {
+    "author": "The Gentag contributors"
+  },
+  "sentences": [
+    {"page":1,"text":"가","en":"ga","es":"ga","reading":"{가|ga}"},
+    {"page":1,"text":"나","en":"na","es":"na","reading":"{나|na}"},
+    {"page":1,"text":"다","en":"da","es":"da","reading":"{다|da}"},
+    {"page":1,"text":"라","en":"ra","es":"ra","reading":"{라|ra}"},
+    {"page":1,"text":"마","en":"ma","es":"ma","reading":"{마|ma}"},
+    {"page":1,"text":"바","en":"ba","es":"ba","reading":"{바|ba}"},
+    {"page":1,"text":"사","en":"sa","es":"sa","reading":"{사|sa}"},
+    {"page":2,"text":"나비","en":"butterfly","es":"mariposa","emoji":"🦋","reading":"{나비|nabi}"},
+    {"page":3,"text":"바다","en":"sea","es":"mar","emoji":"🌊","reading":"{바다|bada}"},
+    {"page":4,"text":"나무","en":"tree","es":"árbol","emoji":"🌳","reading":"{나무|namu}"},
+    {"page":5,"text":"가수","en":"singer","es":"cantante","emoji":"🎤","reading":"{가수|gasu}"},
+    {"page":6,"text":"머리","en":"head, hair","es":"cabeza, pelo","emoji":"💇","reading":"{머리|meori}"}
+  ],
+  "items": [
+    {"s":0,"text":"가","en":"ga","es":"ga","kind":"word","reading":"{가|ga}"},
+    {"s":1,"text":"나","en":"na","es":"na","kind":"word","reading":"{나|na}"},
+    {"s":2,"text":"다","en":"da","es":"da","kind":"word","reading":"{다|da}"},
+    {"s":3,"text":"라","en":"ra","es":"ra","kind":"word","reading":"{라|ra}"},
+    {"s":4,"text":"마","en":"ma","es":"ma","kind":"word","reading":"{마|ma}"},
+    {"s":5,"text":"바","en":"ba","es":"ba","kind":"word","reading":"{바|ba}"},
+    {"s":6,"text":"사","en":"sa","es":"sa","kind":"word","reading":"{사|sa}"},
+    {"s":7,"text":"나비","en":"butterfly","es":"mariposa","kind":"word","reading":"{나비|nabi}"},
+    {"s":8,"text":"바다","en":"sea","es":"mar","kind":"word","reading":"{바다|bada}"},
+    {"s":9,"text":"나무","en":"tree","es":"árbol","kind":"word","reading":"{나무|namu}"},
+    {"s":10,"text":"가수","en":"singer","es":"cantante","kind":"word","reading":"{가수|gasu}"},
+    {"s":11,"text":"머리","en":"head, hair","es":"cabeza, pelo","kind":"word","reading":"{머리|meori}"}
+  ]
+}

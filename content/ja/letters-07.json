@@ -1,0 +1,41 @@
+{
+  "slug": "letters-07",
+  "kind": "letters",
+  "level": 1,
+  "title": "ま み む め も",
+  "titles": {
+    "en": "ma mi mu me mo",
+    "es": "ma mi mu me mo"
+  },
+  "emoji": "ま",
+  "source": "Gentag",
+  "source_url": "https://en.wikipedia.org/wiki/Hiragana",
+  "license": "MIT",
+  "credits": {
+    "author": "The Gentag contributors"
+  },
+  "sentences": [
+    {"page":1,"text":"ま","en":"ma","es":"ma"},
+    {"page":1,"text":"み","en":"mi","es":"mi"},
+    {"page":1,"text":"む","en":"mu","es":"mu"},
+    {"page":1,"text":"め","en":"me","es":"me"},
+    {"page":1,"text":"も","en":"mo","es":"mo"},
+    {"page":2,"text":"みみ","en":"ear","es":"oreja","emoji":"👂","reading":"{みみ|みみ}"},
+    {"page":3,"text":"うみ","en":"sea","es":"mar","emoji":"🌊","reading":"{うみ|うみ}"},
+    {"page":4,"text":"あめ","en":"rain","es":"lluvia","emoji":"🌧️","reading":"{あめ|あめ}"},
+    {"page":5,"text":"もも","en":"peach","es":"melocotón","emoji":"🍑","reading":"{もも|もも}"},
+    {"page":6,"text":"なまえ","en":"name","es":"nombre","emoji":"📛","reading":"{なまえ|なまえ}"}
+  ],
+  "items": [
+    {"s":0,"text":"ま","en":"ma","es":"ma","kind":"word"},
+    {"s":1,"text":"み","en":"mi","es":"mi","kind":"word"},
+    {"s":2,"text":"む","en":"mu","es":"mu","kind":"word"},
+    {"s":3,"text":"め","en":"me","es":"me","kind":"word"},
+    {"s":4,"text":"も","en":"mo","es":"mo","kind":"word"},
+    {"s":5,"text":"みみ","en":"ear","es":"oreja","kind":"word","reading":"{みみ|みみ}"},
+    {"s":6,"text":"うみ","en":"sea","es":"mar","kind":"word","reading":"{うみ|うみ}"},
+    {"s":7,"text":"あめ","en":"rain","es":"lluvia","kind":"word","reading":"{あめ|あめ}"},
+    {"s":8,"text":"もも","en":"peach","es":"melocotón","kind":"word","reading":"{もも|もも}"},
+    {"s":9,"text":"なまえ","en":"name","es":"nombre","kind":"word","reading":"{なまえ|なまえ}"}
+  ]
+}

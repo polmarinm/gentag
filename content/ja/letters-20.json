@@ -1,0 +1,43 @@
+{
+  "slug": "letters-20",
+  "kind": "letters",
+  "level": 2,
+  "title": "オ レ メ ネ ル ロ",
+  "titles": {
+    "en": "o re me ne ru ro",
+    "es": "o re me ne ru ro"
+  },
+  "emoji": "オ",
+  "source": "Gentag",
+  "source_url": "https://en.wikipedia.org/wiki/Katakana",
+  "license": "MIT",
+  "credits": {
+    "author": "The Gentag contributors"
+  },
+  "sentences": [
+    {"page":1,"text":"オ","en":"o","es":"o"},
+    {"page":1,"text":"レ","en":"re","es":"re"},
+    {"page":1,"text":"メ","en":"me","es":"me"},
+    {"page":1,"text":"ネ","en":"ne","es":"ne"},
+    {"page":1,"text":"ル","en":"ru","es":"ru"},
+    {"page":1,"text":"ロ","en":"ro","es":"ro"},
+    {"page":2,"text":"カメラ","en":"camera","es":"cámara","emoji":"📷","reading":"{カメラ|カメラ}"},
+    {"page":3,"text":"メロン","en":"melon","es":"melón","emoji":"🍈","reading":"{メロン|メロン}"},
+    {"page":4,"text":"トイレ","en":"toilet","es":"baño","emoji":"🚻","reading":"{トイレ|トイレ}"},
+    {"page":5,"text":"カラオケ","en":"karaoke","es":"karaoke","emoji":"🎤","reading":"{カラオケ|カラオケ}"},
+    {"page":6,"text":"ネクタイ","en":"tie","es":"corbata","emoji":"👔","reading":"{ネクタイ|ネクタイ}"}
+  ],
+  "items": [
+    {"s":0,"text":"オ","en":"o","es":"o","kind":"word"},
+    {"s":1,"text":"レ","en":"re","es":"re","kind":"word"},
+    {"s":2,"text":"メ","en":"me","es":"me","kind":"word"},
+    {"s":3,"text":"ネ","en":"ne","es":"ne","kind":"word"},
+    {"s":4,"text":"ル","en":"ru","es":"ru","kind":"word"},
+    {"s":5,"text":"ロ","en":"ro","es":"ro","kind":"word"},
+    {"s":6,"text":"カメラ","en":"camera","es":"cámara","kind":"word","reading":"{カメラ|カメラ}"},
+    {"s":7,"text":"メロン","en":"melon","es":"melón","kind":"word","reading":"{メロン|メロン}"},
+    {"s":8,"text":"トイレ","en":"toilet","es":"baño","kind":"word","reading":"{トイレ|トイレ}"},
+    {"s":9,"text":"カラオケ","en":"karaoke","es":"karaoke","kind":"word","reading":"{カラオケ|カラオケ}"},
+    {"s":10,"text":"ネクタイ","en":"tie","es":"corbata","kind":"word","reading":"{ネクタイ|ネクタイ}"}
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "slug": "letters-01",
+  "kind": "letters",
+  "level": 1,
+  "title": "아 어 오 우 이",
+  "titles": {
+    "en": "a eo o u i",
+    "es": "a eo o u i"
+  },
+  "emoji": "아",
+  "source": "Gentag",
+  "source_url": "https://en.wikipedia.org/wiki/Hangul",
+  "license": "MIT",
+  "credits": {
+    "author": "The Gentag contributors"
+  },
+  "sentences": [
+    {"page":1,"text":"아","en":"a","es":"a","reading":"{아|a}"},
+    {"page":1,"text":"어","en":"eo","es":"eo","reading":"{어|eo}"},
+    {"page":1,"text":"오","en":"o","es":"o","reading":"{오|o}"},
+    {"page":1,"text":"우","en":"u","es":"u","reading":"{우|u}"},
+    {"page":1,"text":"이","en":"i","es":"i","reading":"{이|i}"},
+    {"page":2,"text":"아이","en":"child","es":"niño","emoji":"👶","reading":"{아이|ai}"},
+    {"page":3,"text":"오이","en":"cucumber","es":"pepino","emoji":"🥒","reading":"{오이|oi}"}
+  ],
+  "items": [
+    {"s":0,"text":"아","en":"a","es":"a","kind":"word","reading":"{아|a}"},
+    {"s":1,"text":"어","en":"eo","es":"eo","kind":"word","reading":"{어|eo}"},
+    {"s":2,"text":"오","en":"o","es":"o","kind":"word","reading":"{오|o}"},
+    {"s":3,"text":"우","en":"u","es":"u","kind":"word","reading":"{우|u}"},
+    {"s":4,"text":"이","en":"i","es":"i","kind":"word","reading":"{이|i}"},
+    {"s":5,"text":"아이","en":"child","es":"niño","kind":"word","reading":"{아이|ai}"},
+    {"s":6,"text":"오이","en":"cucumber","es":"pepino","kind":"word","reading":"{오이|oi}"}
+  ]
+}

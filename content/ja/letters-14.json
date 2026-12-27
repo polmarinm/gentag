@@ -1,0 +1,39 @@
+{
+  "slug": "letters-14",
+  "kind": "letters",
+  "level": 1,
+  "title": "ぱ ぴ ぷ ぺ ぽ",
+  "titles": {
+    "en": "pa pi pu pe po",
+    "es": "pa pi pu pe po"
+  },
+  "emoji": "ぱ",
+  "source": "Gentag",
+  "source_url": "https://en.wikipedia.org/wiki/Hiragana",
+  "license": "MIT",
+  "credits": {
+    "author": "The Gentag contributors"
+  },
+  "sentences": [
+    {"page":1,"text":"ぱ","en":"pa","es":"pa"},
+    {"page":1,"text":"ぴ","en":"pi","es":"pi"},
+    {"page":1,"text":"ぷ","en":"pu","es":"pu"},
+    {"page":1,"text":"ぺ","en":"pe","es":"pe"},
+    {"page":1,"text":"ぽ","en":"po","es":"po"},
+    {"page":2,"text":"さんぽ","en":"walk","es":"paseo","emoji":"🚶","reading":"{さんぽ|さんぽ}"},
+    {"page":3,"text":"えんぴつ","en":"pencil","es":"lápiz","emoji":"✏️","reading":"{えんぴつ|えんぴつ}"},
+    {"page":4,"text":"かんぱい","en":"cheers!","es":"¡salud!","emoji":"🍻","reading":"{かんぱい|かんぱい}"},
+    {"page":5,"text":"てんぷら","en":"tempura","es":"tempura","emoji":"🍤","reading":"{てんぷら|てんぷら}"}
+  ],
+  "items": [
+    {"s":0,"text":"ぱ","en":"pa","es":"pa","kind":"word"},
+    {"s":1,"text":"ぴ","en":"pi","es":"pi","kind":"word"},
+    {"s":2,"text":"ぷ","en":"pu","es":"pu","kind":"word"},
+    {"s":3,"text":"ぺ","en":"pe","es":"pe","kind":"word"},
+    {"s":4,"text":"ぽ","en":"po","es":"po","kind":"word"},
+    {"s":5,"text":"さんぽ","en":"walk","es":"paseo","kind":"word","reading":"{さんぽ|さんぽ}"},
+    {"s":6,"text":"えんぴつ","en":"pencil","es":"lápiz","kind":"word","reading":"{えんぴつ|えんぴつ}"},
+    {"s":7,"text":"かんぱい","en":"cheers!","es":"¡salud!","kind":"word","reading":"{かんぱい|かんぱい}"},
+    {"s":8,"text":"てんぷら","en":"tempura","es":"tempura","kind":"word","reading":"{てんぷら|てんぷら}"}
+  ]
+}

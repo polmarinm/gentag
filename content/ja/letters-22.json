@@ -1,0 +1,47 @@
+{
+  "slug": "letters-22",
+  "kind": "letters",
+  "level": 2,
+  "title": "セ ソ チ ミ ヤ ユ ヨ ワ",
+  "titles": {
+    "en": "se so chi mi ya yu yo wa",
+    "es": "se so chi mi ya yu yo wa"
+  },
+  "emoji": "セ",
+  "source": "Gentag",
+  "source_url": "https://en.wikipedia.org/wiki/Katakana",
+  "license": "MIT",
+  "credits": {
+    "author": "The Gentag contributors"
+  },
+  "sentences": [
+    {"page":1,"text":"セ","en":"se","es":"se"},
+    {"page":1,"text":"ソ","en":"so","es":"so"},
+    {"page":1,"text":"チ","en":"chi","es":"chi"},
+    {"page":1,"text":"ミ","en":"mi","es":"mi"},
+    {"page":1,"text":"ヤ","en":"ya","es":"ya"},
+    {"page":1,"text":"ユ","en":"yu","es":"yu"},
+    {"page":1,"text":"ヨ","en":"yo","es":"yo"},
+    {"page":1,"text":"ワ","en":"wa","es":"wa"},
+    {"page":2,"text":"ミルク","en":"milk","es":"leche","emoji":"🥛","reading":"{ミルク|ミルク}"},
+    {"page":3,"text":"ワイン","en":"wine","es":"vino","emoji":"🍷","reading":"{ワイン|ワイン}"},
+    {"page":4,"text":"セーター","en":"jumper","es":"jersey","emoji":"🧶","reading":"{セーター|セーター}"},
+    {"page":5,"text":"ヨット","en":"yacht","es":"velero","emoji":"⛵","reading":"{ヨット|ヨット}"},
+    {"page":6,"text":"タイヤ","en":"tyre","es":"neumático","emoji":"🛞","reading":"{タイヤ|タイヤ}"}
+  ],
+  "items": [
+    {"s":0,"text":"セ","en":"se","es":"se","kind":"word"},
+    {"s":1,"text":"ソ","en":"so","es":"so","kind":"word"},
+    {"s":2,"text":"チ","en":"chi","es":"chi","kind":"word"},
+    {"s":3,"text":"ミ","en":"mi","es":"mi","kind":"word"},
+    {"s":4,"text":"ヤ","en":"ya","es":"ya","kind":"word"},
+    {"s":5,"text":"ユ","en":"yu","es":"yu","kind":"word"},
+    {"s":6,"text":"ヨ","en":"yo","es":"yo","kind":"word"},
+    {"s":7,"text":"ワ","en":"wa","es":"wa","kind":"word"},
+    {"s":8,"text":"ミルク","en":"milk","es":"leche","kind":"word","reading":"{ミルク|ミルク}"},
+    {"s":9,"text":"ワイン","en":"wine","es":"vino","kind":"word","reading":"{ワイン|ワイン}"},
+    {"s":10,"text":"セーター","en":"jumper","es":"jersey","kind":"word","reading":"{セーター|セーター}"},
+    {"s":11,"text":"ヨット","en":"yacht","es":"velero","kind":"word","reading":"{ヨット|ヨット}"},
+    {"s":12,"text":"タイヤ","en":"tyre","es":"neumático","kind":"word","reading":"{タイヤ|タイヤ}"}
+  ]
+}

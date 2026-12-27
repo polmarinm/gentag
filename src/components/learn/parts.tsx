@@ -2,6 +2,7 @@
 
 import { ArrowLeft, Check, Snail, Volume2, X, type LucideIcon } from "lucide-react";
 import { useEffect, useRef } from "react";
+import { Read } from "@/components/Read";
 import { MediaImage } from "@/components/ui";
 import { textDir } from "@/lib/languages";
 import { useApp } from "@/components/AppShell";
@@ -9,6 +10,7 @@ import { chime } from "@/lib/chimes";
 import { useT, type Key } from "@/lib/i18n";
 import { hasSound } from "@/lib/texts";
 import type { Item, Sentence } from "@/lib/types";
+import { lettersOf } from "@/lib/words";
 import type { useSentencePlayer } from "../text/useSentencePlayer";
 
 export type ExerciseProps = {
@@ -85,15 +87,19 @@ export function Speakers({ s, sentences, player, big = false }: Pick<ExercisePro
   );
 }
 
+/** Its picture stands for it; a lone letter has none, and is the picture itself. */
+export const isLetter = (s: Sentence) => !s.image_path && !s.emoji && lettersOf(s.content).length < 3;
+
 /** The sentence in the language you are learning. */
 export function Target({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   const { langs } = useApp();
   return <p lang={langs.targetCode} dir={textDir(langs.targetCode)} className={`text-center text-3xl font-black leading-tight ${className}`}>{children}</p>;
 }
 
-export function Meaning({ children }: { children: React.ReactNode }) {
+/** `big`: how a letter sounds, which is all there is to know about it. */
+export function Meaning({ children, big = false }: { children: React.ReactNode; big?: boolean }) {
   const { langs } = useApp();
-  return <p lang={langs.baseCode} dir="auto" className="text-center text-lg font-bold text-muted">{children}</p>;
+  return <p lang={langs.baseCode} dir="auto" className={`text-center font-bold ${big ? "text-4xl text-accent" : "text-lg text-muted"}`}>{children}</p>;
 }
 
 /**
@@ -160,7 +166,7 @@ export function Answer({ sentence }: { sentence: Sentence }) {
   const { langs } = useApp();
   return (
     <>
-      <p lang={langs.targetCode} dir={textDir(langs.targetCode)} className="font-extrabold">{sentence.content}</p>
+      <p lang={langs.targetCode} dir={textDir(langs.targetCode)} className="font-extrabold"><Read {...sentence} meaning={sentence.translation} /></p>
       {sentence.translation && <p lang={langs.baseCode} dir="auto" className="text-sm">{sentence.translation}</p>}
     </>
   );

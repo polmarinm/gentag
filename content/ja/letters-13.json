@@ -1,0 +1,41 @@
+{
+  "slug": "letters-13",
+  "kind": "letters",
+  "level": 1,
+  "title": "ば び ぶ べ ぼ",
+  "titles": {
+    "en": "ba bi bu be bo",
+    "es": "ba bi bu be bo"
+  },
+  "emoji": "ば",
+  "source": "Gentag",
+  "source_url": "https://en.wikipedia.org/wiki/Hiragana",
+  "license": "MIT",
+  "credits": {
+    "author": "The Gentag contributors"
+  },
+  "sentences": [
+    {"page":1,"text":"ば","en":"ba","es":"ba"},
+    {"page":1,"text":"び","en":"bi","es":"bi"},
+    {"page":1,"text":"ぶ","en":"bu","es":"bu"},
+    {"page":1,"text":"べ","en":"be","es":"be"},
+    {"page":1,"text":"ぼ","en":"bo","es":"bo"},
+    {"page":2,"text":"かばん","en":"bag","es":"bolso","emoji":"👜","reading":"{かばん|かばん}"},
+    {"page":3,"text":"へび","en":"snake","es":"serpiente","emoji":"🐍","reading":"{へび|へび}"},
+    {"page":4,"text":"ぶどう","en":"grapes","es":"uvas","emoji":"🍇","reading":"{ぶどう|ぶどう}"},
+    {"page":5,"text":"ぼうし","en":"hat","es":"sombrero","emoji":"🎩","reading":"{ぼうし|ぼうし}"},
+    {"page":6,"text":"たべもの","en":"food","es":"comida","emoji":"🍽️","reading":"{たべもの|たべもの}"}
+  ],
+  "items": [
+    {"s":0,"text":"ば","en":"ba","es":"ba","kind":"word"},
+    {"s":1,"text":"び","en":"bi","es":"bi","kind":"word"},
+    {"s":2,"text":"ぶ","en":"bu","es":"bu","kind":"word"},
+    {"s":3,"text":"べ","en":"be","es":"be","kind":"word"},
+    {"s":4,"text":"ぼ","en":"bo","es":"bo","kind":"word"},
+    {"s":5,"text":"かばん","en":"bag","es":"bolso","kind":"word","reading":"{かばん|かばん}"},
+    {"s":6,"text":"へび","en":"snake","es":"serpiente","kind":"word","reading":"{へび|へび}"},
+    {"s":7,"text":"ぶどう","en":"grapes","es":"uvas","kind":"word","reading":"{ぶどう|ぶどう}"},
+    {"s":8,"text":"ぼうし","en":"hat","es":"sombrero","kind":"word","reading":"{ぼうし|ぼうし}"},
+    {"s":9,"text":"たべもの","en":"food","es":"comida","kind":"word","reading":"{たべもの|たべもの}"}
+  ]
+}

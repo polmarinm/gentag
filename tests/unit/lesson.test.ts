@@ -22,7 +22,7 @@ describe("every Danish text makes good exercises", () => {
   it.each(STEPS)("%s", (step) => {
     for (const { slug, sentences } of texts)
       for (let seed = 1; seed <= 5; seed++) {
-        const list = buildStep(step, sentences, dice(seed));
+        const list = buildStep(step, sentences, "da", dice(seed));
         expect(list.length, slug).toBeGreaterThanOrEqual(Math.min(4, sentences.length));
         for (const e of list) check(e, sentences, `${slug} #${e.s} ${e.kind}`);
       }
@@ -43,9 +43,9 @@ function check(e: Exercise, sentences: (typeof texts)[number]["sentences"], wher
   if (e.kind === "order") {
     expect(e.tiles.length, where).toBeGreaterThanOrEqual(2);
     expect(e.tiles.length, where).toBeLessThanOrEqual(7);
-    expect([...e.tiles].sort(), where).toEqual([...tilesOf(content)].sort());
-    expect(orderIsRight(content, tilesOf(content)), where).toBe(true);
-    expect(orderIsRight(content, e.tiles), where).toBe(false);
+    expect([...e.tiles].sort(), where).toEqual([...tilesOf({ content }, "da")].sort());
+    expect(orderIsRight({ content }, tilesOf({ content }, "da"), "da"), where).toBe(true);
+    expect(orderIsRight({ content }, e.tiles, "da"), where).toBe(false);
   }
   if (e.kind === "gap") {
     expect(new Set(e.options.map((o) => o.toLowerCase())).size, where).toBe(3);
@@ -56,11 +56,11 @@ function check(e: Exercise, sentences: (typeof texts)[number]["sentences"], wher
 
 describe("writing what you hear", () => {
   it("forgives capitals and full stops, but not letters", () => {
-    expect(judgeWriting("Hvor er min kat?", "hvor er min kat")).toBe("right");
-    expect(judgeWriting("Hvor er min kat?", "hvor er min hat")).toBe("close");
-    expect(judgeWriting("Jeg får øl.", "jeg får ol")).toBe("close");
-    expect(judgeWriting("Hvor er min kat?", "hvem har en hund")).toBe("wrong");
-    expect(judgeWriting("Hej!", "")).toBe("wrong");
+    expect(judgeWriting("Hvor er min kat?", "hvor er min kat", "da")).toBe("right");
+    expect(judgeWriting("Hvor er min kat?", "hvor er min hat", "da")).toBe("close");
+    expect(judgeWriting("Jeg får øl.", "jeg får ol", "da")).toBe("close");
+    expect(judgeWriting("Hvor er min kat?", "hvem har en hund", "da")).toBe("wrong");
+    expect(judgeWriting("Hej!", "", "da")).toBe("wrong");
   });
 
   it("offers the letters a foreign keyboard lacks, and a hint", () => {
@@ -72,7 +72,7 @@ describe("writing what you hear", () => {
 
 it("knows which card each word belongs to", () => {
   const card = (target: string) => ({ id: target, target }) as Item;
-  const pieces = piecesOf("Hvor er min kat, min kat?", [card("min kat"), card("er"), card("hund")]);
+  const pieces = piecesOf({ content: "Hvor er min kat, min kat?", reading: null }, [card("min kat"), card("er"), card("hund")], "da");
   expect(pieces.map((p) => [p.text, p.item?.id ?? null])).toEqual([
     ["Hvor", null], [" ", null], ["er", "er"], [" ", null], ["min", "min kat"], [" ", "min kat"], ["kat,", "min kat"], [" ", null], ["min", null], [" ", null], ["kat?", null],
   ]);

@@ -6,11 +6,13 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { explainWhy } from "@/lib/ai";
 import { accept, type DiffToken } from "@/lib/diff";
 import { tr, useT } from "@/lib/i18n";
+import { textDir } from "@/lib/languages";
 import { mediaUrl } from "@/lib/media";
 import { notify } from "@/lib/notice";
 import { playClip } from "@/lib/sound";
 import type { Item } from "@/lib/types";
 import { nextTake, takesOf } from "@/lib/voices";
+import { glueOf } from "@/lib/words";
 import { useApp } from "./AppShell";
 
 /** For boxes in the language you are learning: a phone that "corrects" Danish into Spanish ruins every word. */
@@ -127,10 +129,12 @@ export function BlobAudio({ blob }: { blob: Blob | null }) {
 
 /** What was said against what it should be. The ear can fail too: tapping a word says it was right. */
 export function DiffView({ tokens, onAccept }: { tokens: DiffToken[]; onAccept?: (tokens: DiffToken[]) => void }) {
+  const { langs } = useApp();
+  const glue = glueOf(langs.targetCode);
   return (
-    <p className="leading-9">
+    <p lang={langs.targetCode} dir={textDir(langs.targetCode)} className="leading-9">
       {tokens.map((x, i) => {
-        if (x.status === "ok") return <span key={i}>{x.word} </span>;
+        if (x.status === "ok") return <span key={i}>{x.word}{glue}</span>;
         const look = x.status === "missing" ? "bg-danger/15 text-danger underline decoration-dotted" : "bg-warn/15 text-warn line-through";
         return onAccept ? (
           <button key={i} type="button" className={`me-1 rounded px-1 ${look}`} onClick={() => onAccept(accept(tokens, i))}>{x.word}</button>

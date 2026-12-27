@@ -3,9 +3,10 @@
 import { useEffect, useState } from "react";
 import { useApp } from "@/components/AppShell";
 import { MediaImage } from "@/components/ui";
+import { language } from "@/lib/languages";
 import type { Exercise } from "@/lib/lesson";
 import { hasSound } from "@/lib/texts";
-import { Answer, Ask, Cue, Footer, Meaning, Speakers, Target, type ExerciseProps } from "./parts";
+import { Answer, Ask, Cue, Footer, isLetter, Meaning, Speakers, Target, type ExerciseProps } from "./parts";
 
 const look = (state: "idle" | "right" | "wrong" | "out") =>
   ({
@@ -20,6 +21,7 @@ export default function Choose({ e, sentences, s, player, onNext }: ExerciseProp
   const { langs } = useApp();
   const [picked, setPicked] = useState<number | null>(null);
   const sentence = sentences[s];
+  const letter = isLetter(sentence);
   const bySound = e.ask === "sound" && hasSound(sentence);
   const { play } = player;
   useEffect(() => {
@@ -45,13 +47,13 @@ export default function Choose({ e, sentences, s, player, onNext }: ExerciseProp
   return (
     <>
       <div className="flex flex-1 flex-col justify-center gap-6 py-4">
-        <Ask label={bySound ? "ask.hear" : e.ask === "meaning" ? "ask.howToSay" : "ask.means"} />
+        <Ask label={bySound ? "ask.hear" : e.ask === "meaning" ? (letter ? "ask.howToWrite" : "ask.howToSay") : letter ? "ask.sounds" : "ask.means"} />
         {bySound ? (
           <Speakers s={s} sentences={sentences} player={player} big />
         ) : e.ask === "meaning" ? (
-          <div className="space-y-3"><Cue sentence={sentence} size="small" /><Meaning>{sentence.translation}</Meaning></div>
+          <div className="space-y-3"><Cue sentence={sentence} size="small" /><Meaning big={letter}>{sentence.translation}</Meaning></div>
         ) : (
-          <Target>{sentence.content}</Target>
+          <Target className={letter ? "text-8xl" : ""}>{sentence.content}</Target>
         )}
         {e.show === "picture" ? (
           <div className="grid grid-cols-2 gap-3">
@@ -68,7 +70,7 @@ export default function Choose({ e, sentences, s, player, onNext }: ExerciseProp
               <button key={i} onClick={() => choose(i)} dir="auto" lang={e.show === "sentence" ? langs.targetCode : langs.baseCode}
                 className={`btn min-h-16 w-full justify-start gap-3 py-3 text-start text-base ${look(state(i))}`}>
                 {e.show === "meaning" && sentences[i].emoji && <span aria-hidden className="text-3xl">{sentences[i].emoji}</span>}
-                <span className="min-w-0 flex-1">{e.show === "sentence" ? sentences[i].content : sentences[i].translation}</span>
+                <span className={`min-w-0 flex-1 ${letter || (e.show === "sentence" && language(langs.targetCode).reads) ? "text-2xl" : ""}`}>{e.show === "sentence" ? sentences[i].content : sentences[i].translation}</span>
               </button>
             ))}
           </div>

@@ -3,6 +3,7 @@
  * content/<language>/_voices.json, who reads and how each clip turned out.
  */
 import { distances, likeness as likenessOf } from "../../src/lib/likeness";
+import { wordsOf } from "../../src/lib/words";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -60,12 +61,13 @@ export function forgetUnused(lang: string, voices: Voices) {
   for (const f of readdirSync(join(AUDIO, lang))) if (/^[0-9a-f]{16}\.mp3$/.test(f) && !used.has(f)) unlinkSync(audioFile(lang, f));
 }
 
-export type Said = { text: string; card: boolean; phrase: boolean };
+/** `card`: it goes alone, so it is judged by its sound. `say`: what the voices are given to read, if it isn't the text. */
+export type Said = { text: string; card: boolean; phrase: boolean; say?: string };
 /** Everything that has to be said, in the order it is learned: sentences, and cards on their own. */
 export function toSay(texts: CatalogText[]): Said[] {
   const all = new Map<string, Said>();
   for (const t of texts) {
-    for (const s of t.sentences) all.set(s.text, { text: s.text, card: false, phrase: t.kind === "phrases" });
+    for (const s of t.sentences) all.set(s.text, { text: s.text, card: t.kind === "letters", phrase: t.kind === "phrases", ...(s.say && { say: s.say }) });
     for (const i of t.items) if (!all.has(i.text)) all.set(i.text, { text: i.text, card: true, phrase: false });
   }
   return [...all.values()];
@@ -109,7 +111,7 @@ export const likeness = (text: string, heard: string, lang: string) => likenessO
  * may be split differently ("kyllinge suppe"), so they are matched letter by letter.
  */
 export function timeWords(text: string, heard: { word: string; start: number; end: number }[], lang: string): Word[] | undefined {
-  const shown = text.split(/\s+/).filter(Boolean);
+  const shown = wordsOf(text, lang);
   const from: { c: string; s: number; e: number }[] = heard.flatMap((w) => {
     const cs = [...letters(w.word, lang)];
     const each = (w.end - w.start) / cs.length;

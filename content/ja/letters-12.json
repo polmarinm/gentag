@@ -1,0 +1,41 @@
+{
+  "slug": "letters-12",
+  "kind": "letters",
+  "level": 1,
+  "title": "だ ぢ づ で ど",
+  "titles": {
+    "en": "da ji zu de do",
+    "es": "da ji zu de do"
+  },
+  "emoji": "だ",
+  "source": "Gentag",
+  "source_url": "https://en.wikipedia.org/wiki/Hiragana",
+  "license": "MIT",
+  "credits": {
+    "author": "The Gentag contributors"
+  },
+  "sentences": [
+    {"page":1,"text":"だ","en":"da","es":"da"},
+    {"page":1,"text":"ぢ","en":"ji","es":"ji"},
+    {"page":1,"text":"づ","en":"zu","es":"zu"},
+    {"page":1,"text":"で","en":"de","es":"de"},
+    {"page":1,"text":"ど","en":"do","es":"do"},
+    {"page":2,"text":"でんわ","en":"telephone","es":"teléfono","emoji":"☎️","reading":"{でんわ|でんわ}"},
+    {"page":3,"text":"まど","en":"window","es":"ventana","emoji":"🪟","reading":"{まど|まど}"},
+    {"page":4,"text":"ともだち","en":"friend","es":"amigo","emoji":"👫","reading":"{ともだち|ともだち}"},
+    {"page":5,"text":"くだもの","en":"fruit","es":"fruta","emoji":"🍓","reading":"{くだもの|くだもの}"},
+    {"page":6,"text":"どうぞ","en":"here you are","es":"aquí tienes","emoji":"🤲","reading":"{どうぞ|どうぞ}"}
+  ],
+  "items": [
+    {"s":0,"text":"だ","en":"da","es":"da","kind":"word"},
+    {"s":1,"text":"ぢ","en":"ji","es":"ji","kind":"word"},
+    {"s":2,"text":"づ","en":"zu","es":"zu","kind":"word"},
+    {"s":3,"text":"で","en":"de","es":"de","kind":"word"},
+    {"s":4,"text":"ど","en":"do","es":"do","kind":"word"},
+    {"s":5,"text":"でんわ","en":"telephone","es":"teléfono","kind":"word","reading":"{でんわ|でんわ}"},
+    {"s":6,"text":"まど","en":"window","es":"ventana","kind":"word","reading":"{まど|まど}"},
+    {"s":7,"text":"ともだち","en":"friend","es":"amigo","kind":"word","reading":"{ともだち|ともだち}"},
+    {"s":8,"text":"くだもの","en":"fruit","es":"fruta","kind":"word","reading":"{くだもの|くだもの}"},
+    {"s":9,"text":"どうぞ","en":"here you are","es":"aquí tienes","kind":"word","reading":"{どうぞ|どうぞ}"}
+  ]
+}

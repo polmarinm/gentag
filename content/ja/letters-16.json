@@ -1,0 +1,45 @@
+{
+  "slug": "letters-16",
+  "kind": "letters",
+  "level": 1,
+  "title": "ちゃ ちゅ ちょ じゃ じゅ じょ",
+  "titles": {
+    "en": "cha chu cho ja ju jo",
+    "es": "cha chu cho ja ju jo"
+  },
+  "emoji": "ちゃ",
+  "source": "Gentag",
+  "source_url": "https://en.wikipedia.org/wiki/Hiragana",
+  "license": "MIT",
+  "credits": {
+    "author": "The Gentag contributors"
+  },
+  "sentences": [
+    {"page":1,"text":"ちゃ","en":"cha","es":"cha"},
+    {"page":1,"text":"ちゅ","en":"chu","es":"chu"},
+    {"page":1,"text":"ちょ","en":"cho","es":"cho"},
+    {"page":1,"text":"じゃ","en":"ja","es":"ja"},
+    {"page":1,"text":"じゅ","en":"ju","es":"ju"},
+    {"page":1,"text":"じょ","en":"jo","es":"jo"},
+    {"page":2,"text":"おちゃ","en":"tea","es":"té","emoji":"🍵","reading":"{おちゃ|おちゃ}"},
+    {"page":3,"text":"にんじゃ","en":"ninja","es":"ninja","emoji":"🥷","reading":"{にんじゃ|にんじゃ}"},
+    {"page":4,"text":"じゅう","en":"ten","es":"diez","emoji":"🔟","reading":"{じゅう|じゅう}"},
+    {"page":5,"text":"がっこう","en":"school","es":"escuela","emoji":"🏫","reading":"{がっこう|がっこう}"},
+    {"page":6,"text":"きっぷ","en":"ticket","es":"billete","emoji":"🎫","reading":"{きっぷ|きっぷ}"},
+    {"page":7,"text":"ちょっと","en":"a little","es":"un poco","emoji":"🤏","reading":"{ちょっと|ちょっと}"}
+  ],
+  "items": [
+    {"s":0,"text":"ちゃ","en":"cha","es":"cha","kind":"word"},
+    {"s":1,"text":"ちゅ","en":"chu","es":"chu","kind":"word"},
+    {"s":2,"text":"ちょ","en":"cho","es":"cho","kind":"word"},
+    {"s":3,"text":"じゃ","en":"ja","es":"ja","kind":"word"},
+    {"s":4,"text":"じゅ","en":"ju","es":"ju","kind":"word"},
+    {"s":5,"text":"じょ","en":"jo","es":"jo","kind":"word"},
+    {"s":6,"text":"おちゃ","en":"tea","es":"té","kind":"word","reading":"{おちゃ|おちゃ}"},
+    {"s":7,"text":"にんじゃ","en":"ninja","es":"ninja","kind":"word","reading":"{にんじゃ|にんじゃ}"},
+    {"s":8,"text":"じゅう","en":"ten","es":"diez","kind":"word","reading":"{じゅう|じゅう}"},
+    {"s":9,"text":"がっこう","en":"school","es":"escuela","kind":"word","reading":"{がっこう|がっこう}"},
+    {"s":10,"text":"きっぷ","en":"ticket","es":"billete","kind":"word","reading":"{きっぷ|きっぷ}"},
+    {"s":11,"text":"ちょっと","en":"a little","es":"un poco","kind":"word","reading":"{ちょっと|ちょっと}"}
+  ]
+}

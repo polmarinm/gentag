@@ -222,9 +222,12 @@ export const STRINGS = {
   "step.recite": ["By heart", "De memoria"],
   "step.review": ["Cards", "Tarjetas"],
 
+  "reading.aid": ["How it reads", "Cómo se lee"],
   "ask.hear": ["What do you hear?", "¿Qué oyes?"],
   "ask.means": ["What does it mean?", "¿Qué significa?"],
   "ask.howToSay": ["How do you say it?", "¿Cómo se dice?"],
+  "ask.howToWrite": ["How is it written?", "¿Cómo se escribe?"],
+  "ask.sounds": ["How does it sound?", "¿Cómo suena?"],
   "ask.order": ["Put it in order", "Ponlo en orden"],
   "ask.gap": ["What's missing?", "¿Qué falta?"],
   "ask.write": ["Write what you hear", "Escribe lo que oyes"],

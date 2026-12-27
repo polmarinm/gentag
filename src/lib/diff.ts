@@ -1,4 +1,9 @@
-/** Word-level diff between a reference text and what the learner produced. */
+/**
+ * Compares a text with what the learner said or wrote: word by word or, where
+ * words are written together, letter by letter.
+ */
+import { language } from "./languages";
+import { lettersOf } from "./words";
 
 export type DiffToken = { word: string; status: "ok" | "missing" | "extra" };
 
@@ -6,9 +11,10 @@ const normalize = (w: string) =>
   w
     .toLocaleLowerCase()
     .normalize("NFC")
-    .replace(/[^\p{L}\p{N}']/gu, "");
+    .replace(/[^\p{L}\p{M}\p{N}']/gu, "");
 
-export function tokenize(text: string): string[] {
+export function tokenize(text: string, lang = ""): string[] {
+  if (language(lang).noSpaces) return lettersOf(text);
   return text.split(/\s+/).filter((w) => normalize(w).length > 0);
 }
 
@@ -16,9 +22,9 @@ export function tokenize(text: string): string[] {
  * LCS-based diff. "missing" = in the reference but not said/typed,
  * "extra" = said/typed but not in the reference.
  */
-export function wordDiff(reference: string, attempt: string): { tokens: DiffToken[]; accuracy: number } {
-  const a = tokenize(reference);
-  const b = tokenize(attempt);
+export function wordDiff(reference: string, attempt: string, lang = ""): { tokens: DiffToken[]; accuracy: number } {
+  const a = tokenize(reference, lang);
+  const b = tokenize(attempt, lang);
   const na = a.map(normalize);
   const nb = b.map(normalize);
   const dp: number[][] = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
@@ -44,6 +50,11 @@ export function wordDiff(reference: string, attempt: string): { tokens: DiffToke
   while (j < b.length) tokens.push({ word: b[j++], status: "extra" });
 
   return { tokens, accuracy: accuracyOf(tokens) };
+}
+
+/** Against the text and against how it is read, and keeps the kinder one: writing 私 or わたし is saying the same. */
+export function closestDiff(ways: string[], attempt: string, lang: string) {
+  return [...new Set(ways)].map((way) => wordDiff(way, attempt, lang)).reduce((a, b) => (b.accuracy > a.accuracy ? b : a));
 }
 
 /** Penalizes both missing and extra words, relative to the length of the reference. */

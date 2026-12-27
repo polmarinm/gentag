@@ -1,0 +1,41 @@
+{
+  "slug": "letters-10",
+  "kind": "letters",
+  "level": 1,
+  "title": "が ぎ ぐ げ ご",
+  "titles": {
+    "en": "ga gi gu ge go",
+    "es": "ga gi gu ge go"
+  },
+  "emoji": "が",
+  "source": "Gentag",
+  "source_url": "https://en.wikipedia.org/wiki/Hiragana",
+  "license": "MIT",
+  "credits": {
+    "author": "The Gentag contributors"
+  },
+  "sentences": [
+    {"page":1,"text":"が","en":"ga","es":"ga"},
+    {"page":1,"text":"ぎ","en":"gi","es":"gi"},
+    {"page":1,"text":"ぐ","en":"gu","es":"gu"},
+    {"page":1,"text":"げ","en":"ge","es":"ge"},
+    {"page":1,"text":"ご","en":"go","es":"go"},
+    {"page":2,"text":"かぎ","en":"key","es":"llave","emoji":"🔑","reading":"{かぎ|かぎ}"},
+    {"page":3,"text":"りんご","en":"apple","es":"manzana","emoji":"🍎","reading":"{りんご|りんご}"},
+    {"page":4,"text":"めがね","en":"glasses","es":"gafas","emoji":"👓","reading":"{めがね|めがね}"},
+    {"page":5,"text":"ごはん","en":"rice, meal","es":"arroz, comida","emoji":"🍚","reading":"{ごはん|ごはん}"},
+    {"page":6,"text":"ありがとう","en":"thank you","es":"gracias","emoji":"🙏","reading":"{ありがとう|ありがとう}"}
+  ],
+  "items": [
+    {"s":0,"text":"が","en":"ga","es":"ga","kind":"word"},
+    {"s":1,"text":"ぎ","en":"gi","es":"gi","kind":"word"},
+    {"s":2,"text":"ぐ","en":"gu","es":"gu","kind":"word"},
+    {"s":3,"text":"げ","en":"ge","es":"ge","kind":"word"},
+    {"s":4,"text":"ご","en":"go","es":"go","kind":"word"},
+    {"s":5,"text":"かぎ","en":"key","es":"llave","kind":"word","reading":"{かぎ|かぎ}"},
+    {"s":6,"text":"りんご","en":"apple","es":"manzana","kind":"word","reading":"{りんご|りんご}"},
+    {"s":7,"text":"めがね","en":"glasses","es":"gafas","kind":"word","reading":"{めがね|めがね}"},
+    {"s":8,"text":"ごはん","en":"rice, meal","es":"arroz, comida","kind":"word","reading":"{ごはん|ごはん}"},
+    {"s":9,"text":"ありがとう","en":"thank you","es":"gracias","kind":"word","reading":"{ありがとう|ありがとう}"}
+  ]
+}

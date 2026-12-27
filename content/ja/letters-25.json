@@ -1,0 +1,41 @@
+{
+  "slug": "letters-25",
+  "kind": "letters",
+  "level": 2,
+  "title": "バ ビ ブ ベ ボ",
+  "titles": {
+    "en": "ba bi bu be bo",
+    "es": "ba bi bu be bo"
+  },
+  "emoji": "バ",
+  "source": "Gentag",
+  "source_url": "https://en.wikipedia.org/wiki/Katakana",
+  "license": "MIT",
+  "credits": {
+    "author": "The Gentag contributors"
+  },
+  "sentences": [
+    {"page":1,"text":"バ","en":"ba","es":"ba"},
+    {"page":1,"text":"ビ","en":"bi","es":"bi"},
+    {"page":1,"text":"ブ","en":"bu","es":"bu"},
+    {"page":1,"text":"ベ","en":"be","es":"be"},
+    {"page":1,"text":"ボ","en":"bo","es":"bo"},
+    {"page":2,"text":"バス","en":"bus","es":"autobús","emoji":"🚌","reading":"{バス|バス}"},
+    {"page":3,"text":"ビール","en":"beer","es":"cerveza","emoji":"🍺","reading":"{ビール|ビール}"},
+    {"page":4,"text":"テレビ","en":"television","es":"televisión","emoji":"📺","reading":"{テレビ|テレビ}"},
+    {"page":5,"text":"ボール","en":"ball","es":"pelota","emoji":"🏀","reading":"{ボール|ボール}"},
+    {"page":6,"text":"テーブル","en":"table","es":"mesa","emoji":"🍽️","reading":"{テーブル|テーブル}"}
+  ],
+  "items": [
+    {"s":0,"text":"バ","en":"ba","es":"ba","kind":"word"},
+    {"s":1,"text":"ビ","en":"bi","es":"bi","kind":"word"},
+    {"s":2,"text":"ブ","en":"bu","es":"bu","kind":"word"},
+    {"s":3,"text":"ベ","en":"be","es":"be","kind":"word"},
+    {"s":4,"text":"ボ","en":"bo","es":"bo","kind":"word"},
+    {"s":5,"text":"バス","en":"bus","es":"autobús","kind":"word","reading":"{バス|バス}"},
+    {"s":6,"text":"ビール","en":"beer","es":"cerveza","kind":"word","reading":"{ビール|ビール}"},
+    {"s":7,"text":"テレビ","en":"television","es":"televisión","kind":"word","reading":"{テレビ|テレビ}"},
+    {"s":8,"text":"ボール","en":"ball","es":"pelota","kind":"word","reading":"{ボール|ボール}"},
+    {"s":9,"text":"テーブル","en":"table","es":"mesa","kind":"word","reading":"{テーブル|テーブル}"}
+  ]
+}

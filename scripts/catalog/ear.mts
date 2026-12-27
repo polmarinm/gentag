@@ -137,10 +137,10 @@ export function placeOf(clip: Shape, others: Shape[][]): number {
   return 1 + total.filter((x) => x < total[0]).length;
 }
 
-/** The voice a Mac has for a language. It isn't pretty, but it knows how to pronounce, and it is free. */
+/** The voice a Mac has for a language, not the toy ones with a surname in brackets. It isn't pretty, but it knows how to pronounce, and it is free. */
 export function macVoice(lang: string): string | null {
   const r = spawnSync("say", ["-v", "?"], { encoding: "utf8" });
-  return r.stdout?.split("\n").find((l) => new RegExp(`\\s${lang}_[A-Z]{2}\\s`).test(l))?.split(/\s+/)[0] ?? null;
+  return r.stdout?.split("\n").find((l) => new RegExp(`^\\S+\\s+${lang}_[A-Z]{2}\\s`).test(l))?.split(/\s+/)[0] ?? null;
 }
 
 export function macSays(lang: string, voice: string, text: string): string {

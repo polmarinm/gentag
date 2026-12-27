@@ -17,6 +17,18 @@ export function takesOf(x: Voiced, choice: VoiceChoice): Take[] {
   return all.length < 2 || choice === "both" ? all : [all[choice === "first" ? 0 : 1]];
 }
 
+/** Which stretch of a sentence one of its words takes up. They are found in order: the same one can come twice. */
+export function spanOf(content: string, words: NonNullable<Sentence["words"]>, i: number): { from: number; to: number } | null {
+  let to = 0;
+  let from = -1;
+  for (const w of words.slice(0, i + 1)) {
+    from = content.indexOf(w.t, to);
+    if (from < 0) return null;
+    to = from + w.t.length;
+  }
+  return from < 0 ? null : { from, to };
+}
+
 /** Which voice was the last to say each thing. */
 const last = new Map<string, number>();
 let turn = 0;

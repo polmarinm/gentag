@@ -1,0 +1,37 @@
+{
+  "slug": "letters-04",
+  "kind": "letters",
+  "level": 1,
+  "title": "你 好 我",
+  "titles": {
+    "en": "you, good, I",
+    "es": "tú, bueno, yo"
+  },
+  "emoji": "你",
+  "source": "Gentag",
+  "source_url": "https://en.wikipedia.org/wiki/Chinese_characters",
+  "license": "MIT",
+  "credits": {
+    "author": "The Gentag contributors"
+  },
+  "sentences": [
+    {"page":2,"text":"你","en":"you","es":"tú","emoji":"🫵","reading":"{你|nǐ}"},
+    {"page":3,"text":"好","en":"good","es":"bueno","emoji":"👍","reading":"{好|hǎo}"},
+    {"page":4,"text":"我","en":"I","es":"yo","emoji":"🙋","reading":"{我|wǒ}"},
+    {"page":5,"text":"是","en":"to be","es":"ser","emoji":"🟰","reading":"{是|shì}"},
+    {"page":6,"text":"不","en":"not","es":"no","emoji":"🚫","reading":"{不|bù}"},
+    {"page":7,"text":"你好","en":"hello","es":"hola","emoji":"👋","reading":"{你好|nǐ hǎo}"},
+    {"page":8,"text":"不是","en":"is not","es":"no es","emoji":"❌","reading":"{不是|bú shì}"},
+    {"page":9,"text":"好人","en":"good person","es":"buena persona","emoji":"😇","reading":"{好人|hǎorén}"}
+  ],
+  "items": [
+    {"s":0,"text":"你","en":"you","es":"tú","kind":"word","reading":"{你|nǐ}"},
+    {"s":1,"text":"好","en":"good","es":"bueno","kind":"word","reading":"{好|hǎo}"},
+    {"s":2,"text":"我","en":"I","es":"yo","kind":"word","reading":"{我|wǒ}"},
+    {"s":3,"text":"是","en":"to be","es":"ser","kind":"word","reading":"{是|shì}"},
+    {"s":4,"text":"不","en":"not","es":"no","kind":"word","reading":"{不|bù}"},
+    {"s":5,"text":"你好","en":"hello","es":"hola","kind":"word","reading":"{你好|nǐ hǎo}"},
+    {"s":6,"text":"不是","en":"is not","es":"no es","kind":"word","reading":"{不是|bú shì}"},
+    {"s":7,"text":"好人","en":"good person","es":"buena persona","kind":"word","reading":"{好人|hǎorén}"}
+  ]
+}

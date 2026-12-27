@@ -1,0 +1,33 @@
+{
+  "slug": "letters-09",
+  "kind": "letters",
+  "level": 1,
+  "title": "안녕하세요 네 아니요",
+  "titles": {
+    "en": "hello, yes, no",
+    "es": "hola, sí, no"
+  },
+  "emoji": "안",
+  "source": "Gentag",
+  "source_url": "https://en.wikipedia.org/wiki/Hangul",
+  "license": "MIT",
+  "credits": {
+    "author": "The Gentag contributors"
+  },
+  "sentences": [
+    {"page":2,"text":"안녕하세요","en":"hello","es":"hola","emoji":"👋","reading":"{안녕하세요|annyeonghaseyo}"},
+    {"page":3,"text":"네","en":"yes","es":"sí","emoji":"✅","reading":"{네|ne}"},
+    {"page":4,"text":"아니요","en":"no","es":"no","emoji":"❌","reading":"{아니요|aniyo}"},
+    {"page":5,"text":"감사합니다","en":"thank you","es":"gracias","emoji":"🙏","reading":"{감사합니다|gamsahamnida}"},
+    {"page":6,"text":"주세요","en":"please give me","es":"deme, por favor","emoji":"🤲","reading":"{주세요|juseyo}"},
+    {"page":7,"text":"괜찮아요","en":"it's all right","es":"está bien","emoji":"👌","reading":"{괜찮아요|gwaenchanayo}"}
+  ],
+  "items": [
+    {"s":0,"text":"안녕하세요","en":"hello","es":"hola","kind":"word","reading":"{안녕하세요|annyeonghaseyo}"},
+    {"s":1,"text":"네","en":"yes","es":"sí","kind":"word","reading":"{네|ne}"},
+    {"s":2,"text":"아니요","en":"no","es":"no","kind":"word","reading":"{아니요|aniyo}"},
+    {"s":3,"text":"감사합니다","en":"thank you","es":"gracias","kind":"word","reading":"{감사합니다|gamsahamnida}"},
+    {"s":4,"text":"주세요","en":"please give me","es":"deme, por favor","kind":"word","reading":"{주세요|juseyo}"},
+    {"s":5,"text":"괜찮아요","en":"it's all right","es":"está bien","kind":"word","reading":"{괜찮아요|gwaenchanayo}"}
+  ]
+}

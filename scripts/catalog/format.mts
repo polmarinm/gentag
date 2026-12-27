@@ -4,6 +4,7 @@
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { lettersOf } from "../../src/lib/words";
 
 export const ROOT = join(import.meta.dirname, "../..");
 export const CONTENT = join(ROOT, "content");
@@ -26,6 +27,10 @@ export type CatalogSentence = ByBase & {
   emoji?: string;
   /** Where a phrase was taken from, e.g. "tatoeba:12345". */
   from?: string;
+  /** What the voices are given instead, when they would read it another way. */
+  say?: string;
+  /** How it is read, in languages with other letters: "{私|わたし}は…" (see src/lib/reading.ts). */
+  reading?: string;
 };
 
 export type CatalogItem = ByBase & {
@@ -33,11 +38,13 @@ export type CatalogItem = ByBase & {
   s: number;
   text: string;
   kind: "word" | "phrase" | "clause";
+  reading?: string;
 };
 
 export type CatalogText = {
   slug: string;
-  kind: "story" | "phrases";
+  /** Letters teach to read: each letter is a sentence that "means" its sound, and then come words that use them. */
+  kind: "story" | "phrases" | "letters";
   level: number;
   title: string;
   titles: ByBase;
@@ -83,8 +90,10 @@ export function readTexts(lang: string): CatalogText[] {
 }
 
 const LETTER = /[\p{L}\p{N}]/u;
+/** A reading without the reading: the text it belongs to. */
+const plain = (reading: string) => reading.replace(/\{([^{|}]+)\|[^{|}]+\}/g, "$1");
 /** The words alone, to tell whether two cards ask for the same thing. */
-export const bare = (s: string) => s.toLocaleLowerCase().replace(/[^\p{L}\p{N}\s]/gu, "").replace(/\s+/g, " ").trim();
+export const bare = (s: string) => s.toLocaleLowerCase().replace(/[^\p{L}\p{M}\p{N}\s]/gu, "").replace(/\s+/g, " ").trim();
 
 /** Everything that would reach a learner broken or incomplete. Empty when it can be published. */
 export function problems(texts: CatalogText[], path: string[], spaced = true): string[] {
@@ -103,7 +112,8 @@ export function problems(texts: CatalogText[], path: string[], spaced = true): s
     if (!t.sentences.length) bad("no sentences");
     t.sentences.forEach((s, i) => {
       if (!s.text?.trim() || BASES.some((b) => !s[b]?.trim())) bad(`sentence ${i} without translation`);
-      if (!s.image && !s.emoji) bad(`sentence ${i} without picture`);
+      if (!s.image && !s.emoji && !(t.kind === "letters" && lettersOf(s.text).length < 3)) bad(`sentence ${i} without picture`);
+      if (s.reading && plain(s.reading) !== s.text) bad(`sentence ${i}: the reading is of another text`);
       if (t.kind === "phrases" && !s.from) bad(`sentence ${i} without source`);
     });
     if (t.items.length < 3) bad(`only ${t.items.length} cards`);

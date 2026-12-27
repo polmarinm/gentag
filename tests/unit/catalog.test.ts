@@ -4,6 +4,8 @@ import { CONTENT, problems, readPath, readTexts } from "../../scripts/catalog/fo
 import { placeOf, shape } from "../../scripts/catalog/ear.mts";
 import { clipsOf, doubtful, likeness, readerName, READERS, timeWords } from "../../scripts/catalog/voices.mts";
 import { language } from "@/lib/languages";
+import { blockOf } from "@/lib/reading";
+import { lettersOf } from "@/lib/words";
 
 const languages = readdirSync(CONTENT, { withFileTypes: true })
   .filter((d) => d.isDirectory() && !d.name.startsWith(".") && d.name !== "audio")
@@ -12,6 +14,25 @@ const languages = readdirSync(CONTENT, { withFileTypes: true })
 describe("catalog", () => {
   it.each(languages)("%s has nothing broken or incomplete", (lang) => {
     expect(problems(readTexts(lang), readPath(lang), !language(lang).noSpaces)).toEqual([]);
+  });
+
+  it.each(["ja", "ko"])("%s only asks to read letters already taught", (lang) => {
+    // The small ones and the long vowel are learned inside words.
+    const taught = new Set(["っ", "ッ", "ー"]);
+    /** Korean builds its blocks out of a few pieces: those are the letters. */
+    const parts = (word: string) => lettersOf(word).flatMap(blockOf);
+    const missing: string[] = [];
+    for (const text of readTexts(lang)) {
+      const letters = text.sentences.filter((s) => !s.emoji);
+      // きゃ is one sound: it is taught whole, and so it is looked for whole.
+      letters.forEach((s) => (lang === "ko" ? parts(s.text) : [s.text]).forEach((p) => taught.add(p)));
+      if (!letters.length) continue;
+      for (const s of text.sentences.filter((x) => x.emoji)) {
+        const pieces = lang === "ko" ? parts(s.text) : (s.text.match(/.[ゃゅょャュョ]?/gu) ?? []);
+        missing.push(...pieces.filter((p) => !taught.has(p)).map((p) => `${text.slug} ${s.text}: ${p}`));
+      }
+    }
+    expect(missing).toEqual([]);
   });
 
   it("the check notices what a learner would suffer", () => {
