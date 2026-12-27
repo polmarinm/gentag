@@ -1,11 +1,11 @@
 "use client";
 
-import { Check, Flame, Play, Star } from "lucide-react";
+import { Check, Flame, Play, Plus, Star } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useApp } from "@/components/AppShell";
-import Cactus from "@/components/Cactus";
+import NoTexts from "@/components/NoTexts";
 import Ring from "@/components/Ring";
 import { Level, StepRing } from "@/components/steps";
 import { ErrorNote, errText, Loading, MediaImage } from "@/components/ui";
@@ -15,6 +15,7 @@ import { Quests } from "@/components/game";
 import { gameOf, type Game } from "@/lib/game";
 import { loadPracticeDays } from "@/lib/practice";
 import { localDay, weekSeconds } from "@/lib/progress";
+import { buildQueue } from "@/lib/srs";
 
 /** The medals are not on this page: what they need is not asked for. */
 const NO_TOTALS = { solid: 0, by_heart: 0, own_texts: 0 };
@@ -22,8 +23,10 @@ const NO_TOTALS = { solid: 0, by_heart: 0, own_texts: 0 };
 /** The path, how the week is going, and one button. */
 export default function TodayPage() {
   const t = useT();
-  const { profile, langs } = useApp();
+  const { profile, settings, langs } = useApp();
   const [stops, setStops] = useState<Stop[] | null>(null);
+  /** No texts and no cards: Start would lead nowhere. */
+  const [bare, setBare] = useState(false);
   const [game, setGame] = useState<Game>(() => gameOf([], NO_TOTALS, localDay()));
   const [err, setErr] = useState<string | null>(null);
 
@@ -31,12 +34,16 @@ export default function TodayPage() {
     setErr(null);
     try {
       const [path, practised] = await Promise.all([loadPath(langs), loadPracticeDays()]);
+      if (!path.length) {
+        const { due, fresh } = await buildQueue(settings);
+        setBare(!due.length && !fresh.length);
+      } else setBare(false);
       setStops(path);
       setGame(gameOf(practised, NO_TOTALS, localDay()));
     } catch (e) {
       setErr(errText(e));
     }
-  }, [langs]);
+  }, [langs, settings]);
   useEffect(() => {
     void load();
   }, [load]);
@@ -61,10 +68,12 @@ export default function TodayPage() {
       </header>
 
       <ErrorNote message={err} onRetry={load} />
-      {!stops ? !err && <Loading /> : stops.length ? <Path stops={stops} at={currentStop(stops, profile.path_start)} onError={setErr} /> : <NoPath />}
+      {!stops ? !err && <Loading /> : stops.length ? <Path stops={stops} at={currentStop(stops, profile.path_start)} onError={setErr} /> : <NoTexts />}
 
       <div className="pointer-events-none fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-20 bg-gradient-to-t from-background via-background/90 to-transparent px-4 pb-3 pt-8">
-        <Link href="/learn" className="btn btn-primary btn-big pointer-events-auto mx-auto flex max-w-[30rem] text-xl"><Play className="size-7 fill-current" /> {t("start")}</Link>
+        <Link href={bare ? "/texts/new" : "/learn"} className="btn btn-primary btn-big pointer-events-auto mx-auto flex max-w-[30rem] text-xl">
+          {bare ? <><Plus className="size-7" strokeWidth={3} /> {t("texts.add")}</> : <><Play className="size-7 fill-current" /> {t("start")}</>}
+        </Link>
       </div>
     </>
   );
@@ -73,18 +82,6 @@ export default function TodayPage() {
 function TargetName() {
   const { langs } = useApp();
   return <span lang={langs.targetCode}>{langs.targetNative}</span>;
-}
-
-/** Languages whose stories are not ready yet: your own texts are the way. */
-function NoPath() {
-  const t = useT();
-  return (
-    <div className="flex flex-col items-center gap-4 py-12 text-center">
-      <Cactus className="size-32" />
-      <p className="text-lg font-bold">{t("path.none")}</p>
-      <Link className="btn" href="/texts/new">{t("texts.add")}</Link>
-    </div>
-  );
 }
 
 /** How far each stop is to the side, in rem: the path winds down the screen. */

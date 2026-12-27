@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { useApp } from "@/components/AppShell";
+import NoTexts from "@/components/NoTexts";
 import { ErrorNote, errText, Loading, MediaImage, TopBar } from "@/components/ui";
 import { useT } from "@/lib/i18n";
 import { textDir } from "@/lib/languages";
@@ -60,6 +61,12 @@ export default function TextsPage() {
       </TopBar>
       <ErrorNote message={err} onRetry={load} />
       {!mine && !err && <Loading />}
+      {mine?.length === 0 && !stops.length && (
+        <>
+          <NoTexts />
+          <Link href="/texts/new" className="btn btn-primary btn-big"><Plus className="size-7" strokeWidth={3} /> {t("texts.add")}</Link>
+        </>
+      )}
       {!!mine?.length && (
         <section className="space-y-3">
           <h2 className="h2">{t("texts.mine")}</h2>
