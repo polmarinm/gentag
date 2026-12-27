@@ -71,6 +71,8 @@ export function whenNoKey(explain: () => void) {
   };
 }
 
+/** Making a picture can take a minute. Nothing should take more than this. */
+const TIMEOUT_MS = 120_000;
 const WAITS_MS = [2_000, 5_000, 12_000, 25_000, 40_000];
 /** They set money aside for each request until it ends: several at once can seem to be more than there is. */
 const onlyBusy = async (res: Response) => res.status === 402 && (await res.clone().text()).includes("in_flight");
@@ -91,6 +93,7 @@ async function ask(use: Use, path: string, body: Record<string, unknown>): Promi
       method: "POST",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
       body: JSON.stringify(body),
+      signal: AbortSignal.timeout(TIMEOUT_MS),
     }).catch((e) => {
       done(false, 0);
       throw e;
@@ -108,17 +111,15 @@ async function ask(use: Use, path: string, body: Record<string, unknown>): Promi
   }
 }
 
+/** In words anyone can act on. What OpenRouter says is for whoever looks into it. */
 async function fail(res: Response): Promise<never> {
+  const said = (await res.text().catch(() => "")).slice(0, 400);
+  console.warn("OpenRouter", res.status, said);
   if (res.status === 401) throw new Error(tr("err.badKey"));
   if (res.status === 402) throw new Error(tr("err.noCredit"));
-  let msg = `${res.status} ${res.statusText}`;
-  try {
-    const body = await res.json();
-    msg = body?.error?.message ?? JSON.stringify(body);
-  } catch {
-    /* not JSON */
-  }
-  throw new Error(`OpenRouter: ${msg}`);
+  if (res.status === 403 && /limit/i.test(said)) throw new Error(tr("err.keyLimit"));
+  if (res.status === 429 || res.status >= 500) throw new Error(tr("err.busy"));
+  throw new Error(tr("err.refused"));
 }
 
 export type ChatMessage = {

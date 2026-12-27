@@ -201,7 +201,7 @@ Desde aquí ya puedes empezar con el danés.
 - [ ] Una semana de uso tuyo, con las mejoras que salgan, hasta que des por buena la interfaz.
 - [ ] El cactus te guía por la app la primera vez que entras, y se le puede volver a llamar.
 - [ ] Una persona que no conozca la app la estrena delante de ti, sin ayuda.
-- [ ] Repaso final de seguridad y de todos los puntos de la auditoría.
+- [x] Repaso de seguridad y de todos los puntos de la auditoría. Está todo resuelto. De paso, quien no ha entrado ya no puede ni llamar a las tablas.
 
 ## Lo que he decidido yo (dime si algo no te cuadra)
 

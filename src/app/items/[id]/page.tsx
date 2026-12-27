@@ -61,7 +61,7 @@ export default function ItemPage() {
       </TopBar>
       <ItemEditor item={item} onChange={setItem} />
       <ErrorNote message={err} />
-      <div className="grid gap-2">
+      <div className="grid grid-cols-1 gap-2">
         {cards.map((c) => (
           <div key={c.id} className={`panel flex items-center gap-3 py-2.5 ${c.suspended ? "opacity-60" : ""}`}>
             {c.direction === "recognition" ? <Ear className="size-6 shrink-0 text-listen" /> : <Mic className="size-6 shrink-0 text-produce" />}

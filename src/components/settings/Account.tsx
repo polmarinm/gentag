@@ -46,7 +46,7 @@ export default function Account() {
   }
 
   return (
-    <div className="grid gap-2">
+    <div className="grid grid-cols-1 gap-2">
       {file ? (
         // Two taps: a phone only opens "share" straight after one.
         <button className="btn btn-primary btn-big text-base" onClick={() => void keepFile(file)}><PackageCheck className="size-6" /> {t("account.keep", { size: size(file.size) })}</button>

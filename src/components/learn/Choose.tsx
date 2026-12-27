@@ -65,7 +65,7 @@ export default function Choose({ e, sentences, s, player, onNext }: ExerciseProp
             ))}
           </div>
         ) : (
-          <div className="grid gap-3">
+          <div className="grid grid-cols-1 gap-3">
             {e.options.map((i) => (
               <button key={i} onClick={() => choose(i)} dir="auto" lang={e.show === "sentence" ? langs.targetCode : langs.baseCode}
                 className={`btn min-h-16 w-full justify-start gap-3 py-3 text-start text-base ${look(state(i))}`}>

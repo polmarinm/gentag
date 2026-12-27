@@ -6,6 +6,7 @@ import { Over, useAid } from "@/components/Read";
 import { textDir } from "@/lib/languages";
 import { orderIsRight, spellIsRight, type Exercise } from "@/lib/lesson";
 import { bare, helpByWord, wordsIn } from "@/lib/reading";
+import { hasSound } from "@/lib/texts";
 import type { Sentence } from "@/lib/types";
 import { glueOf, lettersOf } from "@/lib/words";
 import { Answer, Ask, Cue, Footer, Meaning, Speakers, Target, type ExerciseProps } from "./parts";
@@ -45,7 +46,7 @@ export function Order({ e, sentences, s, player, onNext }: ExerciseProps & { e: 
   return (
     <>
       <div className="flex flex-1 flex-col justify-center gap-6 py-4">
-        <Ask label={spelling ? "ask.write" : "ask.order"} />
+        <Ask label={!spelling ? "ask.order" : hasSound(sentence) ? "ask.write" : "ask.howToWrite"} />
         <div className="flex items-center justify-center gap-4">
           <div className="shrink-0"><Cue sentence={sentence} size="small" /></div>
           <Speakers s={s} sentences={sentences} player={player} />
@@ -108,7 +109,7 @@ export function Gap({ e, sentences, s, player, onNext }: ExerciseProps & { e: Ex
           {after}{glue}{several(words.slice(e.at + 1))}
         </Target>
         {sentence.translation && <Meaning>{sentence.translation}</Meaning>}
-        <div className="grid gap-3" lang={langs.targetCode} dir={textDir(langs.targetCode)}>
+        <div className="grid grid-cols-1 gap-3" lang={langs.targetCode} dir={textDir(langs.targetCode)}>
           {e.options.map((o) => (
             <button key={o} onClick={() => choose(o)}
               className={`btn min-h-14 w-full text-lg ${picked === null ? "" : o === right ? "border-accent bg-accent-soft" : o === picked ? "animate-nudge border-danger bg-danger-soft" : "opacity-40"}`}>

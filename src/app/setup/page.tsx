@@ -120,14 +120,14 @@ export default function SetupPage() {
       {screen === "base" && (
         <Question title={t("setup.speak")}>
           <Cactus className="mx-auto size-28" mood="happy" />
-          <div className="grid gap-2">
+          <div className="grid grid-cols-1 gap-2">
             {[language(base), ...LANGUAGES.filter((l) => l.code !== base)].map((l) => <Choice key={l.code} flag={l.flag} lang={l.code} label={l.native} on={l.code === base} onClick={() => answer({ base: l.code })} />)}
           </div>
         </Question>
       )}
       {screen === "target" && (
         <Question title={t("setup.learn")}>
-          <div className="grid gap-2">
+          <div className="grid grid-cols-1 gap-2">
             {[...ready, ...rest].filter((l) => l.code !== base).map((l) => (
               <Choice key={l.code} flag={l.flag} lang={l.code} label={l.native} on={l.code === a.target} onClick={() => answer(l.code === a.target ? {} : { target: l.code, known: undefined, level: undefined, start: undefined })}
                 hint={paths?.[l.code] ? <span className="text-accent">{t("setup.ready", { n: paths[l.code] })}</span> : undefined} />
@@ -137,14 +137,14 @@ export default function SetupPage() {
       )}
       {screen === "reason" && (
         <Question title={t("setup.reason")}>
-          <div className="grid gap-2">
+          <div className="grid grid-cols-1 gap-2">
             {REASONS.map((r) => <Choice key={r.reason} icon={r.icon} color={r.color} label={t(r.label)} on={a.reason === r.reason} onClick={() => answer({ reason: r.reason })} />)}
           </div>
         </Question>
       )}
       {screen === "known" && (
         <Question title={t("setup.known", { language: language(a.target).native })}>
-          <div className="grid gap-2">
+          <div className="grid grid-cols-1 gap-2">
             {KNOWN.map((k, n) => <Choice key={k.label} bars={k.bars} label={t(k.label)} on={a.known === n} onClick={() => answer({ known: n, level: k.level, start: 0 })} />)}
           </div>
         </Question>
@@ -152,7 +152,7 @@ export default function SetupPage() {
       {screen === "test" && <PlacementTest from={KNOWN[a.known ?? 1].from} langs={langsOf(base, a.target ?? "")} onDone={(level, start) => answer({ level, start })} />}
       {screen === "goal" && (
         <Question title={t("setup.goal")}>
-          <div className="grid gap-3">
+          <div className="grid grid-cols-1 gap-3">
             {GOALS.map((g, n) => (
               <button key={g} onClick={() => answer({ goal: g })} aria-pressed={(a.goal ?? 90) === g} className={`btn w-full justify-start gap-4 py-3 text-start ${(a.goal ?? 90) === g ? "border-accent bg-accent-soft" : ""}`}>
                 <Ring value={g / 180} className="size-20"><span className="text-xl font-black tabular-nums">{g}′</span></Ring>

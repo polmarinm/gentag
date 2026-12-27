@@ -137,7 +137,7 @@ export default function TextPage() {
       {open && (
         <Sheet onClose={() => setOpen(null)}>
           {open === "menu" && (
-            <div className="grid gap-2">
+            <div className="grid grid-cols-1 gap-2">
               <button className="btn btn-big justify-start" onClick={() => setOpen("recite")}><Mic className="size-6 text-recite" /> {t("text.reciteAll")}</button>
               {!text.catalog_text_id && <button className="btn btn-big justify-start" onClick={() => setOpen("edit")}><Pencil className="size-6" /> {t("edit")}</button>}
               {!text.catalog_text_id && <Switch on={text.path_position !== null} icon={Route} label={t("path.add")} onChange={setInPath} />}

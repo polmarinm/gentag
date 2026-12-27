@@ -49,13 +49,13 @@ export default function TodayPage() {
     <>
       <header className="sticky top-0 z-20 -mx-4 -mt-3 space-y-2 bg-background px-4 pb-2 pt-3">
         <div className="flex items-center justify-between">
-        <Link href="/me" className={`flex items-center gap-1.5 text-xl font-black ${streak.practisedToday ? "text-build" : "text-muted"}`} aria-label={`${streak.current} ${t("streak", { n: streak.current })}`}>
-          <Flame className={`size-8 ${streak.practisedToday ? "fill-current" : ""}`} /> {streak.current}
-        </Link>
-        <span className="text-xl font-black">{langs.targetCode ? <TargetName /> : "Gentag"}</span>
-        <Link href="/me" aria-label={t("week.of", { n: week, goal })}>
-          <Ring value={week / goal} className="size-12" width={12}><span className="text-xs font-black tabular-nums">{week}′</span></Ring>
-        </Link>
+          <Link href="/me" className={`flex min-h-11 min-w-11 items-center gap-1.5 text-xl font-black ${streak.practisedToday ? "text-build" : "text-muted"}`} aria-label={`${streak.current} ${t("streak", { n: streak.current })}`}>
+            <Flame className={`size-8 ${streak.practisedToday ? "fill-current" : ""}`} /> {streak.current}
+          </Link>
+          <span className="text-xl font-black">{langs.targetCode ? <TargetName /> : "Gentag"}</span>
+          <Link href="/me" aria-label={t("week.of", { n: week, goal })}>
+            <Ring value={week / goal} className="size-12" width={12}><span className="text-xs font-black tabular-nums">{week}′</span></Ring>
+          </Link>
         </div>
         <Quests quests={game.quests} />
       </header>

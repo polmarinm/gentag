@@ -79,7 +79,7 @@ export default function Invites() {
       )}
       <button className="btn btn-primary btn-big" onClick={() => void create()} disabled={busy}><UserPlus className="size-6" /> {t("invites.new")}</button>
       <ErrorNote message={err} />
-      <ul className="grid gap-2">
+      <ul className="grid grid-cols-1 gap-2">
         {invites.map((i) => (
           <li key={i.code} className="panel flex items-center gap-1 py-2">
             <div className={`min-w-0 flex-1 ${i.uses_left ? "" : "opacity-50"}`}>

@@ -38,7 +38,7 @@ export default function CreditsPage() {
       {sources.map((source) => (
         <section key={source} className="space-y-2">
           <h2 className="h2">{source}</h2>
-          <ul className="grid gap-2">
+          <ul className="grid grid-cols-1 gap-2">
             {texts!.filter((x) => x.source === source).map((x) => (
               <li key={x.id} className="panel flex items-start gap-2 p-3 text-sm">
                 <div className="min-w-0 flex-1">

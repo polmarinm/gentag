@@ -123,7 +123,7 @@ export default function PlacementTest({ from, langs, onDone }: { from: number; l
             </button>
           )}
         </div>
-        <div className="grid gap-2">
+        <div className="grid grid-cols-1 gap-2">
           {options.map((o) => (
             <button key={o} lang={langs.baseCode} dir="auto" onClick={() => answer(o)} className={`btn min-h-14 w-full justify-start py-2 text-start text-base ${picked === o ? "border-accent bg-accent-soft" : ""}`}>{o}</button>
           ))}

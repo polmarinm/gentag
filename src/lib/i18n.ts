@@ -68,3 +68,7 @@ export function useT(): T {
 
 /** Outside components: errors and the like. */
 export const tr: T = (key, vars) => translate(shown(), key, vars);
+
+/** "27 Dec", in the language of the interface and not of the browser. */
+export const shortDate = (date: string | Date = new Date()) =>
+  new Date(date).toLocaleDateString(shown() === "es" ? "es" : "en-GB", { day: "numeric", month: "short" });

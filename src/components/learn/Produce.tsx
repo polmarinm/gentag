@@ -14,6 +14,7 @@ import { audioExt } from "@/lib/media";
 import { getApiKey, transcribe } from "@/lib/openrouter";
 import { asItSounds } from "@/lib/reading";
 import { playUrl } from "@/lib/sound";
+import { hasSound } from "@/lib/texts";
 import { Answer, Ask, Cue, Footer, Meaning, Speakers, Target, type ExerciseProps } from "./parts";
 
 /** Write what you hear. */
@@ -46,7 +47,7 @@ export function Write({ sentences, s, player, onNext }: ExerciseProps) {
   return (
     <>
       <div className="flex flex-1 flex-col justify-center gap-5 py-4">
-        <Ask label="ask.write" />
+        <Ask label={hasSound(sentence) ? "ask.write" : "ask.howToWrite"} />
         <div className="flex items-center justify-center gap-4">
           {/* The picture centres itself: in its own box, the group stays together. */}
           <div className="shrink-0"><Cue sentence={sentence} size="small" /></div>

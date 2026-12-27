@@ -53,7 +53,7 @@ function QuestRing({ quest, big = false }: { quest: Quest; big?: boolean }) {
 export function QuestList({ quests }: { quests: Quest[] }) {
   const t = useT();
   return (
-    <ul className="grid gap-3">
+    <ul className="grid grid-cols-1 gap-3">
       {quests.map((q) => (
         <li key={q.kind} className="flex items-center gap-4">
           <QuestRing quest={q} big />

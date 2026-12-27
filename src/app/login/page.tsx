@@ -82,7 +82,7 @@ export default function LoginPage() {
         {signup && <p className="text-center text-sm font-bold text-muted">{t("login.age", { age: MIN_AGE })} <Link href="/privacy" className="underline">{t("data.yours")}</Link></p>}
         <button className="btn btn-primary btn-big" disabled={busy}>{t(busy ? "loading" : signup ? "login.create" : forgot ? "password.send" : "login.enter")}</button>
       </form>
-      <div className="grid gap-1">
+      <div className="grid grid-cols-1 gap-1">
         <button className="btn btn-ghost" onClick={() => go(mode === "signin" ? "signup" : "signin")}>
           {t(mode === "signin" ? "login.noAccount" : "login.haveOne")}
         </button>

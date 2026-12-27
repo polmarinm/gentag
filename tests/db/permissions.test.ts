@@ -20,8 +20,8 @@ describe("each learner sees only their own", () => {
   it.each(PRIVATE)("%s", async (table) => {
     const seen = ok(await bob.db.from(table).select("*")) as Record<string, string>[];
     expect(seen.every((r) => (r.user_id ?? r.id) === bob.id)).toBe(true);
-    // Not signed in: nothing at all.
-    expect((await visitor().from(table).select("*")).data ?? []).toEqual([]);
+    // Not signed in: the door itself is shut.
+    expect((await visitor().from(table).select("*")).error?.code).toBe("42501");
   });
 
   it("cannot answer, undo, edit or overwrite someone else's", async () => {

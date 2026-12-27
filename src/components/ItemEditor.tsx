@@ -72,7 +72,7 @@ export default function ItemEditor({ item, onChange }: { item: Item; onChange: (
 
   return (
     <div className="space-y-4">
-      <div className="grid gap-3">
+      <div className="grid grid-cols-1 gap-3">
         <label><span className="label">{langs.targetNative}</span>
           <input {...NATIVE} className="input text-lg font-extrabold" lang={langs.targetCode} value={draft.target} onChange={(e) => setDraft({ ...draft, target: e.target.value })} /></label>
         <label><span className="label">{langs.baseNative}</span>

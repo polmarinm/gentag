@@ -38,7 +38,7 @@ export function ConnectAi({ onKey }: { onKey?: () => void }) {
   }
   return (
     <div className="space-y-4">
-      <ul className="grid gap-2.5">
+      <ul className="grid grid-cols-1 gap-2.5">
         {GIVES.map(({ icon: Icon, label, color }) => (
           <li key={label} className="flex items-center gap-3 text-start font-bold leading-snug"><Icon className={`size-7 shrink-0 ${color}`} /> {t(label)}</li>
         ))}

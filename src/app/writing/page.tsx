@@ -7,7 +7,7 @@ import { useApp } from "@/components/AppShell";
 import { ErrorNote, errText, NATIVE, TopBar, WhyButton } from "@/components/ui";
 import { correctWriting, type WritingFeedback } from "@/lib/ai";
 import { useDraft } from "@/lib/drafts";
-import { useT, type Key } from "@/lib/i18n";
+import { shortDate, useT, type Key } from "@/lib/i18n";
 import { createItems, linkToSentences } from "@/lib/items";
 import { textDir } from "@/lib/languages";
 import { getApiKey } from "@/lib/openrouter";
@@ -111,7 +111,7 @@ export default function WritingPage() {
       const text = await createText(
         {
           id: newTextId,
-          title: `${question} · ${new Date().toLocaleDateString()}`,
+          title: `${question} · ${shortDate()}`,
           content: feedback.corrected,
           source: "writing",
           studied: true,
@@ -190,7 +190,7 @@ export default function WritingPage() {
               <button className="btn btn-ghost w-full" onClick={reset} disabled={!!busy}>{t("skip")}</button>
             </div>
           ) : (
-            <div className="grid gap-3">
+            <div className="grid grid-cols-1 gap-3">
               <Link className="btn btn-primary btn-big" href={`/texts/${savedTextId}`}><BookOpen className="size-6" /> {t("writing.open")}</Link>
               <button className="btn btn-big" onClick={reset}><Feather className="size-6" /> {t("writing.again")}</button>
             </div>
@@ -200,13 +200,13 @@ export default function WritingPage() {
       <ErrorNote message={err} />
 
       {past.length > 0 && !feedback && (
-        <ul className="grid gap-2" aria-label={t("writing.past")}>
+        <ul className="grid grid-cols-1 gap-2" aria-label={t("writing.past")}>
           {past.map((p) => (
             <li key={p.id}>
               <button className="panel flex w-full items-center gap-3 p-3 text-start" onClick={() => reopen(p)}>
                 {p.feedback ? <Check className="size-5 shrink-0 text-accent" strokeWidth={4} /> : <Feather className="size-5 shrink-0 text-warn" />}
                 <span className="min-w-0 flex-1 truncate">{p.original}</span>
-                <span className="shrink-0 text-xs text-muted">{new Date(p.created_at).toLocaleDateString()}</span>
+                <span className="shrink-0 text-xs text-muted">{shortDate(p.created_at)}</span>
               </button>
             </li>
           ))}

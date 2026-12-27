@@ -91,7 +91,7 @@ export default function Chunks({ text }: Pick<TextProps, "text">) {
 
   return (
     <div className="space-y-4">
-      <div className="grid gap-2">
+      <div className="grid grid-cols-1 gap-2">
         {items.map((it) => {
           const rec = it.cards.find((c) => c.direction === "recognition");
           const lapses = Math.max(0, ...it.cards.map((c) => c.lapses));
@@ -134,7 +134,7 @@ export default function Chunks({ text }: Pick<TextProps, "text">) {
       )}
 
       <form
-        className="grid gap-2"
+        className="grid grid-cols-1 gap-2"
         onSubmit={(e) => {
           e.preventDefault();
           if (!manual.target.trim() || !manual.meaning.trim()) return;

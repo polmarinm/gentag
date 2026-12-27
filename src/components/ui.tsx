@@ -82,9 +82,14 @@ export function useRecorder() {
   const here = useRef(false);
   useEffect(() => {
     here.current = true;
+    const letGo = () => rec.current?.state === "recording" && rec.current.stop();
+    // Another app, or the phone in the pocket: nobody expects to be still recorded.
+    const away = () => document.hidden && letGo();
+    document.addEventListener("visibilitychange", away);
     return () => {
       here.current = false;
-      if (rec.current?.state === "recording") rec.current.stop();
+      document.removeEventListener("visibilitychange", away);
+      letGo();
     };
   }, []);
 

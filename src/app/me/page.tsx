@@ -93,7 +93,7 @@ export default function MePage() {
         </section>
       )}
 
-      <nav className="grid gap-2">
+      <nav className="grid grid-cols-1 gap-2">
         <Row href="/stats" icon={ChartColumn} label="me.stats" />
         <Row href="/coach" icon={MessageCircleHeart} label="me.coach" />
         <Row href="/settings" icon={Settings2} label="me.settings" />

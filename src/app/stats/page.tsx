@@ -87,7 +87,7 @@ export default function StatsPage() {
       {m.leechSamples.length > 0 && (
         <section className="space-y-3">
           <h2 className="h2 flex items-center gap-2"><TriangleAlert className="size-5 text-danger" /> {t("stats.hard")}</h2>
-          <ul className="grid gap-2">
+          <ul className="grid grid-cols-1 gap-2">
             {m.leechSamples.map((l) => (
               <li key={l.target} className="panel flex items-center gap-3 p-3">
                 <span className="min-w-0 flex-1 leading-tight">

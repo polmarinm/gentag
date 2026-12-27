@@ -158,7 +158,7 @@ export default function SettingsPage() {
       <Switch on={s.chimes} icon={Volume2} label={t("settings.chimes")} onChange={(chimes) => change({ chimes })} />
       <div>
         <span className="label">{t("mnemonics")}</span>
-        <div className="grid gap-2" role="group" aria-label={t("mnemonics")}>
+        <div className="grid grid-cols-1 gap-2" role="group" aria-label={t("mnemonics")}>
           {MNEMONICS.map(({ mode, label }) => (
             <button key={mode} onClick={() => change({ mnemonicMode: mode })} aria-pressed={s.mnemonicMode === mode}
               className={`btn justify-between ${s.mnemonicMode === mode ? "border-accent bg-accent-soft" : ""}`}>
