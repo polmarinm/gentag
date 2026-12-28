@@ -6,7 +6,8 @@ import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { startConnect } from "@/lib/connect";
 import { useT, type Key } from "@/lib/i18n";
 import { onNotice } from "@/lib/notice";
-import { getApiKey, hasGift, keyStatus, onApiKey, setApiKey, whenNoKey } from "@/lib/openrouter";
+import { saveApiKey } from "@/lib/keySync";
+import { getApiKey, hasGift, keyStatus, onApiKey, whenNoKey } from "@/lib/openrouter";
 import { ErrorNote, errText, Sheet } from "./ui";
 
 const GIVES: { icon: LucideIcon; label: Key; color: string }[] = [
@@ -51,7 +52,7 @@ export function ConnectAi({ onKey }: { onKey?: () => void }) {
         <form className="space-y-2" onSubmit={(e) => {
           e.preventDefault();
           if (!looksRight) return setErr(t("err.keyShape"));
-          setApiKey(key);
+          saveApiKey(key);
           onKey?.();
         }}>
           <input className="input font-mono" type="password" value={key} onChange={(e) => setKey(e.target.value)} placeholder="sk-or-v1-…" aria-label={t("key.title")} autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false} />
@@ -89,7 +90,7 @@ export function AiStatus() {
       </div>
       {!given && <button className="btn btn-ghost btn-icon" aria-label={t("ai.disconnect")} onClick={() => {
         if (!confirm(t("ai.disconnectAsk"))) return;
-        setApiKey(null);
+        saveApiKey(null);
         setStatus(null);
       }}><Unplug className="size-6" /></button>}
     </div>
@@ -105,7 +106,7 @@ export function AiNeeded() {
   return (
     <Sheet onClose={() => setOpen(false)}>
       <h2 className="h1 mb-2 text-center">{t("ai.needed")}</h2>
-      <p className="mb-4 text-center text-muted">{t("ai.eachDevice")}</p>
+      <p className="mb-4 text-center text-muted">{t("ai.once")}</p>
       <ConnectAi onKey={() => setOpen(false)} />
     </Sheet>
   );

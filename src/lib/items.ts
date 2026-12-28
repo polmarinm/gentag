@@ -1,5 +1,5 @@
 import { removeMedia, shrink, uploadMedia } from "./media";
-import { generateImage, getApiKey } from "./openrouter";
+import { findApiKey, generateImage } from "./openrouter";
 import { meaningImagePrompt, mnemonicImagePrompt } from "./ai";
 import { cutReading } from "./reading";
 import { supabase, must } from "./supabase";
@@ -43,7 +43,7 @@ export async function createItems(
 ): Promise<{ items: Item[]; failed: number }> {
   if (!chunks.length) return { items: [], failed: 0 };
   const items = must(await supabase.rpc("save_items", { p_text_id: textId, p_items: chunks })) as Item[];
-  return { items, failed: getApiKey() ? await voiceItems(userId, items, settings, lang, onProgress) : 0 };
+  return { items, failed: (await findApiKey()) ? await voiceItems(userId, items, settings, lang, onProgress) : 0 };
 }
 
 /** Generates the audio that is missing. Returns how many are still without it. */

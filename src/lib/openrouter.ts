@@ -1,7 +1,7 @@
 /**
- * Minimal OpenRouter client. Runs in the browser with the user's own key,
- * which is kept in localStorage and never sent to our server. Each account has
- * its own: whoever signs in next on this device doesn't spend someone else's.
+ * Minimal OpenRouter client. Runs in the browser with the user's own key. The key
+ * goes with their account (encrypted, see `keySync.ts`) and a copy stays on each
+ * device, one per account: whoever signs in next doesn't spend someone else's.
  */
 
 import { tr } from "./i18n";
@@ -23,7 +23,10 @@ export const onApiKey = (f: () => void) => {
 };
 
 let account: string | null = null;
+/** For a browser that doesn't let anything be stored: at least until it is closed. */
+let unsaved: string | null = null;
 export function keysOf(userId: string) {
+  if (account !== userId) unsaved = null;
   account = userId;
   try {
     // It used to be one for the whole device.
@@ -37,9 +40,9 @@ export function keysOf(userId: string) {
 function ownKey(): string | null {
   if (!account) return null;
   try {
-    return localStorage.getItem(`${KEY_STORAGE}.${account}`);
+    return localStorage.getItem(`${KEY_STORAGE}.${account}`) ?? unsaved;
   } catch {
-    return null;
+    return unsaved;
   }
 }
 
@@ -52,14 +55,31 @@ export function setGift(key: string | null) {
   tell();
 }
 
-export function setApiKey(key: string | null) {
+/** Only on this device. To change it everywhere, see `keySync.ts`. */
+export function keepApiKey(key: string | null) {
+  if (!account) return;
   try {
     if (key) localStorage.setItem(`${KEY_STORAGE}.${account}`, key.trim());
     else localStorage.removeItem(`${KEY_STORAGE}.${account}`);
+    unsaved = null;
   } catch {
-    /* storage unavailable */
+    unsaved = key?.trim() || null;
   }
   tell();
+}
+
+let looking: Promise<unknown> | null = null;
+/** While the account is being asked for its key, nobody can say there is none. */
+export function lookingForKey(search: Promise<unknown>) {
+  const mine = search.catch(() => {}).finally(() => {
+    if (looking === mine) looking = null;
+  });
+  looking = mine;
+}
+/** The key, waiting for the account to answer on a device that doesn't have it yet. */
+export async function findApiKey(): Promise<string | null> {
+  if (!getApiKey()) await looking;
+  return getApiKey();
 }
 
 let missing = () => {};
@@ -73,7 +93,8 @@ export function whenNoKey(explain: () => void) {
 
 /** Whether there is a key. If not, it explains why one is needed: better now than after choosing, cutting and waiting. */
 export function askForKey(): boolean {
-  if (getApiKey()) return true;
+  // Still finding out: asking for one now would be asking twice.
+  if (getApiKey() || looking) return true;
   missing();
   return false;
 }
@@ -95,8 +116,8 @@ const MAX_TOKENS = 16_000;
 type Use = "chat" | "image" | "speech" | "listen";
 
 /** Every request goes through here. Too many at once, or a hiccup, only means waiting a little. */
-async function ask(use: Use, path: string, body: Record<string, unknown>): Promise<Response> {
-  const key = getApiKey();
+async function ask(use: Use, path: string, body: Record<string, unknown>, patience = WAITS_MS.length): Promise<Response> {
+  const key = await findApiKey();
   if (!key) {
     missing();
     throw new Error(tr("err.noKey"));
@@ -117,7 +138,7 @@ async function ask(use: Use, path: string, body: Record<string, unknown>): Promi
       done(true, res.status);
       return res;
     }
-    if (tries < WAITS_MS.length && (res.status === 429 || res.status >= 502 || (await onlyBusy(res)))) {
+    if (tries < patience && (res.status === 429 || res.status >= 502 || (await onlyBusy(res)))) {
       await new Promise((r) => setTimeout(r, WAITS_MS[tries] * (0.7 + Math.random() * 0.6)));
       continue;
     }
@@ -132,7 +153,7 @@ async function fail(res: Response): Promise<never> {
   console.warn("OpenRouter", res.status, said);
   if (res.status === 401) throw new Error(tr("err.badKey"));
   if (res.status === 402 && said.includes("weight_exceeds_budget")) throw new TooDear(tr("err.lowCredit"));
-  if (res.status === 402 && /in.flight/i.test(said)) throw new Error(tr("err.busy"));
+  if (res.status === 402 && /in.flight/i.test(said)) throw new TooDear(tr("err.busy"));
   if ((res.status === 402 || res.status === 403) && said.includes("openrouter_key_limit")) throw new Error(tr("err.keyLimit"));
   if (res.status === 402) throw new Error(tr("err.noCredit"));
   if (res.status === 403 && /limit/i.test(said)) throw new Error(tr("err.keyLimit"));
@@ -195,8 +216,8 @@ export async function generateImage(model: string, prompt: string): Promise<Blob
 
 export type Speaker = { model: string; voice: string };
 
-/** Says something in a language, ready to keep. */
-export async function textToSpeech({ model, voice }: Speaker, input: string, lang: string): Promise<{ blob: Blob; ext: string }> {
+/** Says something in a language, ready to keep. `patience`: how many times to wait if they are busy. */
+export async function textToSpeech({ model, voice }: Speaker, input: string, lang: string, patience?: number): Promise<{ blob: Blob; ext: string }> {
   // Google only sends bare samples, and a lone word gives it no clue of its language: "man" could be English.
   const google = model.startsWith("google/");
   const { english } = language(lang);
@@ -206,7 +227,7 @@ export async function textToSpeech({ model, voice }: Speaker, input: string, lan
     voice: voice || undefined,
     response_format: google ? "pcm" : "mp3",
     ...(google && { instructions: `Speak in ${english} (${lang}), clearly, as a native ${english} speaker.` }),
-  });
+  }, patience);
   const type = res.headers.get("content-type") ?? "";
   if (!type.includes("json")) return ready(await res.arrayBuffer(), google);
   const data = await res.json();

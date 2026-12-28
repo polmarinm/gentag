@@ -155,8 +155,8 @@ export const STRINGS = {
   "install.android": ["The menu is next to the address.", "El menú está junto a la dirección."],
   "key.title": ["OpenRouter key", "Clave de OpenRouter"],
   "ai.title": ["AI", "IA"],
-  "ai.needed": ["Connect the AI on this device", "Conecta la IA en este dispositivo"],
-  "ai.eachDevice": ["Your key never leaves the device where you connect it, so each phone, computer or browser needs its own turn.", "Tu clave no sale del dispositivo donde la conectas: hay que hacerlo una vez en cada móvil, ordenador o navegador."],
+  "ai.needed": ["Connect the AI", "Conecta la IA"],
+  "ai.once": ["Only once: it stays in your account, encrypted, and works on all your devices.", "Solo una vez: se queda en tu cuenta, cifrada, y vale en todos tus dispositivos."],
   "ai.voice": ["Two voices for your own texts", "Dos voces para tus textos"],
   "ai.texts": ["Photos, videos and translations", "Fotos, vídeos y traducciones"],
   "ai.help": ["Corrections, answers and drawings", "Correcciones, respuestas y dibujos"],
@@ -169,7 +169,7 @@ export const STRINGS = {
   "ai.spent": ["Spent so far: {spent}", "Gastado hasta ahora: {spent}"],
   "ai.spentOf": ["Spent so far: {spent} of {limit}", "Gastado hasta ahora: {spent} de {limit}"],
   "ai.disconnect": ["Disconnect", "Desconectar"],
-  "ai.disconnectAsk": ["Disconnect the AI from this device?", "¿Desconectar la IA de este dispositivo?"],
+  "ai.disconnectAsk": ["Disconnect the AI from your account, on all your devices?", "¿Desconectar la IA de tu cuenta, en todos tus dispositivos?"],
   "connect.failed": ["OpenRouter didn't finish connecting. Try again.", "OpenRouter no ha terminado de conectar. Vuelve a probar."],
 
   // ── Today

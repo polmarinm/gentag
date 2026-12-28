@@ -30,7 +30,7 @@ const NOTICE: Record<"en" | "es", [string, string[]][]> = {
     ]],
     ["The AI", [
       "Gentag's own stories, voices and exercises are already made and use no AI while you study.",
-      "If you connect OpenRouter, what you ask to have corrected, translated, drawn, read aloud or transcribed goes from your device to OpenRouter and to the company behind each model, under their own terms. Your key stays in this browser.",
+      "If you connect OpenRouter, what you ask to have corrected, translated, drawn, read aloud or transcribed goes from your device to OpenRouter and to the company behind each model, under their own terms. Your key is kept encrypted in the database, so that it works on all your devices, with a copy in each browser where you use it. Only your account can ask for it, and disconnecting it erases it.",
       "If whoever invited you pays for your AI, their key is kept encrypted in the database and in their OpenRouter account they can see how much is spent and on which models.",
     ]],
     ["What you can do", [
@@ -58,7 +58,7 @@ const NOTICE: Record<"en" | "es", [string, string[]][]> = {
     ]],
     ["La IA", [
       "Los cuentos, las voces y los ejercicios de Gentag ya están hechos, y no usan IA mientras estudias.",
-      "Si conectas OpenRouter, lo que pidas corregir, traducir, dibujar, leer en voz alta o transcribir va de tu dispositivo a OpenRouter y a la empresa de cada modelo, con sus propias condiciones. Tu clave se queda en este navegador.",
+      "Si conectas OpenRouter, lo que pidas corregir, traducir, dibujar, leer en voz alta o transcribir va de tu dispositivo a OpenRouter y a la empresa de cada modelo, con sus propias condiciones. Tu clave se guarda cifrada en la base de datos, para que valga en todos tus dispositivos, con una copia en cada navegador donde la usas. Solo la puede pedir tu cuenta, y al desconectarla se borra.",
       "Si quien te invitó paga tu IA, su clave se guarda cifrada en la base de datos, y en su cuenta de OpenRouter puede ver cuánto se gasta y con qué modelos.",
     ]],
     ["Lo que puedes hacer", [

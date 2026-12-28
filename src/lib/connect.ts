@@ -3,7 +3,7 @@
  * They ask the learner, and send them back with a code that only this browser
  * can turn into a key: see openrouter.ai/docs/guides/overview/auth/oauth.
  */
-import { setApiKey } from "./openrouter";
+import { saveApiKey } from "./keySync";
 import { tr } from "./i18n";
 
 const PENDING = "gentag.connect";
@@ -45,6 +45,6 @@ export async function finishConnect(search: string): Promise<string> {
   });
   const { key } = res.ok ? await res.json() : { key: null };
   if (!key) throw new Error(tr("connect.failed"));
-  setApiKey(key);
+  saveApiKey(key);
   return pending.from;
 }

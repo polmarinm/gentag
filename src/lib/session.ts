@@ -1,6 +1,6 @@
 /** What to do next: the cards that are due, or the next step of the path. One thing at a time. */
 import { notify } from "./notice";
-import { getApiKey } from "./openrouter";
+import { findApiKey } from "./openrouter";
 import type { Langs } from "./languages";
 import { currentStop, loadPath, nextStep, openStop } from "./path";
 import type { Settings } from "./settings";
@@ -51,12 +51,13 @@ async function stepBlock(textId: string, step: TextStep, { userId, settings, lan
   ]);
   // Gentag's texts bring everything. Your own may still lack a translation or a voice:
   // they are asked for if possible, but what is already here is enough to practise.
-  if (getApiKey() && text.sentences.some((s) => !s.translation))
+  const key = await findApiKey();
+  if (key && text.sentences.some((s) => !s.translation))
     text.sentences = await translateSentences(text.sentences, settings, langs).catch((e) => {
       notify((e as Error).message);
       return text.sentences;
     });
-  if (!getApiKey() || text.sentences.every(hasSound)) return { kind: "step", step, text, items };
+  if (!key || text.sentences.every(hasSound)) return { kind: "step", step, text, items };
   const late = await firstVoices((tell) => voiceSentences(userId, text.sentences, settings, langs.targetCode, tell));
   // The ones already here are there from the start: the first sentence plays as soon as it is seen.
   late((voiced) => (text.sentences = text.sentences.map((s) => (s.id === voiced.id ? voiced : s))))();

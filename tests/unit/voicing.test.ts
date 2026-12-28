@@ -39,6 +39,13 @@ describe("a voice when there is little credit", () => {
     expect(asked).toEqual(["google/kore", "google/puck", GRANT]);
   });
 
+  it("does not ask again, for each sentence, a voice it can't afford", async () => {
+    const asked = credit([GRANT]);
+    await record("u", "Hej", settings, "da", true);
+    await record("u", "Farvel", settings, "da", true);
+    expect(asked).toEqual(["google/kore", "google/puck", GRANT, GRANT]);
+  });
+
   it("keeps the usual one when it fits", async () => {
     const asked = credit(["google/kore", "google/puck", GRANT]);
     await record("u", "Hej", settings, "da", true);

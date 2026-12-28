@@ -1,6 +1,6 @@
 /** Has both voices read something, and keeps the recordings. */
 import { uploadMedia } from "./media";
-import { textToSpeech, TooDear, type Speaker } from "./openrouter";
+import { onApiKey, textToSpeech, TooDear, type Speaker } from "./openrouter";
 import { MODEST_VOICES, type Settings } from "./settings";
 
 export type Recorded = { audio_path: string; audio_path_2: string | null };
@@ -23,12 +23,20 @@ async function inTurn<T>(job: () => Promise<T>): Promise<T> {
   }
 }
 
+/** Voices the credit doesn't reach, and until when that is believed: asking again for each sentence only makes people wait. */
+const beyond = new Map<string, number>();
+const FOR_MS = 5 * 60_000;
+onApiKey(() => beyond.clear());
+
 /** The first of them that the credit allows. */
 async function firstThatFits([speaker, ...others]: Speaker[], text: string, lang: string): Promise<{ blob: Blob; ext: string }> {
+  if (others.length && (beyond.get(speaker.model) ?? 0) > Date.now()) return firstThatFits(others, text, lang);
   try {
-    return await inTurn(() => textToSpeech(speaker, text, lang));
+    // With another one ready to speak, there is no point in queueing for this one.
+    return await inTurn(() => textToSpeech(speaker, text, lang, others.length ? 1 : undefined));
   } catch (e) {
     if (!(e instanceof TooDear) || !others.length) throw e;
+    beyond.set(speaker.model, Date.now() + FOR_MS);
     return firstThatFits(others, text, lang);
   }
 }

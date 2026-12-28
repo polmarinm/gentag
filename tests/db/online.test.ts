@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { admin, cleanUp, newLearner, ok, visitor, type Learner } from "./helpers";
+import { admin, cleanUp, newLearner, ok, uuid, visitor, type Learner } from "./helpers";
 
 let ana: Learner;
 let bob: Learner;
@@ -25,6 +25,33 @@ describe("invitations", () => {
     const mine = ok(await admin.from("profiles").select("invite_code").eq("id", bob.id).single()).invite_code;
     expect(mine).toMatch(/^TEST-/);
     expect((await ana.db.from("profiles").update({ invite_code: mine }).eq("id", ana.id)).error?.message).toContain("cannot be changed");
+  });
+});
+
+describe("the key of the AI", () => {
+  const theirs = async (l: Learner) => (await l.db.rpc("my_ai_key")).data;
+
+  it("goes with the account and nobody else can reach it", async () => {
+    expect(await theirs(ana)).toBeNull();
+    expect((await ana.db.rpc("save_ai_key", { p_key: " sk-or-ana " })).error).toBeNull();
+    expect(await theirs(ana)).toBe("sk-or-ana");
+    expect(await theirs(bob)).toBeNull();
+    expect((await visitor().rpc("my_ai_key")).error).not.toBeNull();
+    expect((await visitor().rpc("save_ai_key", { p_key: "sk-x" })).error).not.toBeNull();
+    for (const l of [ana, bob]) {
+      expect((await l.db.from("ai_keys").select("*")).error).not.toBeNull();
+      expect((await l.db.from("ai_keys").insert({ user_id: l.id, secret: uuid() })).error).not.toBeNull();
+    }
+  });
+
+  it("is replaced and erased for good", async () => {
+    await ana.db.rpc("save_ai_key", { p_key: "sk-or-new" });
+    expect(await theirs(ana)).toBe("sk-or-new");
+    const before = ok(await admin.from("ai_keys").select("secret").eq("user_id", ana.id));
+    expect(before).toHaveLength(1);
+    await ana.db.rpc("save_ai_key", { p_key: null });
+    expect(await theirs(ana)).toBeNull();
+    expect(ok(await admin.from("ai_keys").select("secret").eq("user_id", ana.id))).toEqual([]);
   });
 });
 

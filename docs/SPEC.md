@@ -44,8 +44,9 @@ The goal is not the perfect method for everyone, but a simple tool that implemen
   browser: there are no routes of our own on the server.
 - **Supabase**: Postgres (with Row Level Security), Auth (email + password), Storage (media).
 - **OpenRouter** is the only AI provider, called **directly from the browser** with
-  the user's own API key (OpenRouter allows CORS). The key lives in the browser's
-  `localStorage` and never touches our server. It gets there with a button
+  the user's own API key (OpenRouter allows CORS). The key goes with the
+  account, encrypted (Supabase Vault, table `ai_keys`), and each browser keeps a copy in
+  `localStorage` (`src/lib/keySync.ts`): connected once, it works everywhere. It gets there with a button
   (`src/lib/connect.ts`: their OAuth with PKCE, which proposes a $5 limit) or by typing it.
   Without a key, anything that needs it opens a sheet that says what it is for.
   Everything goes through one function (`ask` in `openrouter.ts`), which waits and tries
@@ -285,8 +286,7 @@ that is how we check that a screen can be used without reading it. `?ui=en` turn
 
 ### On the phone's home screen
 Gentag can be added to the home screen and opens like an app, without the browser's bars.
-On iPhone the installed app keeps its own storage, so you sign in there once more (and
-enter your key again, if you use one). The icons come from the mascot: `npm run icons`.
+On iPhone the installed app keeps its own storage, so you sign in there once more. The icons come from the mascot: `npm run icons`.
 
 Phones only let a page play sound after a tap. There is one shared audio element and one shared
 video (`src/lib/sound.ts`) that the first tap unlocks, and from then on exercises play by themselves.

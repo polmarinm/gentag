@@ -16,6 +16,7 @@ import Cactus from "./Cactus";
 import { Loading } from "./ui";
 import { resolveSettings, settingsToSave, type Settings } from "@/lib/settings";
 import { supabase } from "@/lib/supabase";
+import { syncApiKey } from "@/lib/keySync";
 import { keysOf, setGift } from "@/lib/openrouter";
 import { openOutbox, outbox, retryNow } from "@/lib/sync";
 import { setTracking, track, trackErrors } from "@/lib/track";
@@ -114,6 +115,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     if (!userId) return;
     openOutbox(userId);
     keysOf(userId);
+    syncApiKey(userId);
     setProfile((p) => (p?.id === userId ? p : cachedProfile(userId)));
     void loadProfile(userId);
   }, [userId, loadProfile]);

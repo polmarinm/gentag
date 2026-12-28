@@ -16,7 +16,7 @@ import { useT, type Key } from "@/lib/i18n";
 import { textDir } from "@/lib/languages";
 import { blobToDataUrl, shrink, uploadMedia } from "@/lib/media";
 import { notify } from "@/lib/notice";
-import { askForKey, getApiKey } from "@/lib/openrouter";
+import { askForKey, findApiKey } from "@/lib/openrouter";
 import { joinPath } from "@/lib/path";
 import { titleOf } from "@/lib/sentences";
 import { createText, prepareText } from "@/lib/texts";
@@ -112,7 +112,7 @@ export default function NewTextPage() {
       // The text is safe. Now, all it needs to be studied like Gentag's own;
       // whatever fails can be completed from the text itself.
       if (addToPath) await joinPath(text.id, langs, profile.path_start).catch(() => {});
-      if (getApiKey()) {
+      if (await findApiKey()) {
         setBusy(t("busy.preparing"));
         const failed = await prepareText(text, settings, langs);
         if (failed) notify(errText(failed));

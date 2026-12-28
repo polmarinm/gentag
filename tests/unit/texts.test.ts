@@ -14,7 +14,7 @@ vi.mock("@/lib/supabase", () => {
   };
 });
 vi.mock("@/lib/sync", () => ({ outbox: () => ({ add: vi.fn() }) }));
-vi.mock("@/lib/openrouter", () => ({ textToSpeech: (...a: unknown[]) => tts(...a) }));
+vi.mock("@/lib/openrouter", () => ({ onApiKey: () => () => {}, textToSpeech: (...a: unknown[]) => tts(...a) }));
 vi.mock("@/lib/media", () => ({ uploadMedia: async () => "path.mp3", removeMedia: vi.fn() }));
 const { createText, editLine, editText, voiceSentence, voiceSentences } = await import("@/lib/texts");
 const { newSentence } = await import("@/lib/sentences");

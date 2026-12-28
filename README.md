@@ -75,8 +75,8 @@ chosen are in [docs/MODELS.md](docs/MODELS.md).
 
 ## Your data
 
-- Your OpenRouter key stays in your browser. If whoever invited you gave you one, it is
-  kept encrypted in the database.
+- Your OpenRouter key is kept encrypted in the database, so that it works on all your devices,
+  with a copy in each browser. Only your account can ask for it.
 - Each person can only read their own data, and the database itself enforces it.
 - How you use the app is only recorded if you say yes. Voice recordings, photos, your name and your
   email are never part of it.
