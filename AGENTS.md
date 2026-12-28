@@ -24,3 +24,16 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - Before a whole recording, record 20 clips (`--limit=20`) and have Pol listen to them.
 - `npm run spend` shows what each run has cost.
 - Libraries can be added when they are needed (Pol, 28 December 2026). Before finishing a big change, check that every one in `package.json` is still used, and remove the rest.
+
+## Working with Pol
+
+- **Gentag is a personal project** (Pol, 28 December 2026): for Pol and a few people they invite, not a product open to the public. Don't propose machinery meant for products: CI, commit filters, error services, release branches.
+- **Publish each finished fix** without asking: commit and push to `main`, which Vercel deploys. Only once tests, types, lint and build pass; then check the deployment and say what was published. Still ask before an online migration that deletes data, before spending money, and before a big change of direction.
+- **The local database holds Pol's real account.** Never reset it, never delete that account, and never run `catalog:import --force`, which overwrites corrections made by hand. New migrations go in with `npx supabase migration up`.
+- To try the app, create a throwaway account `trial-…@test.local` on another host (`something.localhost:3000`), so that Pol's session stays open. Delete it afterwards, with its files.
+- `npx supabase db push` goes to the local database; the online one needs `--remote`.
+- Never open or print the `.env*` files: ask Pol.
+- The tour of the interface with the cactus waits until Pol says they are happy with the interface.
+- Lasting decisions go in this file, not only in the memory of an agent. It is public: no balances, accounts or personal data.
+
+`scripts/guard.mjs` runs before every command of Claude Code (`.claude/settings.json`). It refuses to erase the local database and asks Pol before anything that spends money. If it stops you, don't look for a way around it.
