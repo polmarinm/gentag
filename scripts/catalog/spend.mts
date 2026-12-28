@@ -38,6 +38,14 @@ export async function keyUsage(): Promise<{ spent: number; left: number | null }
   return { spent: data.usage, left: data.limit_remaining ?? null };
 }
 
+/** What the whole account has left, which is not the limit of a key. Null if this key may not ask. */
+export async function accountLeft(): Promise<number | null> {
+  const res = await fetch("https://openrouter.ai/api/v1/credits", { headers: { Authorization: `Bearer ${apiKey()}` }, signal: AbortSignal.timeout(30_000) });
+  if (!res.ok) return null;
+  const { data } = await res.json();
+  return data.total_credits - data.total_usage;
+}
+
 export type Budget = { check: () => Promise<void>; close: () => Promise<void> };
 
 /** `usage` can be another one only to test this. */
@@ -69,5 +77,7 @@ export async function openBudget(what: string, max: number | null, usage: () => 
 if (process.argv[1] === import.meta.filename) {
   console.log(existsSync(LEDGER) ? readFileSync(LEDGER, "utf8").trim() : "Nothing written down yet");
   const { spent, left } = await keyUsage();
-  console.log(`The key has spent $${spent.toFixed(2)} in all${left === null ? "" : `, and has $${left.toFixed(2)} left`}`);
+  console.log(`The key has spent $${spent.toFixed(2)} in all${left === null ? "" : `, and its limit leaves $${left.toFixed(2)}`}`);
+  const account = await accountLeft();
+  console.log(account === null ? "The account's own balance: see openrouter.ai/settings/credits" : `The account has $${account.toFixed(2)} of balance`);
 }

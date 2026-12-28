@@ -73,6 +73,7 @@ export const STRINGS = {
   "err.noKey": ["This needs the AI, and it isn't connected yet.", "Esto necesita la IA, y aún no está conectada."],
   "err.badKey": ["OpenRouter no longer accepts this key. Connect it again in Me › Settings.", "OpenRouter ya no acepta esta clave. Vuelve a conectarla en Yo › Ajustes."],
   "err.noCredit": ["OpenRouter has run out of credit. Add some at openrouter.ai/credits", "OpenRouter se ha quedado sin saldo. Ponle más en openrouter.ai/credits"],
+  "err.lowCredit": ["You have credit in OpenRouter, but too little for this: it sets aside much more than it costs. Add some at openrouter.ai/credits", "Tienes saldo en OpenRouter, pero poco para esto: aparta mucho más de lo que cuesta. Ponle más en openrouter.ai/credits"],
   "err.keyLimit": ["This OpenRouter key has reached its limit. Raise it at openrouter.ai/settings/keys", "Esta clave de OpenRouter ha llegado a su límite. Súbelo en openrouter.ai/settings/keys"],
   "err.busy": ["The AI is very busy. Try again in a minute.", "La IA está muy ocupada. Vuelve a probar en un minuto."],
   "err.refused": ["The AI couldn't do this one. Try again, or with something different.", "La IA no ha podido con esto. Vuelve a probar, o prueba con otra cosa."],

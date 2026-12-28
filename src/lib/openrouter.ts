@@ -81,8 +81,16 @@ export function askForKey(): boolean {
 /** Making a picture can take a minute. Nothing should take more than this. */
 const TIMEOUT_MS = 120_000;
 const WAITS_MS = [2_000, 5_000, 12_000, 25_000, 40_000];
-/** They set money aside for each request until it ends: several at once can seem to be more than there is. */
-const onlyBusy = async (res: Response) => res.status === 402 && (await res.clone().text()).includes("in_flight");
+/**
+ * They set aside the most a request could cost until it ends. With little credit,
+ * several at once may not fit, which is a matter of waiting, or not even a single
+ * one, and then it is no use asking again.
+ */
+const onlyBusy = async (res: Response) => res.status === 402 && /in.flight/i.test(await res.clone().text());
+/** There is credit, but less than they want to set aside for this. Something cheaper may fit. */
+export class TooDear extends Error {}
+/** Far more than any answer needs. Without it they set aside the most the model could ever write. */
+const MAX_TOKENS = 16_000;
 /** What it is used for, how it went and what it cost: never what was said. */
 type Use = "chat" | "image" | "speech" | "listen";
 
@@ -120,9 +128,12 @@ async function ask(use: Use, path: string, body: Record<string, unknown>): Promi
 
 /** In words anyone can act on. What OpenRouter says is for whoever looks into it. */
 async function fail(res: Response): Promise<never> {
-  const said = (await res.text().catch(() => "")).slice(0, 400);
+  const said = (await res.text().catch(() => "")).slice(0, 1000);
   console.warn("OpenRouter", res.status, said);
   if (res.status === 401) throw new Error(tr("err.badKey"));
+  if (res.status === 402 && said.includes("weight_exceeds_budget")) throw new TooDear(tr("err.lowCredit"));
+  if (res.status === 402 && /in.flight/i.test(said)) throw new Error(tr("err.busy"));
+  if ((res.status === 402 || res.status === 403) && said.includes("openrouter_key_limit")) throw new Error(tr("err.keyLimit"));
   if (res.status === 402) throw new Error(tr("err.noCredit"));
   if (res.status === 403 && /limit/i.test(said)) throw new Error(tr("err.keyLimit"));
   if (res.status === 429 || res.status >= 500) throw new Error(tr("err.busy"));
@@ -135,7 +146,7 @@ export type ChatMessage = {
 };
 
 export async function chat(model: string, messages: ChatMessage[], opts: { temperature?: number } = {}) {
-  const res = await ask("chat", "chat/completions", { model, messages, temperature: opts.temperature ?? 0.4 });
+  const res = await ask("chat", "chat/completions", { model, messages, temperature: opts.temperature ?? 0.4, max_tokens: MAX_TOKENS });
   const data = await res.json();
   return (data.choices?.[0]?.message?.content ?? "") as string;
 }
@@ -151,6 +162,7 @@ export async function chatJSON<T>(
     model,
     messages,
     temperature: 0.3,
+    max_tokens: MAX_TOKENS,
     response_format: { type: "json_schema", json_schema: { name: schemaName, strict: true, schema } },
   });
   const data = await res.json();

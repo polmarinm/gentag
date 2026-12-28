@@ -119,6 +119,12 @@ OpenRouter sets money aside for each request until it ends, so with little credi
 it refuses several at once ("402, in flight"). There are never more than three
 going, and the app waits and tries again.
 
+A single request can also be too much ("402, weight_exceeds_budget"): for Google's
+voices it may set aside the most they could ever say, up to $0.15 for Kore and
+$0.10 for Puck, though a sentence costs a fraction of a cent. The voice request has
+no way to lower that. So when Kore doesn't fit the app tries Puck (in clips) and, in
+Danish, Grant, who is paid by the letter. What the AI writes is capped at 16,000 tokens.
+
 This is the older comparison, which only measures whether the voice is understood:
 eight sentences and twelve lone words, transcribed by another model.
 

@@ -1,7 +1,7 @@
 /** Has both voices read something, and keeps the recordings. */
 import { uploadMedia } from "./media";
-import { textToSpeech } from "./openrouter";
-import type { Settings } from "./settings";
+import { textToSpeech, TooDear, type Speaker } from "./openrouter";
+import { MODEST_VOICES, type Settings } from "./settings";
 
 export type Recorded = { audio_path: string; audio_path_2: string | null };
 
@@ -23,12 +23,25 @@ async function inTurn<T>(job: () => Promise<T>): Promise<T> {
   }
 }
 
+/** The first of them that the credit allows. */
+async function firstThatFits([speaker, ...others]: Speaker[], text: string, lang: string): Promise<{ blob: Blob; ext: string }> {
+  try {
+    return await inTurn(() => textToSpeech(speaker, text, lang));
+  } catch (e) {
+    if (!(e instanceof TooDear) || !others.length) throw e;
+    return firstThatFits(others, text, lang);
+  }
+}
+
 /** The two at once. If only one makes it, that one is enough for now. What comes from a clip already has a voice: `one` more will do. */
 export async function record(userId: string, text: string, { models }: Settings, lang: string, one = false): Promise<Recorded> {
-  const speakers = [{ model: models.tts, voice: models.ttsVoice }, { model: models.tts2, voice: models.ttsVoice2 }].filter((s) => s.model).slice(0, one ? 1 : 2);
+  const speakers = [{ model: models.tts, voice: models.ttsVoice }, { model: models.tts2, voice: models.ttsVoice2 }].filter((s) => s.model);
+  const modest = MODEST_VOICES[lang] ? [MODEST_VOICES[lang]] : [];
+  // One voice may be replaced by any other. With two, only the first: the same one twice would be no use.
+  const turns = one ? [[...speakers, ...modest]] : speakers.map((s, i) => (i ? [s] : [s, ...modest]));
   const takes = await Promise.allSettled(
-    speakers.map(async (speaker) => {
-      const { blob, ext } = await inTurn(() => textToSpeech(speaker, text, lang));
+    turns.map(async (turn) => {
+      const { blob, ext } = await firstThatFits(turn, text, lang);
       return uploadMedia(userId, "audio", blob, ext);
     }),
   );

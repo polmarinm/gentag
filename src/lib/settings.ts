@@ -35,6 +35,11 @@ export const DEFAULT_VOICES = {
   tts2: "google/gemini-3.8-flash-lite-tts", ttsVoice2: "Puck",
 };
 
+/** Paid by what it reads, so next to nothing is set aside for it: for when there is too little credit for the others. */
+export const MODEST_VOICES: Record<string, { model: string; voice: string }> = {
+  da: { model: "microsoft/mai-voice-2.1-flash", voice: "da-DK-Grant:MAI-Voice-2.1-Flash" },
+};
+
 /** Chosen by comparing prices and results in Danish: see docs/MODELS.md. */
 const DEFAULT_SETTINGS: Omit<Settings, "newCardsPerDay"> = {
   uiLanguage: "en",
