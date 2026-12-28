@@ -4,7 +4,8 @@ import { AudioLines, Eye, EyeOff, NotebookPen, Play, Snail, Square } from "lucid
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useApp } from "@/components/AppShell";
 import { AidButton } from "@/components/Read";
-import { ErrorNote, errText, useMediaUrl } from "@/components/ui";
+import ClipView from "@/components/ClipView";
+import { ErrorNote, errText } from "@/components/ui";
 import { useDraft } from "@/lib/drafts";
 import { useT } from "@/lib/i18n";
 import { getApiKey } from "@/lib/openrouter";
@@ -21,14 +22,14 @@ export default function ReadListen({ text, update, patch }: TextProps & {
   const t = useT();
   const { settings, userId, langs } = useApp();
   const practice = usePractice("listen", text.id);
-  const videoUrl = useMediaUrl(text.source_type === "video" ? text.media_path : null);
+  const film = text.source_type === "video";
   const [showTranslation, setShowTranslation] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
   const [voicing, setVoicing] = useState<string | null>(null);
   const [notes, setNotes, notesSaved] = useDraft(`notes.${text.id}`, text.notes ?? "");
   const [rate, setRate] = useState(1);
   const [err, setErr] = useState<string | null>(null);
-  const player = useSentencePlayer(text.sentences, text.media_path, { rate, voices: settings.voices, onPlaying: practice.handsFree });
+  const player = useSentencePlayer(text.sentences, text.media_path, { rate, voices: settings.voices, film, onPlaying: practice.handsFree });
   const last = text.sentences.length - 1;
   const silent = text.sentences.filter((s) => !hasSound(s)).length;
 
@@ -77,10 +78,7 @@ export default function ReadListen({ text, update, patch }: TextProps & {
 
   return (
     <div className="space-y-5">
-      {videoUrl && (
-        <video src={videoUrl} controls playsInline className="max-h-64 w-full rounded-2xl" ref={(v) => { if (v) v.playbackRate = rate; }}
-          onPlay={() => practice.handsFree(true)} onPause={() => practice.handsFree(false)} />
-      )}
+      {film && <ClipView still={text.sentences[player.playing ?? 0]?.image_path ?? null} playing={player.playing !== null} onPlay={() => (player.playing === null ? void player.play(0, last) : player.stop())} />}
       <div className="flex items-center gap-2">
         {silent <= last && (
           <button className="btn btn-primary flex-1" onClick={player.playing === null ? () => player.play(0, last) : player.stop}>

@@ -14,6 +14,8 @@ export type Profile = {
   level: number;
   path_start: number;
   weekly_goal_minutes: number;
+  /** The goals so far and the day each one began. Kept by the database; empty while it has never changed. */
+  goal_history?: Record<string, number>;
   reason: Reason | null;
   /** Which data notice they answered. With no `consent_at`, they said no. */
   consent_version: string | null;
@@ -28,8 +30,8 @@ export type Profile = {
 export type Segment = { start: number; end: number; text: string };
 
 /**
- * The unit of every text. It sounds like its own `audio_path` or, in videos and
- * audio files, like the start_s–end_s stretch of the text's `media_path`.
+ * The unit of every text. It is read in `audio_path` and, if it comes from a clip
+ * of yours, it is also the start_s–end_s stretch of the text's `media_path`.
  */
 export type Sentence = {
   id: string;
@@ -45,7 +47,8 @@ export type Sentence = {
   emoji: string | null;
   start_s: number | null;
   end_s: number | null;
-  words: { t: string; s: number; e: number }[] | null;
+  /** When each word sounds: in the clip, if it comes from one, or in its own recording. */
+  words: { t: string; s: number; e: number; /** Whoever wrote it down had doubts. */ unsure?: true }[] | null;
   /** The same, read by another voice. */
   audio_path_2: string | null;
   words_2: Sentence["words"];

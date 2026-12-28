@@ -15,23 +15,26 @@ This is an early version.
 
 ## How it works
 
-Everything you learn comes from a text: a children's story, some everyday phrases, or anything
-you bring yourself by pasting it, taking a photo, or uploading audio or video. The AI never
-makes up the texts.
+Everything you learn comes from a text. Gentag brings children's stories and everyday phrases to
+start with, but the point is what you bring: a scene from a film you love, a song, a voice message,
+a page of a book. The AI never makes up the texts.
+
+With a video or an audio, you cut the piece you want in the phone, check line by line what
+was understood, and learn it while you watch it: with its original sound, or with a clear voice.
 
 Each text is learned in five short steps:
 
 1. **Listen** to it sentence by sentence, with pictures and translation.
 2. **Understand** it: hear a sentence and pick what it means.
 3. **Build** its sentences by putting the words in order.
-4. **Write and say** what you hear.
+4. **Write** what you hear.
 5. Say it **by heart**. This one is optional.
 
 The words and phrases of a text become cards, and [FSRS](https://github.com/open-spaced-repetition/ts-fsrs)
 decides when you see each one again. When a card keeps failing you, Gentag asks you to make up a
 trick to remember it, and can draw it for you.
 
-There are points, streaks, quests and medals, but no lives, no penalties and no rankings. The
+There are points, streaks, daily rings and medals, but no lives, no penalties and no rankings. The
 weekly goal is minutes of real practice, not minutes with the app open.
 
 The interface is in English and Spanish, and it is meant to work without reading it: you can turn
@@ -60,7 +63,8 @@ Adding a language is mostly careful reading, not code: see [content/README.md](c
 The path, the exercises and the cards work without any AI. With your own
 [OpenRouter](https://openrouter.ai) account, which you connect with a button, Gentag can also:
 
-- check what you say and correct what you write
+- write down what is said in your videos and audios
+- correct what you write, and check what you recite
 - explain why something is said the way it is
 - translate and read aloud the texts you bring, and suggest cards for them
 - draw your memory tricks
@@ -121,13 +125,13 @@ It fits in the free plans of [Supabase](https://supabase.com) and [Vercel](https
 2. In Supabase, under *Authentication → Sign In / Providers → Email*, turn off "Confirm email" unless
    you connect your own email service. The built-in one only writes to members of your project, and
    invitations already guard the door.
-3. Run `npm run online`. It writes `.env.online`: fill in its first lines, import the repository in
-   Vercel and paste the whole file into its environment variables.
+3. Import the repository in Vercel, with three environment variables: `NEXT_PUBLIC_SUPABASE_URL`,
+   `NEXT_PUBLIC_SUPABASE_ANON_KEY` (the public one) and `NEXT_PUBLIC_CONTACT` (an email for questions
+   about the data).
 4. Put `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` and `SUPABASE_DB_URL` in `.env.catalog`, then load
-   the texts and turn on the reminders. Git ignores both files: never commit them.
+   the texts. Git ignores that file: never commit it.
    ```bash
    npm run catalog:publish -- da --remote
-   npm run online -- https://your-site.vercel.app --remote
    ```
 5. In Supabase, under *Authentication → URL Configuration*, write the address of your site.
 6. **Sign up right away.** Whoever creates the first account owns the site.
@@ -148,8 +152,7 @@ They work on the local database. Add `-- --remote` for the one online.
 ## For developers
 
 Next.js, React and Tailwind, with Supabase behind (Postgres, accounts and files). Almost everything
-runs in the browser, protected by Row Level Security. The only server code is a small route that
-sends the daily reminders.
+runs in the browser, protected by Row Level Security.
 
 ```
 src/app/                pages

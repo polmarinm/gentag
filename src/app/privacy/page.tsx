@@ -20,7 +20,6 @@ const NOTICE: Record<"en" | "es", [string, string[]][]> = {
       "Your email and your password, which is stored scrambled: nobody can read it.",
       "The language you speak and the one you are learning, why, your level and your weekly goal.",
       "Your texts, cards, answers, writing, corrections, recordings, conversations with the coach and practice time. They are your progress: without them there is nothing to review.",
-      "If you ask for daily reminders: the time, your time zone and the address your phone gives us to notify you. Turning them off erases them.",
       "Only you can open them. Whoever runs this Gentag looks after the database, but the app never shows them to anyone else.",
     ]],
     ["What it records only if you say yes", [
@@ -49,7 +48,6 @@ const NOTICE: Record<"en" | "es", [string, string[]][]> = {
       "Tu correo y tu contraseña, que se guarda cifrada de forma que nadie puede leerla.",
       "El idioma que hablas y el que aprendes, para qué, tu nivel y tu objetivo semanal.",
       "Tus textos, tarjetas, respuestas, escritos, correcciones, grabaciones, charlas con el entrenador y tiempo de práctica. Son tu progreso: sin ellos no hay nada que repasar.",
-      "Si pides avisos diarios: la hora, tu zona horaria y la dirección que nos da tu móvil para avisarte. Al quitarlos se borran.",
       "Solo los puedes abrir tú. Quien lleva este Gentag cuida de la base de datos, pero la app no se los enseña a nadie más.",
     ]],
     ["Lo que registra solo si dices que sí", [

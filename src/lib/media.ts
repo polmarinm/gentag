@@ -50,6 +50,10 @@ export async function shrink(blob: Blob, maxSide = 512, quality = 0.8): Promise<
   pen.fillRect(0, 0, canvas.width, canvas.height);
   pen.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
   bitmap.close();
+  return encodePicture(canvas, quality);
+}
+
+export async function encodePicture(canvas: HTMLCanvasElement, quality: number): Promise<{ blob: Blob; ext: string }> {
   const make = (type: string) => new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, type, quality));
   // Asked for something it doesn't know, a browser answers with an enormous PNG.
   const webp = await make("image/webp");
@@ -69,7 +73,7 @@ export function blobToDataUrl(blob: Blob): Promise<string> {
   });
 }
 
-async function decode(ctx: AudioContext, file: Blob): Promise<AudioBuffer> {
+export async function decode(ctx: AudioContext, file: Blob): Promise<AudioBuffer> {
   try {
     return await ctx.decodeAudioData(await file.arrayBuffer());
   } catch {
@@ -82,7 +86,7 @@ async function decode(ctx: AudioContext, file: Blob): Promise<AudioBuffer> {
 
 /**
  * Extracts the audio track of a video (or any audio file) as 16 kHz mono WAV.
- * Keeps transcription uploads small: 5 minutes ≈ 9.6 MB, under Whisper's 25 MB cap.
+ * Keeps transcription uploads small: 5 minutes ≈ 9.6 MB, under the 25 MB most of them take.
  */
 export async function extractAudioWav(file: Blob): Promise<Blob> {
   const ctx = new AudioContext();

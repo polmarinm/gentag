@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { joinSentences, newSentence, reconcileSentences, splitSentences, splitSegments, titleOf } from "@/lib/sentences";
+import { joinSentences, linesOf, newSentence, reconcileSentences, splitSentences, splitSegments, titleOf, type Heard } from "@/lib/sentences";
 
 const contents = (text: string, lang: string) => splitSentences(text, lang).map((s) => s.content);
 
@@ -73,22 +73,62 @@ describe("a text without a title", () => {
   });
 });
 
-describe("sentences of a recording", () => {
-  const seg = { start: 10, end: 14, text: " Hej, jeg hedder Sara. Hvad hedder du?" };
-  const words = [[" Hej,", 10], [" jeg", 10.4], [" hedder", 10.8], [" Sara.", 11.2], [" Hvad", 12.5], [" hedder", 13], [" du?", 13.5]].map(([word, start]) => ({ word: String(word), start: Number(start), end: Number(start) + 0.3 }));
-  it("each one starts when its first word sounds", () => {
-    expect(splitSegments([seg], words, "da")).toEqual([
-      { start: 10, end: 12.5, text: "Hej, jeg hedder Sara." }, { start: 12.5, end: 14, text: "Hvad hedder du?" },
-    ]);
+describe("lines of a recording", () => {
+  /** Each word lasts 0.3 s and follows the one before, unless it says otherwise: "word@seconds". */
+  const heard = (text: string, more: Partial<Heard> = {}): Heard[] => {
+    let now = 1;
+    return text.split(" ").map((w) => {
+      const [word, at] = w.split("@");
+      const start = at ? Number(at) : now;
+      now = start + 0.4;
+      return { word, start, end: start + 0.3, ...more };
+    });
+  };
+  const said = (words: Heard[], lang = "da") => linesOf(words, lang).map((l) => l.content);
+
+  it("one per sentence, with its own time and a little air", () => {
+    const [a, b] = linesOf(heard("Hej, jeg hedder Sara. Hvad@5 hedder du?"), "da");
+    expect(a.content).toBe("Hej, jeg hedder Sara.");
+    expect(a.start).toBeCloseTo(0.85);
+    expect(a.end).toBeCloseTo(2.8);
+    expect(b.start).toBeCloseTo(4.85);
+    expect(b.words.map((w) => w.t)).toEqual(["Hvad", "hedder", "du?"]);
   });
-  it("without words, by how long each one is", () => {
-    const [a, b] = splitSegments([seg], [], "da");
+  it("the air never reaches into what comes next", () => {
+    const [a, b] = linesOf(heard("Nu. Farvel!"), "da");
+    expect(a.end).toBeLessThanOrEqual(1.4);
+    expect(b.start).toBeGreaterThanOrEqual(1.3);
+  });
+  it("a long silence ends a line even without a full stop", () => {
+    expect(said(heard("jeg ved det ikke@6 endnu"))).toEqual(["jeg ved det", "ikke endnu"]);
+  });
+  it("a long sentence is cut at the comma closest to the middle", () => {
+    expect(said(heard("Ja, det er sandt at jeg gerne vil hjem nu, men min bror vil blive her lidt endnu."))).toEqual(["Ja, det er sandt at jeg gerne vil hjem nu,", "men min bror vil blive her lidt endnu."]);
+  });
+  it("what isn't words stays out", () => {
+    expect(said(heard("[latter] Hej (stille musik). Kom nu! [bifald]"))).toEqual(["Hej Kom nu!"]);
+  });
+  it("marks the words that weren't heard well", () => {
+    const words = heard("Det kan jeg lægge");
+    words[3].confidence = 0.4;
+    words[2].confidence = 0.95;
+    expect(linesOf(words, "da")[0].words.filter((w) => w.unsure).map((w) => w.t)).toEqual(["lægge"]);
+  });
+  it("without spaces between words, where there are none", () => {
+    expect(said(heard("犬 が います。 猫 も います。"), "ja")).toEqual(["犬がいます。", "猫もいます。"]);
+  });
+});
+
+describe("a recording without the time of each word", () => {
+  it("each sentence gets its share, by how long it is", () => {
+    const [a, b] = splitSegments([{ start: 10, end: 14, text: " Hej, jeg hedder Sara. Hvad hedder du?" }], "da");
+    expect([a.text, b.text]).toEqual(["Hej, jeg hedder Sara.", "Hvad hedder du?"]);
     expect(a.end).toBe(b.start);
     expect(a.end).toBeGreaterThan(11.5);
     expect(a.end).toBeLessThan(13);
   });
   it("one sentence, or none, is left as it came", () => {
-    expect(splitSegments([{ start: 0, end: 1, text: " Farvel! " }, { start: 1, end: 2, text: "  " }], [], "da")).toEqual([{ start: 0, end: 1, text: "Farvel!" }]);
+    expect(splitSegments([{ start: 0, end: 1, text: " Farvel! " }, { start: 1, end: 2, text: "  " }], "da")).toEqual([{ start: 0, end: 1, text: "Farvel!" }]);
   });
 });
 

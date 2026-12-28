@@ -1,6 +1,6 @@
 import { BookHeart, Ear, Layers, Lightbulb, PenLine, Puzzle, Star, type LucideIcon } from "lucide-react";
 import type { Key } from "@/lib/i18n";
-import { STEPS } from "@/lib/lesson";
+import { CORE_STEPS } from "@/lib/lesson";
 import type { Steps } from "@/lib/path";
 import type { TextStep } from "@/lib/types";
 
@@ -23,17 +23,17 @@ export function Level({ n, className = "size-5" }: { n: number; className?: stri
   );
 }
 
-const COLORS = ["var(--listen)", "var(--understand)", "var(--build)", "var(--produce)", "var(--recite)"];
+const COLORS = ["var(--listen)", "var(--understand)", "var(--build)", "var(--produce)"];
 
-/** Five pieces, one for each step, in its colour when it is done. */
+/** Four pieces, one for each step the path asks for, in its colour when it is done. By heart is extra: a star. */
 export function StepRing({ steps }: { steps: Steps }) {
   const r = 47;
   const around = 2 * Math.PI * r;
-  const piece = around / STEPS.length;
+  const piece = around / CORE_STEPS.length;
   const gap = 6;
   return (
     <svg viewBox="0 0 100 100" className="absolute inset-0 -rotate-90" aria-hidden>
-      {STEPS.map((s, i) => (
+      {CORE_STEPS.map((s, i) => (
         <circle key={s} cx="50" cy="50" r={r} fill="none" stroke={steps[s] ? COLORS[i] : "var(--border)"} strokeWidth="6" strokeLinecap="round"
           strokeDasharray={`${piece - gap} ${around}`} strokeDashoffset={-(i * piece + gap / 2)} />
       ))}

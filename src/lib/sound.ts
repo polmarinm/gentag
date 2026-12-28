@@ -1,15 +1,26 @@
 /**
- * The one loudspeaker of the app. iPhone only lets an element play by itself
- * after it has played once in a tap, so everything goes through the same one,
- * unlocked with the first touch. It also means two things never sound at once.
+ * The one loudspeaker of the app, and the one projector, for the clips. iPhone
+ * only lets an element play by itself after it has played once in a tap, so
+ * everything goes through the same two, unlocked with the first touch. They take
+ * turns: two things never sound at once.
  */
 import { afterChime } from "./chimes";
 import { mediaUrl } from "./media";
 
 let speaker: HTMLAudioElement | null = null;
+let film: HTMLVideoElement | null = null;
 let turn = 0;
 
 export const loudspeaker = () => (speaker ??= new Audio());
+export function projector(): HTMLVideoElement {
+  if (film) return film;
+  film = document.createElement("video");
+  // Without this, iPhone opens it on the whole screen.
+  film.playsInline = true;
+  film.disablePictureInPicture = true;
+  film.preload = "auto";
+  return film;
+}
 /** Whoever starts to play takes the turn; the previous one sees it is over. */
 export const takeTurn = () => ++turn;
 export const isTurn = (mine: number) => mine === turn;
@@ -17,7 +28,11 @@ export const isTurn = (mine: number) => mine === turn;
 export function silence(mine: number) {
   if (!isTurn(mine)) return;
   turn++;
+  hush();
+}
+export function hush() {
   speaker?.pause();
+  film?.pause();
 }
 
 /** Leaving a screen: whatever was sounding stops. */
@@ -45,10 +60,11 @@ function nothing(): string {
 
 /** Call it from a tap. */
 export function unlockSound() {
-  const a = loudspeaker();
-  if (a.src) return;
-  a.src = nothing();
-  void a.play().catch(() => {});
+  for (const a of [loudspeaker(), projector()]) {
+    if (a.src) continue;
+    a.src = nothing();
+    void a.play().catch(() => {});
+  }
 }
 
 /** Plays one clip. Resolves when it ends or something else starts to sound. */
@@ -57,7 +73,7 @@ export const playClip = (path: string, rate = 1) => playUrl(() => mediaUrl(path)
 export async function playUrl(find: () => string | Promise<string>, rate = 1): Promise<void> {
   const mine = takeTurn();
   const a = loudspeaker();
-  a.pause();
+  hush();
   const url = await find();
   await afterChime();
   if (!isTurn(mine)) return;
@@ -74,17 +90,54 @@ export async function playUrl(find: () => string | Promise<string>, rate = 1): P
   await finished(a, null, () => !isTurn(mine));
 }
 
-export function finished(a: HTMLAudioElement, end: number | null, cancelled: () => boolean): Promise<void> {
+/** Resolves when it gets to `end`, or to its own; also when it is paused or no longer wanted. */
+export function finished(a: HTMLMediaElement, end: number | null, cancelled: () => boolean): Promise<void> {
   return new Promise((resolve, reject) => {
     const events = ["ended", "timeupdate", "pause", "error"] as const;
-    const check = (e: Event) => {
-      if (e.type === "timeupdate" && !(end !== null && a.currentTime >= end) && !cancelled()) return;
-      events.forEach((name) => a.removeEventListener(name, check));
-      if (e.type === "error") reject(a.error ?? new Error("audio"));
+    let frame = 0;
+    const over = () => (end !== null && a.currentTime >= end) || cancelled();
+    const stop = (e?: Event) => {
+      if (e?.type === "timeupdate" && !over()) return;
+      cancelAnimationFrame(frame);
+      events.forEach((name) => a.removeEventListener(name, stop));
+      if (e?.type === "error") reject(a.error ?? new Error("audio"));
       else resolve();
     };
-    events.forEach((name) => a.addEventListener(name, check));
+    // "timeupdate" comes four times a second: enough to let the next word slip in.
+    const watch = () => {
+      if (over()) stop();
+      else frame = requestAnimationFrame(watch);
+    };
+    events.forEach((name) => a.addEventListener(name, stop));
+    if (end !== null) frame = requestAnimationFrame(watch);
   });
+}
+
+const PATIENCE_MS = 4000;
+const once = (a: HTMLMediaElement, name: string) =>
+  new Promise<void>((done) => {
+    const over = () => {
+      clearTimeout(timer);
+      a.removeEventListener(name, over);
+      a.removeEventListener("error", over);
+      done();
+    };
+    const timer = setTimeout(over, PATIENCE_MS);
+    a.addEventListener(name, over);
+    a.addEventListener("error", over);
+  });
+
+/** Loads a recording, if it wasn't there, and leaves it ready at one moment. */
+export async function cue(a: HTMLMediaElement, url: string, at: number) {
+  if (a.src !== url) {
+    a.src = url;
+    a.load();
+  }
+  if (a.readyState < HTMLMediaElement.HAVE_METADATA && !a.error) await once(a, "loadedmetadata");
+  if (Math.abs(a.currentTime - at) < 0.05) return;
+  const there = once(a, "seeked");
+  a.currentTime = at;
+  await there;
 }
 
 /** Has the next clips ready, so they sound the moment they are needed. */

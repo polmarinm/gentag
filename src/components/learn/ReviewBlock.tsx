@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Eye, Lightbulb, Pencil, RotateCcw, Zap } from "lucide-react";
+import { Check, Lightbulb, Pencil, RotateCcw, X, Zap } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useApp } from "@/components/AppShell";
 import ItemEditor from "@/components/ItemEditor";
@@ -8,14 +8,16 @@ import { Read } from "@/components/Read";
 import { AudioButton, MediaImage, Sheet, WhyButton } from "@/components/ui";
 import { useT, type Key } from "@/lib/i18n";
 import { language } from "@/lib/languages";
-import { answer, cardAt, ended, position, takenBack, type Line } from "@/lib/line";
+import { answer, cardAt, ended, position, skipped, takenBack, type Line } from "@/lib/line";
+import Scene from "@/components/clip/Scene";
+import { inClip } from "@/lib/texts";
 import { usePractice } from "@/lib/practice";
 import { prepare } from "@/lib/sound";
 import { isLeech, previewIntervals, Rating, submitReview, undoReview, type Grade, type QueueCard } from "@/lib/srs";
 import type { Item } from "@/lib/types";
 import { takesOf } from "@/lib/voices";
 import { lettersOf } from "@/lib/words";
-import { Footer, Meaning, Target, type Top } from "./parts";
+import { Footer, Meaning, Moves, Stage, Target } from "./parts";
 
 /** "Hard" still works from the keyboard (2), but three buttons are enough. */
 const KEYS: Record<string, Grade> = { 1: Rating.Again, 2: Rating.Hard, 3: Rating.Good, 4: Rating.Easy };
@@ -29,9 +31,8 @@ const DOUBLE_TAP_MS = 350;
  * Cards that are due, one after the other. Going back shows an answered card
  * with its answer: the same one again changes nothing, another one replaces it.
  */
-export default function ReviewBlock({ cards, top, onProgress, onDone }: {
+export default function ReviewBlock({ cards, onProgress, onDone }: {
   cards: QueueCard[];
-  top: Top;
   onProgress: (at: number, total: number, reached: number) => void;
   onDone: () => void;
 }) {
@@ -86,6 +87,7 @@ export default function ReviewBlock({ cards, top, onProgress, onDone }: {
   }, [now, revealed, showing, settings, line, at, count, onDone]);
 
   const back = () => setLine({ ...line, at: at - 1 });
+  const later = skipped(line);
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
@@ -99,7 +101,7 @@ export default function ReviewBlock({ cards, top, onProgress, onDone }: {
     return () => window.removeEventListener("keydown", onKey);
   }, [grade, editing, reveal]);
 
-  if (!card) return top(null);
+  if (!card) return null;
   const { item } = card;
   const production = card.direction === "production";
   /** A letter or two of another script: that is the picture. */
@@ -113,33 +115,27 @@ export default function ReviewBlock({ cards, top, onProgress, onDone }: {
     const edited = (c: QueueCard) => (c.item_id === i.id ? { ...c, item: { ...c.item, ...i } } : c);
     setLine((l) => ({ ...l, queue: l.queue.map(edited), done: l.done.map((d) => ({ ...d, card: edited(d.card) })) }));
   };
-  const picture = <Picture item={item} />;
+  // Its own picture, if you had one made, or else the moment where you met it.
+  const scene = !item.image_path && item.sentence && inClip(item.sentence) ? item.sentence : null;
+  const picture = scene && revealed ? <Scene line={scene} autoPlay={!production} /> : <Picture item={item} />;
   /** On a card you came back to: whether this is what you answered. */
   const given = (g: Grade) => (now?.grade ? now.grade === g : undefined);
 
   return (
-    <>
-      {top(at > 0 ? back : null)}
-      <div className="flex min-h-11 items-center justify-between">
-        <span className="w-11" />
-        {card.state === 0 && <span className="chip">{t("new")}</span>}
-        {revealed ? (
-          <button className="btn btn-ghost btn-icon" onClick={() => setEditing(true)} aria-label={t("edit")}><Pencil className="size-5" /></button>
-        ) : <span className="w-11" />}
-      </div>
-
-      <div className="flex flex-1 flex-col justify-center gap-5 py-4" onClick={revealed ? undefined : reveal}>
+    <Moves value={{ back: at > 0 ? back : null, skip: later && (() => setLine(later)) }}>
+      <Stage key={showing} ask={revealed ? "ask.knew" : production ? "ask.howToSay" : "ask.hearMeans"} onClick={revealed ? undefined : reveal}>
+        {card.state === 0 && <span className="chip mx-auto text-sm">{t("new")}</span>}
         {production ? (
           <>
             {picture}
             <Meaning>{item.meaning}</Meaning>
-            {!revealed && <p className="text-center font-black">{t("ask.howToSay")}</p>}
             {revealed && <div className="animate-pop"><Target className={short ? "text-8xl" : ""}><Read content={item.target} reading={item.reading} meaning={item.meaning} /></Target></div>}
           </>
         ) : (
           <>
             <Target className={short ? "text-8xl" : "text-4xl"}>{revealed ? <Read content={item.target} reading={item.reading} meaning={item.meaning} /> : item.target}</Target>
-            {revealed && <div className="animate-pop space-y-4">{picture}<Meaning big={short && !item.sentence?.emoji}>{item.meaning}</Meaning></div>}
+            {revealed && <div className="animate-pop"><Meaning big={short && !item.sentence?.emoji}>{item.meaning}</Meaning></div>}
+            {revealed && picture}
           </>
         )}
         {(revealed || !production) && (
@@ -147,33 +143,32 @@ export default function ReviewBlock({ cards, top, onProgress, onDone }: {
             <AudioButton key={`${showing}:${production}`} of={item} autoPlay big />
           </div>
         )}
-        {revealed && (
-          <div className="space-y-3 text-center">
-            {item.mnemonic && (
-              <div className="rounded-2xl bg-accent-soft p-3 font-bold">
-                <Lightbulb className="me-1 inline size-5 text-accent" /> {item.mnemonic}
-                <MediaImage path={item.mnemonic_image_path} alt="" className="mx-auto mt-2 size-40" />
-              </div>
-            )}
-            {askMnemonic && (
-              <button className="btn" onClick={() => setEditing(true)}><Lightbulb className="size-5 text-recite" /> {t(leech ? "mnemonic.slips" : "mnemonic.add")}</button>
-            )}
-            <div className="flex flex-wrap items-start justify-center">
-              <WhyButton key={card.id} chunk={item.target} context={item.context} />
-              {mnemonics && !askMnemonic && <button className="btn btn-ghost" onClick={() => setEditing(true)}><Lightbulb className="size-5" /> {t("mnemonic.short")}</button>}
-            </div>
+        {revealed && item.mnemonic && (
+          <div className="rounded-2xl bg-accent-soft p-3 text-center font-bold">
+            <Lightbulb className="me-1 inline size-5 text-accent" /> {item.mnemonic}
+            <MediaImage path={item.mnemonic_image_path} alt="" className="mx-auto mt-2 size-40" />
           </div>
         )}
-      </div>
+        {revealed && askMnemonic && (
+          <button className="btn mx-auto" onClick={() => setEditing(true)}><Lightbulb className="size-5 text-recite" /> {t(leech ? "mnemonic.slips" : "mnemonic.add")}</button>
+        )}
+        {revealed && (
+          <div className="flex flex-wrap items-start justify-center text-center">
+            <WhyButton key={card.id} chunk={item.target} context={item.context} />
+            {mnemonics && !askMnemonic && <button className="btn btn-ghost" onClick={() => setEditing(true)}><Lightbulb className="size-5" /> {t("mnemonic.short")}</button>}
+            <button className="btn btn-ghost" onClick={() => setEditing(true)}><Pencil className="size-5" /> {t("edit")}</button>
+          </div>
+        )}
+      </Stage>
 
       {!revealed ? (
         <Footer>
-          <button className="btn btn-primary btn-big" onClick={reveal}><Eye className="size-6" /> {t("show")}</button>
+          <button className="btn btn-primary btn-big" onClick={reveal}>{t("check")}</button>
         </Footer>
       ) : (
-        <Footer>
-          <div className="grid grid-cols-[1fr_1.4fr_1fr] gap-2">
-            <GradeButton icon={RotateCcw} label="grade.again" when={intervals[Rating.Again]} onClick={() => grade(Rating.Again)} given={given(Rating.Again)} className="text-danger" />
+        <Footer seen>
+          <div className="grid grid-cols-3 gap-2">
+            <GradeButton icon={X} label="grade.again" when={intervals[Rating.Again]} onClick={() => grade(Rating.Again)} given={given(Rating.Again)} className="text-danger" />
             <GradeButton icon={Check} label="grade.good" when={intervals[Rating.Good]} onClick={() => grade(Rating.Good)} given={given(Rating.Good)} className="btn-primary" />
             <GradeButton icon={Zap} label="grade.easy" when={intervals[Rating.Easy]} onClick={() => grade(Rating.Easy)} given={given(Rating.Easy)} />
           </div>
@@ -185,7 +180,7 @@ export default function ReviewBlock({ cards, top, onProgress, onDone }: {
           <ItemEditor key={item.id} item={item} onChange={setItem} />
         </Sheet>
       )}
-    </>
+    </Moves>
   );
 }
 
@@ -194,9 +189,9 @@ function GradeButton({ icon: Icon, label, when, onClick, given, className = "" }
 }) {
   const t = useT();
   return (
-    <button className={`btn min-h-16 flex-col gap-0 px-1 ${className} ${given === false ? "opacity-45" : ""}`} onClick={onClick} aria-pressed={given}>
+    <button className={`btn min-h-17 flex-col gap-0 px-1 ${className} ${given === false ? "opacity-45" : ""}`} onClick={onClick} aria-pressed={given}>
       <span className="flex items-center gap-1.5 text-base"><Icon className="size-5" strokeWidth={3} /> {t(label)}</span>
-      <span className="text-xs font-bold opacity-70">{when}</span>
+      <span className="flex items-center gap-1 text-xs font-bold opacity-75"><RotateCcw className="size-3" strokeWidth={3} aria-hidden /> {when}</span>
     </button>
   );
 }
@@ -204,7 +199,7 @@ function GradeButton({ icon: Icon, label, when, onClick, given, className = "" }
 /** The card's own picture or, failing that, the one of the sentence it comes from. */
 function Picture({ item }: { item: QueueCard["item"] }) {
   const path = item.image_path ?? item.sentence?.image_path;
-  if (path) return <MediaImage path={path} alt="" className="mx-auto size-44 bg-white" />;
+  if (path) return <MediaImage path={path} alt="" className={`mx-auto min-h-20 shrink! bg-white ${path === item.sentence?.image_path && inClip(item.sentence) ? "h-[26dvh] w-auto max-w-full" : "aspect-square h-44"}`} />;
   if (!item.sentence?.emoji) return null;
   return <p aria-hidden className="text-center text-7xl">{item.sentence.emoji}</p>;
 }

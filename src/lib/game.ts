@@ -1,16 +1,17 @@
 /**
- * Points, levels, quests and medals. Nothing here is stored: it is all worked
+ * Points, levels, rings and medals. Nothing here is stored: it is all worked
  * out from the days practised, so it can never disagree with them.
  */
 import { loadPracticeDays } from "./practice";
 import { computeStreak, localDay, type PracticeDay, type Streak } from "./progress";
 import { supabase, must } from "./supabase";
+import type { Profile } from "./types";
 
 export type Totals = { solid: number; by_heart: number; own_texts: number };
 
-export async function loadGame(): Promise<Game> {
+export async function loadGame(learner: Learner): Promise<Game> {
   const [days, totals] = await Promise.all([loadPracticeDays(), supabase.rpc("game_totals").then((r) => must(r) as Totals)]);
-  return gameOf(days, totals, localDay());
+  return gameOf(days, totals, localDay(), learner);
 }
 
 // ───────────── levels ─────────────
@@ -19,42 +20,36 @@ export async function loadGame(): Promise<Game> {
 export const pointsFor = (level: number) => 25 * level * (level - 1);
 export const levelOf = (points: number) => Math.floor((1 + Math.sqrt(1 + (4 * points) / 25)) / 2);
 
-// ───────────── quests ─────────────
+// ───────────── the three rings of the day ─────────────
 
-export type QuestKind = "minutes" | "steps" | "right" | "answers" | "points" | "kinds";
-export type Quest = { kind: QuestKind; goal: number; have: number };
+export type RingKind = "minutes" | "answers" | "kinds";
+export type DayRing = { kind: RingKind; goal: number; have: number };
+export const RING_POINTS = 10;
 
-/** All of them can be done on any day, with cards due or without. */
-const EXTRA: { kind: QuestKind; goal: number }[] = [
-  { kind: "answers", goal: 20 },
-  { kind: "steps", goal: 1 },
-  { kind: "right", goal: 10 },
-  { kind: "points", goal: 50 },
-  { kind: "kinds", goal: 3 },
-];
-const FIRST_DAY: { kind: QuestKind; goal: number }[] = [
-  { kind: "minutes", goal: 3 },
-  { kind: "steps", goal: 1 },
-  { kind: "right", goal: 5 },
-];
-export const QUEST_POINTS = 10;
-
-/** Three a day, the same all day long and whoever looks. */
-export function questsOf(day: string, isFirst: boolean, done: PracticeDay | undefined): Quest[] {
-  const n = Math.round(Date.parse(`${day}T00:00:00Z`) / 86_400_000);
-  const a = n % EXTRA.length;
-  const b = (a + 1 + (Math.floor(n / EXTRA.length) % (EXTRA.length - 1))) % EXTRA.length;
-  const quests = isFirst ? FIRST_DAY : [{ kind: "minutes" as const, goal: 5 }, EXTRA[a], EXTRA[b]];
-  return quests.map((q) => {
-    const have = !done ? 0 : q.kind === "minutes" ? Math.floor(done.seconds / 60) : done[q.kind];
-    return { ...q, have: Math.min(q.goal, have) };
-  });
+/** `goal_history`: from which day on each weekly goal counted, so that a new one doesn't judge the days gone by. */
+export type Learner = Pick<Profile, "weekly_goal_minutes" | "goal_history">;
+export function goalOn({ weekly_goal_minutes, goal_history }: Learner, day: string): number {
+  const since = Object.keys(goal_history ?? {}).filter((d) => d <= day).sort().at(-1);
+  return since ? goal_history![since] : weekly_goal_minutes;
 }
-export const isMet = (q: Quest) => q.have >= q.goal;
+
+export const minutesOf = (seconds: number) => Math.floor(seconds / 60);
+export const minutesADay = (weekly: number) => Math.round(weekly / 7);
+
+/** Always the same three: how long, how much and how varied. The first two come from the weekly goal. */
+export function ringsOf(weekly: number, done: PracticeDay | undefined): DayRing[] {
+  const minutes = minutesADay(weekly);
+  return [
+    { kind: "minutes", goal: minutes, have: minutesOf(done?.seconds ?? 0) },
+    { kind: "answers", goal: Math.max(5, Math.round((minutes * 1.5) / 5) * 5), have: done?.answers ?? 0 },
+    { kind: "kinds", goal: 3, have: done?.kinds ?? 0 },
+  ];
+}
+export const isFull = (r: DayRing) => r.have >= r.goal;
 
 // ───────────── medals ─────────────
 
-export type MedalKind = "streak" | "time" | "quests" | "steps" | "perfect" | "heart" | "words" | "writing" | "own";
+export type MedalKind = "streak" | "time" | "rings" | "steps" | "perfect" | "heart" | "words" | "writing" | "own";
 /** `tier`: how many of its goals are met. `goal`: the next one, or the last if there are no more. */
 export type Medal = { kind: MedalKind; have: number; tier: number; tiers: number; goal: number; from: number };
 
@@ -62,7 +57,7 @@ const MEDALS: Record<MedalKind, number[]> = {
   streak: [3, 7, 14, 30, 60, 100, 365],
   /** Minutes. */
   time: [10, 60, 300, 600, 1500, 3000, 6000],
-  quests: [1, 7, 30, 100, 300],
+  rings: [1, 7, 30, 100, 300],
   steps: [1, 10, 50, 100, 250],
   perfect: [1, 10, 50, 150],
   heart: [1, 3, 10, 25, 50],
@@ -79,12 +74,11 @@ function medal(kind: MedalKind, have: number): Medal {
 
 // ───────────── all together ─────────────
 
-export type Game = { days: PracticeDay[]; streak: Streak; points: number; level: number; quests: Quest[]; medals: Medal[] };
+export type Game = { days: PracticeDay[]; streak: Streak; points: number; level: number; rings: DayRing[]; medals: Medal[] };
 
-export function gameOf(days: PracticeDay[], totals: Totals, today: string): Game {
-  const first = days.find((d) => d.seconds >= 60)?.day ?? today;
-  const past = days.map((d) => ({ d, met: questsOf(d.day, d.day <= first, d).filter(isMet).length }));
-  const points = past.reduce((n, { d, met }) => n + d.points + met * QUEST_POINTS, 0);
+export function gameOf(days: PracticeDay[], totals: Totals, today: string, learner: Learner): Game {
+  const past = days.map((d) => ({ d, full: ringsOf(goalOn(learner, d.day), d).filter(isFull).length }));
+  const points = past.reduce((n, { d, full }) => n + d.points + full * RING_POINTS, 0);
   const sum = (key: "seconds" | "steps" | "perfect" | "words") => days.reduce((n, d) => n + d[key], 0);
   const streak = computeStreak(days, today);
   return {
@@ -92,11 +86,11 @@ export function gameOf(days: PracticeDay[], totals: Totals, today: string): Game
     streak,
     points,
     level: levelOf(points),
-    quests: questsOf(today, today <= first, days.find((d) => d.day === today)),
+    rings: ringsOf(goalOn(learner, today), days.find((d) => d.day === today)),
     medals: [
       medal("streak", streak.best),
-      medal("time", Math.floor(sum("seconds") / 60)),
-      medal("quests", past.filter(({ met }) => met === 3).length),
+      medal("time", minutesOf(sum("seconds"))),
+      medal("rings", past.filter(({ full }) => full === 3).length),
       medal("steps", sum("steps")),
       medal("perfect", sum("perfect")),
       medal("heart", totals.by_heart),
@@ -107,7 +101,7 @@ export function gameOf(days: PracticeDay[], totals: Totals, today: string): Game
   };
 }
 
-export type News = { points: number; level: number | null; medals: Medal[]; allQuests: boolean };
+export type News = { points: number; level: number | null; medals: Medal[]; allRings: boolean };
 
 /** What a session has brought. */
 export function newsSince(before: Game, now: Game): News {
@@ -115,6 +109,6 @@ export function newsSince(before: Game, now: Game): News {
     points: Math.max(0, now.points - before.points),
     level: now.level > before.level ? now.level : null,
     medals: now.medals.filter((m) => m.tier > (before.medals.find((b) => b.kind === m.kind)?.tier ?? 0)),
-    allQuests: now.quests.every(isMet) && !before.quests.every(isMet),
+    allRings: now.rings.every(isFull) && !before.rings.every(isFull),
   };
 }

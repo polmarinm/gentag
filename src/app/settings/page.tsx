@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AiStatus } from "@/components/Ai";
 import { useApp } from "@/components/AppShell";
-import Reminder from "@/components/Reminder";
 import Account from "@/components/settings/Account";
 import Invites from "@/components/settings/Invites";
 import { ErrorNote, errText, Switch, TopBar } from "@/components/ui";
@@ -133,7 +132,6 @@ export default function SettingsPage() {
         <span className="label">{t("ai.title")}</span>
         <AiStatus />
       </div>
-      <Reminder />
       <Field label={t("setup.speak")}>
         <select className="input" value={profile.base_language ?? "en"} onChange={(e) => changeBase(e.target.value)}>
           {LANGUAGES.filter((l) => l.code !== langs.targetCode).map((l) => <option key={l.code} value={l.code}>{l.native}</option>)}

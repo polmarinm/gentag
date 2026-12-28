@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { admin, cleanUp, newLearner, ok, uuid, visitor, type Learner } from "./helpers";
+import { admin, cleanUp, newLearner, ok, visitor, type Learner } from "./helpers";
 
 let ana: Learner;
 let bob: Learner;
@@ -11,10 +11,6 @@ afterAll(async () => {
   await cleanUp();
   if (spare.length) await admin.from("invite_codes").delete().in("code", spare);
 });
-
-const at = (day: string, time: string) => `${day}T${time}:00Z`;
-const device = (l: Learner, path: string = uuid()) => l.db.rpc("save_device", { p_endpoint: `https://fcm.googleapis.com/${path}`, p_p256dh: "k", p_auth: "a" });
-const due = async (l: Learner, now: string) => ok(await admin.rpc("take_reminders", { p_now: now })).filter((r: { user_id: string }) => r.user_id === l.id);
 
 describe("invitations", () => {
   it("are only for the owner to make", async () => {
@@ -32,41 +28,16 @@ describe("invitations", () => {
   });
 });
 
-describe("reminders", () => {
-  it("only accept real time zones and services that deliver", async () => {
-    expect((await ana.db.from("reminders").upsert({ at: "20:00", time_zone: "Mars/Olympus" })).error).not.toBeNull();
-    expect((await ana.db.rpc("save_device", { p_endpoint: "https://evil.com/x", p_p256dh: "k", p_auth: "a" })).error).not.toBeNull();
-    expect((await visitor().rpc("take_reminders", {})).error).not.toBeNull();
-    expect((await ana.db.rpc("take_reminders", {})).error).not.toBeNull();
-    expect((await ana.db.rpc("send_reminders", {})).error).not.toBeNull();
-  });
-
-  it("arrive once a day, at the hour of whoever asked, and not if they have practised", async () => {
-    await admin.from("profiles").update({ created_at: "2030-01-01T00:00:00Z", settings: { uiLanguage: "es" } }).eq("id", ana.id);
-    ok(await ana.db.from("reminders").upsert({ at: "20:00", time_zone: "Asia/Tokyo" }).select());
-    // Without a device there is nowhere to send it.
-    expect(await due(ana, at("2030-01-02", "11:05"))).toEqual([]);
-    ok(await device(ana).then((r) => ({ ...r, data: true })));
-    expect(await due(ana, at("2030-01-02", "10:55"))).toEqual([]);
-    expect(await due(ana, at("2030-01-02", "11:05"))).toEqual([{ user_id: ana.id, lang: "es", silent: 1 }]);
-    expect(await due(ana, at("2030-01-02", "11:10"))).toEqual([]);
-    // Too late: better tomorrow than in the middle of the night.
-    expect(await due(ana, at("2030-01-03", "13:30"))).toEqual([]);
-    ok(await ana.db.rpc("record_practice", { p_id: uuid(), p_kind: "listen", p_text_id: null, p_started_at: at("2030-01-04", "01:00"), p_ended_at: at("2030-01-04", "01:05"), p_day: "2030-01-04", p_seconds: 60, p_stats: {} }));
-    expect(await due(ana, at("2030-01-04", "11:05"))).toEqual([]);
-    expect(await due(ana, at("2030-01-05", "11:05"))).toHaveLength(1);
-    // After a week of silence, once a week; after two months, never.
-    expect(await due(ana, at("2030-01-14", "11:05"))).toEqual([]);
-    expect(await due(ana, at("2030-01-18", "11:05"))).toEqual([{ user_id: ana.id, lang: "es", silent: 14 }]);
-    expect(await due(ana, at("2030-03-08", "11:05"))).toEqual([]);
-  });
-
-  it("go to whoever is using the device now", async () => {
-    const path = uuid();
-    ok(await device(ana, path).then((r) => ({ ...r, data: true })));
-    ok(await device(bob, path).then((r) => ({ ...r, data: true })));
-    const seen = async (l: Learner) => ok(await l.db.from("push_devices").select("endpoint")).some((d) => d.endpoint.endsWith(path));
-    expect([await seen(ana), await seen(bob)]).toEqual([false, true]);
+describe("the weekly goal", () => {
+  it("remembers which one there was each day, whatever the app says", async () => {
+    const mine = async () => ok(await ana.db.from("profiles").select("weekly_goal_minutes, goal_history").eq("id", ana.id).single());
+    expect(await mine()).toEqual({ weekly_goal_minutes: 90, goal_history: {} });
+    ok(await ana.db.from("profiles").update({ weekly_goal_minutes: 210, goal_history: { "2020-01-01": 10 } }).eq("id", ana.id).select());
+    const { goal_history } = await mine();
+    expect(Object.values(goal_history).sort()).toEqual([210, 90]);
+    expect(goal_history["0001-01-01"]).toBe(90);
+    ok(await ana.db.from("profiles").update({ weekly_goal_minutes: 420 }).eq("id", ana.id).select());
+    expect(Object.values((await mine()).goal_history).sort()).toEqual([420, 90]);
   });
 });
 

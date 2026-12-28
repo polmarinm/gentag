@@ -29,7 +29,8 @@ export function usePractice(kind: PracticeKind, textId: string | null = null) {
 
     const save = () => {
       const seconds = m.seconds(Date.now());
-      if (seconds < 5 || (seconds === sent && told === stats.current)) return;
+      // A few seconds looking are nothing; an exercise done always counts.
+      if ((seconds < 5 && !Object.keys(stats.current).length) || (seconds === sent && told === stats.current)) return;
       sent = seconds;
       told = stats.current;
       outbox().add({

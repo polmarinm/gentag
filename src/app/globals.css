@@ -67,6 +67,7 @@
 }
 
 html {
+  overscroll-behavior: none;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -91,6 +92,14 @@ button {
   }
   .btn-big {
     @apply min-h-14 w-full text-lg;
+  }
+  /* The one that keeps you going: fat enough to feel like pressing it. */
+  .btn-primary.btn-big {
+    @apply min-h-17 text-xl;
+  }
+  /* Floats over the page in a lower corner, within reach of the thumb. */
+  .btn-corner {
+    @apply min-h-14 min-w-14 rounded-full text-base shadow-lg;
   }
   .btn-ghost {
     @apply border-transparent bg-transparent text-muted;

@@ -11,9 +11,9 @@ import { ErrorNote, errText, TopBar } from "@/components/ui";
 import UiLanguages from "@/components/UiLanguages";
 import { hasDrafts } from "@/lib/drafts";
 import { useT, type Key, type UiLanguage } from "@/lib/i18n";
-import { loadGame, type Game } from "@/lib/game";
+import { loadGame, minutesADay, minutesOf, type Game } from "@/lib/game";
 import { localDay, weekSeconds } from "@/lib/progress";
-import { GOALS } from "@/lib/settings";
+import { GOALS, hoursText } from "@/lib/settings";
 import { supabase, must } from "@/lib/supabase";
 
 export default function MePage() {
@@ -25,11 +25,11 @@ export default function MePage() {
   const load = useCallback(async () => {
     setErr(null);
     try {
-      setGame(await loadGame());
+      setGame(await loadGame(profile));
     } catch (e) {
       setErr(errText(e));
     }
-  }, []);
+  }, [profile]);
   useEffect(() => {
     void load();
   }, [load]);
@@ -54,7 +54,7 @@ export default function MePage() {
   }
 
   const goal = profile.weekly_goal_minutes;
-  const week = game ? Math.round(weekSeconds(game.days, localDay()) / 60) : 0;
+  const week = game ? minutesOf(weekSeconds(game.days, localDay())) : 0;
   const { current, shields } = game?.streak ?? { current: 0, shields: 0 };
 
   return (
@@ -67,14 +67,14 @@ export default function MePage() {
 
       <section className="flex flex-col items-center gap-4">
         <Ring value={week / goal} className="size-44">
-          <span className="text-5xl font-black tabular-nums">{week}</span>
-          <span className="text-sm font-bold text-muted">{t("week.goal", { goal })}</span>
+          <span className="text-3xl font-black tabular-nums">{hoursText(week)}</span>
+          <span className="max-w-24 text-center text-sm font-bold text-muted">{t("week.goal", { goal: hoursText(goal) })}</span>
         </Ring>
         <div className="grid w-full grid-cols-3 gap-2" role="group" aria-label={t("goal")}>
-          {[...new Set([...GOALS, goal])].sort((a, b) => a - b).slice(0, 4).map((g) => (
-            <button key={g} onClick={() => setGoal(g)} aria-pressed={g === goal} className={`btn flex-col gap-0 py-2 ${g === goal ? "btn-primary" : ""}`}>
-              <span className="text-xl">{g}′</span>
-              <span className="text-xs opacity-75">{t("goal.day", { n: Math.round(g / 7) })}</span>
+          {GOALS.map((g) => (
+            <button key={g} onClick={() => setGoal(g)} aria-pressed={g === goal} className={`btn flex-col gap-0 px-1 py-2 ${g === goal ? "btn-primary" : ""}`}>
+              <span className="text-xl font-black">{hoursText(g)}</span>
+              <span className="text-xs opacity-75">{t("goal.day", { n: minutesADay(g) })}</span>
             </button>
           ))}
         </div>

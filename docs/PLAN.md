@@ -63,20 +63,19 @@ Una fila de paradas, como en Duolingo. Cada parada es un texto corto con cinco p
 1. **Escucha:** el dibujo, la frase y su voz. Tocas una palabra o una frase y ves qué significa.
 2. **Entiende:** oyes una frase y eliges el dibujo o el significado.
 3. **Construye:** ordenas las palabras o completas la que falta.
-4. **Escribe y dilo:** dictado y repetir en voz alta. Hay un botón «Ahora no puedo hablar».
+4. **Escribe:** dictado. *(Repetir en voz alta se quitó el 28 de diciembre.)*
 5. **De memoria:** lo recitas entero. Este paso se puede dejar para más tarde sin bloquear el camino.
 
 Las tarjetas de repaso salen de los textos que ya has hecho. Tus propios textos entran en el camino con un botón y siguen los mismos pasos.
 
 ### Una sesión
-Pulsas Empezar y Gentag mezcla repaso y paso siguiente hasta llenar tu rato del día. Al acabar, celebración y «por hoy ya está». Cuántas tarjetas nuevas tocan lo calcula la app según tu objetivo; no es un ajuste.
+Pulsas Empezar y Gentag te da repaso o el paso siguiente: una sola cosa por sesión. Al acabar, celebración y «por hoy ya está». Cuántas tarjetas nuevas tocan lo calcula la app según tu objetivo; no es un ajuste.
 
 ### El juego
 - **Racha** con protectores: ganas uno cada siete días y salva un día perdido.
-- **Puntos y niveles**, tres **misiones** diarias y **logros** («Primer cuento de memoria»).
-- **Semana:** un anillo que se llena con tus minutos. Eliges 45, 90 o 150 y se puede cambiar.
+- **Puntos y niveles**, tres **anillos** diarios (minutos, ejercicios y variedad) y **logros** («Primer cuento de memoria»).
+- **Semana:** un anillo que se llena con tus minutos. Eliges 1 h 30, 3 h 30 o 7 h y se puede cambiar.
 - **Mascota:** un cactus de los que repiten lo que dices, que es lo que significa *gentag*.
-- **Avisos** a la hora que elijas.
 - **Sin vidas ni castigos por fallar.** En las tarjetas te puntúas tú: si fallar restara, saldría a cuenta mentir, y el repaso dejaría de funcionar. Da los mismos puntos decir «no me acordaba» que «fácil».
 
 **Qué es un minuto real.** Cuenta mientras oyes, hablas, escribes o respondes. Si paras, deja de contar a los 30 segundos. Lo aprendido (frases que sabes decir, textos de memoria) se ve aparte: el objetivo mide el esfuerzo, que es igual de justo para todos, y el progreso mide el resultado.
@@ -84,7 +83,7 @@ Pulsas Empezar y Gentag mezcla repaso y paso siguiente hasta llenar tu rato del 
 ### Al empezar
 1. Qué idioma y para qué.
 2. Cuánto sabes: nada, algo, me defiendo, bastante. Si no es «nada», una prueba de 2 minutos con frases de los cinco niveles.
-3. Tu semana: 45, 90 o 150 minutos.
+3. Tu semana: 1 h 30, 3 h 30 o 7 h.
 4. Aviso de datos y aceptación.
 5. **Primera lección al momento.**
 
@@ -174,8 +173,7 @@ Cada fase acaba con algo que puedes abrir y probar, y con un commit. No se empie
 ### Fase 7. En internet
 - [x] Copia del código en GitHub, base de datos en Supabase y web en Vercel (27 de diciembre). Los pasos exactos están en [DEPLOY.md](DEPLOY.md).
 - [x] Recuperar contraseña, invitaciones (con la IA pagada, si quieres), copias de seguridad, descargar datos y borrar cuenta. Probado en local; la copia se ha restaurado entera en una base de datos aparte.
-- [x] Avisos diarios. En iPhone solo llegan si la app está en la pantalla de inicio; la app explica cómo ponerla. Probado hasta el servicio que los entrega, con un móvil inventado.
-- [ ] Ver llegar un aviso a un móvil de verdad. Hace falta que la web esté publicada.
+- [x] ~~Avisos diarios.~~ Hechos y quitados: Pol no los quiere por ahora (28 de diciembre).
 - [x] Comando de análisis, sin nombres, con las instrucciones para el agente.
 - [ ] Primer informe del agente, cuando haya un par de semanas de uso.
 - [x] Página de créditos de los cuentos y las frases.
@@ -204,10 +202,32 @@ Desde aquí ya puedes empezar con el danés.
 - [ ] Una persona que no conozca la app la estrena delante de ti, sin ayuda.
 - [x] Repaso de seguridad y de todos los puntos de la auditoría. Está todo resuelto. De paso, quien no ha entrado ya no puede ni llamar a las tablas.
 
+## Pruebas y correcciones con Pol (28 de diciembre)
+
+Lo que ha decidido Pol:
+
+- **Añadir tus propios vídeos y audios es el pilar de Gentag.** Los cuentos son la base; el valor está en lo que trae cada persona.
+- Clips de hasta 3 minutos, recortados antes de subirlos y muy comprimidos.
+- En la sesión se ve el vídeo, con el sonido original y con una voz clara que lee lo escrito, para notar de oído si la transcripción está mal.
+- Todo al alcance del pulgar: la página de un ejercicio no se mueve, Continuar es grande y las flechas van debajo.
+- Una sola clase de cosa por sesión, y anillos al acabar.
+- Sin avisos, sin ejercicio de hablar y sin botones para las letras especiales.
+- Se pueden añadir librerías, revisando de vez en cuando cuáles sobran.
+
+Hecho:
+
+- [x] Transcribir danés con el modelo que menos falla de los 31 probados: de un 20 % de palabras mal a un 2,4 %. Ver [MODELS.md](MODELS.md).
+- [x] Recortar, ocultar subtítulos, comprimir en el móvil y revisar línea por línea.
+- [x] El clip en los ejercicios y en las tarjetas.
+- [x] Tarjetas: pregunta arriba, «Comprobar» y luego «No / Sí / Muy fácil».
+- [ ] Que alguien danés revise la transcripción de un clip. La referencia de las pruebas la hice yo.
+- [ ] Probar un vídeo grabado con un iPhone de verdad. Lo he probado en el simulador.
+
 ## Lo que he decidido yo (dime si algo no te cuadra)
 
 - Cada persona paga su propia IA, salvo que tú le incluyas una clave con límite.
 - Las grabaciones de voz no entran en los análisis.
+- Las tarjetas tienen tres respuestas y no dos: sin «Muy fácil», lo que ya sabes de sobra vuelve tan a menudo como lo que casi no recordabas.
 - Sin vidas ni penalizaciones por fallar, aunque Duolingo las tenga.
 - El japonés, el chino y el coreano van al final, para que tú empieces antes.
 

@@ -22,7 +22,6 @@ export type Exercise =
   | { kind: "spell"; s: number; tiles: string[] }
   /** Write what you hear. */
   | { kind: "write"; s: number }
-  | { kind: "say"; s: number }
   /** Say it from memory, with the picture as the only help. */
   | { kind: "recall"; s: number };
 
@@ -32,6 +31,8 @@ export const STEPS = [...CORE_STEPS, "recite"] as const satisfies readonly TextS
 
 /** Longer steps stop being a couple of minutes. */
 const PER_STEP = 8;
+/** Writing on a phone is slower than tapping. */
+const WRITTEN = 5;
 const MAX_TILES = 7;
 /** Below this, "order the words" has nothing to order. */
 const MIN_WORDS = 3;
@@ -39,7 +40,7 @@ const MIN_WORDS = 3;
 const MAX_LETTERS = 8;
 const DECOYS = 3;
 
-type Source = Pick<Sentence, "content" | "translation" | "image_path" | "emoji"> & Partial<Pick<Sentence, "reading">>;
+type Source = Pick<Sentence, "content" | "translation" | "image_path" | "emoji"> & Partial<Pick<Sentence, "reading" | "start_s">>;
 type Random = () => number;
 
 export function buildStep(step: TextStep, sentences: Source[], lang: string, random: Random = Math.random): Exercise[] {
@@ -54,7 +55,7 @@ export function buildStep(step: TextStep, sentences: Source[], lang: string, ran
     case "build":
       return sample(distinct(sentences), PER_STEP, random).map((s, n) => build(sentences, s, n, lang, random));
     case "produce":
-      return sample(distinct(sentences), PER_STEP - 2, random).map((s, n) => produce(sentences, s, n, lang, random));
+      return sample(distinct(sentences), WRITTEN, random).map((s) => produce(sentences, s, lang, random));
   }
 }
 
@@ -65,7 +66,8 @@ function understand(sentences: Source[], s: number, n: number, lang: string, ran
   if (otherLetters(lang) && n % 2) {
     return { kind: "choose", s, ask: "sound", show: "sentence", options: among(sentences, s, (x) => x.content, 2, random) };
   }
-  if (sentences[s].image_path && n % 2 === 0 && others(sentences, s, (x) => x.image_path).length >= 3)
+  // Two moments of the same scene look too much alike to choose between them.
+  if (sentences[s].image_path && sentences[s].start_s == null && n % 2 === 0 && others(sentences, s, (x) => x.image_path).length >= 3)
     return { kind: "choose", s, ask: "sound", show: "picture", options: among(sentences, s, (x) => x.image_path, 3, random) };
   return { kind: "choose", s, ask: "sound", show: "meaning", options: among(sentences, s, (x) => x.translation, 2, random) };
 }
@@ -88,12 +90,9 @@ const order = (sentences: Source[], s: number, lang: string, random: Random): Ex
   ({ kind: "order", s, tiles: shuffleApart(tilesOf(sentences[s], lang), random) });
 
 /** Writing needs a keyboard with those letters, and few phones have one: here they are tapped. */
-function produce(sentences: Source[], s: number, n: number, lang: string, random: Random): Exercise {
-  const letters = lettersOf(sentences[s].content);
-  // A lone letter is too short for whoever listens.
-  if (n % 2 && letters.length > 1) return { kind: "say", s };
+function produce(sentences: Source[], s: number, lang: string, random: Random): Exercise {
   if (!otherLetters(lang)) return { kind: "write", s };
-  if (letters.length <= MAX_LETTERS) return spell(sentences, s, random);
+  if (lettersOf(sentences[s].content).length <= MAX_LETTERS) return spell(sentences, s, random);
   return wordsIn(sentences[s], lang).length >= MIN_WORDS ? order(sentences, s, lang, random) : { kind: "write", s };
 }
 
@@ -148,13 +147,6 @@ export function judgeWriting(content: string, answer: string, lang: string, read
 
 /** The first letter of each word: "H___ v_____." */
 export const hintOf = (content: string) => content.replace(/(\p{L})(\p{L}*)/gu, (_, first: string, rest: string) => first + "_".repeat(rest.length));
-
-/** Letters of the text that a foreign keyboard may lack: æ, ø, å… */
-export function specialLetters(sentences: Pick<Sentence, "content">[]): string[] {
-  const found = new Set(sentences.flatMap((s) => [...s.content.toLocaleLowerCase()].filter((c) => /\p{L}/u.test(c) && !/[a-z]/.test(c))));
-  // With hundreds of them it is another script, and it needs its own keyboard.
-  return found.size > 12 ? [] : [...found].sort((a, b) => a.localeCompare(b));
-}
 
 export type Piece = { text: string; item: Item | null; word: boolean };
 

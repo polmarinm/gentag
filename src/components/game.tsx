@@ -1,69 +1,11 @@
 "use client";
 
-import { BookHeart, Check, CircleCheckBig, Clock, Feather, FileText, Flag, Flame, Gift, Shapes, Sparkles, Star, Target as Aim, TreeDeciduous, type LucideIcon } from "lucide-react";
+import { BookHeart, Check, Clock, Feather, FileText, Flag, Flame, Sparkles, Star, Target, TreeDeciduous, type LucideIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import Ring from "@/components/Ring";
 import { Sheet } from "@/components/ui";
 import { useT, type Key } from "@/lib/i18n";
-import { isMet, pointsFor, type Game, type Medal, type MedalKind, type Quest, type QuestKind } from "@/lib/game";
-
-const QUEST_LOOK: Record<QuestKind, { icon: LucideIcon; color: string; label: Key }> = {
-  minutes: { icon: Clock, color: "var(--listen)", label: "quest.minutes" },
-  steps: { icon: Flag, color: "var(--accent)", label: "quest.steps" },
-  right: { icon: Aim, color: "var(--produce)", label: "quest.right" },
-  answers: { icon: CircleCheckBig, color: "var(--understand)", label: "quest.answers" },
-  points: { icon: Star, color: "var(--recite)", label: "quest.points" },
-  kinds: { icon: Shapes, color: "var(--build)", label: "quest.kinds" },
-};
-
-/** The three of the day at a glance; tapping them says what they are. */
-export function Quests({ quests }: { quests: Quest[] }) {
-  const t = useT();
-  const [open, setOpen] = useState(false);
-  const met = quests.filter(isMet).length;
-  const all = met === quests.length;
-  return (
-    <>
-      <button onClick={() => setOpen(true)} aria-label={`${t("quests")}: ${met}/${quests.length}`}
-        className="flex w-full items-center justify-center gap-4 rounded-2xl border-2 border-border bg-surface px-4 py-1.5">
-        {quests.map((q) => <QuestRing key={q.kind} quest={q} />)}
-        <span className="h-px flex-1 bg-border" />
-        <Gift className={`size-8 ${all ? "animate-bob text-recite" : "text-border"}`} strokeWidth={2.4} />
-      </button>
-      {open && (
-        <Sheet onClose={() => setOpen(false)}>
-          <h2 className="h1 mb-4 text-center">{t("quests")}</h2>
-          <QuestList quests={quests} />
-        </Sheet>
-      )}
-    </>
-  );
-}
-
-function QuestRing({ quest, big = false }: { quest: Quest; big?: boolean }) {
-  const { icon: Icon, color } = QUEST_LOOK[quest.kind];
-  const met = isMet(quest);
-  return (
-    <Ring value={quest.have / quest.goal} color={color} className={big ? "size-14 shrink-0" : "size-10 shrink-0"} width={11}>
-      {met ? <Check className={big ? "size-7" : "size-5"} strokeWidth={4} style={{ color }} /> : <Icon className={big ? "size-6" : "size-4"} strokeWidth={2.6} style={{ color }} />}
-    </Ring>
-  );
-}
-
-export function QuestList({ quests }: { quests: Quest[] }) {
-  const t = useT();
-  return (
-    <ul className="grid grid-cols-1 gap-3">
-      {quests.map((q) => (
-        <li key={q.kind} className="flex items-center gap-4">
-          <QuestRing quest={q} big />
-          <span className="flex-1 font-extrabold leading-tight">{t(QUEST_LOOK[q.kind].label, { n: q.goal })}</span>
-          <span className="font-black tabular-nums text-muted">{q.have}/{q.goal}</span>
-        </li>
-      ))}
-    </ul>
-  );
-}
+import { pointsFor, type Game, type Medal, type MedalKind } from "@/lib/game";
 
 /** The level and how far the next one is. */
 export function LevelBar({ game }: { game: Game }) {
@@ -98,7 +40,7 @@ export function LevelStar({ n, className = "size-14" }: { n: number; className?:
 const MEDAL_LOOK: Record<MedalKind, { icon: LucideIcon; color: string; name: Key; goal: Key }> = {
   streak: { icon: Flame, color: "var(--build)", name: "medal.streak", goal: "medal.streak.goal" },
   time: { icon: Clock, color: "var(--listen)", name: "medal.time", goal: "medal.time.goal" },
-  quests: { icon: Gift, color: "var(--recite)", name: "medal.quests", goal: "medal.quests.goal" },
+  rings: { icon: Target, color: "var(--produce)", name: "medal.rings", goal: "medal.rings.goal" },
   steps: { icon: Flag, color: "var(--accent)", name: "medal.steps", goal: "medal.steps.goal" },
   perfect: { icon: Sparkles, color: "var(--understand)", name: "medal.perfect", goal: "medal.perfect.goal" },
   heart: { icon: BookHeart, color: "var(--recite)", name: "medal.heart", goal: "medal.heart.goal" },

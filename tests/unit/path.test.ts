@@ -2,13 +2,18 @@ import { describe, expect, it, vi } from "vitest";
 
 vi.mock("@/lib/supabase", () => ({ supabase: {}, must: (r: { data: unknown }) => r.data }));
 vi.mock("@/lib/sync", () => ({ outbox: () => ({ pending: () => [] }) }));
-const { currentStop, inOrder, nextPlace } = await import("@/lib/path");
+const { currentStop, inOrder, nextPlace, nextStep } = await import("@/lib/path");
 type Stop = Parameters<typeof inOrder>[0][number];
 
 const stop = (position: number, extra: Partial<Stop> = {}): Stop => ({
   id: `${position}`, title: "", titles: {}, level: 1, position, cover_path: null, emoji: null, textId: null, steps: {}, ...extra,
 });
 const DONE = { listen: true, understand: true, build: true, produce: true } as const;
+
+it("a text is finished with its four steps: by heart is never asked for", () => {
+  expect(nextStep({ listen: true })).toBe("understand");
+  expect(nextStep(DONE)).toBeNull();
+});
 
 describe("your texts in the path", () => {
   it("go right after the one you are on, in the order you brought them", () => {

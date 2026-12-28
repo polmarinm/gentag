@@ -1,6 +1,6 @@
 "use client";
 
-import { BookOpen, Check, ChevronRight, Clapperboard, EllipsisVertical, Layers, Mic, Pencil, Play, Route, Trash2 } from "lucide-react";
+import { BookOpen, Check, ChevronRight, Clapperboard, EllipsisVertical, Layers, ListChecks, Mic, Pencil, Play, Route, Star, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
@@ -21,7 +21,7 @@ import { joinPath, nextStep, withPending, type Steps } from "@/lib/path";
 import { supabase, must } from "@/lib/supabase";
 import { cardsDraft } from "@/lib/cards";
 import { hasDraft } from "@/lib/drafts";
-import { loadText } from "@/lib/texts";
+import { isRecording, loadText } from "@/lib/texts";
 import type { TextRow, TextStep, TextWithSentences } from "@/lib/types";
 
 type View = "text" | "cards" | "scene";
@@ -98,9 +98,7 @@ export default function TextPage() {
 
   return (
     <div className="space-y-5">
-      <TopBar title={text.title} back="/texts">
-        <button className="btn btn-ghost btn-icon" onClick={() => setOpen("menu")} aria-label={t("more")}><EllipsisVertical className="size-6" /></button>
-      </TopBar>
+      <TopBar title={text.title} back="/texts" action={<button className="btn btn-corner px-0" onClick={() => setOpen("menu")} aria-label={t("more")}><EllipsisVertical className="size-7" /></button>} />
       <ErrorNote message={err} />
 
       <ol className="space-y-2">
@@ -113,7 +111,7 @@ export default function TextPage() {
                 className={`btn w-full justify-start gap-3 px-3 py-2 text-base ${now ? "btn-primary min-h-16 text-lg" : ""}`}>
                 <span className={`flex size-10 items-center justify-center rounded-full text-white ${now ? "bg-black/20" : bg} ${!now && !steps[step] ? "opacity-50" : ""}`}><Icon className="size-6" /></span>
                 <span className="flex-1 text-start">{t(label)}</span>
-                {steps[step] ? <Check className="size-6 text-accent" strokeWidth={4} aria-label={t("done")} /> : now ? <Play className="size-6 fill-current" /> : <ChevronRight className="size-5 text-muted" />}
+                {steps[step] ? (step === "recite" ? <Star className="size-6 fill-current text-recite" aria-label={t("done")} /> : <Check className="size-6 text-accent" strokeWidth={4} aria-label={t("done")} />) : now ? <Play className="size-6 fill-current" /> : <ChevronRight className="size-5 text-muted" />}
               </Link>
             </li>
           );
@@ -139,6 +137,7 @@ export default function TextPage() {
           {open === "menu" && (
             <div className="grid grid-cols-1 gap-2">
               <button className="btn btn-big justify-start" onClick={() => setOpen("recite")}><Mic className="size-6 text-recite" /> {t("text.reciteAll")}</button>
+              {isRecording(text) && <Link href={`/texts/${id}/check`} className="btn btn-big justify-start"><ListChecks className="size-6" /> {t("clip.check")}</Link>}
               {!text.catalog_text_id && <button className="btn btn-big justify-start" onClick={() => setOpen("edit")}><Pencil className="size-6" /> {t("edit")}</button>}
               {!text.catalog_text_id && <Switch on={text.path_position !== null} icon={Route} label={t("path.add")} onChange={setInPath} />}
               <button className="btn btn-big btn-danger justify-start" onClick={remove}><Trash2 className="size-6" /> {t("delete")}</button>

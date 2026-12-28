@@ -8,7 +8,7 @@ person can change theirs in Settings. Prices and results are from 26 December
 | --- | --- | --- | --- |
 | Corrections, translation, "why?", coach, reading photos | `openai/gpt-6-luna` | ≈ $0.0004 each time | `google/gemini-3.8-flash`, ≈ $0.0046 |
 | Voices, of the Danish path and of your own texts | `google/gemini-3.8-flash-tts` and `-flash-lite-tts` | ≈ $16 and $11 per million characters | `microsoft/mai-voice-2.1-flash`, $15 |
-| Transcription | `openai/whisper-large-v3` | ≈ $0.03 an hour | `openai/whisper-1`, $0.36 |
+| Transcription | `elevenlabs/scribe-v3` | ≈ $0.20 an hour: one cent for three minutes | `openai/whisper-large-v3`, ≈ $0.03 |
 | Pictures | `meta/muse-image-2` | $0.01 each | `google/gemini-3.1-flash-lite-image`, $0.034 |
 
 **What a normal day costs**, measured on 27 December with real requests:
@@ -139,9 +139,38 @@ Chatterbox is almost free, but its Danish can't be understood.
 
 ## Transcription
 
-Together serves Whisper Large v3 but leaves out the timestamps it is asked for,
-so it is excluded. ElevenLabs Scribe v3 understands lone words better (0.96
-against 0.90) at seven times the price.
+This is the one that matters most: people learn from what it writes. On 28 December,
+31 models heard the same Danish: four minutes of film scenes, with several people, music
+and noise, in nine pieces. What counts is how many words come out wrong.
+
+| Model | Words wrong |
+| --- | --- |
+| **ElevenLabs Scribe v3** | **2.4 %** |
+| ElevenLabs Scribe v2, Microsoft MAI Transcribe 2 | 2.9 % |
+| Microsoft MAI Transcribe 2.5 | 3.2 % |
+| Azure LLM Speech | 5.2 % |
+| Voxtral Small Transcribe 3.1 | 5.3 % |
+| Deepgram Nova 3 | 5.7 % |
+| Google Chirp 3 | 5.8 % |
+| GPT Transcribe | 7.4 % |
+| AssemblyAI Universal 3.5 Pro | 7.8 % |
+| Gemini 3.8 Flash | 8.1 % |
+| Hviske v6, made for Danish | 18.1 % |
+| Syv Transcribe, made for Danish | 18.6 % |
+| Whisper Large v3, the one before | 20.2 % |
+
+Heard in a single request of some three minutes, as the app does it, Scribe v3 gets 2.9 % wrong.
+It also says when each word sounds, which is what lets each line play its moment of the clip, and
+how sure it is of it. Under 0.7 the app asks you to listen well to that word.
+
+Two things to bear in mind:
+
+- **No Dane has checked the reference.** It was put together from the English subtitles
+  a person made, the automatic Danish ones, and what the models heard.
+- It is one video. Songs, dialects and phone messages may come out differently.
+
+`npm run catalog:listen` repeats the comparison. The video and what is said in it are not in
+the repository, because they belong to whoever made them.
 
 ## Pictures
 

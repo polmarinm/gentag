@@ -50,7 +50,7 @@ const DEFAULT_SETTINGS: Omit<Settings, "newCardsPerDay"> = {
     chat: "openai/gpt-6-luna",
     vision: "openai/gpt-6-luna",
     image: "meta/muse-image-2",
-    stt: "openai/whisper-large-v3",
+    stt: "elevenlabs/scribe-v3",
     ...DEFAULT_VOICES,
   },
 };
@@ -67,7 +67,12 @@ export type Learner = { settings: SavedSettings | null; weekly_goal_minutes: num
 export const newCardsFor = (weeklyMinutes: number) => Math.min(20, Math.max(3, Math.round(weeklyMinutes / 18)));
 
 /** Minutes a week people choose between. */
-export const GOALS = [45, 90, 150];
+export const GOALS = [90, 210, 420];
+/** "35 min", "1 h 30", "7 h": the same in every language. */
+export function hoursText(minutes: number): string {
+  const [h, m] = [Math.floor(minutes / 60), minutes % 60];
+  return !h ? `${m} min` : m ? `${h} h ${String(m).padStart(2, "0")}` : `${h} h`;
+}
 
 export function resolveSettings({ settings: saved, weekly_goal_minutes }: Learner): Settings {
   return {

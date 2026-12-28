@@ -4,7 +4,7 @@ import { Check, Eye, EyeOff, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Read } from "@/components/Read";
 import { useT } from "@/lib/i18n";
-import { Ask, Cue, Footer, isLetter, Meaning, Speakers, Target, type ExerciseProps } from "./parts";
+import { Cue, Footer, isLetter, Meaning, Speakers, Stage, Target, type ExerciseProps } from "./parts";
 
 /** Say it from memory with only the picture, then see whether it was right. */
 export default function Recall({ sentences, s, player, onNext }: ExerciseProps) {
@@ -31,9 +31,8 @@ export default function Recall({ sentences, s, player, onNext }: ExerciseProps) 
   });
   return (
     <>
-      <div className="flex flex-1 flex-col justify-center gap-5 py-4">
-        <Ask label="ask.recall" />
-        <Cue sentence={sentence} />
+      <Stage ask="ask.recall">
+        <Cue sentence={sentence} watch={shown ? { s, player } : undefined} />
         {(meaning || shown) && sentence.translation ? (
           <Meaning big={isLetter(sentence)}>{sentence.translation}</Meaning>
         ) : (
@@ -45,13 +44,13 @@ export default function Recall({ sentences, s, player, onNext }: ExerciseProps) 
             <Speakers s={s} sentences={sentences} player={player} />
           </div>
         )}
-      </div>
+      </Stage>
       {!shown ? (
         <Footer>
           <button className="btn btn-primary btn-big" onClick={show}><Eye className="size-6" /> {t("show")}</button>
         </Footer>
       ) : (
-        <Footer>
+        <Footer seen>
           <div className="grid grid-cols-2 gap-3">
             <button className="btn btn-big text-danger" onClick={() => onNext(false)}><X className="size-7" strokeWidth={3} /> {t("notYet")}</button>
             <button className="btn btn-primary btn-big" onClick={() => onNext(true)}><Check className="size-7" strokeWidth={3} /> {t("knewIt")}</button>

@@ -39,6 +39,11 @@ function talk(body: Ask): string {
 /** What OpenRouter would answer to that. */
 export function answer(path: string, body: Record<string, unknown> = {}): Response {
   const at = path.replace(/^\/api\/v1\//, "");
+  // A whole answer, with its times, kept from a real one.
+  if (path === "/hear") {
+    heard = JSON.stringify(body);
+    return new Response("Next it hears that");
+  }
   if (path.startsWith("/hear/")) {
     heard = decodeURIComponent(path.slice(6));
     return new Response(`Next it hears: ${heard}`);
@@ -46,6 +51,7 @@ export function answer(path: string, body: Record<string, unknown> = {}): Respon
   if (at === "chat/completions") return Response.json({ choices: [{ message: { content: talk(body as Ask) } }], usage: { cost: 0 } });
   if (at === "audio/speech") return new Response(new Uint8Array(tone()), { headers: { "content-type": "audio/pcm" } });
   if (at === "audio/transcriptions") {
+    if (heard.startsWith("{")) return Response.json(JSON.parse(heard));
     const words = heard.split(" ").map((word, i) => ({ word, start: i * 0.4, end: i * 0.4 + 0.35 }));
     return Response.json({ text: heard, words, segments: [{ start: 0, end: words.length * 0.4, text: heard }] });
   }

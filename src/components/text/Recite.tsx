@@ -18,7 +18,7 @@ import type { TextProps } from "./props";
 
 const MEMORIZED_THRESHOLD = 0.95;
 
-/** Recite from memory → Whisper transcribes → word diff against the text. */
+/** Recite from memory → it is transcribed → word diff against the text. */
 export default function Recite({ text, update }: TextProps) {
   const t = useT();
   const { settings, langs } = useApp();

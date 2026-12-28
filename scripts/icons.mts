@@ -47,7 +47,4 @@ await writeFile("src/app/apple-icon.png", await png(icon(92, 10), 180));
 await writeFile("public/icon-192.png", await png(round, 192));
 await writeFile("public/icon-512.png", await png(round, 512));
 await writeFile("public/icon-maskable-512.png", await png(icon(66, 16), 512));
-// Android only keeps the outline of this one, for the bar at the top.
-const outline = await sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -2 120 128">${cactus}</svg>`)).resize(96, 96, { fit: "contain", background: "#0000" }).extractChannel("alpha").toBuffer();
-await writeFile("public/badge.png", await sharp({ create: { width: 96, height: 96, channels: 3, background: "#fff" } }).joinChannel(outline, { raw: undefined }).png().toBuffer());
 console.log("Icons drawn.");

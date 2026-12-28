@@ -9,7 +9,7 @@ import { bare, helpByWord, wordsIn } from "@/lib/reading";
 import { hasSound } from "@/lib/texts";
 import type { Sentence } from "@/lib/types";
 import { glueOf, lettersOf } from "@/lib/words";
-import { Answer, Ask, Cue, Footer, Meaning, Speakers, Target, type ExerciseProps } from "./parts";
+import { Answer, CueAndSound, Footer, Hear, Meaning, Stage, Target, type ExerciseProps } from "./parts";
 
 /** How each word is read, which comes from the sentences where it is. */
 function useHelp(sentences: Sentence[]): Map<string, string> {
@@ -34,7 +34,7 @@ export function Order({ e, sentences, s, player, onNext }: ExerciseProps & { e: 
   const help = useHelp(sentences);
   const spelling = e.kind === "spell";
   const face = (i: number) => (spelling ? e.tiles[i] : <Word help={help}>{e.tiles[i]}</Word>);
-  const tile = spelling ? "btn min-h-14 min-w-14 px-3 text-2xl" : "btn min-h-12 px-3.5 text-lg";
+  const tile = spelling ? "btn min-h-14 min-w-14 px-3 text-2xl" : "btn min-h-12 px-3.5 text-lg [@media(max-height:700px)]:min-h-10 [@media(max-height:700px)]:px-2.5 [@media(max-height:700px)]:text-base";
   const needed = spelling ? lettersOf(sentence.content).length : e.tiles.length;
 
   function check() {
@@ -45,15 +45,11 @@ export function Order({ e, sentences, s, player, onNext }: ExerciseProps & { e: 
 
   return (
     <>
-      <div className="flex flex-1 flex-col justify-center gap-6 py-4">
-        <Ask label={!spelling ? "ask.order" : hasSound(sentence) ? "ask.write" : "ask.howToWrite"} />
-        <div className="flex items-center justify-center gap-4">
-          <div className="shrink-0"><Cue sentence={sentence} size="small" /></div>
-          <Speakers s={s} sentences={sentences} player={player} />
-        </div>
+      <Stage ask={!spelling ? "ask.order" : hasSound(sentence) ? "ask.write" : "ask.howToWrite"}>
+        <CueAndSound s={s} sentences={sentences} player={player} />
         {sentence.translation && <Meaning>{sentence.translation}</Meaning>}
-        <div lang={langs.targetCode} dir={textDir(langs.targetCode)} className="space-y-5">
-          <div className="flex min-h-16 flex-wrap content-start items-center gap-2 border-b-4 border-dotted border-border pb-3">
+        <div lang={langs.targetCode} dir={textDir(langs.targetCode)} className="space-y-5 [@media(max-height:700px)]:space-y-3">
+          <div className="flex min-h-16 flex-wrap content-start items-center gap-2 border-b-4 [@media(max-height:700px)]:min-h-10 border-dotted border-border pb-3">
             {line.map((i) => (
               <button key={i} disabled={checked !== null} onClick={() => setLine((l) => l.filter((x) => x !== i))}
                 className={`${tile} animate-pop disabled:opacity-100 ${checked === null ? "" : checked ? "border-accent bg-accent-soft" : "border-danger bg-danger-soft"}`}>
@@ -61,19 +57,21 @@ export function Order({ e, sentences, s, player, onNext }: ExerciseProps & { e: 
               </button>
             ))}
           </div>
-          <div className="flex min-h-28 flex-wrap content-start justify-center gap-2">
-            {e.tiles.map((_, i) => (
-              <button key={i} className={`${tile} ${line.includes(i) ? "invisible" : ""}`} disabled={checked !== null || line.length >= needed} onClick={() => setLine((l) => [...l, i])}>
-                {face(i)}
-              </button>
-            ))}
-          </div>
+          {checked === null && (
+            <div className="flex min-h-28 flex-wrap content-start justify-center gap-2 [@media(max-height:700px)]:gap-1.5">
+              {e.tiles.map((_, i) => (
+                <button key={i} className={`${tile} ${line.includes(i) ? "invisible" : ""}`} disabled={line.length >= needed} onClick={() => setLine((l) => [...l, i])}>
+                  {face(i)}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
-      </div>
+      </Stage>
       {checked === null ? (
         <Footer label="check" onClick={check} disabled={line.length < needed} />
       ) : (
-        <Footer tone={checked ? "right" : "wrong"} note={<Answer sentence={sentence} />} onClick={() => onNext(checked)} />
+        <Footer tone={checked ? "right" : "wrong"} note={<Answer sentence={sentence} />} hear={<Hear s={s} sentences={sentences} player={player} />} onClick={() => onNext(checked)} />
       )}
     </>
   );
@@ -98,9 +96,8 @@ export function Gap({ e, sentences, s, player, onNext }: ExerciseProps & { e: Ex
   }
   return (
     <>
-      <div className="flex flex-1 flex-col justify-center gap-6 py-4">
-        <Ask label="ask.gap" />
-        <Cue sentence={sentence} size="small" />
+      <Stage ask="ask.gap">
+        <CueAndSound s={s} sentences={sentences} player={player} />
         <Target>
           {several(words.slice(0, e.at))}{e.at > 0 && glue}{before}
           <span className={`inline-block min-w-20 rounded-lg border-b-4 px-2 ${picked === null ? "border-border text-transparent" : picked === right ? "border-accent text-accent" : "border-danger text-danger"}`}>
@@ -117,8 +114,9 @@ export function Gap({ e, sentences, s, player, onNext }: ExerciseProps & { e: Ex
             </button>
           ))}
         </div>
-      </div>
-      {picked !== null && <Footer tone={picked === right ? "right" : "wrong"} note={<Answer sentence={sentence} />} onClick={() => onNext(picked === right)} />}
+      </Stage>
+      <Footer tone={picked === null ? undefined : picked === right ? "right" : "wrong"} note={<Answer sentence={sentence} />}
+        hear={<Hear s={s} sentences={sentences} player={player} />} disabled={picked === null} onClick={() => onNext(picked === right)} />
     </>
   );
 }

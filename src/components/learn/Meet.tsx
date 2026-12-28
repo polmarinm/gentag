@@ -1,8 +1,9 @@
 "use client";
 
-import { Eye, EyeOff } from "lucide-react";
+import { Eye, EyeOff, Pencil } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useApp } from "@/components/AppShell";
+import FixLine from "@/components/clip/FixLine";
 import { AidButton, Over, useAid } from "@/components/Read";
 import { useT } from "@/lib/i18n";
 import { language } from "@/lib/languages";
@@ -13,7 +14,7 @@ import { playClip } from "@/lib/sound";
 import type { Item } from "@/lib/types";
 import { nextTake, takesOf } from "@/lib/voices";
 import { lettersOf } from "@/lib/words";
-import { Cue, Footer, isLetter, Meaning, Speakers, Target, type ExerciseProps } from "./parts";
+import { Cue, Footer, isLetter, Meaning, Speakers, Stage, Target, type ExerciseProps } from "./parts";
 
 /** Translations are open until you close them; then they stay closed. */
 function useTranslationOpen(): [boolean, () => void] {
@@ -23,12 +24,13 @@ function useTranslationOpen(): [boolean, () => void] {
 }
 
 /** See it, hear it, and tap what you don't know. */
-export default function Meet({ sentences, s, items, player, onNext }: ExerciseProps) {
+export default function Meet({ sentences, s, items, player, onNext, onFix }: ExerciseProps) {
   const t = useT();
   const { settings, langs } = useApp();
   const [aid] = useAid();
   const sentence = sentences[s];
   const [open, toggle] = useTranslationOpen();
+  const [fixing, setFixing] = useState(false);
   const [tapped, setTapped] = useState<Item | null>(null);
   const pieces = useMemo(() => {
     const found = piecesOf(sentence, items.filter((i) => i.sentence_id === sentence.id), langs.targetCode);
@@ -54,8 +56,8 @@ export default function Meet({ sentences, s, items, player, onNext }: ExercisePr
 
   return (
     <>
-      <div className="flex flex-1 flex-col justify-center gap-5 py-4">
-        <Cue sentence={sentence} />
+      <Stage ask="ask.listen">
+        <Cue sentence={sentence} watch={{ s, player }} />
         <Target className={letter ? "text-9xl" : short ? "text-6xl" : ""}>
           {pieces.map((p, i) => {
             if (!p.word) return p.text;
@@ -71,25 +73,32 @@ export default function Meet({ sentences, s, items, player, onNext }: ExercisePr
           })}
         </Target>
         {letter && block.length > 0 && <p lang={langs.targetCode} className="text-center text-3xl font-black text-muted">{block.join(" + ")}</p>}
-        <div className="flex min-h-16 flex-col items-center justify-center gap-1" aria-live="polite">
-          {tapped && (
-            <p className="animate-pop rounded-2xl bg-accent-soft px-4 py-2 text-center font-extrabold text-accent">
-              {tapped.target} <span className="font-bold text-foreground">= {tapped.meaning}</span>
-            </p>
-          )}
-          {open && sentence.translation && <Meaning big={letter}>{sentence.translation}</Meaning>}
+        <div className="flex items-center gap-2">
+          {/* What it means, between the two things that can be done with it. */}
+          {sentence.translation ? (
+            <button className={`btn btn-ghost size-11 shrink-0 px-0 ${open ? "text-accent" : ""}`} onClick={toggle} aria-pressed={open} aria-label={t("translation")}>
+              {open ? <Eye className="size-6" /> : <EyeOff className="size-6" />}
+            </button>
+          ) : <span className="w-11 shrink-0" />}
+          <div className="flex min-h-14 min-w-0 flex-1 flex-col items-center justify-center gap-1" aria-live="polite">
+            {tapped && (
+              <p className="animate-pop rounded-2xl bg-accent-soft px-4 py-2 text-center font-extrabold text-accent">
+                {tapped.target} <span className="font-bold text-foreground">= {tapped.meaning}</span>
+              </p>
+            )}
+            {open && sentence.translation && <Meaning big={letter}>{sentence.translation}</Meaning>}
+          </div>
+          {onFix ? (
+            <button className="btn btn-ghost size-11 shrink-0 px-0" onClick={() => setFixing(true)} aria-label={t("clip.fix")}><Pencil className="size-5" /></button>
+          ) : <span className="w-11 shrink-0" />}
         </div>
         <div className="flex items-center justify-center gap-3">
           <Speakers s={s} sentences={sentences} player={player} />
-          {sentence.translation && (
-            <button className={`btn h-11 w-11 px-0 ${open ? "text-accent" : ""}`} onClick={toggle} aria-pressed={open} aria-label={t("translation")}>
-              {open ? <Eye className="size-6" /> : <EyeOff className="size-6" />}
-            </button>
-          )}
           {!letter && <AidButton />}
         </div>
-      </div>
+      </Stage>
       <Footer onClick={() => onNext(true)} />
+      {fixing && onFix && <FixLine s={s} sentences={sentences} player={player} onSave={onFix} onClose={() => setFixing(false)} />}
     </>
   );
 }

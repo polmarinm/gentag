@@ -23,9 +23,9 @@ async function inTurn<T>(job: () => Promise<T>): Promise<T> {
   }
 }
 
-/** The two at once. If only one makes it, that one is enough for now. */
-export async function record(userId: string, text: string, { models }: Settings, lang: string): Promise<Recorded> {
-  const speakers = [{ model: models.tts, voice: models.ttsVoice }, { model: models.tts2, voice: models.ttsVoice2 }].filter((s) => s.model);
+/** The two at once. If only one makes it, that one is enough for now. What comes from a clip already has a voice: `one` more will do. */
+export async function record(userId: string, text: string, { models }: Settings, lang: string, one = false): Promise<Recorded> {
+  const speakers = [{ model: models.tts, voice: models.ttsVoice }, { model: models.tts2, voice: models.ttsVoice2 }].filter((s) => s.model).slice(0, one ? 1 : 2);
   const takes = await Promise.allSettled(
     speakers.map(async (speaker) => {
       const { blob, ext } = await inTurn(() => textToSpeech(speaker, text, lang));

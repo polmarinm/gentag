@@ -56,9 +56,8 @@ export default function ItemPage() {
   if (!item) return err ? <ErrorNote message={err} onRetry={load} /> : <Loading />;
   return (
     <div className="space-y-6">
-      <TopBar title={item.target} back={item.text_id ? `/texts/${item.text_id}` : "/texts"}>
-        <button className="btn btn-ghost btn-icon text-danger" onClick={remove} aria-label={t("delete")}><Trash2 className="size-6" /></button>
-      </TopBar>
+      <TopBar title={item.target} back={item.text_id ? `/texts/${item.text_id}` : "/texts"}
+        action={<button className="btn btn-corner px-0 text-danger" onClick={remove} aria-label={t("delete")}><Trash2 className="size-6" /></button>} />
       <ItemEditor item={item} onChange={setItem} />
       <ErrorNote message={err} />
       <div className="grid grid-cols-1 gap-2">

@@ -50,5 +50,5 @@ describe("gradeCard", () => {
 });
 
 it("formats intervals", () => {
-  expect([30_000, 3 * 3600_000, 5 * 86400_000].map(formatInterval)).toEqual(["1m", "3h", "5d"]);
+  expect([30_000, 3 * 3600_000, 86400_000, 5 * 86400_000, 400 * 86400_000].map(formatInterval)).toEqual(["1 min", "3 h", "1 day", "5 days", "1 year"]);
 });

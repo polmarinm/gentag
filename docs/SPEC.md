@@ -33,11 +33,15 @@ The goal is not the perfect method for everyone, but a simple tool that implemen
 9. **Real texts only.** The LLM never invents the texts you learn from.
 10. **Understood without reading.** Icons, pictures, colour and position say what each
     thing is. Every screen must work with its words turned into Chinese characters.
+11. **Within reach of the thumb.** What you touch is at the bottom, big, and always in the
+    same place; what you look at is on top. An exercise fits on the screen without scrolling.
+12. **Your own clips are the pillar.** Gentag brings simple stories to start with; the value is
+    in the scenes, songs and messages each person brings.
 
 ## 2. Architecture
 
 - **Next.js (App Router, TypeScript) + Tailwind**, deployed on Vercel. Everything runs in the
-  browser except one small route, `/api/remind`, which signs and delivers the daily reminders.
+  browser: there are no routes of our own on the server.
 - **Supabase**: Postgres (with Row Level Security), Auth (email + password), Storage (media).
 - **OpenRouter** is the only AI provider, called **directly from the browser** with
   the user's own API key (OpenRouter allows CORS). The key lives in the browser's
@@ -49,10 +53,11 @@ The goal is not the perfect method for everyone, but a simple tool that implemen
   - Chat / JSON: `POST /api/v1/chat/completions` (structured output via `response_format: json_schema`).
   - Images: `POST /api/v1/images` (`b64_json`).
   - Text-to-speech: `POST /api/v1/audio/speech` (bare samples, which the browser trims, levels and compresses).
-  - Transcription: `POST /api/v1/audio/transcriptions` (base64 JSON, `openai/whisper-large-v3`, `verbose_json` for segments).
+  - Transcription: `POST /api/v1/audio/transcriptions` (base64 JSON, `elevenlabs/scribe-v3`, which says when each word sounds and how sure it is of it).
 - **Scheduling**: FSRS via `ts-fsrs` (MIT). No Anki code (Anki is AGPL).
 - **Media**: images made small in the browser (WebP, or JPEG on an iPhone), voices as AAC or Opus, stored in a
-  private Supabase Storage bucket under `<user_id>/…`.
+  private Supabase Storage bucket under `<user_id>/…`. Recordings are cut and compressed in the phone
+  before anything leaves it (`src/lib/cut.ts`, with `mediabunny`, which only loads when there is something to cut).
 - **Self-hosting**: anyone can deploy their own copy. On an instance, the **first user
   becomes the owner**; everyone after needs an **invitation**: a link the owner creates in Settings. It can include an
   OpenRouter key with a spending limit, which is kept encrypted (Supabase Vault) and works on any
@@ -88,7 +93,6 @@ stored under the learner's **local** day, which is what streaks and weekly goals
 |---|---|
 | `profiles` | One per user: base and target language (ISO codes), level, weekly goal in minutes, data consent, owner flag, `settings` JSON. |
 | `invite_codes` | Codes created by the owner, with remaining uses and, if they include one, a reference to the encrypted AI key. |
-| `reminders`, `push_devices` | When to remind each learner, in their time zone, and the devices to tell. |
 | `collections` | Not used any more: your texts are one list. Kept for older data. |
 | `texts` | Title, source (paste / photo / video / audio / writing / catalog), media path, place in the path, status (`new` → `studied` → `memorized`). `content` is its sentences joined. |
 | `sentences` | **The unit of every text**: content, translation, reading aid, picture and sound. It sounds like its own `audio_path` or like a stretch (`start_s`–`end_s`) of the text's recording. `audio_path_2` is the same read by another voice. Those of the catalog also know when each word sounds. |
@@ -139,8 +143,10 @@ no; saying no changes nothing. No key is needed.
 ### Today
 The path of your language: real texts from the catalog, by level, each with a ring that
 shows its finished steps. **Start** always knows what comes next (`src/lib/session.ts`):
-up to 12 cards that are due or new, and then the next step of the path. It takes a few
-minutes and ends with what you did. A text of yours can join the path: it goes right after
+up to 12 cards that are due or new, or the next step of the path: one kind of thing per
+session. It takes a few minutes and ends with three rings: minutes, exercises, and how many
+different kinds of exercise you did today. The path always ends in an invitation to add
+something of yours. A text of yours can join the path: it goes right after
 the one you are on. You can also open any text of the path, or skip it
 altogether from the other tabs.
 
@@ -152,16 +158,22 @@ the text itself (`src/lib/lesson.ts`), with no network and no AI:
    words with a card to see what they mean.
 2. **Understand**: hear a sentence and choose its picture or its meaning.
 3. **Build**: put the words in order, find the missing one, or choose the sentence.
-4. **Write and say**: write what you hear, and say it out loud. With a key, what you say is
-   transcribed and compared; without one you hear yourself next to the original and you
-   decide. "Can't speak now" leaves the spoken ones out. If the transcription only writes it
+4. **Write**: write what you hear.
+5. **By heart**: say it from memory with the picture as the only help. It is optional: it doesn't
+   hold up the path, and its ring closes with the other four. Doing it earns the gold star.
+   With a key, what you say is transcribed and compared; without one you hear yourself next to
+   the original and you decide. If the transcription only writes it
    in another way (3 for "tre", 赤 for あか, 是 for 事), it counts as right, and so do words it joins or splits ("God dag"): what is judged is
    the sound (`src/lib/heard.ts`). Whoever listens is not always right either, above all with
    short words: it is enough that the letters look alike, and an ear shows what was heard.
    A lone letter counts however it was drawn out or cut short (さあ, へっ): said by the voices
    of the course, 311 of 314 are accepted in Japanese and 79 of 84 in Korean.
-5. **By heart**: say it from memory with the picture as the only help. It is optional: it
-   doesn't hold up the path.
+
+An exercise is always laid out the same: what it asks on top, a tall **Continue** at the
+bottom and, under it, **Previous** and **Skip**. The sound can always be heard again, also slowly.
+In a text from a clip, the clip is seen in every exercise, with two ways to hear it: the
+**original**, and a **clear voice** reading what is written. If they don't match, the
+transcription is wrong, and a pencil in "Listen" corrects it right there.
 
 What you get wrong comes back at the end of the step, up to three times. If you leave half
 way, "Listen" remembers the sentence; the other steps take two minutes and start again.
@@ -186,8 +198,8 @@ nothing can get out of step.
 
 - **Points** measure effort, not talent: up to one for each real second, only for what you
   answer, and 10 more for a finished step. "I didn't remember" is worth the same as "easy".
-- **Levels** ask for a bit more each time. **Quests** are three a day, the same for everyone
-  who has the same goal. **Medals** are nine, with three grades, and look at what you really know.
+- The weekly goal is 1 h 30, 3 h 30 or 7 h of real practice. The **three rings** of the day come from it.
+- **Levels** ask for a bit more each time. **Medals** are nine, with three grades, and look at what you really know.
 - **Streak**: days in a row. Every seven days earn a shield that saves a lost day.
 - There are no lives and nothing is taken away.
 
@@ -195,11 +207,13 @@ nothing can get out of step.
 - Catalog texts bring their cards. For your own, **the LLM proposes chunks** (stock
   phrases, clauses, key words), skipping ones you already have; you tick, edit or drop them.
 - Each item starts with a **recognition** card (target → meaning). When it's stable, a
-  **production** card is added (meaning and picture → say it aloud → reveal).
+  **production** card is added (meaning and picture → recall it → reveal).
 - **Review**: FSRS queue of due cards, then new ones (within the daily limit, only from
-  studied texts, in the order you studied them). The sound plays by itself. Three answers:
-  Again / Good / Easy, each with its next date, no waiting for the network, and one answer per
-  showing. Go back to the card before and answer something else to correct yourself.
+  studied texts, in the order you studied them). The sound plays by itself. You think of the
+  answer, tap **Check**, and then say if you knew it: **No** / **Yes** / **Very easy**, each with its
+  next date, no waiting for the network, and one answer per showing. There are three on purpose:
+  with two, what you know too well comes back as often as what you barely knew.
+  A card from a clip plays the moment of the scene where the word was said. Go back to the card before and answer something else to correct yourself.
 - **Tricks (mnemonics)**: always one tap away. A card failed 4 or more times is a
   **leech**, and there the app asks for one (`mnemonicMode`). In the item editor you write
   it and can have it drawn; you can also have the meaning drawn.
@@ -208,8 +222,18 @@ nothing can get out of step.
 
 ### Texts
 The catalog and yours. Add one by **pasting it**, uploading a **photo** (a vision model
-transcribes it), an **audio** or a **video** (transcribed with Whisper, keeping timestamps;
-videos are kept for rewatching). Texts are split into sentences, and each one gets its own
+transcribes it), or bringing a **video** or an **audio**:
+
+1. **Cut it**: two handles on a strip of pictures (or of sound), with buttons for the tenths, up to
+   3 minutes. **Hide subtitles** leaves out the bottom of the picture, where they would give
+   the answer away.
+2. **It is made small in the phone**: 480p, 25 pictures a second. Three minutes are some 7 MB, or
+   some 16 MB in Safari, which only makes an older kind of video. What was cut off never leaves the phone.
+3. **Check it line by line**: the clip next to what was written, the original and a clear voice.
+   The words the model was not sure of are pointed out. You can correct, remove, or say "All fine".
+4. Its cards, translation and pictures are prepared while you name it.
+
+Texts are split into sentences, and each one gets its own
 two voices (recordings use their own sound, and each sentence knows its place in it).
 The text is saved first; then come its translation, an emoji for each sentence and some
 cards to choose from. The voices arrive while you are already in it. If some fail, a button
@@ -244,13 +268,6 @@ and retention with versus without a mnemonic.
   working, and may **propose** setting changes.
 - Each proposal shows the change and the reason; nothing applies until you accept it.
 
-### Daily reminders
-Offered once, at the end of a session, and always in Settings. Every five minutes the
-database looks for who is due (`take_reminders`), and hands them to `/api/remind`, which
-encrypts and signs each one (`src/lib/push.ts`) without knowing who it is for. Whoever has
-already practised today gets none; after a week away it comes once a week, and after two
-months it stops. On iPhone they only work once Gentag is on the home screen.
-
 ### Your account
 Change the password or ask for a link if you forgot it, download everything in one file
 (`src/lib/account.ts`: the data, the cards as a table, the texts and every recording and
@@ -271,10 +288,11 @@ Gentag can be added to the home screen and opens like an app, without the browse
 On iPhone the installed app keeps its own storage, so you sign in there once more (and
 enter your key again, if you use one). The icons come from the mascot: `npm run icons`.
 
-Phones only let a page play sound after a tap. There is one shared audio element
-(`src/lib/sound.ts`) that the first tap unlocks, and from then on exercises play by themselves.
+Phones only let a page play sound after a tap. There is one shared audio element and one shared
+video (`src/lib/sound.ts`) that the first tap unlocks, and from then on exercises play by themselves.
 
 ## 5. Out of scope
-Background-listening player, app-store apps, Anki import/export, sharing collections
+Reminders and notifications, saying each sentence out loud as an exercise, a library of clips
+shared by everyone, background-listening player, app-store apps, Anki import/export, sharing collections
 between users, multiple target languages per account, grammar lessons, automatic
 coach changes.

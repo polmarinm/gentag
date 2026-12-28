@@ -20,6 +20,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 - **Danish only for now** (Pol, 27 December 2026). Don't prepare, record or fix other languages until Pol says so.
 - Trying things out must be free. `npm test`, `npm run test:db` and `npm run dev:free` (the app with a pretend AI) never spend anything: use them for everything except judging what a model really answers.
-- Real models are called only by `catalog:voice` and `catalog:prepare`, and only with `--max=<dollars>`. Ask Pol for that amount first, with the estimate they print without `--max`. Don't write loose scripts that call OpenRouter with the development key.
+- Real models are called only by `catalog:voice`, `catalog:prepare` and `catalog:listen`, and only with `--max=<dollars>`. Ask Pol for that amount first, with the estimate they print without `--max`. Don't write loose scripts that call OpenRouter with the development key.
 - Before a whole recording, record 20 clips (`--limit=20`) and have Pol listen to them.
 - `npm run spend` shows what each run has cost.
+- Libraries can be added when they are needed (Pol, 28 December 2026). Before finishing a big change, check that every one in `package.json` is still used, and remove the rest.

@@ -68,20 +68,6 @@ export function asSpaced(said: string, text: string, lang: string): string {
 }
 
 /**
- * Enough to go on; something of it was there; or it was something else. Letters count
- * besides words, because whoever listens writes "Hacker" for "hakker" and "Osos" for
- * "hos os". Measured with the Danish voices of the course: without this, one in four
- * short phrases said perfectly was not accepted; with it, one in a hundred, and
- * another phrase of the course passes twice in ten thousand.
- */
-export function toneOf({ tokens, accuracy }: { tokens: DiffToken[]; accuracy: number }): "right" | "close" | "wrong" {
-  const letters = (not: DiffToken["status"]) => tokens.filter((t) => t.status !== not).map((t) => normalize(t.word)).join("");
-  const alike = likeness(letters("extra"), letters("missing"));
-  if (accuracy >= 0.7 || alike >= 0.7) return "right";
-  return accuracy > 0 || alike > 0.5 ? "close" : "wrong";
-}
-
-/**
  * By heart, what counts is knowing the text: words that only look a little different
  * (Kalei for Khalai) are the transcriber's, and the ones that are missing stay.
  */

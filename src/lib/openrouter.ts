@@ -71,6 +71,13 @@ export function whenNoKey(explain: () => void) {
   };
 }
 
+/** Whether there is a key. If not, it explains why one is needed: better now than after choosing, cutting and waiting. */
+export function askForKey(): boolean {
+  if (getApiKey()) return true;
+  missing();
+  return false;
+}
+
 /** Making a picture can take a minute. Nothing should take more than this. */
 const TIMEOUT_MS = 120_000;
 const WAITS_MS = [2_000, 5_000, 12_000, 25_000, 40_000];
@@ -215,7 +222,7 @@ async function base64(blob: Blob): Promise<string> {
   return btoa(binary);
 }
 
-/** Speech-to-text. `withSegments` asks for timestamps (Whisper's verbose_json). */
+/** Speech-to-text. `withSegments` asks for timestamps. */
 export async function transcribe(
   model: string,
   audio: Blob,

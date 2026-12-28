@@ -9,7 +9,7 @@ import { joinSentences, newSentence, reconcileSentences, splitSentences } from "
 import type { Settings } from "./settings";
 import { supabase, must } from "./supabase";
 import { outbox } from "./sync";
-import type { Segment, Sentence, TextSource, TextStep, TextWithSentences } from "./types";
+import type { Sentence, TextSource, TextStep, TextWithSentences } from "./types";
 import { eachOf, record, type Recorded } from "./voicing";
 
 export async function loadText(id: string): Promise<TextWithSentences> {
@@ -36,18 +36,14 @@ export async function createText(
     content: string;
     source: TextSource;
     mediaPath?: string | null;
-    segments?: Segment[] | null;
+    /** The lines of a clip, each with its time: they are kept as they come. */
+    lines?: Sentence[];
     studied?: boolean;
   },
   lang: string,
 ): Promise<TextWithSentences> {
-  const split = splitSentences(t.content, lang);
-  if (!split.length) throw new Error(tr("err.emptyText"));
-  // Recordings keep one sentence per subtitle line, so each knows when it sounds.
-  const timed: Sentence[] = (t.segments ?? []).map((s, i) =>
-    newSentence(t.id, { content: s.text.trim(), paragraph: i }, { start_s: s.start, end_s: s.end, position: i }),
-  );
-  const sentences = timed.length ? applyEditedLines(t.id, timed, t.content, lang) : split.map((s, i) => newSentence(t.id, s, { position: i }));
+  const sentences = t.lines ?? splitSentences(t.content, lang).map((x, i) => newSentence(t.id, x, { position: i }));
+  if (!sentences.length) throw new Error(tr("err.emptyText"));
   await save(
     {
       id: t.id,
@@ -72,36 +68,60 @@ function applyEditedLines(textId: string, old: Sentence[], content: string, lang
 }
 
 export async function editText(text: TextWithSentences, title: string, content: string, lang: string): Promise<TextWithSentences> {
-  const sentences = applyEditedLines(text.id, text.sentences, content, lang);
+  return saveSentences(text, title, applyEditedLines(text.id, text.sentences, content, lang), lang);
+}
+
+async function saveSentences(text: TextWithSentences, title: string, sentences: Sentence[], lang: string): Promise<TextWithSentences> {
   if (!title.trim()) throw new Error(tr("err.title"));
   if (!sentences.length) throw new Error(tr("err.emptyText"));
   await save({ id: text.id, title: title.trim(), source_type: text.source_type }, sentences, lang);
-  const recordings = (list: Sentence[]) => list.flatMap((s) => [s.audio_path, s.audio_path_2]);
+  const recordings = (list: Sentence[]) => list.flatMap((s) => [s.audio_path, s.audio_path_2, s.image_path]);
   const kept = new Set(recordings(sentences));
-  await removeMedia(recordings(text.sentences).filter((p) => !kept.has(p)));
+  const gone = recordings(text.sentences).filter((p) => !kept.has(p));
+  // Written again as it was, it will need a new voice.
+  for (const [key, job] of recording) void job.then((r) => gone.includes(r.audio_path) && recording.delete(key), () => {});
+  await removeMedia(gone);
   return loadText(text.id);
+}
+
+/** Corrects one line, or takes it out if there is nothing left of it. What was said about the old one no longer holds. */
+export async function editLine(text: TextWithSentences, id: string, content: string, lang: string): Promise<TextWithSentences> {
+  const now = content.replace(/\s+/g, " ").trim();
+  // Voices may have arrived since it was loaded: what counts is what the database has.
+  const latest = await loadText(text.id);
+  const sentences = latest.sentences.flatMap((s): Sentence[] =>
+    s.id !== id ? [s] : now ? [{ ...s, content: now, translation: null, reading: null, audio_path: null, audio_path_2: null, words: null, words_2: null }] : [],
+  );
+  return saveSentences(latest, latest.title, sentences.map((s, position) => ({ ...s, position })), lang);
 }
 
 /** What to show in the editor: one line per paragraph or subtitle. */
 export const editableContent = (text: TextWithSentences, lang: string) => joinSentences(text.sentences, lang);
 
 export const isRecording = (t: { source_type: TextSource }) => t.source_type === "video" || t.source_type === "audio";
+/** A piece of a clip, that sounds, and is seen, as it was recorded. */
+export const inClip = (s: Pick<Sentence, "start_s">) => s.start_s !== null;
 /** Has its own voice, or a place in the recording. */
-export const hasSound = (s: Sentence) => !!s.audio_path || s.start_s !== null;
+export const hasSound = (s: Sentence) => !!s.audio_path || inClip(s);
 
 const AT_ONCE = 4;
-/** Sentences being recorded right now: two screens asking for the same one pay for it once. */
+/** Sentences recorded or being recorded: two screens asking for the same one pay for it once. */
 const recording = new Map<string, Promise<Recorded>>();
 
-function voiceSentence(userId: string, s: Sentence, settings: Settings, lang: string): Promise<Recorded> {
-  const already = recording.get(s.id);
+/** Has a sentence read, unless it already was, and keeps it. */
+export function voiceSentence(userId: string, s: Sentence, settings: Settings, lang: string): Promise<Recorded> {
+  if (s.audio_path) return Promise.resolve({ audio_path: s.audio_path, audio_path_2: s.audio_path_2 });
+  const key = `${s.id} ${s.content}`;
+  const already = recording.get(key);
   if (already) return already;
   const job = (async () => {
-    const recorded = await record(userId, s.content, settings, lang);
-    must(await supabase.from("sentences").update(recorded).eq("id", s.id));
+    const recorded = await record(userId, s.content, settings, lang, inClip(s));
+    // Rewritten in the meantime, it would be the voice of something else.
+    must(await supabase.from("sentences").update(recorded).eq("id", s.id).eq("content", s.content));
     return recorded;
-  })().finally(() => recording.delete(s.id));
-  recording.set(s.id, job);
+  })();
+  recording.set(key, job);
+  job.catch(() => recording.delete(key));
   return job;
 }
 

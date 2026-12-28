@@ -68,26 +68,16 @@ export function joinSentences(sentences: SplitSentence[], lang: string): string 
 const letters = (s: string) => s.replace(/[^\p{L}\p{N}]/gu, "").length;
 
 /**
- * Who transcribes a recording puts several sentences in one piece. This gives
- * each its own time: by when its words sound or, without them, by its length.
+ * For the models that don't say when each word sounds, and put several sentences
+ * in one piece: each gets its share of the time, by its length.
  */
-export function splitSegments(segments: Segment[], words: { start: number; end: number; word: string }[], lang: string): Segment[] {
+export function splitSegments(segments: Segment[], lang: string): Segment[] {
   return segments.flatMap((seg) => {
     const parts = splitSentences(seg.text, lang);
     if (parts.length < 2) return seg.text.trim() ? [{ ...seg, text: seg.text.trim() }] : [];
-    const inside = words.filter((w) => w.start >= seg.start - 0.05 && w.end <= seg.end + 0.05);
     const total = letters(seg.text);
-    const timed = inside.reduce((n, w) => n + letters(w.word), 0) === total;
     /** When the letter number `n` starts to sound. */
-    const at = (n: number) => {
-      if (!timed) return seg.start + ((seg.end - seg.start) * n) / total;
-      let seen = 0;
-      for (const w of inside) {
-        if (seen >= n) return w.start;
-        seen += letters(w.word);
-      }
-      return seg.end;
-    };
+    const at = (n: number) => seg.start + ((seg.end - seg.start) * n) / total;
     let from = 0;
     return parts.map((p, i) => {
       const start = i ? at(from) : seg.start;
@@ -95,6 +85,80 @@ export function splitSegments(segments: Segment[], words: { start: number; end: 
       return { start, end: i < parts.length - 1 ? at(from) : seg.end, text: p.content };
     });
   });
+}
+
+export type Heard = { word: string; start: number; end: number; confidence?: number };
+export type ClipLine = { content: string; start: number; end: number; words: NonNullable<Sentence["words"]> };
+
+/** Below this, who was listening wasn't sure either. */
+const SURE = 0.7;
+/** A line you can hold in your head. */
+const LONG_LINE = 12;
+/** A silence that ends a line, and one where a long line may be cut, in seconds. */
+const PAUSE = 1.5;
+const BREATH = 0.25;
+/** Air around what is said: cut flush, the first sound gets lost. */
+const BEFORE = 0.15;
+const AFTER = 0.3;
+
+/**
+ * What was heard in a recording, in lines short enough to learn, each with its
+ * own time: one per sentence, and long ones cut where the speaker takes a breath.
+ */
+export function linesOf(heard: Heard[], lang: string): ClipLine[] {
+  const words = onlySaid(heard.map((w) => ({ ...w, word: w.word.trim() })).filter((w) => w.word));
+  const glue = language(lang).noSpaces ? "" : " ";
+  const runs: Heard[][] = [];
+  let at = 0;
+  for (const { content } of splitSentences(words.map((w) => w.word).join(glue), lang)) {
+    const run: Heard[] = [];
+    for (let left = letters(content); at < words.length && (left > 0 || !letters(words[at].word)); at++) {
+      run.push(words[at]);
+      left -= letters(words[at].word);
+    }
+    if (run.length) runs.push(...atPauses(run).flatMap(shorter));
+  }
+  return runs.map((run, i) => {
+    const [first, last] = [run[0], run[run.length - 1]];
+    const [before, after] = [runs[i - 1]?.at(-1), runs[i + 1]?.[0]];
+    return {
+      content: run.map((w) => w.word).join(glue),
+      start: Math.max(0, before?.end ?? 0, first.start - BEFORE),
+      end: Math.max(last.end, Math.min(after?.start ?? Infinity, last.end + AFTER)),
+      words: run.map((w) => ({ t: w.word, s: w.start, e: w.end, ...((w.confidence ?? 1) < SURE && { unsure: true as const }) })),
+    };
+  });
+}
+
+/** Without what isn't words: [laughter], (music). */
+function onlySaid(heard: Heard[]): Heard[] {
+  let inside = false;
+  return heard.filter(({ word }) => {
+    const opens = /^[[(]/.test(word);
+    const closes = /[\])][.,!?…]*$/.test(word);
+    const noise = inside || opens;
+    inside = noise && !closes;
+    return !noise;
+  });
+}
+
+function atPauses(run: Heard[]): Heard[][] {
+  const out: Heard[][] = [[]];
+  run.forEach((w, i) => {
+    if (i && w.start - run[i - 1].end > PAUSE) out.push([]);
+    out[out.length - 1].push(w);
+  });
+  return out;
+}
+
+/** Cut at a comma or a breath, the closest to the middle, and again if it is still long. */
+function shorter(run: Heard[]): Heard[][] {
+  if (run.length <= LONG_LINE) return [run];
+  const places = run.flatMap((w, i) => (i > 1 && i < run.length - 2 && (/[,;:–—]$/.test(run[i - 1].word) || w.start - run[i - 1].end >= BREATH) ? [i] : []));
+  if (!places.length) return [run];
+  const middle = run.length / 2;
+  const at = places.reduce((a, b) => (Math.abs(b - middle) < Math.abs(a - middle) ? b : a));
+  return [...shorter(run.slice(0, at)), ...shorter(run.slice(at))];
 }
 
 const TITLE_MAX = 40;

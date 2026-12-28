@@ -9,11 +9,11 @@ import NoTexts from "@/components/NoTexts";
 import { ErrorNote, errText, Loading, MediaImage, TopBar } from "@/components/ui";
 import { useT } from "@/lib/i18n";
 import { textDir } from "@/lib/languages";
-import { FACE, isDone, loadPath, openStop, withPending, type Steps, type Stop } from "@/lib/path";
-import { supabase, must } from "@/lib/supabase";
+import { coverOf, FACE, isDone, loadPath, openStop, ownTexts, withPending, type Covered, type Steps, type Stop } from "@/lib/path";
+import { must } from "@/lib/supabase";
 import type { TextRow, TextStep } from "@/lib/types";
 
-type Mine = Pick<TextRow, "id" | "title" | "source_type" | "status"> & { steps: Steps };
+type Mine = Pick<TextRow, "id" | "title" | "source_type" | "status"> & { steps: Steps; cover: string | null };
 
 /** Yours first, then Gentag's. */
 export default function TextsPage() {
@@ -33,12 +33,12 @@ export default function TextsPage() {
     setOpening(false);
     try {
       const [own, path] = await Promise.all([
-        supabase.from("texts").select("id, title, source_type, status, text_steps(step)").neq("source_type", "catalog").order("created_at", { ascending: false }),
+        ownTexts().order("created_at", { ascending: false }),
         loadPath(langs),
       ]);
       if (now !== turn.current) return;
-      const rows = must(own) as (Omit<Mine, "steps"> & { text_steps: { step: TextStep }[] })[];
-      setMine(rows.map(({ text_steps, ...x }) => ({ ...x, steps: withPending(x.id, text_steps.map((s) => s.step)) })));
+      const rows = must(own) as (Omit<Mine, "steps" | "cover"> & Covered & { text_steps: { step: TextStep }[] })[];
+      setMine(rows.map(({ text_steps, sentences, ...x }) => ({ ...x, cover: coverOf({ sentences }), steps: withPending(x.id, text_steps.map((s) => s.step)) })));
       setStops(path.filter((s) => !s.own));
     } catch (e) {
       if (now === turn.current) setErr(errText(e));
@@ -60,9 +60,7 @@ export default function TextsPage() {
 
   return (
     <div className="space-y-5">
-      <TopBar title={t("nav.texts")}>
-        <Link href="/texts/new" className="btn btn-primary btn-icon" aria-label={t("texts.add")}><Plus className="size-7" strokeWidth={3} /></Link>
-      </TopBar>
+      <TopBar title={t("nav.texts")} action={<Link href="/texts/new" className="btn btn-primary btn-corner size-16 px-0" aria-label={t("texts.add")}><Plus className="size-9" strokeWidth={3} /></Link>} />
       <ErrorNote message={err} onRetry={load} />
       {!mine && !err && <Loading />}
       {mine?.length === 0 && !stops.length && (
@@ -76,7 +74,7 @@ export default function TextsPage() {
           <h2 className="h2">{t("texts.mine")}</h2>
           <Grid>
             {mine.map((x) => (
-              <Link key={x.id} href={`/texts/${x.id}`}><Tile title={x.title} emoji={FACE[x.source_type]} steps={x.steps} /></Link>
+              <Link key={x.id} href={`/texts/${x.id}`}><Tile title={x.title} cover={x.cover} emoji={FACE[x.source_type]} steps={x.steps} /></Link>
             ))}
           </Grid>
         </section>

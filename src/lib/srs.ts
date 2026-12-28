@@ -1,7 +1,8 @@
 import { fsrs, generatorParameters, Rating, State, type Card, type Grade } from "ts-fsrs";
+import { tr } from "./i18n";
 import { supabase, must } from "./supabase";
 import { outbox } from "./sync";
-import type { CardRow, Item } from "./types";
+import type { CardRow, Item, Sentence, TextRow } from "./types";
 import type { Settings } from "./settings";
 
 export { Rating, State, type Grade };
@@ -37,7 +38,7 @@ function fromCard(card: Card) {
   };
 }
 
-/** Human interval label for each grade, e.g. { 1: "10m", 3: "3d" }. */
+/** When each answer brings the card back, e.g. { 1: "10 min", 3: "3 days" }. */
 export function previewIntervals(row: CardRow): Record<number, string> {
   const now = new Date();
   const out: Record<number, string> = {};
@@ -49,14 +50,14 @@ export function previewIntervals(row: CardRow): Record<number, string> {
 }
 
 export function formatInterval(ms: number): string {
-  const min = Math.round(ms / 60000);
-  if (min < 60) return `${Math.max(1, min)}m`;
-  const h = Math.round(min / 60);
-  if (h < 24) return `${h}h`;
+  const n = Math.max(1, Math.round(ms / 60_000));
+  if (n < 60) return tr("in.minutes", { n });
+  const h = Math.round(n / 60);
+  if (h < 24) return tr("in.hours", { n: h });
   const d = Math.round(h / 24);
-  if (d < 30) return `${d}d`;
-  const mo = Math.round(d / 30);
-  return mo < 12 ? `${mo}mo` : `${(d / 365).toFixed(1)}y`;
+  if (d < 30) return tr("in.days", { n: d });
+  const months = Math.round(d / 30);
+  return months < 12 ? tr("in.months", { n: months }) : tr("in.years", { n: Math.round(d / 365) });
 }
 
 /** What an answer does to a card. Nothing is saved here. */
@@ -101,8 +102,8 @@ export function undoReview(reviewId: string) {
 }
 
 /** With the picture of the sentence it comes from: most cards have none of their own. */
-export type QueueCard = CardRow & { item: Item & { sentence?: { image_path: string | null; emoji: string | null } | null } };
-const WITH_ITEM = "*, item:items(*, sentence:sentences(image_path, emoji))";
+export type QueueCard = CardRow & { item: Item & { sentence?: (Sentence & { text: Pick<TextRow, "media_path" | "source_type"> }) | null } };
+const WITH_ITEM = "*, item:items(*, sentence:sentences(*, text:texts(media_path, source_type)))";
 
 function startOfToday() {
   const d = new Date();

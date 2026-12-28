@@ -1,4 +1,4 @@
-/** What to do next: some cards that are due and the next step of the path. */
+/** What to do next: the cards that are due, or the next step of the path. One thing at a time. */
 import { getApiKey } from "./openrouter";
 import type { Langs } from "./languages";
 import { currentStop, loadPath, nextStep, openStop } from "./path";
@@ -16,23 +16,31 @@ export type Block =
       late?: (onVoiced: (s: Sentence) => void) => () => void;
     };
 
-/** Nothing: whatever comes next. */
-export type Want = { only?: "review"; text?: string; step?: TextStep };
+/** Nothing: whatever comes next. `after`: the cards have just been done, so now it is the turn of the path. */
+export type Want = { only?: "review"; after?: "review"; text?: string; step?: TextStep };
 
 /** A handful of cards wakes you up; thirty before anything new is a chore. */
 const CARDS_FIRST = 12;
 const CARDS_ONLY = 30;
 
-export async function planSession(want: Want, who: { userId: string; settings: Settings; langs: Langs; pathStart: number }): Promise<Block[]> {
-  if (want.text && want.step) return [await stepBlock(want.text, want.step, who)];
-  const [queue, stops] = await Promise.all([buildQueue(who.settings), want.only === "review" ? [] : loadPath(who.langs)]);
-  // What is due comes before anything new.
-  const cards = [...queue.due, ...queue.fresh].slice(0, want.only === "review" ? CARDS_ONLY : CARDS_FIRST);
-  const blocks: Block[] = cards.length ? [{ kind: "review", cards }] : [];
-  const stop = stops[currentStop(stops, who.pathStart)];
-  const step = stop && nextStep(stop.steps);
-  if (stop && step) blocks.push(await stepBlock(await openStop(stop, who.langs), step, who));
-  return blocks;
+/** Null when there is nothing left to do. */
+export async function planSession(want: Want, who: { userId: string; settings: Settings; langs: Langs; pathStart: number }): Promise<Block | null> {
+  if (want.text && want.step) return stepBlock(want.text, want.step, who);
+  const review = async (most: number): Promise<Block | null> => {
+    const queue = await buildQueue(who.settings);
+    // What is due comes before anything new.
+    const cards = [...queue.due, ...queue.fresh].slice(0, most);
+    return cards.length ? { kind: "review", cards } : null;
+  };
+  const path = async (): Promise<Block | null> => {
+    const stops = await loadPath(who.langs);
+    const stop = stops[currentStop(stops, who.pathStart)];
+    const step = stop && nextStep(stop.steps);
+    return step ? stepBlock(await openStop(stop, who.langs), step, who) : null;
+  };
+  if (want.only === "review") return review(CARDS_ONLY);
+  if (want.after === "review") return (await path()) ?? review(CARDS_FIRST);
+  return (await review(CARDS_FIRST)) ?? path();
 }
 
 async function stepBlock(textId: string, step: TextStep, { userId, settings, langs }: { userId: string; settings: Settings; langs: Langs }): Promise<Block> {

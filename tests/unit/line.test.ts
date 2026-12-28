@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { answer, cardAt, ended, position, takenBack, type Line } from "@/lib/line";
+import { answer, cardAt, ended, position, skipped, takenBack, type Line } from "@/lib/line";
 import type { QueueCard } from "@/lib/srs";
 
 const card = (id: string, reps = 0) => ({ id, reps }) as QueueCard;
@@ -41,6 +41,14 @@ describe("the line of cards", () => {
     expect(changed.done.map((d) => d.reviewId)).toEqual(["new", "b0", "c0"]);
     expect(changed.queue).toEqual([]);
     expect(ended(changed)).toBe(false);
+  });
+  it("leaves a card for the end, unless it is answered or there is nothing else", () => {
+    const l = skipped(start)!;
+    expect(l.queue.map((x) => x.id)).toEqual(["b", "c", "a"]);
+    expect(cardAt(l)).toEqual({ card: b, grade: null });
+    const one = answer(l, given(b, 3), null);
+    expect(skipped({ ...one, at: 0 })).toBeNull();
+    expect(skipped(answer(one, given(c, 3), null))).toBeNull();
   });
   it("forgets the return of a card that no longer has to come back", () => {
     const l = answer(start, given(a, 1), card("a", 1));

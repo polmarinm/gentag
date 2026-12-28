@@ -3,6 +3,7 @@
 import { ArrowLeft, CircleHelp, RotateCcw, Volume2, X, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { explainWhy } from "@/lib/ai";
 import { accept, type DiffToken } from "@/lib/diff";
 import { tr, useT } from "@/lib/i18n";
@@ -209,36 +210,48 @@ export function Loading({ label }: { label?: string | null }) {
   );
 }
 
-/** Top of the inner screens: a way back, a title and maybe something else. */
-export function TopBar({ title, back, children }: { title: string; back?: string; children?: React.ReactNode }) {
+/**
+ * The title goes on top. What you tap goes in the lower corners, where the thumb
+ * is: the way back on one side and, on the other, `action`.
+ */
+export function TopBar({ title, back, action, children }: { title: string; back?: string; action?: React.ReactNode; children?: React.ReactNode }) {
   const t = useT();
   return (
-    <header className="flex min-h-11 items-center gap-2">
-      {back && <Link href={back} className="btn btn-ghost btn-icon -ms-2" aria-label={t("back")}><ArrowLeft className="size-6" /></Link>}
-      <h1 className="h1 min-w-0 flex-1 truncate">{title}</h1>
-      {children}
-    </header>
+    <>
+      <header className="flex min-h-11 items-center gap-2">
+        <h1 className="h1 min-w-0 flex-1 truncate">{title}</h1>
+        {children}
+      </header>
+      {(back || action) && (
+        <div data-corners className="pointer-events-none fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-20 m-0!">
+          <div className="mx-auto flex max-w-lg items-end justify-between px-4 pb-3 *:pointer-events-auto">
+            {back ? <Link href={back} className="btn btn-corner pe-5"><ArrowLeft className="size-7" strokeWidth={2.6} /> {t("back")}</Link> : <span />}
+            {action}
+          </div>
+        </div>
+      )}
+    </>
   );
 }
 
-/** Slides up from below, over whatever you were doing. */
-export function Sheet({ onClose, children }: { onClose: () => void; children: React.ReactNode }) {
+/** Slides up from below, over whatever you were doing. `plain`: what is inside already has a way out. */
+export function Sheet({ onClose, plain = false, children }: { onClose: () => void; plain?: boolean; children: React.ReactNode }) {
   const t = useT();
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
-  return (
+  // Straight in the page: inside a header that floats, the bar at the bottom would cover it.
+  return createPortal(
     <div className="fixed inset-0 z-40 flex items-end justify-center bg-black/50" onClick={onClose}>
       <div role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}
-        className="max-h-[88dvh] w-full max-w-lg animate-pop overflow-y-auto rounded-t-3xl bg-background p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] text-start">
-        <div className="mb-2 flex justify-end">
-          <button className="btn btn-ghost btn-icon" onClick={onClose} aria-label={t("close")}><X className="size-6" /></button>
-        </div>
-        {children}
+        className="flex max-h-[88dvh] w-full max-w-lg animate-pop flex-col rounded-t-3xl bg-background pb-[max(0.75rem,env(safe-area-inset-bottom))] text-start">
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-3 pt-6">{children}</div>
+        {!plain && <div className="px-4"><button className="btn btn-ghost btn-big" onClick={onClose}><X className="size-6" strokeWidth={2.6} /> {t("close")}</button></div>}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 

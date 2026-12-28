@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, Briefcase, Clapperboard, Heart, House, Plane, Sparkles, type LucideIcon } from "lucide-react";
+import { ArrowLeft, Briefcase, Clapperboard, Clock, Heart, House, Plane, Sparkles, type LucideIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { useApp } from "@/components/AppShell";
@@ -11,11 +11,13 @@ import { Choice, Question } from "@/components/setup/parts";
 import PlacementTest from "@/components/setup/PlacementTest";
 import { ErrorNote, errText } from "@/components/ui";
 import UiLanguages from "@/components/UiLanguages";
+import { Arrow } from "@/components/learn/parts";
 import { consent } from "@/lib/consent";
 import { useDraft } from "@/lib/drafts";
 import { useT, useUiLanguage, type Key } from "@/lib/i18n";
 import { browserLanguage, language, LANGUAGES, langsOf } from "@/lib/languages";
-import { GOALS } from "@/lib/settings";
+import { minutesADay } from "@/lib/game";
+import { GOALS, hoursText } from "@/lib/settings";
 import { supabase, must } from "@/lib/supabase";
 import { setTracking, track } from "@/lib/track";
 import type { Reason } from "@/lib/types";
@@ -36,8 +38,6 @@ const KNOWN: { bars: number; label: Key; level: number; from: number }[] = [
   { bars: 2, label: "known.2", level: 2, from: 2 },
   { bars: 4, label: "known.3", level: 4, from: 3 },
 ];
-
-const GOAL_NAMES: Key[] = ["goal.light", "goal.steady", "goal.intense"];
 
 type Answers = { base?: string; target?: string; reason?: Reason; known?: number; level?: number; start?: number; goal?: number };
 type Screen = "base" | "target" | "reason" | "known" | "test" | "goal" | "data";
@@ -108,9 +108,8 @@ export default function SetupPage() {
   const ready = LANGUAGES.filter((l) => paths?.[l.code]);
   const rest = LANGUAGES.filter((l) => !paths?.[l.code]);
   return (
-    <div className="flex min-h-dvh flex-col gap-5 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-[env(safe-area-inset-top)]">
+    <div className="flex min-h-dvh flex-col gap-5 pt-[env(safe-area-inset-top)]">
       <header className="flex h-14 items-center gap-3">
-        <button className="btn btn-ghost btn-icon -ms-2 disabled:opacity-0" disabled={!i || busy} onClick={() => setAt(order[i - 1])} aria-label={t("previous")}><ArrowLeft className="size-7" strokeWidth={2.6} /></button>
         <div role="progressbar" aria-valuenow={Math.round((i / order.length) * 100)} aria-valuemin={0} aria-valuemax={100} className="h-4 flex-1 overflow-hidden rounded-full bg-border">
           <div className="h-full rounded-full bg-accent transition-[width] duration-500" style={{ width: `${Math.max(5, (i / order.length) * 100)}%` }} />
         </div>
@@ -153,10 +152,10 @@ export default function SetupPage() {
       {screen === "goal" && (
         <Question title={t("setup.goal")}>
           <div className="grid grid-cols-1 gap-3">
-            {GOALS.map((g, n) => (
-              <button key={g} onClick={() => answer({ goal: g })} aria-pressed={(a.goal ?? 90) === g} className={`btn w-full justify-start gap-4 py-3 text-start ${(a.goal ?? 90) === g ? "border-accent bg-accent-soft" : ""}`}>
-                <Ring value={g / 180} className="size-20"><span className="text-xl font-black tabular-nums">{g}′</span></Ring>
-                <span className="leading-tight"><span className="block text-lg">{t(GOAL_NAMES[n])}</span><span className="text-sm font-bold text-muted">{t("goal.day", { n: Math.round(g / 7) })}</span></span>
+            {GOALS.map((g) => (
+              <button key={g} onClick={() => answer({ goal: g })} aria-pressed={a.goal === g} className={`btn w-full justify-start gap-4 py-3 text-start ${a.goal === g ? "border-accent bg-accent-soft" : ""}`}>
+                <Ring value={g / GOALS[GOALS.length - 1]} className="size-20"><Clock className="size-8 text-accent" strokeWidth={2.6} /></Ring>
+                <span className="leading-tight"><span className="block text-2xl font-black">{t("goal.week", { time: hoursText(g) })}</span><span className="text-base font-bold text-muted">{t("goal.day", { n: minutesADay(g) })}</span></span>
               </button>
             ))}
           </div>
@@ -164,6 +163,11 @@ export default function SetupPage() {
       )}
       {screen === "data" && <DataNotice busy={busy} onAnswer={finish} />}
       <ErrorNote message={err} />
+      {i > 0 && (
+        <div className="pointer-events-none sticky bottom-0 -mx-4 mt-auto grid grid-cols-2 bg-gradient-to-t from-background from-80% to-transparent px-4 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-5 *:pointer-events-auto">
+          <Arrow icon={ArrowLeft} label="previous" onClick={busy ? null : () => setAt(order[i - 1])} />
+        </div>
+      )}
     </div>
   );
 }

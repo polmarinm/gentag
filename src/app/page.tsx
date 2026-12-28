@@ -6,28 +6,27 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useApp } from "@/components/AppShell";
 import NoTexts from "@/components/NoTexts";
-import Ring from "@/components/Ring";
+import { TodayRings } from "@/components/Rings";
 import { Level, StepRing } from "@/components/steps";
 import { ErrorNote, errText, Loading, MediaImage } from "@/components/ui";
 import { useT } from "@/lib/i18n";
 import { currentStop, isDone, loadPath, openStop, type Stop } from "@/lib/path";
-import { Quests } from "@/components/game";
 import { gameOf, type Game } from "@/lib/game";
 import { loadPracticeDays } from "@/lib/practice";
-import { localDay, weekSeconds } from "@/lib/progress";
+import { localDay } from "@/lib/progress";
 import { buildQueue } from "@/lib/srs";
 
 /** The medals are not on this page: what they need is not asked for. */
 const NO_TOTALS = { solid: 0, by_heart: 0, own_texts: 0 };
 
-/** The path, how the week is going, and one button. */
+/** The path, how the day is going, and one button. */
 export default function TodayPage() {
   const t = useT();
   const { profile, settings, langs } = useApp();
   const [stops, setStops] = useState<Stop[] | null>(null);
   /** No texts and no cards: Start would lead nowhere. */
   const [bare, setBare] = useState(false);
-  const [game, setGame] = useState<Game>(() => gameOf([], NO_TOTALS, localDay()));
+  const [game, setGame] = useState<Game>(() => gameOf([], NO_TOTALS, localDay(), profile));
   const [err, setErr] = useState<string | null>(null);
 
   /** Changing language starts another load: the slower one must not have the last word. */
@@ -41,32 +40,25 @@ export default function TodayPage() {
       if (mine !== turn.current) return;
       setBare(!!queue && !queue.due.length && !queue.fresh.length);
       setStops(path);
-      setGame(gameOf(practised, NO_TOTALS, localDay()));
+      setGame(gameOf(practised, NO_TOTALS, localDay(), profile));
     } catch (e) {
       if (mine === turn.current) setErr(errText(e));
     }
-  }, [langs, settings]);
+  }, [langs, settings, profile]);
   useEffect(() => {
     void load();
   }, [load]);
 
   const { streak } = game;
-  const goal = profile.weekly_goal_minutes;
-  const week = Math.round(weekSeconds(game.days, localDay()) / 60);
 
   return (
     <>
-      <header className="sticky top-0 z-20 -mx-4 -mt-3 space-y-2 bg-background px-4 pb-2 pt-3">
-        <div className="flex items-center justify-between">
-          <Link href="/me" className={`flex min-h-11 min-w-11 items-center gap-1.5 text-xl font-black ${streak.practisedToday ? "text-build" : "text-muted"}`} aria-label={`${streak.current} ${t("streak", { n: streak.current })}`}>
-            <Flame className={`size-8 ${streak.practisedToday ? "fill-current" : ""}`} /> {streak.current}
-          </Link>
-          <span className="text-xl font-black">{langs.targetCode ? <TargetName /> : "Gentag"}</span>
-          <Link href="/me" aria-label={t("week.of", { n: week, goal })}>
-            <Ring value={week / goal} className="size-12" width={12}><span className="text-xs font-black tabular-nums">{week}′</span></Ring>
-          </Link>
-        </div>
-        <Quests quests={game.quests} />
+      <header className="sticky top-0 z-20 -mx-4 -mt-3 flex items-center justify-between bg-background px-4 pb-2 pt-3">
+        <Link href="/me" className={`flex min-h-11 min-w-11 items-center gap-1.5 text-xl font-black ${streak.practisedToday ? "text-build" : "text-muted"}`} aria-label={`${streak.current} ${t("streak", { n: streak.current })}`}>
+          <Flame className={`size-8 ${streak.practisedToday ? "fill-current" : ""}`} /> {streak.current}
+        </Link>
+        <span className="text-xl font-black">{langs.targetCode ? <TargetName /> : "Gentag"}</span>
+        <TodayRings rings={game.rings} />
       </header>
 
       <ErrorNote message={err} onRetry={load} />
@@ -135,6 +127,13 @@ function Path({ stops, at, onError }: { stops: Stop[]; at: number; onError: (m: 
           </li>
         );
       })}
+      {/* It never ends: from here on, the texts are yours. */}
+      <li ref={at < 0 ? here : undefined} style={{ transform: `translateX(${WINDING[stops.length % WINDING.length]}rem)` }}>
+        <Link href="/texts/new" className="flex w-40 flex-col items-center gap-1.5">
+          <span className={`flex items-center justify-center rounded-full border-4 border-dashed border-accent bg-accent-soft text-accent ${at < 0 ? "size-32 animate-bob" : "size-24"}`}><Plus className="size-12" strokeWidth={3} /></span>
+          <span className="text-center text-sm font-extrabold leading-tight">{t("path.yours")}</span>
+        </Link>
+      </li>
     </ol>
   );
 }

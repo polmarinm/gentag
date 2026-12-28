@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import Cactus from "@/components/Cactus";
 import InstallHint from "@/components/InstallHint";
 import UiLanguages from "@/components/UiLanguages";
-import { authText } from "@/lib/auth";
+import { authText, turnAway, useTurnedAway } from "@/lib/auth";
 import { MIN_AGE } from "@/lib/consent";
 import { useT } from "@/lib/i18n";
 import { supabase } from "@/lib/supabase";
@@ -19,6 +19,7 @@ export default function LoginPage() {
   const [invite, setInvite] = useState("");
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
+  const away = useTurnedAway();
   const [sent, setSent] = useState(false);
   const [invited, setInvited] = useState(false);
   const signup = mode === "signup";
@@ -35,6 +36,7 @@ export default function LoginPage() {
   const go = (to: typeof mode) => {
     setMode(to);
     setErr(null);
+    turnAway(null);
     setSent(false);
   };
 
@@ -42,6 +44,7 @@ export default function LoginPage() {
     e.preventDefault();
     setBusy(true);
     setErr(null);
+    turnAway(null);
     setSent(false);
     try {
       if (forgot) {
@@ -77,7 +80,7 @@ export default function LoginPage() {
         ) : (
           <Box icon={Ticket} label={t("login.invite")} autoComplete="off" autoCapitalize="characters" value={invite} onChange={setInvite} />
         ))}
-        {err && <p role="alert" className="rounded-2xl bg-danger-soft px-4 py-3 text-sm font-bold text-danger">{err}</p>}
+        {(err || away) && <p role="alert" className="rounded-2xl bg-danger-soft px-4 py-3 text-sm font-bold text-danger">{err ?? t(away!)}</p>}
         {sent && <p role="status" className="rounded-2xl bg-accent-soft px-4 py-3 text-sm font-bold text-accent">{t(forgot ? "password.sent" : "login.confirm")}</p>}
         {signup && <p className="text-center text-sm font-bold text-muted">{t("login.age", { age: MIN_AGE })} <Link href="/privacy" className="underline">{t("data.yours")}</Link></p>}
         <button className="btn btn-primary btn-big" disabled={busy}>{t(busy ? "loading" : signup ? "login.create" : forgot ? "password.send" : "login.enter")}</button>

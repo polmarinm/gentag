@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from "react";
 import { tr, type Key } from "./i18n";
 
 /** The problems people run into when signing in, in their language. The rest, as they come. */
@@ -22,3 +23,12 @@ export function authText(e: unknown): string {
   if (/failed to fetch|load failed|networkerror|timed out|timeout/i.test(said)) return tr("err.offline");
   return said;
 }
+
+/** Why the app has just sent someone back to the door: nobody should have to guess. */
+let turnedAway: Key | null = null;
+const listeners = new Set<() => void>();
+export function turnAway(why: Key | null) {
+  turnedAway = why;
+  listeners.forEach((f) => f());
+}
+export const useTurnedAway = () => useSyncExternalStore((f) => (listeners.add(f), () => void listeners.delete(f)), () => turnedAway, () => null);

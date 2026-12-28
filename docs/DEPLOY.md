@@ -46,18 +46,21 @@ git push -u origin main
 
 ## 3. La web, en Vercel
 
-1. Este comando deja preparado `.env.online`, con las claves de los avisos ya hechas:
-   ```bash
-   npm run online
-   ```
-2. 👤 Rellena sus tres primeras líneas: la dirección de Supabase, la clave **pública** (la que
-   empieza por `sb_publishable_`) y el correo para dudas sobre los datos.
-3. 👤 En [vercel.com](https://vercel.com), importa el repositorio y pega el archivo entero en
-   *Environment Variables*. Publica.
+1. 👤 En [vercel.com](https://vercel.com), importa el repositorio.
+2. 👤 En *Environment Variables* pon estas tres, y publica:
+
+   | | |
+   | --- | --- |
+   | `NEXT_PUBLIC_SUPABASE_URL` | La dirección de Supabase |
+   | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | La clave **pública**, la que empieza por `sb_publishable_` |
+   | `NEXT_PUBLIC_CONTACT` | El correo para dudas sobre los datos |
+
+Si la publicaste antes del 28 de diciembre de 2026, las variables que empiezan por `VAPID` o
+`REMIND` eran de los avisos, que ya no existen: puedes borrarlas.
 
 El plan gratuito de Vercel es para uso personal, no comercial.
 
-## 4. Los textos y los avisos
+## 4. Los textos
 
 Sube los cuentos, las frases y las voces del danés:
 ```bash
@@ -76,19 +79,13 @@ npm run catalog:publish -- ko --remote
 npm run catalog:publish -- zh --remote
 ```
 
-Dile a la base de datos dónde está la web, para que mande los avisos. Al acabar comprueba que
-la web contesta:
-```bash
-npm run online -- https://TU-WEB.vercel.app --remote
-```
-
 ## 5. Estrenarla
 
 1. 👤 **Crea tu cuenta la primera.** Quien llega antes es quien la lleva y quien invita. Hazlo
    antes de pasar la dirección a nadie.
 2. 👤 En el iPhone: ábrela en Safari, *Compartir → Añadir a pantalla de inicio*, y entra otra vez
-   desde el icono. La app instalada tiene memoria aparte, y sin ella el iPhone no deja recibir avisos.
-3. Prueba una sesión fuera de casa, y un aviso puesto para dentro de cinco minutos.
+   desde el icono. La app instalada tiene memoria aparte.
+3. Prueba una sesión fuera de casa, y añade un vídeo tuyo.
 4. Invita desde *Yo → Ajustes*. Si vas a pagar la IA de alguien, crea en OpenRouter una clave
    nueva con su límite: nunca la tuya.
 
@@ -104,7 +101,7 @@ npm run online -- https://TU-WEB.vercel.app --remote
 
 Las copias llevan datos personales: no salen de tu ordenador, y lo que alguien borra desaparece
 también de ellas a los 30 días. Llevan las cuentas, pero no las claves: después de volver de una
-copia hay que repetir el paso 4 de los avisos y las invitaciones con IA incluida.
+copia hay que repetir las invitaciones con IA incluida.
 
 ## Hasta dónde llega lo gratis
 
@@ -114,4 +111,5 @@ copia hay que repetir el paso 4 de los avisos y las invitaciones con IA incluida
 - **Correo para todos** («he olvidado mi contraseña»): conectar un servicio de envío en
   *Authentication → SMTP*. Se puede dejar para más adelante gracias a `npm run recover`.
 
-Lo primero que se llenará son los archivos, si alguien sube muchos vídeos.
+Lo primero que se llenará son los archivos. Un vídeo de 3 minutos ocupa unos 16 MB si se añade
+desde un iPhone, y unos 7 desde otros: en 1 GB caben entre 60 y 140 de los más largos.

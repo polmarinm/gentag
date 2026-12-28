@@ -20,7 +20,7 @@ const policy = {
   "media-src": `'self' blob: data: ${database}`,
   "font-src": "'self'",
   "connect-src": `'self' blob: data: ${database} ${ai}${dev ? " ws:" : ""}`,
-  "worker-src": "'self'",
+  "worker-src": "'none'",
   "object-src": "'none'",
   "base-uri": "'none'",
   "form-action": "'self'",
@@ -43,7 +43,6 @@ const nextConfig: NextConfig = {
         { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
       ],
     },
-    { source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache" }] },
   ],
   // Its badge sits on top of our bottom bar. Errors still show.
   devIndicators: false,

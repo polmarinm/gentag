@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildStep, hintOf, judgeWriting, orderIsRight, piecesOf, specialLetters, STEPS, tilesOf, type Exercise } from "@/lib/lesson";
+import { buildStep, hintOf, judgeWriting, orderIsRight, piecesOf, STEPS, tilesOf, type Exercise } from "@/lib/lesson";
 import type { Item } from "@/lib/types";
 import { readPath, readTexts } from "../../scripts/catalog/format.mts";
 
@@ -63,9 +63,7 @@ describe("writing what you hear", () => {
     expect(judgeWriting("Hej!", "", "da")).toBe("wrong");
   });
 
-  it("offers the letters a foreign keyboard lacks, and a hint", () => {
-    expect(specialLetters([{ content: "Følelser, også på æblet" }])).toEqual(["å", "æ", "ø"].sort((a, b) => a.localeCompare(b)));
-    expect(specialLetters([{ content: "猫はどこですか、私の小さな黒い友達" }])).toEqual([]);
+  it("offers a hint", () => {
     expect(hintOf("Hvor er Åse?")).toBe("H___ e_ Å__?");
   });
 });

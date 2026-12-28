@@ -4,6 +4,7 @@ import { BookOpen, CloudOff, Dumbbell, House, UserRound, type LucideIcon } from 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { turnAway } from "@/lib/auth";
 import { needsConsent } from "@/lib/consent";
 import { forgetDrafts, useOnline } from "@/lib/drafts";
 import { langsOf, type Langs } from "@/lib/languages";
@@ -16,7 +17,6 @@ import { Loading } from "./ui";
 import { resolveSettings, settingsToSave, type Settings } from "@/lib/settings";
 import { supabase } from "@/lib/supabase";
 import { keysOf, setGift } from "@/lib/openrouter";
-import { forgetDevice, refreshDevice } from "@/lib/reminders";
 import { openOutbox, outbox, retryNow } from "@/lib/sync";
 import { setTracking, track, trackErrors } from "@/lib/track";
 import type { Profile } from "@/lib/types";
@@ -44,6 +44,8 @@ const OPEN_ROUTES = ["/privacy", "/password"];
 const SETUP_ROUTES = ["/setup"];
 /** Screens with one thing to do: nothing else to tap. */
 const FULL_SCREEN = ["/learn", "/setup", "/connect"];
+/** This one doesn't scroll, so it places the notice about the connection itself. */
+const isStill = (pathname: string) => pathname.startsWith("/learn");
 
 const NAV: { href: string; label: Key; icon: LucideIcon; also?: string[] }[] = [
   { href: "/", label: "nav.today", icon: House },
@@ -65,8 +67,6 @@ function cachedProfile(uid: string): Profile | null {
 
 export async function signOut() {
   forgetDrafts();
-  // Without a connection it stays: whoever signs in next takes the device over.
-  await Promise.race([forgetDevice().catch(() => {}), new Promise((r) => setTimeout(r, 3000))]);
   setGift(null);
   await supabase.auth.signOut({ scope: "local" });
 }
@@ -99,7 +99,10 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     if (error) return setFailed(true); // keep whatever we had
     // The account no longer exists, or the session is no longer valid: sign in
     // again. Drafts stay on the device, in case it was only the session.
-    if (!data) return void supabase.auth.signOut({ scope: "local" });
+    if (!data) {
+      turnAway("login.noProfile");
+      return void supabase.auth.signOut({ scope: "local" });
+    }
     // The same as the one kept on the device: nothing has to load again.
     setProfile((p) => (JSON.stringify(p) === JSON.stringify(data) ? p : (data as Profile)));
     try {
@@ -147,14 +150,6 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     if (consented) track("screen", { screen: pathname.replace(/[0-9a-f]{8}-[0-9a-f-]{27}/g, "·") });
   }, [consented, pathname]);
   useEffect(trackErrors, []);
-  const ready = !!profile && !needsSetup;
-  useEffect(() => {
-    if (!ready) return;
-    refreshDevice().catch(() => {});
-    if (new URLSearchParams(location.search).get("from") !== "reminder") return;
-    track("reminder_open");
-    history.replaceState(null, "", location.pathname);
-  }, [ready]);
 
   const chimes = profile?.settings?.chimes ?? true;
   useEffect(() => setChimes(chimes), [chimes]);
@@ -223,14 +218,14 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   const full = FULL_SCREEN.some((r) => pathname.startsWith(r));
   return (
     <Ctx.Provider value={value}>
-      <SyncNotice />
+      {!isStill(pathname) && <SyncNotice />}
       <Notice />
       <AiNeeded />
-      <main className={`mx-auto max-w-lg px-4 ${full ? "" : "pb-[calc(6rem+env(safe-area-inset-bottom))] pt-[calc(0.75rem+env(safe-area-inset-top))]"}`}>
+      <main className={`mx-auto max-w-lg px-4 ${full ? "" : "pb-[calc(6rem+env(safe-area-inset-bottom))] has-[[data-corners]]:pb-[calc(10rem+env(safe-area-inset-bottom))] pt-[calc(0.75rem+env(safe-area-inset-top))]"}`}>
         {children}
       </main>
       {!full && (
-        <nav className="fixed inset-x-0 bottom-0 z-30 border-t-2 border-border bg-background pb-[env(safe-area-inset-bottom)]">
+        <nav className="in-[body:has([data-still])]:hidden fixed inset-x-0 bottom-0 z-30 border-t-2 border-border bg-background pb-[env(safe-area-inset-bottom)]">
           <div className="mx-auto grid max-w-lg grid-cols-4">
             {NAV.map(({ href, label, icon: Icon, also = [] }) => {
               const active = href === "/" ? pathname === "/" : [href, ...also].some((r) => pathname.startsWith(r));
@@ -251,8 +246,8 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
 const NOTHING = [] as const;
 
-/** Says that work is safe while there is no connection. Silent otherwise. */
-function SyncNotice() {
+/** Says that work is safe while there is no connection. Silent otherwise. `inside` a screen that already keeps clear of the clock. */
+export function SyncNotice({ inside = false }: { inside?: boolean }) {
   const t = useT();
   const online = useOnline();
   const box = outbox();
@@ -267,7 +262,7 @@ function SyncNotice() {
   }, [work]);
   if (online && !(work && stuck)) return null;
   return (
-    <p role="status" className="sticky top-0 z-20 flex items-center justify-center gap-2 bg-background px-4 pb-2 pt-[calc(0.5rem+env(safe-area-inset-top))] text-center text-sm font-bold text-warn">
+    <p role="status" className={`flex items-center justify-center gap-2 bg-background px-4 text-center text-sm font-bold text-warn ${inside ? "shrink-0 pt-2" : "sticky top-0 z-20 pb-2 pt-[calc(0.5rem+env(safe-area-inset-top))]"}`}>
       <CloudOff className="size-4 shrink-0" />
       {work ? t("sync.saved") : t("sync.offline")}
     </p>

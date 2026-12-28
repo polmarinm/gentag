@@ -4,18 +4,21 @@ import { Activity, useEffect, useState } from "react";
 import { useApp } from "@/components/AppShell";
 import { useSentencePlayer } from "@/components/text/useSentencePlayer";
 import { buildStep, type Exercise } from "@/lib/lesson";
+import { mediaUrl } from "@/lib/media";
+import { savedPlace, savePlace } from "@/lib/place";
 import { usePractice } from "@/lib/practice";
 import type { Block } from "@/lib/session";
 import { prepare } from "@/lib/sound";
-import { isComplete } from "@/lib/texts";
+import { getApiKey } from "@/lib/openrouter";
+import { editLine, inClip, isComplete, translateSentences, voiceSentence } from "@/lib/texts";
 import type { PracticeKind, TextStep } from "@/lib/types";
 import { takesOf } from "@/lib/voices";
 import { Gap, Order } from "./Build";
 import Choose from "./Choose";
 import Meet from "./Meet";
-import type { ExerciseProps, Top } from "./parts";
-import { Say, Write } from "./Produce";
+import { Moves, type ExerciseProps } from "./parts";
 import Recall from "./Recall";
+import Write from "./Write";
 
 const KIND: Record<TextStep, PracticeKind> = { listen: "listen", understand: "understand", build: "build", produce: "dictation", recite: "recite" };
 /** What went wrong comes back at the end, but not for ever. */
@@ -24,30 +27,12 @@ const MAX_TRIES = 3;
 /** `id` follows an exercise wherever it moves, so that going back finds it as you left it. */
 type Turn = { id: string; e: Exercise; tries: number };
 
-/** Where you were in a long story, so that leaving half-way costs nothing. */
-const placeKey = (textId: string) => `gentag.place.${textId}`;
-function savedPlace(textId: string, length: number): number {
-  try {
-    const n = Number(localStorage.getItem(placeKey(textId)));
-    return n > 0 && n < length ? n : 0;
-  } catch {
-    return 0;
-  }
-}
-function savePlace(textId: string, n: number) {
-  try {
-    if (n) localStorage.setItem(placeKey(textId), String(n));
-    else localStorage.removeItem(placeKey(textId));
-  } catch {}
-}
-
 /**
  * One step of a text: its exercises one after the other. The ones already done
  * stay as they were, with their answer, and going back to look changes nothing.
  */
-export default function StepBlock({ block, top, onProgress, onDone }: {
+export default function StepBlock({ block, onProgress, onDone }: {
   block: Extract<Block, { kind: "step" }>;
-  top: Top;
   /** Where you are, and how far you have been. */
   onProgress: (at: number, total: number, reached: number) => void;
   /** `score`: how many were right the first time, from 0 to 1. */
@@ -57,10 +42,16 @@ export default function StepBlock({ block, top, onProgress, onDone }: {
   const [sentences, setSentences] = useState(text.sentences);
   useEffect(() => late?.((voiced) => setSentences((all) => all.map((s) => (s.id === voiced.id ? voiced : s)))), [late]);
   const practice = usePractice(KIND[step], text.id);
-  const { settings: { voices }, langs } = useApp();
-  const player = useSentencePlayer(sentences, text.media_path, { voices, onPlaying: practice.handsFree });
-  const [turns, setTurns] = useState<Turn[]>(() => buildStep(step, sentences, langs.targetCode).map((e, i) => ({ id: `${i}`, e, tries: 0 })));
-  const [start] = useState(() => (step === "listen" ? savedPlace(text.id, sentences.length) : 0));
+  const { userId, settings, langs } = useApp();
+  const { voices } = settings;
+  const player = useSentencePlayer(sentences, text.media_path, { voices, film: text.source_type === "video", onPlaying: practice.handsFree });
+  const [[plan, start]] = useState((): [Turn[], number] => {
+    const all = buildStep(step, sentences, langs.targetCode).map((e, i) => ({ id: `${i}`, e, tries: 0 }));
+    if (step !== "listen") return [all, 0];
+    const left = savedPlace(text.id, all.length);
+    return [[...all.filter((_, i) => !left.includes(i)), ...left.map((i) => all[i])], all.length - left.length];
+  });
+  const [turns, setTurns] = useState(plan);
   /** The first one not done yet: all of them, when the step is over. */
   const [reached, setReached] = useState(start);
   const [place, setPlace] = useState(start);
@@ -73,6 +64,9 @@ export default function StepBlock({ block, top, onProgress, onDone }: {
   useEffect(() => {
     prepare(turns.slice(at, at + 3).flatMap(({ e }) => takesOf(sentences[e.s], voices)));
   }, [at, turns, sentences, voices]);
+
+  // The clip on its way before the first tap.
+  useEffect(() => void (text.media_path && mediaUrl(text.media_path).catch(() => {})), [text.media_path]);
 
   const score = ({ right, of }: typeof firstTry) => (of ? right / of : 1);
 
@@ -92,6 +86,16 @@ export default function StepBlock({ block, top, onProgress, onDone }: {
     setFirst(Math.min(first, at - 1));
   }
 
+  const keepPlace = (list: Turn[], from: number) => step === "listen" && savePlace(text.id, list.slice(from).map((x) => x.e.s));
+
+  /** Not now: it goes last. */
+  function skip() {
+    player.stop();
+    const next = [...turns.slice(0, at), ...turns.slice(at + 1), turns[at]];
+    keepPlace(next, at);
+    setTurns(next);
+  }
+
   function answered(right: boolean) {
     player.stop();
     setPlace(at + 1);
@@ -105,27 +109,27 @@ export default function StepBlock({ block, top, onProgress, onDone }: {
     }
     const comesBack = !right && turn.tries + 1 < MAX_TRIES;
     const next = comesBack ? [...turns, { ...turn, id: `${turn.id}'`, tries: turn.tries + 1 }] : turns;
-    if (step === "listen") savePlace(text.id, at + 1 < next.length ? at + 1 : 0);
+    keepPlace(next, at + 1);
     setTurns(next);
     setFirstTry(tally);
     setReached(at + 1);
     if (at + 1 >= next.length) finish(tally);
   }
 
-  /** Can't speak now: what was left to say goes away, and this one with it. */
-  function mute() {
-    if (at < reached) return answered(true);
+  async function fix(s: number, content: string) {
     player.stop();
-    const rest = turns.filter((t, i) => i < at || t.e.kind !== "say");
-    setTurns(rest);
-    if (at < rest.length) return;
-    setPlace(rest.length);
-    setReached(rest.length);
-    finish(firstTry);
+    const { id } = sentences[s];
+    let line = (await editLine(text, id, content, langs.targetCode)).sentences.find((x) => x.id === id)!;
+    const show = () => setSentences((all) => all.map((x) => (x.id === id ? line : x)));
+    show();
+    if (!getApiKey()) return;
+    // What it means and how it sounds follow as they come; nobody waits for them.
+    void translateSentences([line], settings, langs).then(([done]) => { line = { ...line, translation: done.translation, reading: done.reading, emoji: done.emoji }; show(); }).catch(() => {});
+    if (!inClip(line)) void voiceSentence(userId, line, settings, langs.targetCode).then((voice) => { line = { ...line, ...voice }; show(); }).catch(() => {});
   }
 
   function exercise({ e }: Turn) {
-    const props: ExerciseProps = { sentences, items, player, s: e.s, onNext: answered };
+    const props: ExerciseProps = { sentences, items, player, s: e.s, onNext: answered, onFix: text.catalog_text_id ? undefined : (content) => fix(e.s, content) };
     switch (e.kind) {
       case "meet": return <Meet {...props} />;
       case "choose": return <Choose e={e} {...props} />;
@@ -133,16 +137,14 @@ export default function StepBlock({ block, top, onProgress, onDone }: {
       case "spell": return <Order e={e} {...props} />;
       case "gap": return <Gap e={e} {...props} />;
       case "write": return <Write {...props} />;
-      case "say": return <Say {...props} onMute={mute} />;
       case "recall": return <Recall {...props} />;
     }
   }
   return (
-    <>
-      {top(at > 0 ? back : null)}
+    <Moves value={{ back: at > 0 ? back : null, skip: at === reached && at < turns.length - 1 ? skip : null }}>
       {turns.slice(first, Math.max(reached, at) + 1).map((turn) => (
         <Activity key={turn.id} mode={turn === turns[at] ? "visible" : "hidden"}>{exercise(turn)}</Activity>
       ))}
-    </>
+    </Moves>
   );
 }

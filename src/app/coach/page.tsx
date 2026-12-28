@@ -126,7 +126,7 @@ export default function CoachPage() {
   const shown = (v: unknown) => (MODES[String(v)] ? t(MODES[String(v)]) : String(v));
 
   return (
-    <div className="flex min-h-[calc(100dvh-8rem)] flex-col gap-4">
+    <div className="flex min-h-[calc(100dvh-12rem)] flex-col gap-4">
       <TopBar title={t("me.coach")} back="/me" />
 
       <div className="flex-1 space-y-3">

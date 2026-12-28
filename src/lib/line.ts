@@ -42,5 +42,11 @@ export function answer(line: Line, given: Answered, again: QueueCard | null): Li
   };
 }
 
+/** Leaves the card on the screen for the end. Null if it is answered, or if it is already the last one. */
+export function skipped(line: Line): Line | null {
+  if (position(line) < line.done.length || line.queue.length < 2) return null;
+  return { ...line, queue: [...line.queue.slice(1), line.queue[0]] };
+}
+
 /** Nothing else to see after the card on the screen. */
 export const ended = (line: Line) => !line.queue.length && line.at >= line.done.length;

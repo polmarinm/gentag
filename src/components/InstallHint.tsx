@@ -25,11 +25,10 @@ if (typeof window !== "undefined") {
 const DISMISSED = "gentag.install";
 type Way = "offer" | "iphone" | "android" | null;
 
-/** `always`: even if they closed it before, because now they need it. */
-function way(always: boolean): Way {
+function way(): Way {
   if (matchMedia("(display-mode: standalone)").matches || (navigator as { standalone?: boolean }).standalone) return null;
   try {
-    if (!always && localStorage.getItem(DISMISSED)) return null;
+    if (localStorage.getItem(DISMISSED)) return null;
   } catch {}
   if (offer) return "offer";
   if (/iPhone|iPod/.test(navigator.userAgent)) return "iphone";
@@ -45,9 +44,9 @@ const STEPS: Record<"iphone" | "android", { icon: LucideIcon; label?: Key }[]> =
  * Gentag works best from the home screen. On iPhone it is worth doing before
  * signing in: the installed app has a memory of its own.
  */
-export default function InstallHint({ className = "", always = false, title = "install.title" }: { className?: string; always?: boolean; title?: Key }) {
+export default function InstallHint({ className = "" }: { className?: string }) {
   const t = useT();
-  const how = useSyncExternalStore((f) => (listeners.add(f), () => void listeners.delete(f)), () => way(always), () => null);
+  const how = useSyncExternalStore((f) => (listeners.add(f), () => void listeners.delete(f)), way, () => null);
   const [open, setOpen] = useState(false);
   if (!how) return null;
 
@@ -59,13 +58,13 @@ export default function InstallHint({ className = "", always = false, title = "i
   };
   const go = () => (how === "offer" ? void offer?.prompt().then(() => { offer = null; tell(); }) : setOpen((o) => !o));
   return (
-    <section className={`panel relative space-y-3 p-3 ${className}`} aria-label={t(title)}>
+    <section className={`panel relative space-y-3 p-3 ${className}`} aria-label={t("install.title")}>
       <div className="flex items-center gap-3">
         <button type="button" onClick={go} aria-expanded={how === "offer" ? undefined : open} className="flex min-h-11 flex-1 items-center gap-3 text-start">
           <span className="relative flex size-12 shrink-0 items-center justify-center rounded-xl bg-accent-soft"><Cactus className="size-9" /><Download className="absolute -bottom-1.5 -end-1.5 size-6 rounded-full bg-accent p-1 text-on-accent" strokeWidth={3} /></span>
-          <span className="text-sm font-extrabold leading-tight">{t(title)}</span>
+          <span className="text-sm font-extrabold leading-tight">{t("install.title")}</span>
         </button>
-        {!always && <button type="button" className="btn btn-ghost btn-icon" onClick={dismiss} aria-label={t("close")}><X className="size-5" /></button>}
+        <button type="button" className="btn btn-ghost btn-icon" onClick={dismiss} aria-label={t("close")}><X className="size-5" /></button>
       </div>
       {open && how !== "offer" && (
         <ol className="flex flex-wrap items-center gap-x-1 gap-y-2 text-sm font-bold">

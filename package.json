@@ -14,10 +14,10 @@
     "catalog:import": "tsx scripts/catalog/import-stories.mts",
     "catalog:prepare": "tsx scripts/catalog/prepare.mts",
     "catalog:voice": "tsx scripts/catalog/voice.mts",
+    "catalog:listen": "tsx scripts/catalog/listen.mts",
     "catalog:publish": "tsx scripts/catalog/publish.mts",
     "spend": "tsx scripts/catalog/spend.mts",
     "icons": "tsx scripts/icons.mts",
-    "online": "tsx scripts/online.mts",
     "recover": "tsx scripts/recover.mts",
     "backup": "tsx scripts/backup.mts",
     "restore": "tsx scripts/restore.mts",
@@ -26,6 +26,7 @@
   "dependencies": {
     "@supabase/supabase-js": "^2.121.0",
     "lucide-react": "^1.96.0",
+    "mediabunny": "^1.66.8",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
@@ -43,7 +44,6 @@
     "tailwindcss": "4.3.5",
     "tsx": "^4.23.16",
     "typescript": "^5",
-    "vite-tsconfig-paths": "^6.1.1",
     "vitest": "^5.1.2"
   }
 }

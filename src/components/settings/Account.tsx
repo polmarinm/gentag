@@ -61,7 +61,7 @@ export default function Account() {
       {!leaving && <ErrorNote message={err} />}
 
       {leaving && (
-        <Sheet onClose={() => !busy && setLeaving(false)}>
+        <Sheet onClose={() => !busy && setLeaving(false)} plain>
           <div className="flex flex-col items-center gap-4 text-center">
             <Cactus className="size-28" mood="sad" />
             <h2 className="h1">{t("account.deleteAsk")}</h2>
