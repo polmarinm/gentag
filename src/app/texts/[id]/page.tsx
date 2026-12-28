@@ -15,6 +15,7 @@ import type { TextProps } from "@/components/text/props";
 import ScenePasses from "@/components/text/ScenePasses";
 import { ErrorNote, errText, Loading, Sheet, Switch, TopBar } from "@/components/ui";
 import { useT, type Key } from "@/lib/i18n";
+import { forget } from "@/lib/kept";
 import { STEPS } from "@/lib/lesson";
 import { removeMedia } from "@/lib/media";
 import { joinPath, nextStep, withPending, type Steps } from "@/lib/path";
@@ -65,6 +66,7 @@ export default function TextPage() {
     try {
       const items = must(await supabase.from("items").select("audio_path, audio_path_2, image_path, mnemonic_image_path").eq("text_id", id));
       must(await supabase.from("texts").delete().eq("id", id));
+      forget("texts");
       await removeMedia([
         text.media_path,
         ...text.sentences.flatMap((s) => [s.audio_path, s.audio_path_2, s.image_path]),

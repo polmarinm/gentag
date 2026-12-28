@@ -78,6 +78,11 @@ Two mechanisms, for two kinds of work:
 - **Drafts** (`useDraft` in `src/lib/drafts.ts`): texts, writings, notes, mnemonics,
   suggested chunks and coach messages stay on the device until they are saved.
 
+**Kept screens** (`useKept` in `src/lib/kept.ts`, with TanStack Query): Texts and Statistics show at
+once what they showed last, while the app is open, and refresh behind. Next.js already does it for
+the last few screens; this is for coming back after more of them. On trial: if it isn't noticed on
+the phone, it goes.
+
 The last known profile is cached too, so the app opens without a connection. Reaching
 the page itself still needs one.
 

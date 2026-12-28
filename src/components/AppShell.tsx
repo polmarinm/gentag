@@ -8,6 +8,7 @@ import { turnAway } from "@/lib/auth";
 import { needsConsent } from "@/lib/consent";
 import { forgetDrafts, useOnline } from "@/lib/drafts";
 import { langsOf, type Langs } from "@/lib/languages";
+import { forgetAll } from "@/lib/kept";
 import { setUiLanguage, useT, useUiLanguage, type Key } from "@/lib/i18n";
 import { setChimes, unlockChimes } from "@/lib/chimes";
 import { unlockSound } from "@/lib/sound";
@@ -87,7 +88,10 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     supabase.auth.getSession().then(({ data }) => setUserId(data.session?.user.id ?? null));
     const { data: sub } = supabase.auth.onAuthStateChange((event, s) => {
       if (s) setUserId(s.user.id);
-      else if (event === "SIGNED_OUT") setUserId(null);
+      else if (event === "SIGNED_OUT") {
+        forgetAll();
+        setUserId(null);
+      }
       // The link of "I forgot it" may leave them on any page.
       if (event === "PASSWORD_RECOVERY") router.replace("/password");
     });

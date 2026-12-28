@@ -3,57 +3,49 @@
 import { Check, Plus, Star } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { useApp } from "@/components/AppShell";
 import NoTexts from "@/components/NoTexts";
 import { ErrorNote, errText, Loading, MediaImage, TopBar } from "@/components/ui";
 import { useT } from "@/lib/i18n";
-import { textDir } from "@/lib/languages";
+import { useKept } from "@/lib/kept";
+import { textDir, type Langs } from "@/lib/languages";
 import { coverOf, FACE, isDone, loadPath, openStop, ownTexts, withPending, type Covered, type Steps, type Stop } from "@/lib/path";
 import { must } from "@/lib/supabase";
 import type { TextRow, TextStep } from "@/lib/types";
 
 type Mine = Pick<TextRow, "id" | "title" | "source_type" | "status"> & { steps: Steps; cover: string | null };
 
+async function loadTexts(langs: Langs): Promise<{ mine: Mine[]; stops: Stop[] }> {
+  const [own, path] = await Promise.all([
+    ownTexts().order("created_at", { ascending: false }),
+    loadPath(langs),
+  ]);
+  const rows = must(own) as (Omit<Mine, "steps" | "cover"> & Covered & { text_steps: { step: TextStep }[] })[];
+  return {
+    mine: rows.map(({ text_steps, sentences, ...x }) => ({ ...x, cover: coverOf({ sentences }), steps: withPending(x.id, text_steps.map((s) => s.step)) })),
+    stops: path.filter((s) => !s.own),
+  };
+}
+
 /** Yours first, then Gentag's. */
 export default function TextsPage() {
   const t = useT();
-  const { langs } = useApp();
+  const { userId, langs } = useApp();
   const router = useRouter();
-  const [mine, setMine] = useState<Mine[] | null>(null);
-  const [stops, setStops] = useState<Stop[]>([]);
+  const { data, error, reload } = useKept(["texts", userId, langs.targetCode, langs.baseCode], () => loadTexts(langs));
+  const { mine, stops = [] } = data ?? {};
   const [opening, setOpening] = useState(false);
-  const [err, setErr] = useState<string | null>(null);
-
-  /** Changing language starts another load: the slower one must not have the last word. */
-  const turn = useRef(0);
-  const load = useCallback(async () => {
-    const now = ++turn.current;
-    setErr(null);
-    setOpening(false);
-    try {
-      const [own, path] = await Promise.all([
-        ownTexts().order("created_at", { ascending: false }),
-        loadPath(langs),
-      ]);
-      if (now !== turn.current) return;
-      const rows = must(own) as (Omit<Mine, "steps" | "cover"> & Covered & { text_steps: { step: TextStep }[] })[];
-      setMine(rows.map(({ text_steps, sentences, ...x }) => ({ ...x, cover: coverOf({ sentences }), steps: withPending(x.id, text_steps.map((s) => s.step)) })));
-      setStops(path.filter((s) => !s.own));
-    } catch (e) {
-      if (now === turn.current) setErr(errText(e));
-    }
-  }, [langs]);
-  useEffect(() => {
-    void load();
-  }, [load]);
+  const [failed, setFailed] = useState<string | null>(null);
+  const err = failed ?? (error && errText(error));
 
   async function open(stop: Stop) {
     setOpening(true);
+    setFailed(null);
     try {
       router.push(`/texts/${await openStop(stop, langs)}`);
     } catch (e) {
-      setErr(errText(e));
+      setFailed(errText(e));
       setOpening(false);
     }
   }
@@ -61,7 +53,7 @@ export default function TextsPage() {
   return (
     <div className="space-y-5">
       <TopBar title={t("nav.texts")} action={<Link href="/texts/new" className="btn btn-primary btn-corner size-16 px-0" aria-label={t("texts.add")}><Plus className="size-9" strokeWidth={3} /></Link>} />
-      <ErrorNote message={err} onRetry={load} />
+      <ErrorNote message={err} onRetry={() => { setFailed(null); reload(); }} />
       {!mine && !err && <Loading />}
       {mine?.length === 0 && !stops.length && (
         <>

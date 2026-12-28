@@ -1,38 +1,29 @@
 "use client";
 
 import { BookHeart, BookOpen, Brain, CalendarDays, Clock, Lightbulb, Sprout, TreeDeciduous, TriangleAlert, type LucideIcon } from "lucide-react";
-import { useCallback, useEffect, useState } from "react";
 import { useApp } from "@/components/AppShell";
 import Ring from "@/components/Ring";
 import { ErrorNote, errText, Loading, TopBar } from "@/components/ui";
 import { useT } from "@/lib/i18n";
-import { computeMetrics, type Metrics } from "@/lib/metrics";
+import { useKept } from "@/lib/kept";
+import { computeMetrics } from "@/lib/metrics";
 import { loadPracticeDays } from "@/lib/practice";
-import { addDays, localDay, MIN_DAY_SECONDS, type PracticeDay } from "@/lib/progress";
+import { addDays, localDay, MIN_DAY_SECONDS } from "@/lib/progress";
 
 const DAYS = 30;
 const pct = (v: number | null) => (v === null ? "–" : `${Math.round(v * 100)} %`);
 
 export default function StatsPage() {
   const t = useT();
-  const { langs } = useApp();
-  const [m, setM] = useState<Metrics | null>(null);
-  const [practised, setPractised] = useState<PracticeDay[]>([]);
-  const [err, setErr] = useState<string | null>(null);
-  const load = useCallback(() => {
-    setErr(null);
-    Promise.all([computeMetrics(), loadPracticeDays(addDays(localDay(), 1 - DAYS))])
-      .then(([metrics, practised]) => {
-        setM(metrics);
-        setPractised(practised);
-      })
-      .catch((e) => setErr(errText(e)));
-  }, []);
-  useEffect(load, [load]);
+  const { userId, langs } = useApp();
+  const today = localDay();
+  const { data, error, reload } = useKept(["stats", userId, today], () =>
+    Promise.all([computeMetrics(), loadPracticeDays(addDays(today, 1 - DAYS))]));
 
   const top = <TopBar title={t("me.stats")} back="/me" />;
-  if (!m) return <div className="space-y-5">{top}{err ? <ErrorNote message={err} onRetry={load} /> : <Loading />}</div>;
-  const today = localDay();
+  const note = error && <ErrorNote message={errText(error)} onRetry={reload} />;
+  if (!data) return <div className="space-y-5">{top}{note ?? <Loading />}</div>;
+  const [m, practised] = data;
   const perDay = Array.from({ length: DAYS }, (_, i) => {
     const day = addDays(today, i + 1 - DAYS);
     return { day, minutes: Math.round((practised.find((d) => d.day === day)?.seconds ?? 0) / 60) };
@@ -44,6 +35,7 @@ export default function StatsPage() {
   return (
     <div className="space-y-6">
       {top}
+      {note}
       <section className="flex flex-col items-center gap-2 text-center">
         <Ring value={m.reviews.retention30 ?? 0} className="size-40">
           <Brain className="size-7 text-accent" />
