@@ -75,3 +75,23 @@ it("knows which card each word belongs to", () => {
     ["Hvor", null], [" ", null], ["er", "er"], [" ", null], ["min", "min kat"], [" ", "min kat"], ["kat,", "min kat"], [" ", null], ["min", null], [" ", null], ["kat?", null],
   ]);
 });
+
+describe("a clip that is not translated yet", () => {
+  const lines = ["Jeg er 42 år gammel.", "Hvad hedder du?", "Tak.", "Jeg kan ikke lide gåture.", "Det ved jeg ikke."]
+    .map((content, i) => ({ content, translation: null as string | null, image_path: `${i}.jpg`, emoji: null, start_s: i }));
+
+  it.each(STEPS)("%s asks nothing that needs the translation", (step) => {
+    for (let seed = 1; seed <= 20; seed++)
+      for (const e of buildStep(step, lines, "da", dice(seed)))
+        if (e.kind === "choose") {
+          expect(e).toMatchObject({ ask: "sound", show: "sentence" });
+          expect(e.options.length).toBe(3);
+        }
+  });
+
+  it("uses the translations there are when only some are missing", () => {
+    const some = lines.map((x, i) => ({ ...x, translation: i ? `t${i}` : null }));
+    for (const e of buildStep("understand", some, "da", dice(3)))
+      if (e.kind === "choose") expect(e.show).toBe(e.s ? "meaning" : "sentence");
+  });
+});

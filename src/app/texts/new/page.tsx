@@ -15,6 +15,7 @@ import { hasDraft, useDraft } from "@/lib/drafts";
 import { useT, type Key } from "@/lib/i18n";
 import { textDir } from "@/lib/languages";
 import { blobToDataUrl, shrink, uploadMedia } from "@/lib/media";
+import { notify } from "@/lib/notice";
 import { askForKey, getApiKey } from "@/lib/openrouter";
 import { joinPath } from "@/lib/path";
 import { titleOf } from "@/lib/sentences";
@@ -113,7 +114,8 @@ export default function NewTextPage() {
       if (addToPath) await joinPath(text.id, langs, profile.path_start).catch(() => {});
       if (getApiKey()) {
         setBusy(t("busy.preparing"));
-        await prepareText(text, settings, langs);
+        const failed = await prepareText(text, settings, langs);
+        if (failed) notify(errText(failed));
       }
       router.replace(`/texts/${text.id}`);
     } catch (e) {

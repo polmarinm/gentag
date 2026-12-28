@@ -12,6 +12,7 @@ import { useSentencePlayer, type Player } from "@/components/text/useSentencePla
 import { ErrorNote, errText, Loading, NATIVE } from "@/components/ui";
 import { useT } from "@/lib/i18n";
 import { textDir } from "@/lib/languages";
+import { notify } from "@/lib/notice";
 import { getApiKey } from "@/lib/openrouter";
 import { supabase, must } from "@/lib/supabase";
 import { editLine, loadText, prepareText, translateSentences, voiceSentence } from "@/lib/texts";
@@ -153,7 +154,7 @@ function Ready({ text, onBack }: { text: TextWithSentences; onBack: () => void }
     if (work.current || !getApiKey()) return;
     // One that had already been translated only lacks the lines corrected now, and has its cards.
     const isNew = text.sentences.every((s) => !s.translation);
-    work.current = (isNew ? prepareText(text, settings, langs) : translateSentences(text.sentences, settings, langs)).catch(() => {});
+    work.current = (isNew ? prepareText(text, settings, langs).then((e) => { if (e) throw e; }) : translateSentences(text.sentences, settings, langs)).catch((e) => notify(errText(e)));
   }, [text, settings, langs]);
 
   async function leave(to: string) {

@@ -69,6 +69,9 @@ function understand(sentences: Source[], s: number, n: number, lang: string, ran
   // Two moments of the same scene look too much alike to choose between them.
   if (sentences[s].image_path && sentences[s].start_s == null && n % 2 === 0 && others(sentences, s, (x) => x.image_path).length >= 3)
     return { kind: "choose", s, ask: "sound", show: "picture", options: among(sentences, s, (x) => x.image_path, 3, random) };
+  // Not translated yet: what was said can still be recognised in writing.
+  if (!sentences[s].translation || others(sentences, s, (x) => x.translation).length < 2)
+    return { kind: "choose", s, ask: "sound", show: "sentence", options: among(sentences, s, (x) => x.content, 2, random) };
   return { kind: "choose", s, ask: "sound", show: "meaning", options: among(sentences, s, (x) => x.translation, 2, random) };
 }
 
@@ -77,7 +80,7 @@ function build(sentences: Source[], s: number, n: number, lang: string, random: 
   if (words.length < MIN_WORDS) {
     const letters = lettersOf(sentences[s].content);
     if (otherLetters(lang) && n % 2 && letters.length > 1 && letters.length <= MAX_LETTERS) return spell(sentences, s, random);
-    return { kind: "choose", s, ask: "meaning", show: "sentence", options: among(sentences, s, (x) => x.content, 2, random) };
+    return { kind: "choose", s, ask: sentences[s].translation ? "meaning" : "sound", show: "sentence", options: among(sentences, s, (x) => x.content, 2, random) };
   }
   if (n % 2) {
     const gap = missingWord(sentences, s, lang, random);
@@ -209,7 +212,7 @@ function others(sentences: Source[], s: number, field: (x: Source) => string | n
   const taken = new Set([field(mine)]);
   return sentences.flatMap((x, i) => {
     const value = field(x);
-    if (i === s || !value || taken.has(value) || same(x.content) === same(mine.content) || x.translation === mine.translation) return [];
+    if (i === s || !value || taken.has(value) || same(x.content) === same(mine.content) || (x.translation && x.translation === mine.translation)) return [];
     taken.add(value);
     return [i];
   });

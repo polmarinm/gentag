@@ -157,13 +157,15 @@ export async function voiceSentences(
 /**
  * What a new text of yours needs to be studied like one of Gentag's: what it
  * means and some cards to choose from. Its voices, which take longer, are
- * recorded once it is open. What fails can be tried again later.
+ * recorded once it is open. What fails can be tried again later: it says why
+ * there is no translation, or null if there is.
  */
-export async function prepareText(text: TextWithSentences, settings: Settings, langs: Langs) {
-  await Promise.allSettled([
+export async function prepareText(text: TextWithSentences, settings: Settings, langs: Langs): Promise<unknown> {
+  const [translated] = await Promise.allSettled([
     translateSentences(text.sentences, settings, langs),
     suggestCards(text, settings, langs).then((cards) => leaveDraft(cardsDraft(text.id), cards)),
   ]);
+  return translated.status === "rejected" ? translated.reason : null;
 }
 
 /** Translates the sentences that lack a translation and saves them. */

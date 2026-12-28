@@ -104,7 +104,8 @@ export function AiNeeded() {
   if (!open) return null;
   return (
     <Sheet onClose={() => setOpen(false)}>
-      <h2 className="h1 mb-4 text-center">{t("ai.needed")}</h2>
+      <h2 className="h1 mb-2 text-center">{t("ai.needed")}</h2>
+      <p className="mb-4 text-center text-muted">{t("ai.eachDevice")}</p>
       <ConnectAi onKey={() => setOpen(false)} />
     </Sheet>
   );
