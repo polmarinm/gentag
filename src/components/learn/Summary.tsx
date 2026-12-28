@@ -1,20 +1,28 @@
 "use client";
 
+import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, Flame, LogOut, Plus, Star, Target as Aim } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import NextUp from "@/components/NextUp";
 import { useApp } from "@/components/AppShell";
 import Cactus from "@/components/Cactus";
 import { Confetti, Winnings } from "@/components/game";
 import { Rings, RingsLegend } from "@/components/Rings";
+import { cache, keys, stale } from "@/lib/cache";
 import { chime } from "@/lib/chimes";
 import { isFull, loadGame, newsSince, type Game } from "@/lib/game";
 import { useT } from "@/lib/i18n";
+import { nextStep, pathQuery } from "@/lib/path";
+import { prepareNext, whatNext, type Next } from "@/lib/session";
+import { queueQuery } from "@/lib/srs";
 import { outbox } from "@/lib/sync";
+import { stepsQuery } from "@/lib/texts";
+import type { TextWithSentences } from "@/lib/types";
 import { Arrow, Footer, Moves, Stage } from "./parts";
 
 /** How the day is going, what the session has won you, and one thing to do next. */
-export default function Summary({ before, score, empty, home, onBack, onAgain }: {
+export default function Summary({ before, score, empty, home, text, after, onBack, onAgain }: {
   /** The game when the session started. */
   before: Game | null;
   /** How many were right the first time, from 0 to 1, if there was something to get right. */
@@ -22,13 +30,18 @@ export default function Summary({ before, score, empty, home, onBack, onAgain }:
   empty: boolean;
   /** Where the session was started. */
   home: string;
+  /** The text it was started from: it goes on with it until it is finished. */
+  text: TextWithSentences | null;
   /** To the last card, in case it was a slip. */
   onBack: (() => void) | null;
-  onAgain: () => void;
+  /** The words have just been done. */
+  after?: "review";
+  /** `more`: the text to go on with, if there is any of it left. */
+  onAgain: (more: string | null) => void;
 }) {
   const t = useT();
   const router = useRouter();
-  const { profile } = useApp();
+  const { userId, profile, settings, langs } = useApp();
   const [game, setGame] = useState<Game | null>(null);
   const [seen, setSeen] = useState(false);
   const rung = useRef(false);
@@ -36,12 +49,27 @@ export default function Summary({ before, score, empty, home, onBack, onAgain }:
     let alive = true;
     // The minutes of this session may still be on their way.
     void Promise.race([outbox().flush(), new Promise((r) => setTimeout(r, 4000))])
-      .then(() => loadGame(profile))
+      .then(() => {
+        // What has just been learnt unlocks its words.
+        stale(keys.queue, keys.known);
+        void cache.prefetchQuery(queueQuery(settings));
+        return loadGame(profile);
+      })
       .then((g) => alive && setGame(g), () => {});
     return () => {
       alive = false;
     };
-  }, [profile]);
+  }, [profile, settings]);
+
+  // What comes next, already known and already on its way.
+  const { data: stops } = useQuery(pathQuery(langs));
+  const { data: queue } = useQuery({ ...queueQuery(settings), enabled: false });
+  const { data: steps } = useQuery({ ...stepsQuery(text?.id ?? ""), enabled: false });
+  const more = text && steps ? nextStep(steps) : null;
+  const next: Next | null = more && text ? { kind: "step", step: more, stop: { title: text.title } } : stops && queue ? whatNext(stops, queue, profile.path_start, { after }) : null;
+  useEffect(() => {
+    if (stops) void prepareNext(stops, { userId, settings, langs, pathStart: profile.path_start }).catch(() => {});
+  }, [stops, userId, settings, langs, profile.path_start]);
 
   const news = before && game ? newsSince(before, game) : null;
   const won = !!news && (!!news.level || news.medals.length > 0);
@@ -68,6 +96,7 @@ export default function Summary({ before, score, empty, home, onBack, onAgain }:
   const enough = empty || (!!game && isFull(game.rings[0]));
   const streak = shown?.streak.current;
   const leave = () => router.replace(home);
+  const go = () => onAgain(more && text ? text.id : null);
   return (
     <Moves value={{ back: onBack, skip: null }}>
       {news?.allRings && <Confetti />}
@@ -81,13 +110,14 @@ export default function Summary({ before, score, empty, home, onBack, onAgain }:
           {!!news?.points && <Fact icon={<Star className="size-7 fill-recite text-recite" />} value={`+${news.points}`} label={t("points", { n: news.points })} />}
           {score !== null && <Fact icon={<Aim className="size-7 text-understand" />} value={`${Math.round(score * 100)} %`} label={t("summary.first")} />}
         </div>
+        {next && !empty && <p className="mx-auto flex max-w-full items-center gap-2 rounded-2xl bg-accent-soft px-4 py-2 font-extrabold"><span className="text-muted">{t("summary.next")}</span> <NextUp next={next} className="min-w-0 text-base!" /></p>}
       </Stage>
       {empty ? (
         <Footer label="done" onClick={leave} aside={<Arrow icon={Plus} label="texts.add" onClick={() => router.push("/texts/new")} />} />
       ) : enough ? (
-        <Footer label="done" onClick={leave} aside={<Arrow icon={ArrowRight} label="summary.more" onClick={onAgain} />} />
+        <Footer label="done" onClick={leave} aside={<Arrow icon={ArrowRight} label="summary.more" onClick={go} />} />
       ) : (
-        <Footer onClick={onAgain} aside={<Arrow icon={LogOut} label="summary.later" onClick={leave} />} />
+        <Footer onClick={go} aside={<Arrow icon={LogOut} label="summary.later" onClick={leave} />} />
       )}
     </Moves>
   );

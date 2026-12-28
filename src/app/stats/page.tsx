@@ -1,13 +1,13 @@
 "use client";
 
+import { useQuery } from "@tanstack/react-query";
 import { BookHeart, BookOpen, Brain, CalendarDays, Clock, Lightbulb, Sprout, TreeDeciduous, TriangleAlert, type LucideIcon } from "lucide-react";
 import { useApp } from "@/components/AppShell";
 import Ring from "@/components/Ring";
 import { ErrorNote, errText, Loading, TopBar } from "@/components/ui";
 import { useT } from "@/lib/i18n";
-import { useKept } from "@/lib/kept";
 import { computeMetrics } from "@/lib/metrics";
-import { loadPracticeDays } from "@/lib/practice";
+import { daysQuery } from "@/lib/practice";
 import { addDays, localDay, MIN_DAY_SECONDS } from "@/lib/progress";
 
 const DAYS = 30;
@@ -15,27 +15,24 @@ const pct = (v: number | null) => (v === null ? "–" : `${Math.round(v * 100)} 
 
 export default function StatsPage() {
   const t = useT();
-  const { userId, langs } = useApp();
-  const today = localDay();
-  const { data, error, reload } = useKept(["stats", userId, today], () =>
-    Promise.all([computeMetrics(), loadPracticeDays(addDays(today, 1 - DAYS))]));
+  const { langs } = useApp();
+  const { data: m, error, refetch } = useQuery({ queryKey: ["metrics"], queryFn: () => computeMetrics() });
+  const { data: practised = [] } = useQuery(daysQuery);
 
   const top = <TopBar title={t("me.stats")} back="/me" />;
-  const note = error && <ErrorNote message={errText(error)} onRetry={reload} />;
-  if (!data) return <div className="space-y-5">{top}{note ?? <Loading />}</div>;
-  const [m, practised] = data;
+  if (!m) return <div className="space-y-5">{top}{error ? <ErrorNote message={errText(error)} onRetry={() => void refetch()} /> : <Loading />}</div>;
+  const today = localDay();
   const perDay = Array.from({ length: DAYS }, (_, i) => {
     const day = addDays(today, i + 1 - DAYS);
     return { day, minutes: Math.round((practised.find((d) => d.day === day)?.seconds ?? 0) / 60) };
   });
   const max = Math.max(1, ...perDay.map((d) => d.minutes));
-  const days = practised.filter((d) => d.seconds >= MIN_DAY_SECONDS).length;
+  const days = practised.filter((d) => d.day >= perDay[0].day && d.seconds >= MIN_DAY_SECONDS).length;
   const { withRetention: helped, withoutRetention: without } = m.mnemonic;
 
   return (
     <div className="space-y-6">
       {top}
-      {note}
       <section className="flex flex-col items-center gap-2 text-center">
         <Ring value={m.reviews.retention30 ?? 0} className="size-40">
           <Brain className="size-7 text-accent" />

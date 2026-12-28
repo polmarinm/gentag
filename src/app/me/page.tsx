@@ -1,8 +1,9 @@
 "use client";
 
-import { ChartColumn, ChevronRight, Flame, LogOut, MessageCircleHeart, Settings2, Shield, type LucideIcon } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import { ChartColumn, ChevronRight, Dumbbell, Flame, LogOut, MessageCircleHeart, Settings2, Shield, type LucideIcon } from "lucide-react";
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useState } from "react";
 import { signOut, useApp } from "@/components/AppShell";
 import { LevelBar, Medals } from "@/components/game";
 import InstallHint from "@/components/InstallHint";
@@ -11,43 +12,31 @@ import { ErrorNote, errText, TopBar } from "@/components/ui";
 import UiLanguages from "@/components/UiLanguages";
 import { hasDrafts } from "@/lib/drafts";
 import { useT, type Key, type UiLanguage } from "@/lib/i18n";
-import { loadGame, minutesADay, minutesOf, type Game } from "@/lib/game";
+import { gameOf, minutesADay, minutesOf, totalsQuery } from "@/lib/game";
+import { daysQuery } from "@/lib/practice";
 import { localDay, weekSeconds } from "@/lib/progress";
 import { GOALS, hoursText } from "@/lib/settings";
-import { supabase, must } from "@/lib/supabase";
 
 export default function MePage() {
   const t = useT();
-  const { profile, refreshProfile, settings, saveSettings } = useApp();
-  const [game, setGame] = useState<Game | null>(null);
-  const [err, setErr] = useState<string | null>(null);
-
-  const load = useCallback(async () => {
+  const { profile, saveProfile, settings, saveSettings } = useApp();
+  const days = useQuery(daysQuery);
+  const totals = useQuery(totalsQuery);
+  const game = days.data && totals.data ? gameOf(days.data, totals.data, localDay(), profile) : null;
+  const [failed, setErr] = useState<string | null>(null);
+  const missing = game ? null : (days.error ?? totals.error);
+  const load = () => {
     setErr(null);
-    try {
-      setGame(await loadGame(profile));
-    } catch (e) {
-      setErr(errText(e));
-    }
-  }, [profile]);
-  useEffect(() => {
-    void load();
-  }, [load]);
+    void days.refetch();
+    void totals.refetch();
+  };
 
-  async function save(what: () => Promise<unknown>) {
+  const save = (job: Promise<unknown>) => {
     setErr(null);
-    try {
-      await what();
-    } catch (e) {
-      setErr(errText(e));
-    }
-  }
-  const setGoal = (minutes: number) =>
-    save(async () => {
-      must(await supabase.from("profiles").update({ weekly_goal_minutes: minutes }).eq("id", profile.id));
-      await refreshProfile();
-    });
-  const keepLanguage = (uiLanguage: UiLanguage) => void save(() => saveSettings({ ...settings, uiLanguage }));
+    job.catch((e) => setErr(errText(e)));
+  };
+  const setGoal = (weekly_goal_minutes: number) => save(saveProfile({ weekly_goal_minutes }));
+  const keepLanguage = (uiLanguage: UiLanguage) => save(saveSettings({ ...settings, uiLanguage }));
   function leave() {
     if (hasDrafts() && !confirm(t("signOutAsk"))) return;
     void signOut();
@@ -62,7 +51,7 @@ export default function MePage() {
       <TopBar title={t("nav.me")}>
         <UiLanguages onChange={keepLanguage} />
       </TopBar>
-      <ErrorNote message={err} onRetry={load} />
+      <ErrorNote message={failed ?? (missing && errText(missing))} onRetry={load} />
       <InstallHint />
 
       <section className="flex flex-col items-center gap-4">
@@ -94,6 +83,7 @@ export default function MePage() {
       )}
 
       <nav className="grid grid-cols-1 gap-2">
+        <Row href="/practice" icon={Dumbbell} label="nav.practice" />
         <Row href="/stats" icon={ChartColumn} label="me.stats" />
         <Row href="/coach" icon={MessageCircleHeart} label="me.coach" />
         <Row href="/settings" icon={Settings2} label="me.settings" />

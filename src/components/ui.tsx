@@ -212,9 +212,10 @@ export function Loading({ label }: { label?: string | null }) {
 
 /**
  * The title goes on top. What you tap goes in the lower corners, where the thumb
- * is: the way back on one side and, on the other, `action`.
+ * is: the way back on one side and, on the other, `action`. `main`: the one thing
+ * most people come for, big and between the two.
  */
-export function TopBar({ title, back, action, children }: { title: string; back?: string; action?: React.ReactNode; children?: React.ReactNode }) {
+export function TopBar({ title, back, action, main, children }: { title: string; back?: string; action?: React.ReactNode; main?: React.ReactNode; children?: React.ReactNode }) {
   const t = useT();
   return (
     <>
@@ -222,10 +223,11 @@ export function TopBar({ title, back, action, children }: { title: string; back?
         <h1 className="h1 min-w-0 flex-1 truncate">{title}</h1>
         {children}
       </header>
-      {(back || action) && (
-        <div data-corners className="pointer-events-none fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-20 m-0!">
-          <div className="mx-auto flex max-w-lg items-end justify-between px-4 pb-3 *:pointer-events-auto">
-            {back ? <Link href={back} className="btn btn-corner pe-5"><ArrowLeft className="size-7" strokeWidth={2.6} /> {t("back")}</Link> : <span />}
+      {(back || action || main) && (
+        <div data-corners className={`pointer-events-none fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-20 m-0! ${main ? "bg-gradient-to-t from-background via-background/90 to-transparent pt-8" : ""}`}>
+          <div className={`mx-auto flex max-w-lg justify-between gap-2 px-4 pb-3 *:pointer-events-auto ${main ? "items-center" : "items-end"}`}>
+            {back ? <Link href={back} aria-label={t("back")} className={`btn btn-corner ${main ? "px-0" : "pe-5"}`}><ArrowLeft className="size-7" strokeWidth={2.6} /> {!main && t("back")}</Link> : !main && <span />}
+            {main}
             {action}
           </div>
         </div>

@@ -13,7 +13,6 @@ import { useT, type Key } from "@/lib/i18n";
 import { LANGUAGES } from "@/lib/languages";
 import { listModels } from "@/lib/openrouter";
 import { resolveSettings, type MnemonicMode, type Settings } from "@/lib/settings";
-import { supabase, must } from "@/lib/supabase";
 import type { Profile } from "@/lib/types";
 import type { VoiceChoice } from "@/lib/voices";
 
@@ -65,7 +64,7 @@ function Stepper({ value, min, max, onChange }: { value: number; min: number; ma
 /** Everything saves itself: there is no button to forget. */
 export default function SettingsPage() {
   const t = useT();
-  const { settings, saveSettings, profile, refreshProfile, langs } = useApp();
+  const { settings, saveSettings, profile, saveProfile, langs } = useApp();
   // Only what you touch here, so as not to undo what changes elsewhere.
   const [edits, setEdits] = useState<Partial<Settings>>({});
   const s = { ...settings, ...edits };
@@ -111,10 +110,7 @@ export default function SettingsPage() {
   const setModel = (k: keyof Models, v: string) => change({ models: { ...s.models, [k]: v } });
 
   const changeProfile = (next: Partial<Profile>) =>
-    run(async () => {
-      must(await supabase.from("profiles").update(next).eq("id", profile.id));
-      await refreshProfile();
-    });
+    run(() => saveProfile(next));
   const changeBase = (base_language: string) => changeProfile({ base_language });
   const changeConsent = (yes: boolean) => changeProfile(consent(yes));
 

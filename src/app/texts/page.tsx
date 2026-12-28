@@ -1,95 +1,33 @@
 "use client";
 
+import { useQuery } from "@tanstack/react-query";
 import { Check, Plus, Star } from "lucide-react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
 import { useApp } from "@/components/AppShell";
 import NoTexts from "@/components/NoTexts";
+import { StepRing } from "@/components/steps";
 import { ErrorNote, errText, Loading, MediaImage, TopBar } from "@/components/ui";
 import { useT } from "@/lib/i18n";
-import { useKept } from "@/lib/kept";
-import { textDir, type Langs } from "@/lib/languages";
-import { coverOf, FACE, isDone, loadPath, openStop, ownTexts, withPending, type Covered, type Steps, type Stop } from "@/lib/path";
-import { must } from "@/lib/supabase";
-import type { TextRow, TextStep } from "@/lib/types";
+import { textDir } from "@/lib/languages";
+import { FACE, isDone, ownQuery, type Mine } from "@/lib/path";
 
-type Mine = Pick<TextRow, "id" | "title" | "source_type" | "status"> & { steps: Steps; cover: string | null };
-
-async function loadTexts(langs: Langs): Promise<{ mine: Mine[]; stops: Stop[] }> {
-  const [own, path] = await Promise.all([
-    ownTexts().order("created_at", { ascending: false }),
-    loadPath(langs),
-  ]);
-  const rows = must(own) as (Omit<Mine, "steps" | "cover"> & Covered & { text_steps: { step: TextStep }[] })[];
-  return {
-    mine: rows.map(({ text_steps, sentences, ...x }) => ({ ...x, cover: coverOf({ sentences }), steps: withPending(x.id, text_steps.map((s) => s.step)) })),
-    stops: path.filter((s) => !s.own),
-  };
-}
-
-/** Yours first, then Gentag's. */
-export default function TextsPage() {
+/** What you have brought. Gentag's own texts are in the path. */
+export default function MinePage() {
   const t = useT();
-  const { userId, langs } = useApp();
-  const router = useRouter();
-  const { data, error, reload } = useKept(["texts", userId, langs.targetCode, langs.baseCode], () => loadTexts(langs));
-  const { mine, stops = [] } = data ?? {};
-  const [opening, setOpening] = useState(false);
-  const [failed, setFailed] = useState<string | null>(null);
-  const err = failed ?? (error && errText(error));
-
-  async function open(stop: Stop) {
-    setOpening(true);
-    setFailed(null);
-    try {
-      router.push(`/texts/${await openStop(stop, langs)}`);
-    } catch (e) {
-      setFailed(errText(e));
-      setOpening(false);
-    }
-  }
-
+  const { data: mine, error, refetch } = useQuery(ownQuery);
   return (
     <div className="space-y-5">
-      <TopBar title={t("nav.texts")} action={<Link href="/texts/new" className="btn btn-primary btn-corner size-16 px-0" aria-label={t("texts.add")}><Plus className="size-9" strokeWidth={3} /></Link>} />
-      <ErrorNote message={err} onRetry={() => { setFailed(null); reload(); }} />
-      {!mine && !err && <Loading />}
-      {mine?.length === 0 && !stops.length && (
-        <>
-          <NoTexts />
-          <Link href="/texts/new" className="btn btn-primary btn-big"><Plus className="size-7" strokeWidth={3} /> {t("texts.add")}</Link>
-        </>
-      )}
-      {!!mine?.length && (
-        <section className="space-y-3">
-          <h2 className="h2">{t("texts.mine")}</h2>
-          <Grid>
-            {mine.map((x) => (
-              <Link key={x.id} href={`/texts/${x.id}`}><Tile title={x.title} cover={x.cover} emoji={FACE[x.source_type]} steps={x.steps} /></Link>
-            ))}
-          </Grid>
-        </section>
-      )}
-      {!!stops.length && (
-        <section className="space-y-3">
-          {!!mine?.length && <h2 className="h2">Gentag</h2>}
-          <Grid>
-            {stops.map((s) => (
-              <button key={s.id} onClick={() => open(s)} disabled={opening} className="text-start">
-                <Tile title={s.title} sub={s.titles[langs.baseCode] ?? s.titles.en} cover={s.cover_path} emoji={s.emoji} steps={s.steps} />
-              </button>
-            ))}
-          </Grid>
-        </section>
-      )}
+      <TopBar title={t("nav.mine")} main={<Link href="/texts/new" className="btn btn-primary btn-big min-w-0 flex-1 text-xl"><Plus className="size-7" strokeWidth={3} /> {t("texts.add")}</Link>} />
+      {!mine && (error ? <ErrorNote message={errText(error)} onRetry={() => void refetch()} /> : <Loading />)}
+      {mine?.length === 0 && <NoTexts />}
+      <ul className="grid grid-cols-2 gap-x-3 gap-y-5">
+        {mine?.map((x) => <li key={x.id}><Link href={`/texts/${x.id}`}><Tile {...x} /></Link></li>)}
+      </ul>
     </div>
   );
 }
 
-const Grid = ({ children }: { children: React.ReactNode }) => <div className="grid grid-cols-2 gap-x-3 gap-y-5">{children}</div>;
-
-function Tile({ title, sub, cover, emoji, steps }: { title: string; sub?: string; cover?: string | null; emoji: string | null; steps: Steps }) {
+function Tile({ title, cover, source_type, steps }: Mine) {
   const { langs } = useApp();
   return (
     <span className="block space-y-1.5">
@@ -97,16 +35,14 @@ function Tile({ title, sub, cover, emoji, steps }: { title: string; sub?: string
         {cover ? (
           <MediaImage lazy path={cover} alt="" className="aspect-square w-full border-2 border-border bg-white" />
         ) : (
-          <span aria-hidden className="flex aspect-square w-full items-center justify-center rounded-2xl bg-accent-soft text-6xl">{emoji}</span>
+          <span aria-hidden className="flex aspect-square w-full items-center justify-center rounded-2xl bg-accent-soft text-6xl">{FACE[source_type]}</span>
         )}
-        {isDone(steps) && (
-          <span className={`absolute end-2 top-2 flex size-8 items-center justify-center rounded-full text-surface ${steps.recite ? "bg-recite" : "bg-accent"}`}>
-            {steps.recite ? <Star className="size-4 fill-current" /> : <Check className="size-5" strokeWidth={4} />}
-          </span>
-        )}
+        <span className="absolute end-2 top-2 flex size-11 items-center justify-center rounded-full bg-background">
+          <StepRing steps={steps} />
+          {isDone(steps) && (steps.recite ? <Star className="size-5 fill-current text-recite" /> : <Check className="size-5 text-accent" strokeWidth={4} />)}
+        </span>
       </span>
       <span lang={langs.targetCode} dir={textDir(langs.targetCode)} className="block font-extrabold leading-tight">{title}</span>
-      {sub && <span className="block text-sm leading-tight text-muted">{sub}</span>}
     </span>
   );
 }

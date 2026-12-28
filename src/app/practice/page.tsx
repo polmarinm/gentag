@@ -1,43 +1,34 @@
 "use client";
 
+import { useQuery } from "@tanstack/react-query";
 import { Feather, type LucideIcon } from "lucide-react";
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
 import { useApp } from "@/components/AppShell";
 import { STEP_LOOK } from "@/components/steps";
 import { ErrorNote, errText, TopBar } from "@/components/ui";
+import { keys } from "@/lib/cache";
 import { useT, type Key } from "@/lib/i18n";
 import { STEPS } from "@/lib/lesson";
-import { buildQueue } from "@/lib/srs";
+import { queueQuery } from "@/lib/srs";
 import { supabase, must } from "@/lib/supabase";
 import type { TextStep } from "@/lib/types";
 
 type Known = { id: string; text_steps: { step: TextStep; last_done_at: string }[] };
 
+const knownQuery = {
+  queryKey: keys.known,
+  queryFn: async () => must(await supabase.from("texts").select("id, text_steps(step, last_done_at)").not("first_studied_at", "is", null).limit(500)) as Known[],
+};
+
 /** To go your own way: each tile is one kind of practice with what you know. */
 export default function PracticePage() {
   const t = useT();
   const { settings } = useApp();
-  const [cards, setCards] = useState<number | null>(null);
-  const [known, setKnown] = useState<Known[]>([]);
-  const [err, setErr] = useState<string | null>(null);
-
-  const load = useCallback(async () => {
-    setErr(null);
-    try {
-      const [queue, texts] = await Promise.all([
-        buildQueue(settings),
-        supabase.from("texts").select("id, text_steps(step, last_done_at)").not("first_studied_at", "is", null).limit(500),
-      ]);
-      setCards(queue.due.length + queue.fresh.length);
-      setKnown(must(texts) as Known[]);
-    } catch (e) {
-      setErr(errText(e));
-    }
-  }, [settings]);
-  useEffect(() => {
-    void load();
-  }, [load]);
+  const queue = useQuery(queueQuery(settings));
+  const texts = useQuery(knownQuery);
+  const cards = queue.data && queue.data.due.length + queue.data.fresh.length;
+  const known = texts.data ?? [];
+  const failed = (!queue.data && queue.error) || (!texts.data && texts.error);
 
   /** The text you have gone longest without practising in this way. */
   function rusty(step: TextStep): string | null {
@@ -47,17 +38,17 @@ export default function PracticePage() {
 
   return (
     <div className="space-y-5">
-      <TopBar title={t("nav.practice")} />
-      <ErrorNote message={err} onRetry={load} />
+      <TopBar title={t("nav.practice")} back="/me" />
+      <ErrorNote message={failed ? errText(failed) : null} onRetry={() => { void queue.refetch(); void texts.refetch(); }} />
       <div className="grid grid-cols-2 gap-3">
-        <Tile {...STEP_LOOK.review} href={cards ? "/learn?only=review&from=/practice" : null} count={cards ?? undefined} />
+        <Tile {...STEP_LOOK.review} href={cards ? "/learn?only=review&from=/practice" : null} count={cards} />
         {STEPS.map((step) => {
           const id = rusty(step);
           return <Tile key={step} {...STEP_LOOK[step]} href={id && `/learn?text=${id}&step=${step}&from=/practice`} />;
         })}
         <Tile icon={Feather} label="practice.write" bg="bg-listen" href="/writing" wide />
       </div>
-      {!known.length && !err && <p className="text-center font-bold text-muted">{t("practice.empty")}</p>}
+      {texts.data && !known.length && <p className="text-center font-bold text-muted">{t("practice.empty")}</p>}
     </div>
   );
 }

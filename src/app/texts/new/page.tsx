@@ -1,13 +1,13 @@
 "use client";
 
-import { Camera, Check, Clapperboard, ClipboardPaste, FilePlus, RotateCcw, Route, type LucideIcon } from "lucide-react";
+import { Camera, Check, Clapperboard, ClipboardPaste, FilePlus, RotateCcw, type LucideIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useApp } from "@/components/AppShell";
 import Trim from "@/components/clip/Trim";
 import Working from "@/components/clip/Working";
 import { StillScreen } from "@/components/learn/parts";
-import { ErrorNote, errText, Loading, NATIVE, Switch, TopBar } from "@/components/ui";
+import { ErrorNote, errText, Loading, NATIVE, TopBar } from "@/components/ui";
 import { transcribePhoto } from "@/lib/ai";
 import { addClip, type Stage } from "@/lib/clip";
 import { shapeOf, type Piece, type Shape } from "@/lib/cut";
@@ -15,11 +15,11 @@ import { hasDraft, useDraft } from "@/lib/drafts";
 import { useT, type Key } from "@/lib/i18n";
 import { textDir } from "@/lib/languages";
 import { blobToDataUrl, shrink, uploadMedia } from "@/lib/media";
-import { notify } from "@/lib/notice";
-import { askForKey, findApiKey } from "@/lib/openrouter";
+import { askForKey } from "@/lib/openrouter";
+import { getReady } from "@/lib/ready";
 import { joinPath } from "@/lib/path";
 import { titleOf } from "@/lib/sentences";
-import { createText, prepareText } from "@/lib/texts";
+import { createText } from "@/lib/texts";
 import { track } from "@/lib/track";
 
 /** A recording on its way in: its file, an address to play it from, and what it is like. */
@@ -40,7 +40,6 @@ export default function NewTextPage() {
   const [recording, setRecording] = useState<Recording | null>(null);
   const [stage, setStage] = useState<Stage | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
-  const [addToPath, setAddToPath] = useState(true);
   const [err, setErr] = useState<string | null>(null);
 
   const url = useRef<string | null>(null);
@@ -109,14 +108,9 @@ export default function NewTextPage() {
       const text = await createText({ id: textId, title: title.trim() || titleOf(content), content, source: photo ? "photo" : "paste", mediaPath }, langs.targetCode);
       clearTitle();
       clearContent();
-      // The text is safe. Now, all it needs to be studied like Gentag's own;
-      // whatever fails can be completed from the text itself.
-      if (addToPath) await joinPath(text.id, langs, profile.path_start).catch(() => {});
-      if (await findApiKey()) {
-        setBusy(t("busy.preparing"));
-        const failed = await prepareText(text, settings, langs);
-        if (failed) notify(errText(failed));
-      }
+      // It is the next thing to do. What it still lacks arrives while it is already open.
+      void joinPath(text.id, langs, profile.path_start).catch(() => {});
+      void getReady(text, { userId, settings, langs });
       router.replace(`/texts/${text.id}`);
     } catch (e) {
       setErr(errText(e));
@@ -168,7 +162,6 @@ export default function NewTextPage() {
           <textarea {...NATIVE} className="input min-h-52 text-lg leading-8 [@media(max-height:700px)]:min-h-32" dir={textDir(langs.targetCode)} lang={langs.targetCode} value={content} onChange={(e) => setContent(e.target.value)}
             placeholder={t("new.pasteHere", { language: langs.targetNative })} aria-label={t("new.pasteHere", { language: langs.targetNative })} />
           <input className="input min-h-14 text-lg font-extrabold" value={title} onChange={(e) => setTitle(e.target.value)} placeholder={titleOf(content) || t("text.title")} aria-label={t("text.title")} />
-          <Switch on={addToPath} icon={Route} label={t("path.add")} onChange={setAddToPath} />
         </>
       )}
 

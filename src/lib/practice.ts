@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef } from "react";
 import { ActivityMeter } from "./activity";
+import { keys } from "./cache";
 import { localDay, type PracticeDay } from "./progress";
 import { supabase, must } from "./supabase";
 import { outbox } from "./sync";
@@ -85,3 +86,5 @@ export function usePractice(kind: PracticeKind, textId: string | null = null) {
 export async function loadPracticeDays(from: string | null = null): Promise<PracticeDay[]> {
   return must(await supabase.rpc("practice_days", { p_from: from })) as PracticeDay[];
 }
+
+export const daysQuery = { queryKey: keys.days, queryFn: () => loadPracticeDays() };

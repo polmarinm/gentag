@@ -1,6 +1,9 @@
 "use client";
 
-import { Activity, useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { Activity, useEffect, useMemo, useState } from "react";
+import { keys, optimistic, patchText } from "@/lib/cache";
+import { renewLine } from "@/lib/ready";
 import { useApp } from "@/components/AppShell";
 import { useSentencePlayer } from "@/components/text/useSentencePlayer";
 import { buildStep, type Exercise } from "@/lib/lesson";
@@ -9,8 +12,7 @@ import { savedPlace, savePlace } from "@/lib/place";
 import { usePractice } from "@/lib/practice";
 import type { Block } from "@/lib/session";
 import { prepare } from "@/lib/sound";
-import { getApiKey } from "@/lib/openrouter";
-import { editLine, inClip, isComplete, translateSentences, voiceSentence } from "@/lib/texts";
+import { editLine, isComplete, textQuery, withLine } from "@/lib/texts";
 import type { PracticeKind, TextStep } from "@/lib/types";
 import { takesOf } from "@/lib/voices";
 import { Gap, Order } from "./Build";
@@ -38,9 +40,10 @@ export default function StepBlock({ block, onProgress, onDone }: {
   /** `score`: how many were right the first time, from 0 to 1. */
   onDone: (score: number) => void;
 }) {
-  const { step, text, items, late } = block;
-  const [sentences, setSentences] = useState(text.sentences);
-  useEffect(() => late?.((voiced) => setSentences((all) => all.map((s) => (s.id === voiced.id ? voiced : s)))), [late]);
+  const { step, text, items } = block;
+  // Voices and translations that arrive meanwhile show as they come. The lines are always the ones it started with.
+  const { data: now } = useQuery({ ...textQuery(text.id), enabled: false });
+  const sentences = useMemo(() => text.sentences.map((s) => now?.sentences.find((x) => x.id === s.id) ?? s), [text, now]);
   const practice = usePractice(KIND[step], text.id);
   const { userId, settings, langs } = useApp();
   const { voices } = settings;
@@ -119,13 +122,11 @@ export default function StepBlock({ block, onProgress, onDone }: {
   async function fix(s: number, content: string) {
     player.stop();
     const { id } = sentences[s];
-    let line = (await editLine(text, id, content, langs.targetCode)).sentences.find((x) => x.id === id)!;
-    const show = () => setSentences((all) => all.map((x) => (x.id === id ? line : x)));
-    show();
-    if (!getApiKey()) return;
-    // What it means and how it sounds follow as they come; nobody waits for them.
-    void translateSentences([line], settings, langs).then(([done]) => { line = { ...line, translation: done.translation, reading: done.reading, emoji: done.emoji }; show(); }).catch(() => {});
-    if (!inClip(line)) void voiceSentence(userId, line, settings, langs.targetCode).then((voice) => { line = { ...line, ...voice }; show(); }).catch(() => {});
+    // Seen at once; what it means and how it sounds follow as they come, and nobody waits for them.
+    await optimistic([keys.text(text.id)], () => patchText(text.id, (x) => ({ ...x, sentences: withLine(x.sentences, id, content) })), async () => {
+      const saved = await editLine(text, id, content, langs.targetCode);
+      void renewLine(saved.sentences.find((x) => x.id === id), { userId, settings, langs });
+    });
   }
 
   function exercise({ e }: Turn) {

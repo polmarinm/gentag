@@ -1,9 +1,10 @@
 /** Gentag's texts and those of yours you want in between, in order, and how far you are in each. */
+import { cache, keys, recent } from "./cache";
 import { CORE_STEPS } from "./lesson";
 import type { Langs } from "./languages";
 import { supabase, must } from "./supabase";
 import { outbox } from "./sync";
-import type { CatalogText, TextSource, TextStep } from "./types";
+import type { CatalogText, TextRow, TextSource, TextStep } from "./types";
 
 export type Steps = Partial<Record<TextStep, true>>;
 export type Stop = Pick<CatalogText, "id" | "title" | "titles" | "level" | "position" | "cover_path" | "emoji"> & {
@@ -56,19 +57,20 @@ export function inOrder(stops: Stop[]): Stop[] {
   return stops.toSorted((a, b) => a.position - b.position).map((s) => ({ ...s, level: (level = s.own ? level : s.level) }));
 }
 
-/** Where a text of yours goes: right after the one you are on, and after those you had already put there. */
+/** Where a text of yours goes: it is the next thing you do, after those you had already brought. */
 export function nextPlace(stops: Pick<Stop, "position" | "own">[], at: number): number {
   if (at < 0) return (stops.at(-1)?.position ?? 0) + 1;
-  let last = at;
-  while (stops[last + 1]?.own) last++;
-  const after = stops[last + 1]?.position ?? stops[last].position + 2;
-  return (stops[last].position + after) / 2;
+  let next = at;
+  while (stops[next]?.own) next++;
+  const before = stops[next - 1]?.position ?? stops[next].position - 2;
+  return stops[next] ? (before + stops[next].position) / 2 : before + 1;
 }
 
 export async function joinPath(textId: string, langs: Langs, pathStart: number): Promise<number> {
-  const stops = await loadPath(langs);
+  const stops = await recent(pathQuery(langs), 0);
   const path_position = nextPlace(stops, currentStop(stops, pathStart));
   must(await supabase.from("texts").update({ path_position }).eq("id", textId));
+  void cache.invalidateQueries({ queryKey: keys.path });
   return path_position;
 }
 
@@ -83,11 +85,28 @@ export const isDone = (steps: Steps) => CORE_STEPS.every((s) => steps[s]);
 export const nextStep = (steps: Steps): TextStep | null => CORE_STEPS.find((s) => !steps[s]) ?? null;
 
 /** Where you are: the first text without its four steps. -1 when there are none left. */
-export function currentStop(stops: Pick<Stop, "position" | "steps">[], pathStart: number): number {
-  return stops.findIndex((s) => s.position >= pathStart && !isDone(s.steps));
+/** Those you brought always count, wherever your level made the path start. */
+export function currentStop(stops: Pick<Stop, "position" | "steps" | "own">[], pathStart: number): number {
+  return stops.findIndex((s) => (s.own || s.position >= pathStart) && !isDone(s.steps));
 }
 
 /** Your copy of the text, made the first time. */
 export async function openStop(stop: Pick<Stop, "id" | "textId">, langs: Langs): Promise<string> {
-  return stop.textId ?? must(await supabase.rpc("start_catalog_text", { p_catalog_text_id: stop.id, p_base: langs.baseCode }));
+  if (stop.textId) return stop.textId;
+  // Got ready while you were looking at the path, or asked for now: only once.
+  const textId = await recent({ queryKey: ["copy", stop.id], meta: { passing: true }, queryFn: async () => must(await supabase.rpc("start_catalog_text", { p_catalog_text_id: stop.id, p_base: langs.baseCode })) as string }, Infinity);
+  cache.setQueriesData<Stop[]>({ queryKey: keys.path }, (all) => all?.map((s) => (s.id === stop.id ? { ...s, textId } : s)));
+  return textId;
 }
+
+export const pathQuery = (langs: Langs) => ({ queryKey: [...keys.path, langs.targetCode], queryFn: () => loadPath(langs) });
+
+export type Mine = Pick<TextRow, "id" | "title" | "source_type" | "status"> & { steps: Steps; cover: string | null };
+/** What you have brought, the latest first. */
+export const ownQuery = {
+  queryKey: keys.own,
+  queryFn: async (): Promise<Mine[]> => {
+    const rows = must(await ownTexts().order("created_at", { ascending: false })) as (Omit<Mine, "steps" | "cover"> & Covered & { text_steps: { step: TextStep }[] })[];
+    return rows.map(({ text_steps, sentences, ...x }) => ({ ...x, cover: coverOf({ sentences }), steps: withPending(x.id, text_steps.map((s) => s.step)) }));
+  },
+};

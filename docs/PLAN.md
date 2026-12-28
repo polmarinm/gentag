@@ -51,11 +51,10 @@ Lo que hay que saber:
 
 ## Cómo será
 
-### Cuatro secciones, en una barra abajo
-- **Hoy.** El camino, el botón Empezar, tu racha y tu semana.
-- **Textos.** Los de Gentag y los tuyos, con un botón para añadir.
-- **Práctica.** Para ir por libre: repasar, escuchar, escribir, recitar.
-- **Yo.** Progreso, logros, objetivo, coach y ajustes.
+### Tres secciones, en una barra abajo *(eran cuatro hasta el 29 de diciembre)*
+- **Aprender.** El camino, tu racha, y un botón Empezar que dice qué toca.
+- **Lo mío.** Lo que has traído tú, con un botón para añadir.
+- **Yo.** Progreso, logros, objetivo, coach, ajustes y practicar más.
 
 ### El camino
 Una fila de paradas, como en Duolingo. Cada parada es un texto corto con cinco pasos de 2 a 4 minutos:
@@ -66,7 +65,7 @@ Una fila de paradas, como en Duolingo. Cada parada es un texto corto con cinco p
 4. **Escribe:** dictado. *(Repetir en voz alta se quitó el 28 de diciembre.)*
 5. **De memoria:** lo recitas entero. Este paso se puede dejar para más tarde sin bloquear el camino.
 
-Las tarjetas de repaso salen de los textos que ya has hecho. Tus propios textos entran en el camino con un botón y siguen los mismos pasos.
+Las palabras de cada texto se añaden solas y vuelven en los repasos. Tus propios textos entran solos en el camino, como lo siguiente que toca, y siguen los mismos pasos.
 
 ### Una sesión
 Pulsas Empezar y Gentag te da repaso o el paso siguiente: una sola cosa por sesión. Al acabar, celebración y «por hoy ya está». Cuántas tarjetas nuevas tocan lo calcula la app según tu objetivo; no es un ajuste.
@@ -220,6 +219,9 @@ Hecho:
 - [x] Recortar, ocultar subtítulos, comprimir en el móvil y revisar línea por línea.
 - [x] El clip en los ejercicios y en las tarjetas.
 - [x] Tarjetas: pregunta arriba, «Comprobar» y luego «No / Sí / Muy fácil».
+- [x] La clave de la IA va con la cuenta, cifrada: se conecta una vez y vale en todos los dispositivos.
+- [x] Nada espera: cada pantalla enseña al momento lo que ya sabía, los cambios se ven antes de guardarse y el paso siguiente está preparado.
+- [x] Todo más simple: tres secciones, un botón por pantalla que dice qué viene, y las palabras sin aprobarlas una a una.
 - [ ] Que alguien danés revise la transcripción de un clip. La referencia de las pruebas la hice yo.
 - [ ] Probar un vídeo grabado con un iPhone de verdad. Lo he probado en el simulador.
 

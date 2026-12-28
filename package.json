@@ -26,6 +26,8 @@
   "dependencies": {
     "@supabase/supabase-js": "^2.121.0",
     "@tanstack/react-query": "^5.109.0",
+    "@tanstack/react-query-persist-client": "^5.109.0",
+    "idb-keyval": "^6.3.0",
     "lucide-react": "^1.96.0",
     "mediabunny": "^1.66.8",
     "next": "16.5.3",

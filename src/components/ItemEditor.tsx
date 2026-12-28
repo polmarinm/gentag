@@ -4,17 +4,21 @@ import { AudioLines, ImagePlus, Lightbulb } from "lucide-react";
 import { useState } from "react";
 import { useApp } from "@/components/AppShell";
 import { AudioButton, ErrorNote, MediaImage, NATIVE, errText } from "@/components/ui";
+import { patchItem, stale } from "@/lib/cache";
 import { useDraft } from "@/lib/drafts";
-import { useT, type Key } from "@/lib/i18n";
+import { useT } from "@/lib/i18n";
 import { generateItemAudio, generateItemImage } from "@/lib/items";
 import { removeMedia } from "@/lib/media";
-import { getApiKey } from "@/lib/openrouter";
+import { askForKey, getApiKey } from "@/lib/openrouter";
 import { supabase, must } from "@/lib/supabase";
 import type { Item } from "@/lib/types";
+
+type Making = "voice" | "meaning" | "mnemonic";
 
 /**
  * Edit a chunk and do the encoding work: write your own mnemonic, then let the
  * app render it (and a meaning image) in your image style, and voice the chunk.
+ * What you write shows at once; drawings and voices are made while you go on.
  */
 export default function ItemEditor({ item, onChange }: { item: Item; onChange: (i: Item) => void }) {
   const t = useT();
@@ -22,7 +26,7 @@ export default function ItemEditor({ item, onChange }: { item: Item; onChange: (
   const [draft, setDraft] = useState({ target: item.target, meaning: item.meaning });
   // The mnemonic is the part that takes effort: it survives closing the app.
   const [mnemonic, setMnemonic, mnemonicSaved] = useDraft(`mnemonic.${item.id}`, item.mnemonic ?? "");
-  const [busy, setBusy] = useState<Key | null>(null);
+  const [making, setMaking] = useState<Partial<Record<Making, true>>>({});
   const [err, setErr] = useState<string | null>(null);
 
   const dirty =
@@ -30,45 +34,59 @@ export default function ItemEditor({ item, onChange }: { item: Item; onChange: (
     draft.meaning !== item.meaning ||
     mnemonic !== (item.mnemonic ?? "");
 
-  async function reload() {
-    onChange(must(await supabase.from("items").select("*").eq("id", item.id).single()) as Item);
-  }
-
+  /** Shown now, saved behind. Returns the card as it will be, once it is saved. */
   async function save(): Promise<Item> {
+    if (!dirty) return item;
     // The old recording no longer says what the card says.
     const reworded = draft.target.trim() !== item.target;
-    const updated = must(
-      await supabase
-        .from("items")
-        .update({
-          target: draft.target.trim(),
-          meaning: draft.meaning.trim(),
-          mnemonic: mnemonic.trim() || null,
-          ...(reworded ? { audio_path: null, audio_path_2: null } : {}),
-        })
-        .eq("id", item.id)
-        .select()
-        .single(),
-    ) as Item;
-    mnemonicSaved(updated.mnemonic ?? "");
-    onChange(updated);
-    if (reworded) await removeMedia([item.audio_path, item.audio_path_2]);
-    return updated;
+    const fields = {
+      target: draft.target.trim(),
+      meaning: draft.meaning.trim(),
+      mnemonic: mnemonic.trim() || null,
+      ...(reworded ? { audio_path: null, audio_path_2: null } : {}),
+    };
+    const next = { ...item, ...fields };
+    onChange(next);
+    patchItem(item.id, fields);
+    try {
+      must(await supabase.from("items").update(fields).eq("id", item.id));
+    } catch (e) {
+      onChange(item);
+      patchItem(item.id, item);
+      throw e;
+    }
+    mnemonicSaved(fields.mnemonic ?? "");
+    stale(["queue"]);
+    if (reworded) void removeMedia([item.audio_path, item.audio_path_2]).catch(() => {});
+    return next;
   }
 
-  async function run(label: Key, fn: (fresh: Item) => Promise<unknown>) {
-    setBusy(label);
+  async function make(what: Making) {
+    if (!askForKey()) return;
     setErr(null);
+    setMaking((m) => ({ ...m, [what]: true }));
     try {
-      const fresh = dirty ? await save() : item;
-      await fn(fresh);
-      await reload();
+      const fresh = await save();
+      const made = what === "voice"
+        ? await generateItemAudio(userId, fresh, settings, langs.targetCode)
+        : { [what === "meaning" ? "image_path" : "mnemonic_image_path"]: await generateItemImage(userId, fresh, settings, what) };
+      onChange({ ...fresh, ...made });
+      stale(["queue"]);
     } catch (e) {
       setErr(errText(e));
     } finally {
-      setBusy(null);
+      setMaking((m) => ({ ...m, [what]: undefined }));
     }
   }
+
+  function keep() {
+    setErr(null);
+    save().then((i) => { if (!i.audio_path && getApiKey()) void make("voice"); }, (e) => setErr(errText(e)));
+  }
+
+  /** The place of a picture shows as soon as it is asked for. */
+  const drawing = (what: "meaning" | "mnemonic", path: string | null, alt: string) =>
+    making[what] ? <div role="status" aria-label={t("busy.drawing")} className="mx-auto flex size-48 animate-pulse items-center justify-center rounded-2xl bg-foreground/5 text-muted"><ImagePlus className="size-10" /></div> : <MediaImage path={path} alt={alt} className="mx-auto size-48" />;
 
   return (
     <div className="space-y-4">
@@ -83,28 +101,25 @@ export default function ItemEditor({ item, onChange }: { item: Item; onChange: (
         <h2 className="flex items-center gap-2 font-black"><Lightbulb className="size-6 text-recite" /> {t("mnemonic.title")}</h2>
         <p className="text-sm">{t("mnemonic.how", { word: draft.target, meaning: draft.meaning })}</p>
         <textarea className="input min-h-20" aria-label={t("mnemonic.title")} value={mnemonic} onChange={(e) => setMnemonic(e.target.value)} />
-        <MediaImage path={item.mnemonic_image_path} alt="" className="mx-auto size-48" />
-        <button className="btn w-full" disabled={!!busy || !mnemonic.trim()} onClick={() => run("busy.drawing", (i) => generateItemImage(userId, i, settings, "mnemonic"))}>
-          <ImagePlus className="size-5" /> {t(item.mnemonic_image_path ? "draw.again" : "draw")}
+        {drawing("mnemonic", item.mnemonic_image_path, "")}
+        <button className="btn w-full" disabled={making.mnemonic || !mnemonic.trim()} onClick={() => void make("mnemonic")}>
+          <ImagePlus className="size-5" /> {t(making.mnemonic ? "busy.drawing" : item.mnemonic_image_path ? "draw.again" : "draw")}
         </button>
       </section>
 
-      <button className="btn btn-primary btn-big" disabled={!dirty || !!busy} onClick={() => run("busy.saving", async (i) => { if (!i.audio_path && getApiKey()) await generateItemAudio(userId, i, settings, langs.targetCode); })}>
-        {t("save")}
-      </button>
-      {busy && <p role="status" className="text-center text-sm font-bold text-muted">{t(busy)}</p>}
+      <button className="btn btn-primary btn-big" disabled={!dirty || !draft.target.trim()} onClick={keep}>{t("save")}</button>
       <ErrorNote message={err} />
 
       <div className="flex items-center gap-2">
         <AudioButton of={item} />
-        <button className="btn flex-1" disabled={!!busy} onClick={() => run("busy.voice", (i) => generateItemAudio(userId, i, settings, langs.targetCode))}>
-          <AudioLines className="size-5" /> {t(item.audio_path ? "voice.again" : "voice.make")}
+        <button className="btn flex-1" disabled={making.voice} onClick={() => void make("voice")}>
+          <AudioLines className="size-5" /> {t(making.voice ? "busy.voice" : item.audio_path ? "voice.again" : "voice.make")}
         </button>
       </div>
-      <button className="btn w-full" disabled={!!busy} onClick={() => run("busy.drawing", (i) => generateItemImage(userId, i, settings, "meaning"))}>
-        <ImagePlus className="size-5" /> {t(item.image_path ? "draw.again" : "draw.meaning")}
+      <button className="btn w-full" disabled={making.meaning} onClick={() => void make("meaning")}>
+        <ImagePlus className="size-5" /> {t(making.meaning ? "busy.drawing" : item.image_path ? "draw.again" : "draw.meaning")}
       </button>
-      <MediaImage path={item.image_path} alt={item.meaning} className="mx-auto size-48" />
+      {drawing("meaning", item.image_path, item.meaning)}
     </div>
   );
 }

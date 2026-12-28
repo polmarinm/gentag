@@ -1,10 +1,11 @@
 import { removeMedia, shrink, uploadMedia } from "./media";
 import { findApiKey, generateImage } from "./openrouter";
 import { meaningImagePrompt, mnemonicImagePrompt } from "./ai";
+import { keys, patchItem, stale } from "./cache";
 import { cutReading } from "./reading";
 import { supabase, must } from "./supabase";
 import type { Settings } from "./settings";
-import type { Item, Sentence } from "./types";
+import type { CardRow, Item, Sentence } from "./types";
 import { eachOf, record } from "./voicing";
 
 /** Keep the same `id` when trying again: a chunk is saved only once. */
@@ -29,41 +30,32 @@ export function linkToSentences(chunks: NewChunk[], sentences: Sentence[]): NewC
   });
 }
 
-/**
- * Saves chunks as items with a recognition card each, then gives each its voice.
- * `failed` counts the ones left without it; voiceItems() tries again.
- */
-export async function createItems(
-  userId: string,
-  textId: string,
-  chunks: NewChunk[],
-  settings: Settings,
-  lang: string,
-  onProgress?: (done: number, total: number) => void,
-): Promise<{ items: Item[]; failed: number }> {
-  if (!chunks.length) return { items: [], failed: 0 };
+/** Saves chunks as items with a recognition card each. Their voices arrive later, on their own. */
+export async function createItems(userId: string, textId: string, chunks: NewChunk[], settings: Settings, lang: string): Promise<Item[]> {
+  if (!chunks.length) return [];
   const items = must(await supabase.rpc("save_items", { p_text_id: textId, p_items: chunks })) as Item[];
-  return { items, failed: (await findApiKey()) ? await voiceItems(userId, items, settings, lang, onProgress) : 0 };
+  stale(keys.items(textId), keys.queue);
+  void findApiKey().then((key) => (key ? voiceItems(userId, items, settings, lang) : 0));
+  return items;
 }
 
+export type ItemWithCards = Item & { cards: Pick<CardRow, "direction" | "state" | "lapses">[] };
+export const itemsQuery = (textId: string) => ({
+  queryKey: keys.items(textId),
+  queryFn: async () => must(await supabase.from("items").select("*, cards(direction, state, lapses)").eq("text_id", textId).order("position").order("created_at")) as ItemWithCards[],
+});
+
 /** Generates the audio that is missing. Returns how many are still without it. */
-export async function voiceItems(
-  userId: string,
-  items: Item[],
-  settings: Settings,
-  lang: string,
-  onProgress?: (done: number, total: number) => void,
-): Promise<number> {
+export async function voiceItems(userId: string, items: Item[], settings: Settings, lang: string): Promise<number> {
   const missing = items.filter((i) => !i.audio_path);
   let done = 0;
   let failed = 0;
-  onProgress?.(0, missing.length);
   await eachOf(missing, AT_ONCE, async (item) => {
     // If none of the first ones works, it is the key or the connection: the rest would fail too.
     if (failed >= AT_ONCE && !done) return void failed++;
     try {
       await generateItemAudio(userId, item, settings, lang);
-      onProgress?.(++done, missing.length);
+      done++;
     } catch {
       failed++;
     }
@@ -76,7 +68,9 @@ const AT_ONCE = 4;
 export async function generateItemAudio(userId: string, item: Item, settings: Settings, lang: string) {
   const recorded = await record(userId, item.target, settings, lang);
   must(await supabase.from("items").update(recorded).eq("id", item.id));
+  patchItem(item.id, recorded);
   await removeMedia([item.audio_path, item.audio_path_2]);
+  return recorded;
 }
 
 export async function generateItemImage(
@@ -94,6 +88,7 @@ export async function generateItemImage(
   const path = await uploadMedia(userId, "images", small.blob, small.ext);
   const field = which === "meaning" ? "image_path" : "mnemonic_image_path";
   must(await supabase.from("items").update({ [field]: path }).eq("id", item.id));
+  patchItem(item.id, { [field]: path });
   await removeMedia([which === "meaning" ? item.image_path : item.mnemonic_image_path]);
   return path;
 }

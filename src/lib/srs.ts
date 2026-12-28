@@ -1,4 +1,5 @@
 import { fsrs, generatorParameters, Rating, State, type Card, type Grade } from "ts-fsrs";
+import { cache, keys, stale } from "./cache";
 import { tr } from "./i18n";
 import { supabase, must } from "./supabase";
 import { outbox } from "./sync";
@@ -92,11 +93,15 @@ export function submitReview(row: CardRow, grade: Grade, durationMs: number, set
       p_unlock_production: unlocksProduction,
     },
   });
+  // Answered: it is not waiting any more.
+  const others = (list: QueueCard[]) => list.filter((c) => c.id !== row.id);
+  cache.setQueriesData<Queue>({ queryKey: keys.queue }, (q) => q && { due: others(q.due), fresh: others(q.fresh) });
   return { reviewId, next };
 }
 
 export function undoReview(reviewId: string) {
   // Still on the device: it never happened. Otherwise the database takes it back.
+  stale(keys.queue);
   if (outbox().cancel(reviewId)) return;
   outbox().add({ id: reviewId, type: "undo", args: { p_id: reviewId } });
 }
@@ -121,11 +126,14 @@ export async function newCardsDoneToday(): Promise<number> {
   return count ?? 0;
 }
 
+export type Queue = { due: QueueCard[]; fresh: QueueCard[] };
+export const queueQuery = ({ newCardsPerDay }: Pick<Settings, "newCardsPerDay">) => ({ queryKey: [...keys.queue, newCardsPerDay], queryFn: () => buildQueue({ newCardsPerDay }) });
+
 /**
  * Builds the review queue: due learning/review cards first, then new cards
  * (within today's limit, only from texts studied at least once, in the order studied).
  */
-export async function buildQueue(settings: Settings): Promise<{ due: QueueCard[]; fresh: QueueCard[] }> {
+export async function buildQueue(settings: Pick<Settings, "newCardsPerDay">): Promise<Queue> {
   // Answers still on the device would make their cards look unanswered: send them
   // first, without waiting forever. The ones that don't make it are left out below.
   await Promise.race([outbox().flush(), new Promise((r) => setTimeout(r, 4000))]);

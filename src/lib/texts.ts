@@ -1,10 +1,10 @@
 /** Loading, saving and voicing texts. */
 import { translateSegments } from "./ai";
-import { cardsDraft, suggestCards } from "./cards";
-import { leaveDraft } from "./drafts";
+import { cache, keys, patchSentence, patchStep, stale } from "./cache";
 import { tr } from "./i18n";
 import type { Langs } from "./languages";
 import { removeMedia } from "./media";
+import { withPending } from "./path";
 import { joinSentences, newSentence, reconcileSentences, splitSentences } from "./sentences";
 import type { Settings } from "./settings";
 import { supabase, must } from "./supabase";
@@ -18,6 +18,19 @@ export async function loadText(id: string): Promise<TextWithSentences> {
   );
   return row as TextWithSentences;
 }
+
+export const textQuery = (id: string) => ({ queryKey: keys.text(id), queryFn: () => loadText(id) });
+/** Just saved: what everyone sees is what the database has. */
+const again = async (id: string) => {
+  const text = await loadText(id);
+  cache.setQueryData(keys.text(id), text);
+  return text;
+};
+
+export const stepsQuery = (id: string) => ({
+  queryKey: keys.steps(id),
+  queryFn: async () => withPending(id, (must(await supabase.from("text_steps").select("step").eq("text_id", id)) as { step: TextStep }[]).map((s) => s.step)),
+});
 
 async function save(text: Record<string, unknown>, sentences: Sentence[], lang: string) {
   must(
@@ -55,7 +68,8 @@ export async function createText(
     sentences,
     lang,
   );
-  return loadText(t.id);
+  stale(keys.own);
+  return again(t.id);
 }
 
 /** Text with timed lines is edited line by line: one line, one subtitle. */
@@ -81,18 +95,22 @@ async function saveSentences(text: TextWithSentences, title: string, sentences: 
   // Written again as it was, it will need a new voice.
   for (const [key, job] of recording) void job.then((r) => gone.includes(r.audio_path) && recording.delete(key), () => {});
   await removeMedia(gone);
-  return loadText(text.id);
+  return again(text.id);
+}
+
+/** One line written again, or without it if nothing is left. What was said about the old one no longer holds. */
+export function withLine(sentences: Sentence[], id: string, content: string): Sentence[] {
+  const now = content.replace(/\s+/g, " ").trim();
+  return sentences
+    .flatMap((s): Sentence[] => (s.id !== id ? [s] : now ? [{ ...s, content: now, translation: null, reading: null, audio_path: null, audio_path_2: null, words: null, words_2: null }] : []))
+    .map((s, position) => ({ ...s, position }));
 }
 
 /** Corrects one line, or takes it out if there is nothing left of it. What was said about the old one no longer holds. */
 export async function editLine(text: TextWithSentences, id: string, content: string, lang: string): Promise<TextWithSentences> {
-  const now = content.replace(/\s+/g, " ").trim();
   // Voices may have arrived since it was loaded: what counts is what the database has.
   const latest = await loadText(text.id);
-  const sentences = latest.sentences.flatMap((s): Sentence[] =>
-    s.id !== id ? [s] : now ? [{ ...s, content: now, translation: null, reading: null, audio_path: null, audio_path_2: null, words: null, words_2: null }] : [],
-  );
-  return saveSentences(latest, latest.title, sentences.map((s, position) => ({ ...s, position })), lang);
+  return saveSentences(latest, latest.title, withLine(latest.sentences, id, content), lang);
 }
 
 /** What to show in the editor: one line per paragraph or subtitle. */
@@ -118,6 +136,7 @@ export function voiceSentence(userId: string, s: Sentence, settings: Settings, l
     const recorded = await record(userId, s.content, settings, lang, inClip(s));
     // Rewritten in the meantime, it would be the voice of something else.
     must(await supabase.from("sentences").update(recorded).eq("id", s.id).eq("content", s.content));
+    patchSentence(s, recorded);
     return recorded;
   })();
   recording.set(key, job);
@@ -154,20 +173,6 @@ export async function voiceSentences(
   return { failed, error };
 }
 
-/**
- * What a new text of yours needs to be studied like one of Gentag's: what it
- * means and some cards to choose from. Its voices, which take longer, are
- * recorded once it is open. What fails can be tried again later: it says why
- * there is no translation, or null if there is.
- */
-export async function prepareText(text: TextWithSentences, settings: Settings, langs: Langs): Promise<unknown> {
-  const [translated] = await Promise.allSettled([
-    translateSentences(text.sentences, settings, langs),
-    suggestCards(text, settings, langs).then((cards) => leaveDraft(cardsDraft(text.id), cards)),
-  ]);
-  return translated.status === "rejected" ? translated.reason : null;
-}
-
 /** Translates the sentences that lack a translation and saves them. */
 export async function translateSentences(sentences: Sentence[], settings: Settings, langs: Langs): Promise<Sentence[]> {
   const missing = sentences.filter((s) => !s.translation);
@@ -176,6 +181,8 @@ export async function translateSentences(sentences: Sentence[], settings: Settin
   if (out.length !== missing.length || out.some((x) => !x.translation)) throw new Error(tr("err.translation"));
   // A picture says it faster than words: until there is one, an emoji will do.
   const byId = new Map(missing.map((s, i) => [s.id, { translation: out[i].translation, emoji: s.emoji ?? (s.image_path ? null : out[i].emoji), reading: s.reading ?? out[i].reading }]));
+  // They are already here: they show now, and are saved meanwhile.
+  missing.forEach((s) => patchSentence(s, byId.get(s.id)!));
   await eachOf([...byId], 6, async ([id, fields]) => {
     must(await supabase.from("sentences").update(fields).eq("id", id));
   });
@@ -188,6 +195,7 @@ export const isComplete = (step: TextStep, score: number) => step !== "recite" |
 
 /** Marks a step as done, connection or not. */
 export function completeStep(textId: string, step: TextStep, score: number | null = null) {
+  patchStep(textId, step);
   outbox().add({
     id: crypto.randomUUID(),
     type: "step",

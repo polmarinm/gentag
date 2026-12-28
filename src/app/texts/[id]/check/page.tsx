@@ -10,14 +10,18 @@ import { Confetti } from "@/components/game";
 import { Arrow, Cue, Footer, Moves, SessionTop, Speakers, Stage, StillScreen, Watch } from "@/components/learn/parts";
 import { useSentencePlayer, type Player } from "@/components/text/useSentencePlayer";
 import { ErrorNote, errText, Loading, NATIVE } from "@/components/ui";
+import { cache, keys, optimistic, patchText } from "@/lib/cache";
 import { useT } from "@/lib/i18n";
 import { textDir } from "@/lib/languages";
 import { notify } from "@/lib/notice";
 import { getApiKey } from "@/lib/openrouter";
+import type { Mine } from "@/lib/path";
+import { getReady } from "@/lib/ready";
 import { supabase, must } from "@/lib/supabase";
-import { editLine, loadText, prepareText, translateSentences, voiceSentence } from "@/lib/texts";
+import { editLine, loadText, voiceSentence, withLine } from "@/lib/texts";
 import type { TextWithSentences } from "@/lib/types";
 
+type Saved = React.RefObject<Promise<unknown>>;
 const LOOK = { icon: ListChecks, label: "clip.check", color: "text-accent", bg: "bg-accent" } as const;
 
 /**
@@ -32,6 +36,8 @@ export default function CheckPage() {
   const [at, setAt] = useState(0);
   const [over, setOver] = useState(false);
   const [err, setErr] = useState<string | null>(null);
+  /** Lines being saved, one after the other: nobody waits for them, only what needs them all. */
+  const saved = useRef<Promise<unknown>>(Promise.resolve());
   const load = useCallback(() => {
     setErr(null);
     loadText(id).then(setText, (e) => setErr(errText(e)));
@@ -43,12 +49,12 @@ export default function CheckPage() {
   return (
     <StillScreen>
       <SessionTop look={LOOK} share={over ? 1 : (at + 1) / total} onClose={() => router.replace(`/texts/${id}`)} />
-      {over ? <Ready text={text} onBack={() => setOver(false)} /> : <Lines text={text} at={Math.min(at, total - 1)} onText={setText} onMove={setAt} onOver={() => setOver(true)} />}
+      {over ? <Ready text={text} savedRef={saved} onBack={() => setOver(false)} /> : <Lines text={text} savedRef={saved} at={Math.min(at, total - 1)} onText={setText} onMove={setAt} onOver={() => setOver(true)} />}
     </StillScreen>
   );
 }
 
-function Lines({ text, at, onText, onMove, onOver }: { text: TextWithSentences; at: number; onText: (t: TextWithSentences) => void; onMove: (at: number) => void; onOver: () => void }) {
+function Lines({ text, savedRef, at, onText, onMove, onOver }: { text: TextWithSentences; savedRef: Saved; at: number; onText: (t: TextWithSentences) => void; onMove: (at: number) => void; onOver: () => void }) {
   const t = useT();
   const { userId, settings, langs } = useApp();
   const { sentences } = text;
@@ -63,53 +69,51 @@ function Lines({ text, at, onText, onMove, onOver }: { text: TextWithSentences; 
   // The clear voice of this one and of the next, so that nobody has to wait for them.
   useEffect(() => {
     if (!getApiKey()) return;
-    for (const s of sentences.slice(at, at + 2)) void voiceSentence(userId, s, settings, langs.targetCode).catch(() => {});
-  }, [sentences, at, userId, settings, langs.targetCode]);
+    for (const s of sentences.slice(at, at + 2)) void savedRef.current.then(() => voiceSentence(userId, s, settings, langs.targetCode)).catch(() => {});
+  }, [sentences, savedRef, at, userId, settings, langs.targetCode]);
 
-  const saving = useRef<Promise<TextWithSentences | null> | null>(null);
-  /** Saves what has been changed in this line. Null if it couldn't. */
-  function commit(content = draft.content): Promise<TextWithSentences | null> {
-    if (saving.current) return saving.current;
-    if (content.trim() === sentence.content) return Promise.resolve(text);
+  /** What has been changed in this line shows at once and is saved behind. Returns the text as it is now. */
+  function commit(content = draft.content): TextWithSentences {
+    if (content.trim() === sentence.content) return text;
     setErr(null);
-    const job = editLine(text, sentence.id, content, langs.targetCode)
-      .then((saved) => {
-        onText(saved);
-        return saved;
-      })
-      .catch((e) => {
-        setErr(errText(e));
-        return null;
-      })
-      .finally(() => (saving.current = null));
-    return (saving.current = job);
+    const now = { ...text, sentences: withLine(sentences, sentence.id, content) };
+    if (!now.sentences.length) {
+      setErr(t("err.emptyText"));
+      return text;
+    }
+    const { id } = sentence;
+    onText(now);
+    patchText(text.id, () => now);
+    savedRef.current = savedRef.current.then(() => editLine(text, id, content, langs.targetCode)).catch(async (e) => {
+      // It is shown as it really was, and says why.
+      notify(errText(e));
+      await loadText(text.id).then(onText, () => {});
+    });
+    return now;
   }
-  async function go(to: number) {
+  function go(to: number) {
     player.stop();
-    const saved = await commit();
-    if (!saved) return;
-    if (to < saved.sentences.length) onMove(to);
+    if (to < commit().sentences.length) onMove(to);
     else onOver();
   }
-  async function remove() {
+  function remove() {
     player.stop();
-    const saved = await commit("");
-    if (saved && at >= saved.sentences.length) onOver();
+    if (at >= commit("").sentences.length) onOver();
   }
   /** What is heard is what is written now, not before touching it. */
   const listening = useMemo<Player>(() => ({
     ...player,
     play: async (...how) => {
-      if (saving.current) await saving.current;
+      if (how[2]?.clear) await savedRef.current;
       // The corrected line has to reach the player first.
       await new Promise((r) => setTimeout(r));
       return player.play(...how);
     },
-  }), [player]);
+  }), [player, savedRef]);
 
   const unsure = draft.content === sentence.content ? (sentence.words ?? []).filter((w) => w.unsure).map((w) => w.t.replace(/[^\p{L}\p{N}'’-]/gu, "")).filter(Boolean) : [];
   return (
-    <Moves value={{ back: at > 0 ? () => void go(at - 1) : null, skip: null }}>
+    <Moves value={{ back: at > 0 ? () => go(at - 1) : null, skip: null }}>
       <Stage ask="ask.same">
         <Watch>
           <Cue sentence={sentence} watch={{ s: at, player: listening }} />
@@ -136,33 +140,41 @@ function Lines({ text, at, onText, onMove, onOver }: { text: TextWithSentences; 
         <ErrorNote message={err} />
         {sentences.length > 1 && <button className="btn btn-ghost mx-auto group-data-[keyboard]/still:hidden" onClick={remove}><Trash2 className="size-5" /> {t("clip.remove")}</button>}
       </Stage>
-      <Footer onClick={() => void go(at + 1)} disabled={!draft.content.trim()} aside={<Arrow icon={ListChecks} label="clip.restFine" onClick={() => void go(sentences.length)} />} />
+      <Footer onClick={() => go(at + 1)} disabled={!draft.content.trim()} aside={<Arrow icon={ListChecks} label="clip.restFine" onClick={() => go(sentences.length)} />} />
     </Moves>
   );
 }
 
 /** It is done: watch it whole, give it a name and start. Meanwhile, its translation and its cards. */
-function Ready({ text, onBack }: { text: TextWithSentences; onBack: () => void }) {
+function Ready({ text, savedRef, onBack }: { text: TextWithSentences; savedRef: Saved; onBack: () => void }) {
   const t = useT();
   const router = useRouter();
-  const { settings, langs } = useApp();
+  const { userId, settings, langs } = useApp();
   const [title, setTitle] = useState(text.title);
-  const [waiting, setWaiting] = useState(false);
   const player = useSentencePlayer(text.sentences, text.media_path, { film: text.source_type === "video" });
-  const work = useRef<Promise<unknown> | null>(null);
   useEffect(() => {
-    if (work.current || !getApiKey()) return;
-    // One that had already been translated only lacks the lines corrected now, and has its cards.
-    const isNew = text.sentences.every((s) => !s.translation);
-    work.current = (isNew ? prepareText(text, settings, langs).then((e) => { if (e) throw e; }) : translateSentences(text.sentences, settings, langs)).catch((e) => notify(errText(e)));
-  }, [text, settings, langs]);
+    // Only once every line is in: what it means and its words come from what it says now.
+    void savedRef.current.then(() => loadText(text.id)).then((saved) => {
+      cache.setQueryData(keys.text(saved.id), saved);
+      return getReady(saved, { userId, settings, langs });
+    }).catch(() => {});
+  }, [text.id, savedRef, userId, settings, langs]);
 
   async function leave(to: string) {
     player.stop();
-    setWaiting(true);
     const name = title.trim();
-    if (name && name !== text.title) await Promise.resolve(supabase.from("texts").update({ title: name }).eq("id", text.id)).then(must).catch(() => {});
-    if (to.startsWith("/learn")) await work.current;
+    if (name && name !== text.title) {
+      const { id } = text;
+      optimistic([keys.text(id), keys.own, keys.path], () => {
+        patchText(id, (x) => ({ ...x, title: name }));
+        cache.setQueryData<Mine[]>(keys.own, (all) => all?.map((x) => (x.id === id ? { ...x, title: name } : x)));
+      }, async () => {
+        await savedRef.current;
+        must(await supabase.from("texts").update({ title: name }).eq("id", id));
+      }).catch((e) => notify(errText(e)));
+    }
+    // Almost always they already are.
+    await savedRef.current;
     router.replace(to);
   }
   const whole = () => (player.playing === null ? void player.play(0, text.sentences.length - 1) : player.stop());
@@ -176,7 +188,7 @@ function Ready({ text, onBack }: { text: TextWithSentences; onBack: () => void }
           <input className="input min-h-14 text-center text-xl font-extrabold" value={title} onChange={(e) => setTitle(e.target.value)} />
         </label>
       </Stage>
-      <Footer label={waiting ? "busy.preparing" : "start"} disabled={waiting} onClick={() => void leave(`/learn?text=${text.id}&step=listen&from=/texts/${text.id}`)}
+      <Footer label="start" onClick={() => void leave(`/learn?text=${text.id}&from=/texts/${text.id}`)}
         aside={<Arrow icon={LogOut} label="summary.later" onClick={() => void leave(`/texts/${text.id}`)} />} />
     </Moves>
   );

@@ -16,11 +16,14 @@ import ReviewBlock from "./ReviewBlock";
 import StepBlock from "./StepBlock";
 import Summary from "./Summary";
 
+/** The game as it was on Today is the one before this session. */
+const SEEN_MS = 10 * 60_000;
+
 /**
  * One sitting: some cards or one step of a text, never both, and how it went.
  * `home` is where it was started, and where closing it takes you.
  */
-export default function Session({ want, home, onAgain }: { want: Want; home: string; onAgain: (done: Block["kind"]) => void }) {
+export default function Session({ want, home, onAgain }: { want: Want; home: string; onAgain: (done: Block["kind"], more: string | null) => void }) {
   const t = useT();
   const router = useRouter();
   const { userId, settings, langs, profile } = useApp();
@@ -51,7 +54,7 @@ export default function Session({ want, home, onAgain }: { want: Want; home: str
     loaded.current = true;
     load();
     // Without it there is only less to celebrate.
-    loadGame(profile).then(setBefore, () => {});
+    loadGame(profile, SEEN_MS).then(setBefore, () => {});
   }, [load, profile]);
 
   const progress = useCallback((at: number, total: number, reached: number) => setPart({ at, total, reached }), []);
@@ -96,8 +99,8 @@ export default function Session({ want, home, onAgain }: { want: Want; home: str
         </Activity>
       )}
       {finished && (
-        <Summary before={before} score={block?.kind === "step" && block.step !== "listen" ? score : null} empty={!block} home={home}
-          onBack={block ? () => setOver(false) : null} onAgain={() => onAgain(block?.kind ?? "step")} />
+        <Summary before={before} score={block?.kind === "step" && block.step !== "listen" ? score : null} empty={!block} home={home} text={block?.kind === "step" && want.text ? block.text : null}
+          onBack={block ? () => setOver(false) : null} after={block?.kind === "review" ? "review" : undefined} onAgain={(more) => onAgain(block?.kind ?? "step", more)} />
       )}
       {leaving && (
         <Sheet onClose={() => setLeaving(false)} plain>

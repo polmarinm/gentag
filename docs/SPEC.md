@@ -66,6 +66,17 @@ The goal is not the perfect method for everyone, but a simple tool that implemen
 - **Security headers** (`next.config.ts`): the page can only talk to itself, the database and
   OpenRouter, so that a key kept in the browser has nowhere else to go.
 
+### Nothing waits
+
+- **Cache** (`src/lib/cache.ts`, TanStack Query): each screen shows at once what it already knew,
+  also from the last visit (IndexedDB), and asks the database behind. It is emptied on signing
+  out and with each new version of the app.
+- **Changes show first and are saved afterwards** (`optimistic`). What can't be saved goes back to how
+  it was, and says why. Changes of the profile go one after the other (`saveProfile` in `AppShell`).
+- **The next step is prepared before it is asked for** (`prepareNext` in `src/lib/session.ts`).
+- **What your own text lacks is made behind the scenes** (`src/lib/ready.ts`): translation, words and
+  voices, each shown as it arrives. A screen that needs a new kind of AI work should go through there.
+
 ### Working without a connection
 
 Two mechanisms, for two kinds of work:
@@ -76,12 +87,7 @@ Two mechanisms, for two kinds of work:
   functions ignore repeats, so resending is always safe. What the database refuses for
   good is set aside in `gentag.rejected.<user>`, never thrown away silently.
 - **Drafts** (`useDraft` in `src/lib/drafts.ts`): texts, writings, notes, mnemonics,
-  suggested chunks and coach messages stay on the device until they are saved.
-
-**Kept screens** (`useKept` in `src/lib/kept.ts`, with TanStack Query): Texts and Statistics show at
-once what they showed last, while the app is open, and refresh behind. Next.js already does it for
-the last few screens; this is for coming back after more of them. On trial: if it isn't noticed on
-the phone, it goes.
+  and coach messages stay on the device until they are saved.
 
 The last known profile is cached too, so the app opens without a connection. Reaching
 the page itself still needs one.
@@ -135,8 +141,8 @@ They save themselves as you touch them.
 
 ## 4. Features
 
-The app is made for a phone held in one hand: a bottom bar with four tabs (**Today**,
-**Texts**, **Practice**, **Me**), and one big button at the bottom of each exercise. On a
+The app is made for a phone held in one hand: a bottom bar with three tabs (**Learn**: the
+path; **Mine**: what you brought; **Me**), and one big button at the bottom of each exercise. On a
 computer it is the same column, centred, and the exercises also work with the keyboard.
 
 ### The first time
@@ -148,13 +154,12 @@ no; saying no changes nothing. No key is needed.
 
 ### Today
 The path of your language: real texts from the catalog, by level, each with a ring that
-shows its finished steps. **Start** always knows what comes next (`src/lib/session.ts`):
+shows its finished steps. **Start** always knows what comes next, and says it (`src/lib/session.ts`):
 up to 12 cards that are due or new, or the next step of the path: one kind of thing per
 session. It takes a few minutes and ends with three rings: minutes, exercises, and how many
 different kinds of exercise you did today. The path always ends in an invitation to add
-something of yours. A text of yours can join the path: it goes right after
-the one you are on. You can also open any text of the path, or skip it
-altogether from the other tabs.
+something of yours. What you add joins the path by itself and is the
+next thing to do; it can be taken out from its menu. You can also open any text of the path.
 
 ### The five steps of a text
 Every text, yours or Gentag's, is learned in the same steps. The exercises are made from
@@ -210,8 +215,9 @@ nothing can get out of step.
 - There are no lives and nothing is taken away.
 
 ### Cards
-- Catalog texts bring their cards. For your own, **the LLM proposes chunks** (stock
-  phrases, clauses, key words), skipping ones you already have; you tick, edit or drop them.
+- Catalog texts bring their cards. For your own, **the LLM picks chunks** (stock
+  phrases, clauses, key words), skipping ones you already have. They are added without asking;
+  you can add, edit or delete any. On screen they are called **words**, and their session, **review**.
 - Each item starts with a **recognition** card (target → meaning). When it's stable, a
   **production** card is added (meaning and picture → recall it → reveal).
 - **Review**: FSRS queue of due cards, then new ones (within the daily limit, only from
@@ -237,24 +243,23 @@ transcribes it), or bringing a **video** or an **audio**:
    some 16 MB in Safari, which only makes an older kind of video. What was cut off never leaves the phone.
 3. **Check it line by line**: the clip next to what was written, the original and a clear voice.
    The words the model was not sure of are pointed out. You can correct, remove, or say "All fine".
-4. Its cards, translation and pictures are prepared while you name it.
+4. Its words and translation are prepared while you name it, or while you are already learning it.
 
 Texts are split into sentences, and each one gets its own
 two voices (recordings use their own sound, and each sentence knows its place in it).
-The text is saved first; then come its translation, an emoji for each sentence and some
-cards to choose from. The voices arrive while you are already in it. If some fail, a button
-generates only the missing ones. A title is optional: without one, it is called by how it begins.
+The text is saved first and opens at once; its translation, an emoji for each sentence, its
+words and the voices arrive while you are already in it. What fails is tried again the next time. A title is optional: without one, it is called by how it begins.
 Editing a text keeps the voice and translation of every sentence you didn't touch.
 
-A text's page has its five steps, the whole text to play (also slowly, with or without
-translation) and its cards. Videos add **scene passes**: 1 no subtitles → 2 target-language
+A text's page has its steps, **one button that goes on with the next one**, the whole text to play
+(also slowly, with or without translation) and its words, folded. The rest is in its menu. Videos add **scene passes**: 1 no subtitles → 2 target-language
 subtitles → 3 base-language subtitles → 4 target-language subtitles. **Recite** records the
 whole text from memory and highlights missing or wrong words. Whoever listens can be wrong
 too: tap a word and it counts as right. At ≥95% accuracy you can mark
 the text **memorized**.
 
-### Practice
-For when you don't want the path: only cards, writing, or one of the five steps, with the
+### Extra practice
+In **Me**, for when you don't want the path: only cards, writing, or one of the five steps, with the
 text you have gone longest without practising that way.
 
 ### Writing

@@ -12,7 +12,7 @@ const ORIGIN = /^\/(practice|texts\/[\w-]+)$/;
 
 /**
  * /learn · /learn?only=review · /learn?text=<id>&step=listen, and &from=<page to go back to>.
- * &after=review when the cards have just been done.
+ * &after=review when the cards have just been done. Without a step, a text goes on with its next one.
  */
 export default function LearnPage() {
   const q = useSearchParams();
@@ -22,7 +22,7 @@ export default function LearnPage() {
     () => ({
       ...(only === "review" && { only }),
       ...(after === "review" && { after }),
-      ...(text && STEPS.includes(step as TextStep) && { text, step: step as TextStep }),
+      ...(text && { text, ...(STEPS.includes(step as TextStep) && { step: step as TextStep }) }),
     }),
     [text, step, only, after],
   );
@@ -32,9 +32,9 @@ export default function LearnPage() {
   useLayoutEffect(() => renew, [renew]);
   const router = useRouter();
   const now = q.toString();
-  // Whatever you chose yourself, from here on the path decides: cards and steps take turns.
-  const again = useCallback((done: Block["kind"]) => {
-    const next = new URLSearchParams({ ...(done === "review" && { after: "review" }), ...(home !== "/" && { from: home }) }).toString();
+  // Started from a text, it goes on with it while it lasts. If not, the path decides: words and steps take turns.
+  const again = useCallback((done: Block["kind"], more: string | null) => {
+    const next = new URLSearchParams({ ...(more && { text: more }), ...(done === "review" && { after: "review" }), ...(home !== "/" && { from: home }) }).toString();
     if (next === now) renew();
     else router.replace(next ? `/learn?${next}` : "/learn");
   }, [home, now, router, renew]);

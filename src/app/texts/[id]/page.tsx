@@ -1,154 +1,172 @@
 "use client";
 
-import { BookOpen, Check, ChevronRight, Clapperboard, EllipsisVertical, Layers, ListChecks, Mic, Pencil, Play, Route, Star, Trash2 } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import { Check, ChevronDown, Clapperboard, EllipsisVertical, Layers, ListChecks, Mic, Pencil, Play, RotateCcw, Route, Star, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { useApp } from "@/components/AppShell";
 import { STEP_LOOK } from "@/components/steps";
-import Chunks from "@/components/text/Chunks";
 import Credits from "@/components/text/Credits";
 import EditText from "@/components/text/EditText";
 import ReadListen from "@/components/text/ReadListen";
 import Recite from "@/components/text/Recite";
 import type { TextProps } from "@/components/text/props";
 import ScenePasses from "@/components/text/ScenePasses";
+import Words from "@/components/text/Words";
 import { ErrorNote, errText, Loading, Sheet, Switch, TopBar } from "@/components/ui";
-import { useT, type Key } from "@/lib/i18n";
-import { forget } from "@/lib/kept";
-import { STEPS } from "@/lib/lesson";
+import { cache, keys, optimistic, patchText, stale } from "@/lib/cache";
+import { useT } from "@/lib/i18n";
+import { itemsQuery } from "@/lib/items";
+import { CORE_STEPS } from "@/lib/lesson";
 import { removeMedia } from "@/lib/media";
-import { joinPath, nextStep, withPending, type Steps } from "@/lib/path";
+import { notify } from "@/lib/notice";
+import { joinPath, nextStep, type Mine, type Steps, type Stop } from "@/lib/path";
+import { getReady } from "@/lib/ready";
 import { supabase, must } from "@/lib/supabase";
-import { cardsDraft } from "@/lib/cards";
-import { hasDraft } from "@/lib/drafts";
-import { isRecording, loadText } from "@/lib/texts";
-import type { TextRow, TextStep, TextWithSentences } from "@/lib/types";
+import { isRecording, stepsQuery, textQuery } from "@/lib/texts";
+import type { TextRow, TextWithSentences } from "@/lib/types";
 
-type View = "text" | "cards" | "scene";
+/** What the list or the path already knew of it, while the rest arrives. */
+const knownTitle = (id: string) =>
+  cache.getQueryData<Mine[]>(keys.own)?.find((x) => x.id === id)?.title ??
+  cache.getQueriesData<Stop[]>({ queryKey: keys.path }).flatMap(([, stops]) => stops ?? []).find((s) => s.textId === id)?.title ?? "";
 
-/** One text: its five steps, and below everything it says. */
+/** One text: how far you are, one button to go on, and what it says. */
 export default function TextPage() {
   const t = useT();
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
-  const { langs, profile } = useApp();
-  const [text, setText] = useState<TextWithSentences | null>(null);
-  const [steps, setSteps] = useState<Steps>({});
-  const [view, setView] = useState<View>("text");
-  /** Suggested cards nobody has looked at yet. */
-  const [waiting, setWaiting] = useState(() => hasDraft(cardsDraft(id)));
-  const [open, setOpen] = useState<"menu" | "edit" | "recite" | null>(null);
+  const { userId, settings, langs, profile } = useApp();
+  const { data: text, error, refetch } = useQuery(textQuery(id));
+  const { data: steps = {} } = useQuery(stepsQuery(id));
+  const { data: items } = useQuery(itemsQuery(id));
+  const [words, setWords] = useState(false);
+  const [open, setOpen] = useState<"menu" | "edit" | "recite" | "scene" | null>(null);
   const [err, setErr] = useState<string | null>(null);
 
-  const load = useCallback(async () => {
-    setErr(null);
-    try {
-      const [loaded, done] = await Promise.all([loadText(id), supabase.from("text_steps").select("step").eq("text_id", id)]);
-      setText(loaded);
-      setSteps(withPending(id, (must(done) as { step: TextStep }[]).map((s) => s.step)));
-    } catch (e) {
-      setErr(errText(e));
-    }
-  }, [id]);
+  const loaded = !!text;
   useEffect(() => {
-    void load();
-  }, [load]);
+    const now = cache.getQueryData<TextWithSentences>(keys.text(id));
+    if (loaded && now) void getReady(now, { userId, settings, langs });
+  }, [loaded, id, userId, settings, langs]);
 
-  const update = useCallback<TextProps["update"]>((fields) => setText((x) => x && { ...x, ...(typeof fields === "function" ? fields(x) : fields) }), []);
-  async function patch(fields: Partial<TextRow>) {
-    must(await supabase.from("texts").update(fields).eq("id", id));
-    update(fields);
-  }
+  const update = useCallback<TextProps["update"]>((fields) => void patchText(id, (x) => ({ ...x, ...(typeof fields === "function" ? fields(x) : fields) })), [id]);
+  const patch = useCallback((fields: Partial<TextRow>) => optimistic([keys.text(id)], () => update(fields), async () => void must(await supabase.from("texts").update(fields).eq("id", id))), [id, update]);
 
-  async function remove() {
-    if (!text || !confirm(t("text.deleteAsk", { title: text.title }))) return;
-    try {
-      const items = must(await supabase.from("items").select("audio_path, audio_path_2, image_path, mnemonic_image_path").eq("text_id", id));
+  function remove(text: TextWithSentences) {
+    if (!confirm(t("text.deleteAsk", { title: text.title }))) return;
+    router.replace(text.catalog_text_id ? "/" : "/texts");
+    const gone = <S extends { id: string; own?: true }>(all: S[] | undefined) => all?.filter((s) => s.id !== id);
+    optimistic([keys.own, keys.path, keys.queue], () => {
+      cache.setQueryData<Mine[]>(keys.own, gone);
+      cache.setQueriesData<Stop[]>({ queryKey: keys.path }, (all) => gone(all)?.map((s) => (s.textId === id ? { ...s, textId: null, steps: {} } : s)));
+    }, async () => {
+      const cards = must(await supabase.from("items").select("audio_path, audio_path_2, image_path, mnemonic_image_path").eq("text_id", id));
       must(await supabase.from("texts").delete().eq("id", id));
-      forget("texts");
+      for (const queryKey of [["copy"], keys.text(id), keys.steps(id), keys.items(id)]) cache.removeQueries({ queryKey });
       await removeMedia([
         text.media_path,
         ...text.sentences.flatMap((s) => [s.audio_path, s.audio_path_2, s.image_path]),
-        ...(items ?? []).flatMap((i) => [i.audio_path, i.audio_path_2, i.image_path, i.mnemonic_image_path]),
-      ]);
-      router.replace("/texts");
-    } catch (e) {
-      setErr(errText(e));
-      setOpen(null);
-    }
+        ...(cards ?? []).flatMap((i) => [i.audio_path, i.audio_path_2, i.image_path, i.mnemonic_image_path]),
+      ]).catch(() => {});
+    }).catch((e) => notify(errText(e)));
   }
 
-  async function setInPath(yes: boolean) {
+  function setInPath(yes: boolean) {
     setErr(null);
-    try {
-      if (yes) update({ path_position: await joinPath(id, langs, profile.path_start) });
-      else await patch({ path_position: null });
-    } catch (e) {
-      setErr(errText(e));
-      setOpen(null);
-    }
+    const save = yes
+      // Where exactly comes from the path; that it is in it shows now.
+      ? optimistic([keys.text(id)], () => update({ path_position: 0 }), () => joinPath(id, langs, profile.path_start))
+      : patch({ path_position: null }).then(() => stale(keys.path));
+    save.catch((e) => { setErr(errText(e)); setOpen(null); });
   }
 
-  if (!text) return err ? <ErrorNote message={err} onRetry={load} /> : <Loading />;
-  const next = nextStep(steps);
-  const views: { id: View; icon: typeof Mic; label: Key }[] = [
-    { id: "text", icon: BookOpen, label: "text.text" },
-    ...(text.source_type === "video" ? [{ id: "scene" as const, icon: Clapperboard, label: "text.scene" as const }] : []),
-    { id: "cards", icon: Layers, label: "text.cards" },
-  ];
-
+  const menu = <button className="btn btn-corner px-0" onClick={() => setOpen("menu")} disabled={!text} aria-label={t("more")}><EllipsisVertical className="size-7" /></button>;
+  const back = text && !text.catalog_text_id ? "/texts" : "/";
   return (
     <div className="space-y-5">
-      <TopBar title={text.title} back="/texts" action={<button className="btn btn-corner px-0" onClick={() => setOpen("menu")} aria-label={t("more")}><EllipsisVertical className="size-7" /></button>} />
-      <ErrorNote message={err} />
+      <TopBar title={text?.title ?? knownTitle(id)} back={back} action={menu} main={<GoOn id={id} steps={steps} />} />
+      <ErrorNote message={err ?? (!text && error ? errText(error) : null)} onRetry={text ? undefined : () => void refetch()} />
 
-      <ol className="space-y-2">
-        {STEPS.map((step) => {
-          const { icon: Icon, label, bg } = STEP_LOOK[step];
-          const now = step === next;
-          return (
-            <li key={step}>
-              <Link href={`/learn?text=${id}&step=${step}&from=/texts/${id}`} aria-current={now ? "step" : undefined}
-                className={`btn w-full justify-start gap-3 px-3 py-2 text-base ${now ? "btn-primary min-h-16 text-lg" : ""}`}>
-                <span className={`flex size-10 items-center justify-center rounded-full text-white ${now ? "bg-black/20" : bg} ${!now && !steps[step] ? "opacity-50" : ""}`}><Icon className="size-6" /></span>
-                <span className="flex-1 text-start">{t(label)}</span>
-                {steps[step] ? (step === "recite" ? <Star className="size-6 fill-current text-recite" aria-label={t("done")} /> : <Check className="size-6 text-accent" strokeWidth={4} aria-label={t("done")} />) : now ? <Play className="size-6 fill-current" /> : <ChevronRight className="size-5 text-muted" />}
-              </Link>
-            </li>
-          );
-        })}
-      </ol>
+      <StepsRow id={id} steps={steps} />
+      {!text ? !error && <Loading /> : (
+        <>
+          <ReadListen text={text} update={update} patch={patch} />
+          <section className="panel p-0">
+            <button className="flex min-h-14 w-full items-center gap-3 px-4 text-start font-extrabold" onClick={() => setWords(!words)} aria-expanded={words}>
+              <Layers className="size-6 text-accent" /> <span className="flex-1">{t("text.words")}</span>
+              {!!items?.length && <span className="text-muted">{items.length}</span>}
+              <ChevronDown className={`size-5 text-muted transition ${words ? "rotate-180" : ""}`} />
+            </button>
+            {words && <div className="px-3 pb-3"><Words text={text} /></div>}
+          </section>
+          {text.catalog_text_id && <Credits id={text.catalog_text_id} />}
+        </>
+      )}
 
-      <div className="flex gap-2 rounded-2xl bg-border/50 p-1">
-        {views.map((v) => (
-          <button key={v.id} onClick={() => { setView(v.id); if (v.id === "cards") setWaiting(false); }} aria-pressed={view === v.id}
-            className={`flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl text-sm font-extrabold ${view === v.id ? "bg-surface text-accent shadow-sm" : "text-muted"}`}>
-            <v.icon className="size-5" /> {t(v.label)}
-            {v.id === "cards" && waiting && <span className="size-2.5 rounded-full bg-build" />}
-          </button>
-        ))}
-      </div>
-      {view === "text" && <ReadListen text={text} update={update} patch={patch} />}
-      {view === "scene" && <ScenePasses text={text} update={update} />}
-      {view === "cards" && <Chunks text={text} />}
-      {text.catalog_text_id && <Credits id={text.catalog_text_id} />}
-
-      {open && (
+      {open && text && (
         <Sheet onClose={() => setOpen(null)}>
           {open === "menu" && (
             <div className="grid grid-cols-1 gap-2">
+              {text.source_type === "video" && <button className="btn btn-big justify-start" onClick={() => setOpen("scene")}><Clapperboard className="size-6 text-listen" /> {t("text.scene")}</button>}
               <button className="btn btn-big justify-start" onClick={() => setOpen("recite")}><Mic className="size-6 text-recite" /> {t("text.reciteAll")}</button>
               {isRecording(text) && <Link href={`/texts/${id}/check`} className="btn btn-big justify-start"><ListChecks className="size-6" /> {t("clip.check")}</Link>}
               {!text.catalog_text_id && <button className="btn btn-big justify-start" onClick={() => setOpen("edit")}><Pencil className="size-6" /> {t("edit")}</button>}
               {!text.catalog_text_id && <Switch on={text.path_position !== null} icon={Route} label={t("path.add")} onChange={setInPath} />}
-              <button className="btn btn-big btn-danger justify-start" onClick={remove}><Trash2 className="size-6" /> {t("delete")}</button>
+              <button className="btn btn-big btn-danger justify-start" onClick={() => remove(text)}><Trash2 className="size-6" /> {t("delete")}</button>
             </div>
           )}
-          {open === "edit" && <EditText text={text} onSaved={setText} onClose={() => setOpen(null)} />}
+          {open === "scene" && <ScenePasses text={text} update={update} />}
+          {open === "edit" && <EditText text={text} onSaved={(saved) => { stale(keys.own, keys.path); void getReady(saved, { userId, settings, langs }); }} onClose={() => setOpen(null)} />}
           {open === "recite" && <Recite text={text} update={update} />}
         </Sheet>
       )}
     </div>
+  );
+}
+
+const learn = (id: string, step?: string) => `/learn?text=${id}${step ? `&step=${step}` : ""}&from=/texts/${id}`;
+
+/** The four steps, lit as they are done. Tapping one does it again. */
+function StepsRow({ id, steps }: { id: string; steps: Steps }) {
+  const t = useT();
+  const now = nextStep(steps);
+  return (
+    <ol className="grid grid-cols-4 gap-1">
+      {CORE_STEPS.map((step) => {
+        const { icon: Icon, label, bg } = STEP_LOOK[step];
+        const done = !!steps[step];
+        return (
+          <li key={step}>
+            <Link href={learn(id, step)} aria-current={step === now ? "step" : undefined} className="flex flex-col items-center gap-1 py-1 text-center">
+              <span className={`relative flex size-14 items-center justify-center rounded-full ${done || step === now ? `text-white ${bg}` : "bg-border text-muted"} ${step === now ? "outline-3 outline-offset-3 outline-accent" : ""}`}>
+                <Icon className="size-7" />
+                {done && <span className="absolute -bottom-1 -end-1 flex size-6 items-center justify-center rounded-full border-2 border-background bg-accent text-surface"><Check className="size-3.5" strokeWidth={5} aria-label={t("done")} /></span>}
+              </span>
+              <span className={`text-xs font-extrabold ${done || step === now ? "" : "text-muted"}`}>{t(label)}</span>
+            </Link>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+/** One button, that always knows what comes next in this text. */
+function GoOn({ id, steps }: { id: string; steps: Steps }) {
+  const t = useT();
+  const next = nextStep(steps);
+  const step = next ?? (steps.recite ? "listen" : "recite");
+  const { label, icon: Icon } = STEP_LOOK[step];
+  const again = !next && !!steps.recite;
+  return (
+    <Link href={learn(id, next ? undefined : step)} className="btn btn-primary btn-big min-h-18 min-w-0 flex-1 flex-col gap-0 text-xl">
+      <span className="flex items-center gap-2">
+        {again ? <RotateCcw className="size-6" /> : next ? <Play className="size-6 fill-current" /> : <Star className="size-6 fill-current" />}
+        {t(again ? "again" : steps.listen ? "continue" : "start")}
+      </span>
+      <span className="flex h-5 items-center gap-1.5 text-sm font-bold"><Icon className="size-4" strokeWidth={2.6} aria-hidden /> {t(label)}</span>
+    </Link>
   );
 }

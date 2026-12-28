@@ -61,13 +61,17 @@ export default function CoachPage() {
   async function say(content: string) {
     setBusy(true);
     setErr(null);
+    // Said at once. If it can't be saved, it goes back to the box.
+    const shown = { id: crypto.randomUUID(), role: "user", content, kind: "chat", proposals: null, created_at: new Date().toISOString() } satisfies CoachMessage;
+    const history = [...messages, shown];
+    setMessages(history);
+    clearInput();
     try {
-      const saved = must(await supabase.from("coach_messages").insert({ role: "user", content }).select().single()) as CoachMessage;
-      clearInput();
-      const history = [...messages, saved];
-      setMessages(history);
+      must(await supabase.from("coach_messages").insert({ id: shown.id, role: "user", content }));
       await reply("chat", history);
     } catch (e) {
+      setMessages(messages);
+      setInput(content);
       setErr(errText(e));
       setRetry(null); // still in the box: send it again
     } finally {
@@ -111,13 +115,15 @@ export default function CoachPage() {
 
   async function decide(msg: CoachMessage, index: number, accept: boolean) {
     setErr(null);
+    const p = msg.proposals![index];
+    const proposals: Proposal[] = msg.proposals!.map((x, i) => (i === index ? { ...x, status: accept ? "accepted" : "rejected" } : x));
+    const show = (list: Proposal[] | null) => setMessages((m) => m.map((x) => (x.id === msg.id ? { ...x, proposals: list } : x)));
+    show(proposals);
     try {
-      const p = msg.proposals![index];
       if (accept) await saveSettings(applySettingChange(settings, p.key, p.value));
-      const proposals = msg.proposals!.map((x, i) => (i === index ? { ...x, status: accept ? "accepted" : "rejected" } : x));
       must(await supabase.from("coach_messages").update({ proposals }).eq("id", msg.id));
-      setMessages((m) => m.map((x) => (x.id === msg.id ? { ...x, proposals: proposals as Proposal[] } : x)));
     } catch (e) {
+      show(msg.proposals);
       setErr(errText(e));
       setRetry(null);
     }

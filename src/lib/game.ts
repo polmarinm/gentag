@@ -2,15 +2,19 @@
  * Points, levels, rings and medals. Nothing here is stored: it is all worked
  * out from the days practised, so it can never disagree with them.
  */
-import { loadPracticeDays } from "./practice";
+import { keys, recent } from "./cache";
+import { daysQuery } from "./practice";
 import { computeStreak, localDay, type PracticeDay, type Streak } from "./progress";
 import { supabase, must } from "./supabase";
 import type { Profile } from "./types";
 
 export type Totals = { solid: number; by_heart: number; own_texts: number };
 
-export async function loadGame(learner: Learner): Promise<Game> {
-  const [days, totals] = await Promise.all([loadPracticeDays(), supabase.rpc("game_totals").then((r) => must(r) as Totals)]);
+export const totalsQuery = { queryKey: keys.totals, queryFn: async () => must(await supabase.rpc("game_totals")) as Totals };
+
+/** `maxAge`: how old it can be. With 0 it is asked again. */
+export async function loadGame(learner: Learner, maxAge = 0): Promise<Game> {
+  const [days, totals] = await Promise.all([recent(daysQuery, maxAge), recent(totalsQuery, maxAge)]);
   return gameOf(days, totals, localDay(), learner);
 }
 

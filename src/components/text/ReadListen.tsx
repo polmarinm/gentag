@@ -36,10 +36,11 @@ export default function ReadListen({ text, update, patch }: TextProps & {
   async function toggleTranslation() {
     if (showTranslation) return setShowTranslation(false);
     setErr(null);
+    setShowTranslation(true);
+    if (text.sentences.every((s) => s.translation)) return;
     setBusy(t("busy.translating"));
     try {
       update(merge(await translateSentences(text.sentences, settings, langs), "translation", "emoji", "reading"));
-      setShowTranslation(true);
     } catch (e) {
       setErr(errText(e));
     } finally {

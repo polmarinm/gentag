@@ -1,14 +1,15 @@
 "use client";
 
-import { BookOpen, CloudOff, Dumbbell, House, UserRound, type LucideIcon } from "lucide-react";
+import { QueryClientProvider } from "@tanstack/react-query";
+import { Clapperboard, CloudOff, House, UserRound, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { turnAway } from "@/lib/auth";
+import { cache, closeCache, openCache } from "@/lib/cache";
 import { needsConsent } from "@/lib/consent";
 import { forgetDrafts, useOnline } from "@/lib/drafts";
 import { langsOf, type Langs } from "@/lib/languages";
-import { forgetAll } from "@/lib/kept";
 import { setUiLanguage, useT, useUiLanguage, type Key } from "@/lib/i18n";
 import { setChimes, unlockChimes } from "@/lib/chimes";
 import { unlockSound } from "@/lib/sound";
@@ -29,6 +30,8 @@ type AppCtx = {
   settings: Settings;
   langs: Langs;
   refreshProfile: () => Promise<void>;
+  /** Shows the change at once and saves it. If it can't, it goes back and throws. */
+  saveProfile: (fields: Partial<Profile>) => Promise<void>;
   saveSettings: (s: Settings) => Promise<void>;
 };
 
@@ -51,10 +54,12 @@ const isStill = (pathname: string) => pathname.startsWith("/learn");
 
 const NAV: { href: string; label: Key; icon: LucideIcon; also?: string[] }[] = [
   { href: "/", label: "nav.today", icon: House },
-  { href: "/texts", label: "nav.texts", icon: BookOpen },
-  { href: "/practice", label: "nav.practice", icon: Dumbbell, also: ["/writing"] },
-  { href: "/me", label: "nav.me", icon: UserRound, also: ["/settings", "/coach", "/stats"] },
+  { href: "/texts", label: "nav.mine", icon: Clapperboard },
+  { href: "/me", label: "nav.me", icon: UserRound, also: ["/practice", "/writing", "/settings", "/coach", "/stats"] },
 ];
+
+/** Changes of the profile on their way: until the last one arrives, what the database says is already old. */
+const saving = { count: 0, last: Promise.resolve() };
 
 /** The last known profile, so the app opens (and stays open) without a connection. */
 const profileKey = (uid: string) => `gentag.profile.${uid}`;
@@ -69,6 +74,7 @@ function cachedProfile(uid: string): Profile | null {
 
 export async function signOut() {
   forgetDrafts();
+  await closeCache();
   setGift(null);
   await supabase.auth.signOut({ scope: "local" });
 }
@@ -81,6 +87,8 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   const [userId, setUserId] = useState<string | null | undefined>(undefined);
   const [rawProfile, setProfile] = useState<Profile | null>(null);
   const [failed, setFailed] = useState(false);
+  /** Whose things are already back from the device. */
+  const [opened, setOpened] = useState<string | null>(null);
 
   // Coming back to the app or renewing the session repeats these events with the
   // same person: that must change nothing on screen.
@@ -89,7 +97,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     const { data: sub } = supabase.auth.onAuthStateChange((event, s) => {
       if (s) setUserId(s.user.id);
       else if (event === "SIGNED_OUT") {
-        forgetAll();
+        void closeCache();
         setUserId(null);
       }
       // The link of "I forgot it" may leave them on any page.
@@ -100,6 +108,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
   const loadProfile = useCallback(async (uid: string) => {
     setFailed(false);
+    const { last } = saving;
     const { data, error } = await supabase.from("profiles").select("*").eq("id", uid).maybeSingle();
     if (error) return setFailed(true); // keep whatever we had
     // The account no longer exists, or the session is no longer valid: sign in
@@ -108,6 +117,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       turnAway("login.noProfile");
       return void supabase.auth.signOut({ scope: "local" });
     }
+    if (saving.count || saving.last !== last) return;
     // The same as the one kept on the device: nothing has to load again.
     setProfile((p) => (JSON.stringify(p) === JSON.stringify(data) ? p : (data as Profile)));
     try {
@@ -118,6 +128,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (!userId) return;
     openOutbox(userId);
+    void openCache(userId).then(() => setOpened(userId));
     keysOf(userId);
     syncApiKey(userId);
     setProfile((p) => (p?.id === userId ? p : cachedProfile(userId)));
@@ -192,21 +203,41 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     else if (needsSetup && !SETUP_ROUTES.includes(pathname)) router.replace("/setup");
   }, [userId, isPublic, isOpen, needsSetup, pathname, router]);
 
+  const saveProfile = useCallback(async (fields: Partial<Profile>) => {
+    if (!userId) return;
+    const before = rawProfile;
+    setProfile((p) => p && { ...p, ...fields });
+    const now = saving;
+    now.count++;
+    // One after the other, so that the last thing chosen is the one that stays.
+    const job = now.last.then(async () => {
+      const { error } = await supabase.from("profiles").update(fields).eq("id", userId);
+      if (error) throw new Error(error.message);
+    });
+    now.last = job.catch(() => {});
+    try {
+      await job;
+    } catch (e) {
+      setProfile(before);
+      throw e;
+    } finally {
+      // Once everything is in, or if something wasn't, what counts is what the database has.
+      if (!--now.count) await loadProfile(userId);
+    }
+  }, [userId, rawProfile, loadProfile]);
+
   const value = useMemo<AppCtx | null>(() => {
-    if (!userId || !profile) return null;
+    if (!userId || !profile || opened !== userId) return null;
     return {
       userId,
       profile,
       settings: resolveSettings(profile),
       langs: langsOf(profile.base_language, profile.target_language),
       refreshProfile: () => loadProfile(userId),
-      saveSettings: async (s: Settings) => {
-        const { error } = await supabase.from("profiles").update({ settings: settingsToSave(s, profile) }).eq("id", userId);
-        if (error) throw new Error(error.message);
-        await loadProfile(userId);
-      },
+      saveProfile,
+      saveSettings: (s: Settings) => saveProfile({ settings: settingsToSave(s, profile) }),
     };
-  }, [userId, profile, loadProfile]);
+  }, [userId, profile, opened, loadProfile, saveProfile]);
 
   if (isPublic || isOpen) return <>{children}</>;
   if (!value)
@@ -223,6 +254,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
   const full = FULL_SCREEN.some((r) => pathname.startsWith(r));
   return (
+    <QueryClientProvider client={cache}>
     <Ctx.Provider value={value}>
       {!isStill(pathname) && <SyncNotice />}
       <Notice />
@@ -232,7 +264,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       </main>
       {!full && (
         <nav className="in-[body:has([data-still])]:hidden fixed inset-x-0 bottom-0 z-30 border-t-2 border-border bg-background pb-[env(safe-area-inset-bottom)]">
-          <div className="mx-auto grid max-w-lg grid-cols-4">
+          <div className="mx-auto grid max-w-lg grid-cols-3">
             {NAV.map(({ href, label, icon: Icon, also = [] }) => {
               const active = href === "/" ? pathname === "/" : [href, ...also].some((r) => pathname.startsWith(r));
               return (
@@ -247,6 +279,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         </nav>
       )}
     </Ctx.Provider>
+    </QueryClientProvider>
   );
 }
 

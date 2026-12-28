@@ -10,10 +10,10 @@ import { useDraft } from "@/lib/drafts";
 import { shortDate, useT, type Key } from "@/lib/i18n";
 import { createItems, linkToSentences } from "@/lib/items";
 import { textDir } from "@/lib/languages";
-import { getApiKey } from "@/lib/openrouter";
+import { getReady } from "@/lib/ready";
 import { usePractice } from "@/lib/practice";
 import { supabase, must } from "@/lib/supabase";
-import { createText, voiceSentences } from "@/lib/texts";
+import { createText } from "@/lib/texts";
 import type { Reason } from "@/lib/types";
 
 const ANYONE = ["writing.p1", "writing.p2", "writing.p3", "writing.p4", "writing.p5", "writing.p6"] as const satisfies Key[];
@@ -122,9 +122,9 @@ export default function WritingPage() {
       const chunks = feedback.chunks.flatMap((c, i) =>
         kept[i]?.keep ? [{ id: kept[i].id, target: c.target, meaning: c.meaning, context: null, kind: "phrase" }] : [],
       );
-      const cards = await createItems(userId, text.id, linkToSentences(chunks, text.sentences), settings, langs.targetCode, (d, of) => setBusy(`${t("busy.voice")} ${d}/${of}`));
-      const voice = !getApiKey() ? { failed: 0 } : await voiceSentences(userId, text.sentences, settings, langs.targetCode, (_, d, of) => setBusy(`${t("busy.voice")} ${d}/${of}`));
-      if (cards.failed || voice.failed) setErr(t("err.noVoice", { n: cards.failed + voice.failed }));
+      await createItems(userId, text.id, linkToSentences(chunks, text.sentences), settings, langs.targetCode);
+      // Its voices arrive on their own.
+      void getReady(text, { userId, settings, langs });
       setSavedTextId(text.id);
     } catch (e) {
       setErr(errText(e));

@@ -1,13 +1,10 @@
-/** Cards the AI proposes for a text. The learner decides which ones stay. */
-import { suggestChunks, type ChunkSuggestion } from "./ai";
+/** The words worth keeping from a text of yours. */
+import { suggestChunks } from "./ai";
 import type { Langs } from "./languages";
+import type { NewChunk } from "./items";
 import type { Settings } from "./settings";
 import { supabase, must } from "./supabase";
 import type { TextWithSentences } from "./types";
-
-export type CardDraft = ChunkSuggestion & { id: string; keep: boolean };
-/** Where they wait: they cost money and time, so they are kept until you create or discard them. */
-export const cardsDraft = (textId: string) => `chunks.${textId}`;
 
 /** Chunks you already have, from any text, that appear in this one: they are skipped. */
 async function knownIn(content: string): Promise<string[]> {
@@ -21,7 +18,7 @@ async function knownIn(content: string): Promise<string[]> {
   }
 }
 
-export async function suggestCards(text: TextWithSentences, settings: Settings, langs: Langs): Promise<string> {
+export async function findWords(text: TextWithSentences, settings: Settings, langs: Langs): Promise<NewChunk[]> {
   const found = await suggestChunks(settings.models.chat, text.content, await knownIn(text.content), langs);
-  return JSON.stringify(found.map((c): CardDraft => ({ ...c, id: crypto.randomUUID(), keep: true })));
+  return found.map((c) => ({ ...c, id: crypto.randomUUID() }));
 }

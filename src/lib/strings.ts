@@ -7,12 +7,14 @@
  */
 export const STRINGS = {
   // ── Everywhere
-  "nav.today": ["Today", "Hoy"],
-  "nav.texts": ["Texts", "Textos"],
-  "nav.practice": ["Practice", "Practicar"],
+  "nav.today": ["Learn", "Aprender"],
+  "nav.mine": ["Mine", "Lo mío"],
+  "nav.practice": ["Extra practice", "Practicar más"],
   "nav.me": ["Me", "Yo"],
   start: ["Start", "Empezar"],
   continue: ["Continue", "Seguir"],
+  again: ["Do it again", "Otra vez"],
+  words: ["one word|{n} words", "una palabra|{n} palabras"],
   check: ["Check", "Comprobar"],
   show: ["Show", "Ver"],
   done: ["Done", "Listo"],
@@ -54,7 +56,6 @@ export const STRINGS = {
   "busy.drawing": ["Drawing…", "Dibujando…"],
   "busy.listening": ["Listening…", "Escuchando…"],
   "busy.photo": ["Reading the photo…", "Leyendo la foto…"],
-  "busy.preparing": ["Getting it ready…", "Preparándolo…"],
   "busy.uploading": ["Uploading…", "Subiendo…"],
   "busy.correcting": ["Correcting…", "Corrigiendo…"],
 
@@ -209,7 +210,7 @@ export const STRINGS = {
   "goal.day": ["{n} min a day", "{n} min al día"],
   level: ["Level {n}", "Nivel {n}"],
   "path.add": ["In my path", "En mi camino"],
-  "path.yours": ["Add your own text", "Añade un texto tuyo"],
+  "path.yours": ["Add something of yours", "Añade algo tuyo"],
   "path.none": ["Bring your first text: a song, a message, a page.", "Trae tu primer texto: una canción, un mensaje, una página."],
 
   // ── The steps
@@ -218,7 +219,7 @@ export const STRINGS = {
   "step.build": ["Build", "Construye"],
   "step.produce": ["Write", "Escribe"],
   "step.recite": ["By heart", "De memoria"],
-  "step.review": ["Cards", "Tarjetas"],
+  "step.review": ["Review", "Repaso"],
 
   "reading.aid": ["How it reads", "Cómo se lee"],
   "ask.hear": ["What do you hear?", "¿Qué oyes?"],
@@ -260,20 +261,23 @@ export const STRINGS = {
   "summary.nothing": ["You're up to date!", "¡Estás al día!"],
   "summary.first": ["first time right", "a la primera"],
   "summary.more": ["A bit more", "Un poco más"],
+  "summary.next": ["Next", "Ahora toca"],
   "summary.later": ["Later", "Luego"],
 
   // ── Texts
-  "texts.mine": ["Mine", "Míos"],
-  "texts.add": ["Add a text", "Añadir un texto"],
+  "texts.add": ["Add a video or text", "Añadir vídeo o texto"],
   "text.text": ["Text", "Texto"],
   "text.title": ["Title", "Título"],
-  "text.scene": ["Scene", "Escena"],
-  "text.cards": ["Cards", "Tarjetas"],
+  "text.scene": ["Watch the scene", "Ver la escena"],
+  "text.words": ["Words", "Palabras"],
+  "words.how": ["They come back by themselves, in your reviews.", "Vuelven solas, en tus repasos."],
+  "words.find": ["Find its words", "Buscar sus palabras"],
+  "words.add": ["Add word", "Añadir palabra"],
   "text.notes": ["My notes", "Mis notas"],
   "text.addVoice": ["Give a voice to the one missing|Give a voice to the {n} missing", "Poner voz a la que falta|Poner voz a las {n} que faltan"],
   "text.reciteAll": ["Say it all by heart", "Decirlo entero de memoria"],
   "text.editNote": ["Sentences you change get a new voice and translation. The rest stay as they are.", "Las frases que cambies tendrán voz y traducción nuevas. Las demás se quedan igual."],
-  "text.deleteAsk": ["Delete “{title}” with its cards and its progress?", "¿Borrar «{title}» con sus tarjetas y su progreso?"],
+  "text.deleteAsk": ["Delete “{title}” with its words and its progress?", "¿Borrar «{title}» con sus palabras y su progreso?"],
   "scene.none": ["No subtitles", "Sin subtítulos"],
   "scene.target": ["{target}", "{target}"],
   "scene.base": ["{base}", "{base}"],
@@ -317,10 +321,6 @@ export const STRINGS = {
   "clip.name": ["Give it a name", "Ponle nombre"],
 
   // ── Cards
-  "cards.none": ["No cards yet", "Aún no hay tarjetas"],
-  "cards.suggest": ["Suggest cards", "Proponer tarjetas"],
-  "cards.create": ["Add one|Add {n}", "Añadir una|Añadir {n}"],
-  "cards.add": ["Add card", "Añadir tarjeta"],
   "cards.hard": ["Keeps slipping", "Se resiste"],
   "card.recognition": ["Understand it", "Entenderla"],
   "card.production": ["Say it", "Decirla"],

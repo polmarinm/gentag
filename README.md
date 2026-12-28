@@ -66,7 +66,7 @@ The path, the exercises and the cards work without any AI. With your own
 - write down what is said in your videos and audios
 - correct what you write, and check what you recite
 - explain why something is said the way it is
-- translate and read aloud the texts you bring, and suggest cards for them
+- translate and read aloud the texts you bring, and pick their words for you
 - draw your memory tricks
 - look at your numbers and suggest changes, which you accept or not
 

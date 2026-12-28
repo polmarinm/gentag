@@ -1,56 +1,48 @@
 "use client";
 
+import { useQuery } from "@tanstack/react-query";
 import { Check, Flame, Play, Plus, Star } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useApp } from "@/components/AppShell";
+import NextUp from "@/components/NextUp";
 import NoTexts from "@/components/NoTexts";
 import { TodayRings } from "@/components/Rings";
 import { Level, StepRing } from "@/components/steps";
 import { ErrorNote, errText, Loading, MediaImage } from "@/components/ui";
 import { useT } from "@/lib/i18n";
-import { currentStop, isDone, loadPath, openStop, type Stop } from "@/lib/path";
-import { gameOf, type Game } from "@/lib/game";
-import { loadPracticeDays } from "@/lib/practice";
+import { currentStop, isDone, openStop, pathQuery, type Stop } from "@/lib/path";
+import { gameOf } from "@/lib/game";
+import { daysQuery } from "@/lib/practice";
 import { localDay } from "@/lib/progress";
-import { buildQueue } from "@/lib/srs";
+import { prepareNext, whatNext } from "@/lib/session";
+import { queueQuery } from "@/lib/srs";
 
 /** The medals are not on this page: what they need is not asked for. */
 const NO_TOTALS = { solid: 0, by_heart: 0, own_texts: 0 };
 
-/** The path, how the day is going, and one button. */
+/** The path, how the day is going, and one button that says what it does. */
 export default function TodayPage() {
   const t = useT();
-  const { profile, settings, langs } = useApp();
-  const [stops, setStops] = useState<Stop[] | null>(null);
+  const { userId, profile, settings, langs } = useApp();
+  const path = useQuery(pathQuery(langs));
+  const queue = useQuery(queueQuery(settings));
+  const days = useQuery(daysQuery);
+  const [failed, setErr] = useState<string | null>(null);
+  const stops = path.data;
+  const { streak, rings } = gameOf(days.data ?? [], NO_TOTALS, localDay(), profile);
+  const next = stops && queue.data ? whatNext(stops, queue.data, profile.path_start) : undefined;
   /** No texts and no cards: Start would lead nowhere. */
-  const [bare, setBare] = useState(false);
-  const [game, setGame] = useState<Game>(() => gameOf([], NO_TOTALS, localDay(), profile));
-  const [err, setErr] = useState<string | null>(null);
+  const bare = next === null && !stops?.length;
 
-  /** Changing language starts another load: the slower one must not have the last word. */
-  const turn = useRef(0);
-  const load = useCallback(async () => {
-    const mine = ++turn.current;
-    setErr(null);
-    try {
-      const [path, practised] = await Promise.all([loadPath(langs), loadPracticeDays()]);
-      const queue = path.length ? null : await buildQueue(settings);
-      if (mine !== turn.current) return;
-      setBare(!!queue && !queue.due.length && !queue.fresh.length);
-      setStops(path);
-      setGame(gameOf(practised, NO_TOTALS, localDay(), profile));
-    } catch (e) {
-      if (mine === turn.current) setErr(errText(e));
-    }
-  }, [langs, settings, profile]);
+  // The next step, ready before it is asked for.
   useEffect(() => {
-    void load();
-  }, [load]);
+    if (stops) void prepareNext(stops, { userId, settings, langs, pathStart: profile.path_start }).catch(() => {});
+  }, [stops, userId, settings, langs, profile.path_start]);
 
-  const { streak } = game;
-
+  // What is on screen is worth more than knowing that it couldn't be renewed.
+  const err = failed ?? (!stops && path.error ? errText(path.error) : null);
   return (
     <>
       <header className="sticky top-0 z-20 -mx-4 -mt-3 flex items-center justify-between bg-background px-4 pb-2 pt-3">
@@ -58,15 +50,15 @@ export default function TodayPage() {
           <Flame className={`size-8 ${streak.practisedToday ? "fill-current" : ""}`} /> {streak.current}
         </Link>
         <span className="text-xl font-black">{langs.targetCode ? <TargetName /> : "Gentag"}</span>
-        <TodayRings rings={game.rings} />
+        <TodayRings rings={rings} />
       </header>
 
-      <ErrorNote message={err} onRetry={load} />
+      <ErrorNote message={err} onRetry={() => { setErr(null); void path.refetch(); }} />
       {!stops ? !err && <Loading /> : stops.length ? <Path stops={stops} at={currentStop(stops, profile.path_start)} onError={setErr} /> : <NoTexts />}
 
       <div className="pointer-events-none fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-20 bg-gradient-to-t from-background via-background/90 to-transparent px-4 pb-3 pt-8">
-        <Link href={bare ? "/texts/new" : "/learn"} className="btn btn-primary btn-big pointer-events-auto mx-auto flex max-w-[30rem] text-xl">
-          {bare ? <><Plus className="size-7" strokeWidth={3} /> {t("texts.add")}</> : <><Play className="size-7 fill-current" /> {t("start")}</>}
+        <Link href={bare ? "/texts/new" : "/learn"} className="btn btn-primary btn-big pointer-events-auto mx-auto flex min-h-18 max-w-[30rem] flex-col gap-0 text-xl">
+          {bare ? <span className="flex items-center gap-2"><Plus className="size-7" strokeWidth={3} /> {t("texts.add")}</span> : <><span className="flex items-center gap-2"><Play className="size-6 fill-current" /> {t("start")}</span><NextUp next={next} /></>}
         </Link>
       </div>
     </>
