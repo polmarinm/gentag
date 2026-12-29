@@ -27,7 +27,7 @@ Y de **Anki**, el programa de tarjetas que usa mucha gente que aprende idiomas p
 |---|---|---|---|
 | 1 | **Primero entender.** Nunca se te pide nada con una frase que no sabes qué significa. | Los dos | A medias: podía faltar la traducción sin que la app lo dijera. Corregido el 29 de diciembre. |
 | 2 | **Textos reales**, nunca inventados por la IA. | Los dos | Sí |
-| 3 | **Empaparse.** Lo mismo vuelve muchas veces hasta que es tuyo. Cuándo vuelve lo deciden tus respuestas, no un número de días. | Ilis y Anki | A medias: las frases vuelven con sus tarjetas; el texto entero, no (5.1) |
+| 3 | **Empaparse.** Lo mismo vuelve muchas veces hasta que es tuyo. Cuándo vuelve lo deciden tus respuestas, no un número de días. | Ilis y Anki | Sí con las frases, que vuelven con sus tarjetas. El texto entero lo repites tú cuando quieras (5.1) |
 | 4 | **Las palabras salen de un texto que ya has visto.** También puedes añadir una suelta, si la eliges tú. | Los dos; la excepción, Pol | Sí |
 | 5 | **Repasar justo antes de olvidar.** | Taylor | Sí con las palabras; con los textos, no |
 | 6 | **Reconocer antes que producir.** Primero entiendes, luego lo dices, y escribir es lo último. | Los dos | Sí, desde el 29 de diciembre: escribir ya no lo pide el camino |
@@ -55,7 +55,7 @@ Y de **Anki**, el programa de tarjetas que usa mucha gente que aprende idiomas p
 
 ## 5. Dónde se ha desviado Gentag
 
-1. **Falta empaparse, que es la mitad del método.** Cada texto se trabaja una vez y no vuelve. Vuelven sus palabras sueltas. Saberlo de memoria, que era la meta, quedó como un extra. *A medias: cuando ya sabes una palabra, su tarjeta te enseña la frase entera. Falta que vuelva el texto.*
+1. **Falta empaparse, que es la mitad del método.** Cada texto se trabaja una vez y no vuelve. Vuelven sus palabras sueltas. Saberlo de memoria, que era la meta, quedó como un extra. *A medias: cuando ya sabes una palabra, su tarjeta te enseña la frase entera. El texto entero no vuelve solo: Pol ha dicho que no el 29 de diciembre. Se puede repetir desde su página o en «Practicar más».*
 2. **El dictado llega demasiado pronto.** No es gramática, e Ilis lo hacía, pero con textos que ya había oído y leído decenas de veces. En Gentag es el cuarto paso, a los pocos minutos de oír la frase por primera vez, y sin él no se avanza. *Corregido: es opcional.*
 3. **La meta es hablar y nada te hace hablar.** El ejercicio de repetir en voz alta se quitó el 28 de diciembre. *Contestado: Pol ya repite lo que oye y no quiere un ejercicio para eso.*
 4. **Lo tuyo entra sin mirar el nivel.** Los primeros textos del camino tienen entre 14 y 45 palabras. Un clip de un minuto de una película tiene más de cien y se trata igual. *Corregido el 29 de diciembre: se parte en lecciones y empieza por las frases con menos palabras nuevas.*
@@ -149,4 +149,4 @@ En esas 11 no salían «él», «ella» ni «ellos», ni comer, beber, dormir o 
 
 ## 8. Lo que falta para seguir
 
-El método está construido, salvo una cosa: **que un texto entero vuelva** (5.1). Hoy vuelven sus frases, con las tarjetas. Cómo tiene que volver el texto es una decisión de Pol.
+Nada por construir. Lo siguiente es usarlo: la semana de uso de Pol dirá qué hay que cambiar.
