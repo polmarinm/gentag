@@ -222,7 +222,7 @@ Hecho:
 - [x] La clave de la IA va con la cuenta, cifrada: se conecta una vez y vale en todos los dispositivos.
 - [x] Nada espera: cada pantalla enseña al momento lo que ya sabía, los cambios se ven antes de guardarse y el paso siguiente está preparado.
 - [x] Todo más simple: tres secciones, un botón por pantalla que dice qué viene, y las palabras sin aprobarlas una a una.
-- [ ] **Primero, el método (29 de diciembre).** Pol quiere tener clara la estructura de caminos, textos, sesiones y palabras antes de seguir. El repaso y la propuesta están en [METHOD.md](METHOD.md); nada de la propuesta se hace hasta que Pol responda.
+- [ ] **Primero, el método (29 de diciembre).** Pol quiere tener clara la estructura de caminos, textos, sesiones y palabras antes de seguir. Pol ha contestado a la primera ronda. Lo decidido y la estructura que sale de ahí están en [METHOD.md](METHOD.md), partes 6 y 7; quedan las preguntas de la 8, y hasta entonces no se construye.
 - [x] En un clip, cada palabra suena como en la escena; ya no la lee una voz que la confundía con inglés. Y si falta la traducción, la app lo dice y la pide.
 - [ ] Que alguien danés revise la transcripción de un clip. La referencia de las pruebas la hice yo.
 - [ ] Probar un vídeo grabado con un iPhone de verdad. Lo he probado en el simulador.
