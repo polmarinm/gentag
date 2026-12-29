@@ -8,7 +8,7 @@
 import { QueryClient, type FetchQueryOptions, type Query, type QueryKey } from "@tanstack/react-query";
 import { persistQueryClientRestore, persistQueryClientSubscribe, type PersistedClient, type Persister } from "@tanstack/react-query-persist-client";
 import { del, get, set } from "idb-keyval";
-import type { Item, Sentence, TextStep, TextWithSentences } from "./types";
+import type { Item, Progress, Sentence, TextStep, TextWithSentences } from "./types";
 
 const KEEP_MS = 14 * 24 * 3600_000;
 /** Going back and forth between two tabs doesn't ask again. */
@@ -131,14 +131,18 @@ export const patchText = (id: string, change: (t: TextWithSentences) => TextWith
 export const patchSentence = ({ id, text_id, content }: Pick<Sentence, "id" | "text_id" | "content">, fields: Partial<Sentence>) =>
   patchText(text_id, (t) => ({ ...t, sentences: t.sentences.map((s) => (s.id === id && s.content === content ? { ...s, ...fields } : s)) }));
 
-type AnyStop = { id: string; textId?: string | null; steps: Partial<Record<TextStep, true>> };
+type AnyStop = { id: string; textId?: string | null; progress: Progress };
+
+/** `lesson` 0 is the text as a whole. */
+export const withStep = ({ whole, lessons }: Progress, step: TextStep, lesson: number): Progress =>
+  lesson ? { whole, lessons: lessons.map((l) => (l.n === lesson ? { ...l, steps: { ...l.steps, [step]: true } } : l)) } : { whole: { ...whole, [step]: true }, lessons };
 
 /** The step just finished, in the path, in your list and in the text itself. */
-export function patchStep(textId: string, step: TextStep) {
-  const add = <S extends AnyStop>(all: S[] | undefined) => all?.map((s) => ((s.textId ?? s.id) === textId ? { ...s, steps: { ...s.steps, [step]: true as const } } : s));
+export function patchStep(textId: string, step: TextStep, lesson: number) {
+  const add = <S extends AnyStop>(all: S[] | undefined) => all?.map((s) => ((s.textId ?? s.id) === textId ? { ...s, progress: withStep(s.progress, step, lesson) } : s));
   cache.setQueriesData<AnyStop[]>({ queryKey: keys.path }, add);
   cache.setQueriesData<AnyStop[]>({ queryKey: keys.own }, add);
-  cache.setQueryData<AnyStop["steps"]>(keys.steps(textId), (s) => s && { ...s, [step]: true });
+  cache.setQueryData<Progress>(keys.steps(textId), (p) => p && withStep(p, step, lesson));
 }
 
 export function patchItem(id: string, fields: Partial<Item>) {

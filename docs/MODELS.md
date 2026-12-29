@@ -124,6 +124,7 @@ voices it may set aside the most they could ever say, up to $0.15 for Kore and
 $0.10 for Puck, though a sentence costs a fraction of a cent. The voice request has
 no way to lower that. So when Kore doesn't fit the app tries Puck (in clips) and, in
 Danish, Grant, who is paid by the letter. What the AI writes is capped at 16,000 tokens.
+Recording the catalog needs a balance far above what it will cost, for the same reason: what is set aside for eight clips at once.
 
 This is the older comparison, which only measures whether the voice is understood:
 eight sentences and twelve lone words, transcribed by another model.

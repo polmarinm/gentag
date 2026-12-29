@@ -39,15 +39,18 @@ describe("what was already seen", () => {
 });
 
 it("a step finished shows in the path, in the list and in the text", () => {
-  cache.setQueryData([...keys.path, "da"], [{ id: "catalog", textId: "t", steps: {} }, { id: "u", textId: "u", steps: {} }]);
-  cache.setQueryData(keys.own, [{ id: "t", steps: { listen: true } }]);
-  cache.setQueryData(keys.steps("t"), { listen: true });
-  patchStep("t", "build");
-  expect(cache.getQueryData([...keys.path, "da"])).toEqual([{ id: "catalog", textId: "t", steps: { build: true } }, { id: "u", textId: "u", steps: {} }]);
-  expect(cache.getQueryData(keys.own)).toEqual([{ id: "t", steps: { listen: true, build: true } }]);
-  expect(cache.getQueryData(keys.steps("t"))).toEqual({ listen: true, build: true });
+  const of = (whole: object, ...lessons: object[]) => ({ whole, lessons: lessons.map((steps, i) => ({ n: i + 1, steps })) });
+  cache.setQueryData([...keys.path, "da"], [{ id: "catalog", textId: "t", progress: of({}) }, { id: "u", textId: "u", progress: of({}) }]);
+  cache.setQueryData(keys.own, [{ id: "t", progress: of({ listen: true }) }]);
+  cache.setQueryData(keys.steps("t"), of({ listen: true }, {}, {}));
+  patchStep("t", "build", 0);
+  expect(cache.getQueryData([...keys.path, "da"])).toEqual([{ id: "catalog", textId: "t", progress: of({ build: true }) }, { id: "u", textId: "u", progress: of({}) }]);
+  expect(cache.getQueryData(keys.own)).toEqual([{ id: "t", progress: of({ listen: true, build: true }) }]);
+  expect(cache.getQueryData(keys.steps("t"))).toEqual(of({ listen: true, build: true }, {}, {}));
+  patchStep("t", "listen", 2);
+  expect(cache.getQueryData(keys.steps("t"))).toEqual(of({ listen: true, build: true }, {}, { listen: true }));
   // One never asked for stays that way: half an answer would pass for a whole one.
-  patchStep("u", "build");
+  patchStep("u", "build", 0);
   expect(cache.getQueryData(keys.steps("u"))).toBeUndefined();
 });
 

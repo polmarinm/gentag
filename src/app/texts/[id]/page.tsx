@@ -1,12 +1,12 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { Check, ChevronDown, Clapperboard, EllipsisVertical, Layers, ListChecks, Pencil, Play, RotateCcw, Route, Star, Trash2 } from "lucide-react";
+import { Check, Clapperboard, EllipsisVertical, Layers, ListChecks, Pencil, Play, RotateCcw, Route, Star, Text as TextIcon, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useApp } from "@/components/AppShell";
-import { STEP_LOOK } from "@/components/steps";
+import { STEP_LOOK, StepRing } from "@/components/steps";
 import Credits from "@/components/text/Credits";
 import EditText from "@/components/text/EditText";
 import ReadListen from "@/components/text/ReadListen";
@@ -20,27 +20,28 @@ import { itemsQuery } from "@/lib/items";
 import { CORE_STEPS, EXTRA_STEPS } from "@/lib/lesson";
 import { removeMedia } from "@/lib/media";
 import { notify } from "@/lib/notice";
-import { nextStep, putInPath, type Mine, type Steps, type Stop } from "@/lib/path";
+import { complete, nextTurn, putInPath, stepsIn, type Mine, type Stop } from "@/lib/path";
 import { getReady } from "@/lib/ready";
 import { supabase, must } from "@/lib/supabase";
 import { isRecording, stepsQuery, textQuery } from "@/lib/texts";
-import type { TextRow, TextStep, TextWithSentences } from "@/lib/types";
+import type { Progress, TextRow, TextStep, TextWithSentences } from "@/lib/types";
 
 /** What the list or the path already knew of it, while the rest arrives. */
-const knownTitle = (id: string) =>
-  cache.getQueryData<Mine[]>(keys.own)?.find((x) => x.id === id)?.title ??
-  cache.getQueriesData<Stop[]>({ queryKey: keys.path }).flatMap(([, stops]) => stops ?? []).find((s) => s.textId === id)?.title ?? "";
+const known = (id: string): Pick<Stop, "title" | "progress"> | undefined =>
+  cache.getQueryData<Mine[]>(keys.own)?.find((x) => x.id === id) ??
+  cache.getQueriesData<Stop[]>({ queryKey: keys.path }).flatMap(([, stops]) => stops ?? []).find((s) => s.textId === id);
+const NOT_BEGUN: Progress = { whole: {}, lessons: [] };
 
-/** One text: how far you are, one button to go on, and what it says. */
+/** One text: how far you are, one button to go on, what it says and its cards. What is yours is put right here. */
 export default function TextPage() {
   const t = useT();
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
   const { userId, settings, langs } = useApp();
   const { data: text, error, refetch } = useQuery(textQuery(id));
-  const { data: steps = {} } = useQuery(stepsQuery(id));
+  const { data: progress = known(id)?.progress ?? NOT_BEGUN } = useQuery(stepsQuery(id));
   const { data: items } = useQuery(itemsQuery(id));
-  const [words, setWords] = useState(false);
+  const [cards, setCards] = useState(false);
   const [open, setOpen] = useState<"menu" | "edit" | "scene" | null>(null);
   const [err, setErr] = useState<string | null>(null);
 
@@ -59,7 +60,7 @@ export default function TextPage() {
     const gone = <S extends { id: string; own?: true }>(all: S[] | undefined) => all?.filter((s) => s.id !== id);
     optimistic([keys.own, keys.path, keys.queue], () => {
       cache.setQueryData<Mine[]>(keys.own, gone);
-      cache.setQueriesData<Stop[]>({ queryKey: keys.path }, (all) => gone(all)?.map((s) => (s.textId === id ? { ...s, textId: null, steps: {} } : s)));
+      cache.setQueriesData<Stop[]>({ queryKey: keys.path }, (all) => gone(all)?.map((s) => (s.textId === id ? { ...s, textId: null, progress: NOT_BEGUN } : s)));
     }, async () => {
       const cards = must(await supabase.from("items").select("audio_path, audio_path_2, image_path, mnemonic_image_path").eq("text_id", id));
       must(await supabase.from("texts").delete().eq("id", id));
@@ -81,21 +82,25 @@ export default function TextPage() {
   const back = text && !text.catalog_text_id ? "/texts" : "/";
   return (
     <div className="space-y-5">
-      <TopBar title={text?.title ?? knownTitle(id)} back={back} action={menu} main={<GoOn id={id} steps={steps} />} />
+      <TopBar title={text?.title ?? known(id)?.title ?? ""} back={back} action={menu} main={<GoOn id={id} progress={progress} />} />
       <ErrorNote message={err ?? (!text && error ? errText(error) : null)} onRetry={text ? undefined : () => void refetch()} />
 
-      <StepsRow id={id} steps={steps} />
+      {progress.lessons.length > 0 && <Lessons id={id} progress={progress} />}
+      <section>
+        {progress.lessons.length > 0 && <h2 className="label">{t("text.whole")}</h2>}
+        <StepsRow id={id} progress={progress} />
+      </section>
       {!text ? !error && <Loading /> : (
         <>
-          <ReadListen text={text} update={update} patch={patch} />
-          <section className="panel p-0">
-            <button className="flex min-h-14 w-full items-center gap-3 px-4 text-start font-extrabold" onClick={() => setWords(!words)} aria-expanded={words}>
-              <Layers className="size-6 text-accent" /> <span className="flex-1">{t("text.words")}</span>
-              {!!items?.length && <span className="text-muted">{items.length}</span>}
-              <ChevronDown className={`size-5 text-muted transition ${words ? "rotate-180" : ""}`} />
-            </button>
-            {words && <div className="px-3 pb-3"><Words text={text} /></div>}
-          </section>
+          <div role="tablist" className="grid grid-cols-2 gap-1 rounded-2xl bg-border/60 p-1">
+            {([[false, TextIcon, "text.text", null], [true, Layers, "nav.cards", items?.length]] as const).map(([which, Icon, name, n]) => (
+              <button key={name} role="tab" aria-selected={cards === which} onClick={() => setCards(which)}
+                className={`flex min-h-11 items-center justify-center gap-2 rounded-xl font-extrabold ${cards === which ? "bg-surface shadow-sm" : "text-muted"}`}>
+                <Icon className={`size-5 ${cards === which ? "text-accent" : ""}`} aria-hidden /> {t(name)} {!!n && <span className="text-sm text-muted">{n}</span>}
+              </button>
+            ))}
+          </div>
+          {cards ? <Words text={text} /> : <ReadListen text={text} update={update} patch={patch} />}
           {text.catalog_text_id && <Credits id={text.catalog_text_id} />}
         </>
       )}
@@ -119,12 +124,59 @@ export default function TextPage() {
   );
 }
 
-const learn = (id: string, step?: string) => `/learn?text=${id}${step ? `&step=${step}` : ""}&from=/texts/${id}`;
+const learn = (id: string, step?: string, lesson?: number) => `/learn?text=${id}${lesson ? `&lesson=${lesson}` : ""}${step ? `&step=${step}` : ""}&from=/texts/${id}`;
+
+/**
+ * What a long text of yours is cut into. The ones made so far open with a tap, and so
+ * does the next one, for whoever wants to jump ahead. The rest don't exist yet: they
+ * will be made with what you know by then.
+ */
+function Lessons({ id, progress }: { id: string; progress: Progress }) {
+  const t = useT();
+  const { lessons } = progress;
+  const now = nextTurn(progress)?.lesson;
+  const begun = lessons.findLastIndex((l) => Object.keys(l.steps).length > 0);
+  const open = Math.max(begun + 1, lessons.findIndex((l) => l.n === now));
+  const here = useRef<HTMLLIElement>(null);
+  // Only its own row moves: the page stays where it is.
+  useEffect(() => {
+    const [li, row] = [here.current, here.current?.parentElement];
+    if (li && row) row.scrollLeft = li.offsetLeft - row.offsetLeft - (row.clientWidth - li.clientWidth) / 2;
+  }, [now, lessons.length]);
+  return (
+    <section>
+      <h2 className="label">{t("lessons")}</h2>
+      <p className="mb-2 text-sm text-muted">{t("lessons.how")}</p>
+      <ol className="-mx-4 flex gap-3 overflow-x-auto px-4 py-2 [scrollbar-width:none]">
+        {lessons.map((l, i) => {
+          const { n } = l;
+          const steps = stepsIn(progress, l);
+          const done = complete(steps);
+          const face = (
+            <span className={`relative flex size-14 items-center justify-center rounded-full text-xl font-black ${n === now ? "outline-3 outline-offset-3 outline-accent" : ""} ${i > open ? "border-2 border-dashed border-muted/40 text-muted/60" : done ? "text-accent" : ""}`}>
+              {i <= open && <StepRing progress={{ whole: steps, lessons: [] }} />}
+              {done ? <Check className="size-6" strokeWidth={4} /> : i + 1}
+            </span>
+          );
+          const name = `${t("lesson.n", { n: i + 1 })}${done ? `, ${t("done")}` : ""}`;
+          return (
+            <li key={n} ref={n === now ? here : undefined} className="shrink-0">
+              {i > open ? <span role="img" aria-label={name}>{face}</span> : <Link href={learn(id, done ? "listen" : undefined, n)} aria-label={name} aria-current={n === now ? "step" : undefined}>{face}</Link>}
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  );
+}
 
 /** The steps, lit as they are done. Tapping one does it again. Behind the line, the ones nobody asks for. */
-function StepsRow({ id, steps }: { id: string; steps: Steps }) {
+function StepsRow({ id, progress }: { id: string; progress: Progress }) {
   const t = useT();
-  const now = nextStep(steps);
+  const steps = progress.whole;
+  const turn = nextTurn(progress);
+  // With lessons, nothing is asked for here: it is for whoever wants all of it at once.
+  const now = turn && !turn.lesson ? turn.step : null;
   const one = (step: TextStep, extra = false) => {
     const { icon: Icon, label, bg } = STEP_LOOK[step];
     const done = !!steps[step];
@@ -151,19 +203,21 @@ function StepsRow({ id, steps }: { id: string; steps: Steps }) {
 }
 
 /** One button, that always knows what comes next in this text. */
-function GoOn({ id, steps }: { id: string; steps: Steps }) {
+function GoOn({ id, progress }: { id: string; progress: Progress }) {
   const t = useT();
-  const next = nextStep(steps);
-  const step = next ?? (steps.recite ? "listen" : "recite");
+  const next = nextTurn(progress);
+  const steps = progress.whole;
+  const begun = !!steps.listen || progress.lessons.some((l) => l.steps.listen);
+  const step = next?.step ?? (steps.recite ? "listen" : "recite");
   const { label, icon: Icon } = STEP_LOOK[step];
   const again = !next && !!steps.recite;
   return (
     <Link href={learn(id, next ? undefined : step)} className="btn btn-primary btn-big min-h-18 min-w-0 flex-1 flex-col gap-0 text-xl">
       <span className="flex items-center gap-2">
         {again ? <RotateCcw className="size-6" /> : next ? <Play className="size-6 fill-current" /> : <Star className="size-6 fill-current" />}
-        {t(again ? "again" : steps.listen ? "continue" : "start")}
+        {t(again ? "again" : begun ? "continue" : "start")}
       </span>
-      <span className="flex h-5 items-center gap-1.5 text-sm font-bold"><Icon className="size-4" strokeWidth={2.6} aria-hidden /> {t(label)}</span>
+      <span className="flex h-5 items-center gap-1.5 text-sm font-bold"><Icon className="size-4" strokeWidth={2.6} aria-hidden /> {t(label)}{!!next?.lesson && <span> · {t("lesson.n", { n: next.at })}</span>}</span>
     </Link>
   );
 }

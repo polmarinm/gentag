@@ -2,8 +2,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { Activity, useEffect, useMemo, useState } from "react";
-import { keys, optimistic, patchText } from "@/lib/cache";
-import { renewLine } from "@/lib/ready";
+import { fixLine, type Fixed } from "@/lib/ready";
 import { useApp } from "@/components/AppShell";
 import { useSentencePlayer } from "@/components/text/useSentencePlayer";
 import { buildStep, type Exercise } from "@/lib/lesson";
@@ -12,7 +11,7 @@ import { savedPlace, savePlace } from "@/lib/place";
 import { usePractice } from "@/lib/practice";
 import type { Block } from "@/lib/session";
 import { prepare } from "@/lib/sound";
-import { editLine, isComplete, textQuery, withLine } from "@/lib/texts";
+import { isComplete, textQuery } from "@/lib/texts";
 import type { PracticeKind, TextStep } from "@/lib/types";
 import { takesOf } from "@/lib/voices";
 import { Gap, Order } from "./Build";
@@ -40,7 +39,7 @@ export default function StepBlock({ block, onProgress, onDone }: {
   /** `score`: how many were right the first time, from 0 to 1. */
   onDone: (score: number) => void;
 }) {
-  const { step, text, items } = block;
+  const { step, lesson, only, text, items } = block;
   // Voices and translations that arrive meanwhile show as they come. The lines are always the ones it started with.
   const { data: now } = useQuery({ ...textQuery(text.id), enabled: false });
   const sentences = useMemo(() => text.sentences.map((s) => now?.sentences.find((x) => x.id === s.id) ?? s), [text, now]);
@@ -48,9 +47,11 @@ export default function StepBlock({ block, onProgress, onDone }: {
   const { userId, settings, langs } = useApp();
   const { voices } = settings;
   const player = useSentencePlayer(sentences, text.media_path, { voices, film: text.source_type === "video", onPlaying: practice.handsFree });
+  /** Worth remembering where you were. A lesson is only a few sentences. */
+  const long = step === "listen" && !lesson;
   const [[plan, start]] = useState((): [Turn[], number] => {
-    const all = buildStep(step, sentences, langs.targetCode).map((e, i) => ({ id: `${i}`, e, tries: 0 }));
-    if (step !== "listen") return [all, 0];
+    const all = buildStep(step, sentences, langs.targetCode, Math.random, only).map((e, i) => ({ id: `${i}`, e, tries: 0 }));
+    if (!long) return [all, 0];
     const left = savedPlace(text.id, all.length);
     return [[...all.filter((_, i) => !left.includes(i)), ...left.map((i) => all[i])], all.length - left.length];
   });
@@ -89,7 +90,7 @@ export default function StepBlock({ block, onProgress, onDone }: {
     setFirst(Math.min(first, at - 1));
   }
 
-  const keepPlace = (list: Turn[], from: number) => step === "listen" && savePlace(text.id, list.slice(from).map((x) => x.e.s));
+  const keepPlace = (list: Turn[], from: number) => long && savePlace(text.id, list.slice(from).map((x) => x.e.s));
 
   /** Not now: it goes last. */
   function skip() {
@@ -119,18 +120,13 @@ export default function StepBlock({ block, onProgress, onDone }: {
     if (at + 1 >= next.length) finish(tally);
   }
 
-  async function fix(s: number, content: string) {
+  async function fix(s: number, line: Fixed) {
     player.stop();
-    const { id } = sentences[s];
-    // Seen at once; what it means and how it sounds follow as they come, and nobody waits for them.
-    await optimistic([keys.text(text.id)], () => patchText(text.id, (x) => ({ ...x, sentences: withLine(x.sentences, id, content) })), async () => {
-      const saved = await editLine(text, id, content, langs.targetCode);
-      void renewLine(saved.sentences.find((x) => x.id === id), { userId, settings, langs });
-    });
+    await fixLine(text, sentences[s].id, line, { userId, settings, langs });
   }
 
   function exercise({ e }: Turn) {
-    const props: ExerciseProps = { text: now ?? text, sentences, items, player, s: e.s, onNext: answered, onFix: text.catalog_text_id ? undefined : (content) => fix(e.s, content) };
+    const props: ExerciseProps = { text: now ?? text, sentences, items, player, s: e.s, onNext: answered, onFix: text.catalog_text_id ? undefined : (line) => fix(e.s, line) };
     switch (e.kind) {
       case "meet": return <Meet {...props} />;
       case "choose": return <Choose e={e} {...props} />;

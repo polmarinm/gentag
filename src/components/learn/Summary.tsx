@@ -13,16 +13,18 @@ import { cache, keys, stale } from "@/lib/cache";
 import { chime } from "@/lib/chimes";
 import { isFull, loadGame, newsSince, type Game } from "@/lib/game";
 import { useT } from "@/lib/i18n";
-import { nextStep, pathQuery } from "@/lib/path";
-import { prepareNext, whatNext, type Next } from "@/lib/session";
+import { nextTurn, pathQuery } from "@/lib/path";
+import { prepareNext, whatNext, type Block, type Next } from "@/lib/session";
 import { queueQuery } from "@/lib/srs";
 import { outbox } from "@/lib/sync";
 import { stepsQuery } from "@/lib/texts";
-import type { TextWithSentences } from "@/lib/types";
 import { Arrow, Footer, Moves, Stage } from "./parts";
 
+/** The text to go on with, and the lesson of it you are in: 0 when it is learned whole. */
+export type More = { text: string; lesson: number };
+
 /** How the day is going, what the session has won you, and one thing to do next. */
-export default function Summary({ before, score, empty, home, text, after, onBack, onAgain }: {
+export default function Summary({ before, score, empty, home, from, after, onBack, onAgain }: {
   /** The game when the session started. */
   before: Game | null;
   /** How many were right the first time, from 0 to 1, if there was something to get right. */
@@ -30,14 +32,14 @@ export default function Summary({ before, score, empty, home, text, after, onBac
   empty: boolean;
   /** Where the session was started. */
   home: string;
-  /** The text it was started from: it goes on with it until it is finished. */
-  text: TextWithSentences | null;
+  /** What has been done, if it was started from a text: it goes on with it until it is finished. */
+  from: Extract<Block, { kind: "step" }> | null;
   /** To the last card, in case it was a slip. */
   onBack: (() => void) | null;
   /** The words have just been done. */
   after?: "review";
-  /** `more`: the text to go on with, if there is any of it left. */
-  onAgain: (more: string | null) => void;
+  /** `more`: only if there is any of the text left. */
+  onAgain: (more: More | null) => void;
 }) {
   const t = useT();
   const router = useRouter();
@@ -64,9 +66,9 @@ export default function Summary({ before, score, empty, home, text, after, onBac
   // What comes next, already known and already on its way.
   const { data: stops } = useQuery(pathQuery(langs));
   const { data: queue } = useQuery({ ...queueQuery(settings), enabled: false });
-  const { data: steps } = useQuery({ ...stepsQuery(text?.id ?? ""), enabled: false });
-  const more = text && steps ? nextStep(steps) : null;
-  const next: Next | null = more && text ? { kind: "step", step: more, stop: { title: text.title } } : stops && queue ? whatNext(stops, queue, profile.path_start, { after }) : null;
+  const { data: progress } = useQuery({ ...stepsQuery(from?.text.id ?? ""), enabled: false });
+  const more = from && progress ? nextTurn(progress, from.lesson) : null;
+  const next: Next | null = more && from ? { kind: "step", ...more, stop: { title: from.text.title } } : stops && queue ? whatNext(stops, queue, profile.path_start, { after }) : null;
   useEffect(() => {
     if (stops) void prepareNext(stops, { userId, settings, langs, pathStart: profile.path_start }).catch(() => {});
   }, [stops, userId, settings, langs, profile.path_start]);
@@ -96,7 +98,7 @@ export default function Summary({ before, score, empty, home, text, after, onBac
   const enough = empty || (!!game && isFull(game.rings[0]));
   const streak = shown?.streak.current;
   const leave = () => router.replace(home);
-  const go = () => onAgain(more && text ? text.id : null);
+  const go = () => onAgain(more && from ? { text: from.text.id, lesson: more.lesson } : null);
   return (
     <Moves value={{ back: onBack, skip: null }}>
       {news?.allRings && <Confetti />}

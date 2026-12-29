@@ -3,14 +3,15 @@
  * voices. It is done behind the scenes, whenever the text is seen, and each thing
  * shows as it arrives (`cache.ts`). What fails is tried again the next time.
  */
-import { recent } from "./cache";
+import { keys, optimistic, patchText, recent, stale } from "./cache";
 import { findWords } from "./cards";
 import { createItems, itemsQuery, linkToSentences, voiceItems } from "./items";
 import type { Langs } from "./languages";
 import { notify } from "./notice";
 import { findApiKey } from "./openrouter";
 import type { Settings } from "./settings";
-import { hasSound, translateSentences, voiceSentence, voiceSentences } from "./texts";
+import { supabase, must } from "./supabase";
+import { editLine, hasSound, translateSentences, voiceSentence, voiceSentences, withLine } from "./texts";
 import type { Sentence, TextWithSentences } from "./types";
 
 export type Who = { userId: string; settings: Settings; langs: Langs };
@@ -72,6 +73,32 @@ export function getReady(text: TextWithSentences, who: Who): Promise<void> {
   })().finally(() => working.delete(text.id));
   working.set(text.id, job);
   return job;
+}
+
+export type Fixed = { content: string; translation: string };
+
+/**
+ * A line put right: what it says, what it means, or both; with nothing left of it, it
+ * goes. Seen at once: how it sounds and, unless you have written it, what it means
+ * follow as they come, and nobody waits for them.
+ */
+export async function fixLine(text: TextWithSentences, id: string, { content, translation }: Fixed, who: Who): Promise<void> {
+  const old = text.sentences.find((s) => s.id === id);
+  if (!old) return;
+  const means = translation.trim() || null;
+  const yours = means !== old.translation;
+  if (content.trim() === old.content) {
+    if (!yours) return;
+    return optimistic([keys.text(text.id)], () => patchText(text.id, (x) => ({ ...x, sentences: x.sentences.map((s) => (s.id === id ? { ...s, translation: means } : s)) })),
+      async () => void must(await supabase.from("sentences").update({ translation: means }).eq("id", id)));
+  }
+  const now = yours ? means : null;
+  await optimistic([keys.text(text.id)], () => patchText(text.id, (x) => ({ ...x, sentences: withLine(x.sentences, id, content, now) })), async () => {
+    const saved = await editLine(text, id, content, who.langs.targetCode, now);
+    void renewLine(saved.sentences.find((x) => x.id === id), who);
+  });
+  // One less may be one lesson less.
+  if (!content.trim()) stale(keys.own, keys.path, keys.steps(text.id));
 }
 
 /** A line written again needs its meaning and, if it doesn't sound in a clip, its voice. */

@@ -1,12 +1,13 @@
 /** Loading, saving and voicing texts. */
 import { translateSegments } from "./ai";
-import { cache, keys, patchSentence, patchStep, stale } from "./cache";
+import { cache, keys, patchSentence, patchStep, patchText, recent, stale } from "./cache";
 import { tr } from "./i18n";
 import type { Langs } from "./languages";
 import { removeMedia } from "./media";
-import { withPending } from "./path";
+import { DONE_OF_YOURS, progressOf, type Done } from "./path";
 import { joinSentences, newSentence, reconcileSentences, splitSentences } from "./sentences";
 import type { Settings } from "./settings";
+import { easiest, wordSet } from "./split";
 import { supabase, must } from "./supabase";
 import { outbox } from "./sync";
 import type { Sentence, TextSource, TextStep, TextWithSentences } from "./types";
@@ -29,8 +30,35 @@ const again = async (id: string) => {
 
 export const stepsQuery = (id: string) => ({
   queryKey: keys.steps(id),
-  queryFn: async () => withPending(id, (must(await supabase.from("text_steps").select("step").eq("text_id", id)) as { step: TextStep }[]).map((s) => s.step)),
+  queryFn: async () => {
+    const done = must(await supabase.from("texts").select(`catalog_text_id, ${DONE_OF_YOURS}`).eq("id", id).maybeSingle()) as (Required<Done> & { catalog_text_id: string | null }) | null;
+    // Gentag's own are always learned whole.
+    return progressOf(id, { text_steps: done?.text_steps ?? [], pieces: done?.catalog_text_id ? [] : done?.pieces });
+  },
 });
+
+/** The sentences of a lesson, as places in the text. */
+export const inLesson = ({ sentences }: Pick<TextWithSentences, "sentences">, lesson: number) => sentences.flatMap((s, i) => (s.lesson === lesson ? [i] : []));
+
+/** The text with that lesson made. It is made the first time it is needed, from what you know by then, and stays as it is. */
+export async function openLesson(text: TextWithSentences, lesson: number, lang: string): Promise<TextWithSentences> {
+  if (inLesson(text, lesson).length) return text;
+  // Got ready while you were looking at the path, or asked for now: only once.
+  const ids = await recent({ queryKey: ["lesson", text.id, lesson], meta: { passing: true }, queryFn: () => makeLesson(text.id, lesson, lang) }, Infinity);
+  const now = cache.getQueryData<TextWithSentences>(keys.text(text.id)) ?? text;
+  return { ...now, sentences: now.sentences.map((s) => (ids.includes(s.id) ? { ...s, lesson } : s)) };
+}
+
+async function makeLesson(textId: string, lesson: number, lang: string): Promise<string[]> {
+  // Another device may have made it already.
+  const [text, met] = await Promise.all([loadText(textId), supabase.rpc("words_met").then((r) => must(r) as string)]);
+  const already = inLesson(text, lesson).map((i) => text.sentences[i].id);
+  if (already.length) return already;
+  const ids = easiest(text.sentences, wordSet(met, lang), lang);
+  must(await supabase.from("sentences").update({ lesson }).in("id", ids).is("lesson", null));
+  patchText(textId, (t) => ({ ...t, sentences: t.sentences.map((s) => (ids.includes(s.id) ? { ...s, lesson } : s)) }));
+  return ids;
+}
 
 async function save(text: Record<string, unknown>, sentences: Sentence[], lang: string) {
   must(
@@ -98,19 +126,19 @@ async function saveSentences(text: TextWithSentences, title: string, sentences: 
   return again(text.id);
 }
 
-/** One line written again, or without it if nothing is left. What was said about the old one no longer holds. */
-export function withLine(sentences: Sentence[], id: string, content: string): Sentence[] {
+/** One line written again, or without it if nothing is left. What was said about the old one no longer holds. `translation`: what you say it means now. */
+export function withLine(sentences: Sentence[], id: string, content: string, translation: string | null = null): Sentence[] {
   const now = content.replace(/\s+/g, " ").trim();
   return sentences
-    .flatMap((s): Sentence[] => (s.id !== id ? [s] : now ? [{ ...s, content: now, translation: null, reading: null, audio_path: null, audio_path_2: null, words: null, words_2: null }] : []))
+    .flatMap((s): Sentence[] => (s.id !== id ? [s] : now ? [{ ...s, content: now, translation, reading: null, audio_path: null, audio_path_2: null, words: null, words_2: null }] : []))
     .map((s, position) => ({ ...s, position }));
 }
 
 /** Corrects one line, or takes it out if there is nothing left of it. What was said about the old one no longer holds. */
-export async function editLine(text: TextWithSentences, id: string, content: string, lang: string): Promise<TextWithSentences> {
+export async function editLine(text: TextWithSentences, id: string, content: string, lang: string, translation: string | null = null): Promise<TextWithSentences> {
   // Voices may have arrived since it was loaded: what counts is what the database has.
   const latest = await loadText(text.id);
-  return saveSentences(latest, latest.title, withLine(latest.sentences, id, content), lang);
+  return saveSentences(latest, latest.title, withLine(latest.sentences, id, content, translation), lang);
 }
 
 /** What to show in the editor: one line per paragraph or subtitle. */
@@ -193,12 +221,12 @@ export async function translateSentences(sentences: Sentence[], settings: Settin
 const BY_HEART = 0.9;
 export const isComplete = (step: TextStep, score: number) => step !== "recite" || score >= BY_HEART;
 
-/** Marks a step as done, connection or not. */
-export function completeStep(textId: string, step: TextStep, score: number | null = null) {
-  patchStep(textId, step);
+/** Marks a step as done, connection or not. `lesson` 0 is the text as a whole. */
+export function completeStep(textId: string, step: TextStep, score: number | null, lesson: number) {
+  patchStep(textId, step, lesson);
   outbox().add({
     id: crypto.randomUUID(),
     type: "step",
-    args: { p_text_id: textId, p_step: step, p_score: score, p_at: new Date().toISOString() },
+    args: { p_text_id: textId, p_step: step, p_score: score, p_at: new Date().toISOString(), p_lesson: lesson },
   });
 }

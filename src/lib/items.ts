@@ -55,10 +55,12 @@ export function strengthOf({ cards }: Pick<ItemWithCards, "cards">): { bars: 0 |
 }
 
 /** A word of the collection. `line`: the moment of its clip, if it comes from one. */
-export type Kept = ItemWithCards & { sentence: (Omit<Line, "media_path"> & { text: Pick<TextRow, "media_path"> }) | null; text: Pick<TextRow, "first_studied_at"> | null };
+export type Kept = ItemWithCards & { sentence: (Omit<Line, "media_path"> & { studied_at: string | null; text: Pick<TextRow, "media_path"> }) | null; text: Pick<TextRow, "first_studied_at"> | null };
+/** Its sentence has been practised: until then it waits with it. */
+const hasCome = (i: Kept) => !i.text_id || !!(i.sentence ?? { studied_at: i.text?.first_studied_at }).studied_at;
 const PAGE = 1000;
 
-/** Every word you are learning, the latest first: those of the texts you have studied and the loose ones. */
+/** Every word you are learning, the latest first: those of the sentences you have studied and the loose ones. */
 export const collectionQuery = {
   queryKey: keys.collection,
   queryFn: async (): Promise<Kept[]> => {
@@ -66,10 +68,10 @@ export const collectionQuery = {
     // The API never returns more at once.
     for (let from = 0; ; from += PAGE) {
       const page = must(await supabase.from("items")
-        .select("*, cards(direction, state, lapses), sentence:sentences(words, start_s, end_s, text:texts(media_path)), text:texts!items_text_id_fkey(first_studied_at)")
+        .select("*, cards(direction, state, lapses), sentence:sentences(words, start_s, end_s, studied_at, text:texts(media_path)), text:texts!items_text_id_fkey(first_studied_at)")
         .order("created_at", { ascending: false }).order("position").order("id").range(from, from + PAGE - 1)) as unknown as Kept[];
       all.push(...page);
-      if (page.length < PAGE) return all.filter((i) => !i.text_id || i.text?.first_studied_at);
+      if (page.length < PAGE) return all.filter(hasCome);
     }
   },
 };

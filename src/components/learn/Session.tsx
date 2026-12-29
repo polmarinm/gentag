@@ -17,7 +17,7 @@ import { track } from "@/lib/track";
 import { SessionTop, StillScreen } from "./parts";
 import ReviewBlock from "./ReviewBlock";
 import StepBlock from "./StepBlock";
-import Summary from "./Summary";
+import Summary, { type More } from "./Summary";
 
 /** The game as it was on Today is the one before this session. */
 const SEEN_MS = 10 * 60_000;
@@ -26,7 +26,7 @@ const SEEN_MS = 10 * 60_000;
  * One sitting: some cards or one step of a text, never both, and how it went.
  * `home` is where it was started, and where closing it takes you.
  */
-export default function Session({ want, home, onAgain }: { want: Want; home: string; onAgain: (done: Block["kind"], more: string | null) => void }) {
+export default function Session({ want, home, onAgain }: { want: Want; home: string; onAgain: (done: Block["kind"], more: More | null) => void }) {
   const t = useT();
   const router = useRouter();
   const { userId, settings, langs, profile, saveProfile } = useApp();
@@ -65,10 +65,10 @@ export default function Session({ want, home, onAgain }: { want: Want; home: str
   const stepDone = useCallback((result: number) => {
     // Going over it again changes nothing: it is already saved.
     if (block?.kind === "step" && score === null) {
-      const { step, text } = block;
+      const { step, lesson, text } = block;
       // Asked before it counts as done. Practising by kind of exercise is no way to choose a lesson.
       const jump = !EXTRA_STEPS.some((s) => s === step) && home !== "/practice" ? movedTo(cache.getQueryData<Stop[]>(pathQuery(langs).queryKey) ?? [], profile.path_start, text.id) : null;
-      if (isComplete(step, result)) completeStep(text.id, step, result);
+      if (isComplete(step, result)) completeStep(text.id, step, result, lesson);
       // The step is safe whatever happens; without a connection only the path stays where it was.
       if (jump !== null) void saveProfile({ path_start: jump }).catch(() => {});
       track("step_done", { step, score: result, text: text.catalog_text_id ?? "own" });
@@ -106,7 +106,7 @@ export default function Session({ want, home, onAgain }: { want: Want; home: str
         </Activity>
       )}
       {finished && (
-        <Summary before={before} score={block?.kind === "step" && block.step !== "listen" ? score : null} empty={!block} home={home} text={block?.kind === "step" && want.text ? block.text : null}
+        <Summary before={before} score={block?.kind === "step" && block.step !== "listen" ? score : null} empty={!block} home={home} from={block?.kind === "step" && want.text ? block : null}
           onBack={block ? () => setOver(false) : null} after={block?.kind === "review" ? "review" : undefined} onAgain={(more) => onAgain(block?.kind ?? "step", more)} />
       )}
       {leaving && (

@@ -13,11 +13,16 @@ import { queueQuery } from "@/lib/srs";
 import { supabase, must } from "@/lib/supabase";
 import type { TextStep } from "@/lib/types";
 
-type Known = { id: string; text_steps: { step: TextStep; last_done_at: string }[] };
+type Known = { id: string; text_steps: { step: TextStep; last_done_at: string }[]; waiting: { id: string }[] };
 
 const knownQuery = {
   queryKey: keys.known,
-  queryFn: async () => must(await supabase.from("texts").select("id, text_steps(step, last_done_at)").not("first_studied_at", "is", null).limit(500)) as Known[],
+  queryFn: async () => {
+    // With what you know: a long text you are half-way through still has sentences you haven't seen.
+    const begun = must(await supabase.from("texts").select("id, text_steps(step, last_done_at), waiting:sentences(id)").not("first_studied_at", "is", null)
+      .is("waiting.studied_at", null).limit(1, { referencedTable: "waiting" }).limit(500)) as Known[];
+    return begun.filter((x) => !x.waiting.length);
+  },
 };
 
 /** To go your own way: each tile is one kind of practice with what you know. */
@@ -33,7 +38,7 @@ export default function PracticePage() {
 
   /** The text you have gone longest without practising in this way. */
   function rusty(step: TextStep): string | null {
-    const last = (k: Known) => k.text_steps.find((s) => s.step === step)?.last_done_at ?? "";
+    const last = (k: Known) => k.text_steps.filter((s) => s.step === step).map((s) => s.last_done_at).sort().at(-1) ?? "";
     return [...known].sort((a, b) => last(a).localeCompare(last(b)))[0]?.id ?? null;
   }
 

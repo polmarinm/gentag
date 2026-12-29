@@ -107,7 +107,7 @@ function Path({ stops, at, onError }: { stops: Stop[]; at: number; onError: (m: 
   return (
     <ol className="flex flex-col items-center gap-5 pb-24 pt-6">
       {stops.map((stop, i) => {
-        const done = isDone(stop.steps);
+        const done = isDone(stop.progress);
         const now = i === at;
         const before = stops[i - 1];
         const newPart = before?.part !== stop.part;
@@ -150,7 +150,7 @@ function StopFace({ stop, state }: { stop: Stop; state: "done" | "now" | "open" 
   const size = state === "now" ? "size-32" : "size-24";
   return (
     <span className={`relative block ${size} ${state === "now" ? "animate-bob" : ""}`}>
-      <StepRing steps={stop.steps} />
+      <StepRing progress={stop.progress} />
       <span className={`absolute inset-[11%] overflow-hidden rounded-full border-b-4 border-black/10 bg-accent-soft ${state === "later" ? "opacity-45 grayscale" : ""}`}>
         {stop.cover_path ? (
           <MediaImage lazy path={stop.cover_path} alt="" className="h-full w-full rounded-none bg-white" />
@@ -159,8 +159,8 @@ function StopFace({ stop, state }: { stop: Stop; state: "done" | "now" | "open" 
         )}
       </span>
       {state === "done" && (
-        <span className={`absolute -end-1 bottom-0 flex size-9 items-center justify-center rounded-full border-4 border-background text-surface ${stop.steps.recite ? "bg-recite" : "bg-accent"}`}>
-          {stop.steps.recite ? <Star className="size-4 fill-current" /> : <Check className="size-5" strokeWidth={4} />}
+        <span className={`absolute -end-1 bottom-0 flex size-9 items-center justify-center rounded-full border-4 border-background text-surface ${stop.progress.whole.recite ? "bg-recite" : "bg-accent"}`}>
+          {stop.progress.whole.recite ? <Star className="size-4 fill-current" /> : <Check className="size-5" strokeWidth={4} />}
         </span>
       )}
       {state === "now" && (

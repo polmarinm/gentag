@@ -133,3 +133,43 @@ describe("complete_step", () => {
     expect(ok(await ana.db.rpc("complete_step", { ...step, p_text_id: uuid() }))).toBe("gone");
   });
 });
+
+describe("lessons of a long text", () => {
+  it("bring their cards one lesson at a time, and the whole text brings the rest", async () => {
+    const ulla = await newLearner("ulla");
+    const textId = uuid();
+    const lines = ["en", "to", "tre", "fire"].map((content) => ({ id: uuid(), content }));
+    const save = (sentences: { id: string; content: string }[]) => ulla.db.rpc("save_text", { p_text: { id: textId, title: "T", content: "x" }, p_sentences: sentences });
+    ok(await save(lines));
+    ok(await ulla.db.rpc("save_items", { p_text_id: textId, p_items: lines.map((l) => ({ id: uuid(), target: l.content, meaning: "m", sentence_id: l.id })) }));
+    const fresh = async () => (ok(await ulla.db.rpc("next_new_cards", { p_limit: 9 }).select("*, item:items(target)")) as unknown as { item: { target: string } }[]).map((c) => c.item.target);
+    const done = (p_lesson: number | undefined, p_step: string, p_at: string) => ulla.db.rpc("complete_step", { p_text_id: textId, p_step, p_score: null, p_at, p_lesson });
+
+    ok(await ulla.db.from("sentences").update({ lesson: 1 }).in("id", [lines[1].id, lines[2].id]));
+    expect(await fresh()).toEqual([]);
+    ok(await done(1, "listen", "2026-12-26T10:00:00Z"));
+    expect(await fresh()).toEqual(["to", "tre"]);
+    expect(ok(await ulla.db.rpc("words_met"))).toBe("to tre");
+
+    // A line written later waits for its own lesson.
+    ok(await save([...lines, { id: uuid(), content: "fem" }]));
+    expect(ok(await ulla.db.rpc("words_met"))).toBe("to tre");
+    // The same step of the text as a whole is another one, and whoever has the old app sends no lesson.
+    ok(await done(undefined, "listen", "2026-12-26T11:00:00Z"));
+    expect(await fresh()).toEqual(["to", "tre", "en", "fire"]);
+    expect(ok(await ulla.db.from("text_steps").select("lesson, step").eq("text_id", textId).order("lesson"))).toEqual([{ lesson: 0, step: "listen" }, { lesson: 1, step: "listen" }]);
+  });
+
+  it("what you know is only yours, and starts empty", async () => {
+    const vera = await newLearner("vera");
+    expect(ok(await vera.db.rpc("words_met"))).toBe("");
+  });
+
+  it("a line added to a text studied as a whole doesn't keep its cards waiting", async () => {
+    const wim = await newLearner("wim");
+    const { textId, sentences } = await textWithCard(wim);
+    const more = { id: uuid(), content: "Farvel." };
+    ok(await wim.db.rpc("save_text", { p_text: { id: textId, title: "Test", content: "x" }, p_sentences: [...sentences, more] }));
+    expect(ok(await wim.db.from("sentences").select("studied_at").eq("id", more.id).single()).studied_at).not.toBeNull();
+  });
+});

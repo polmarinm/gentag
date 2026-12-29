@@ -188,6 +188,8 @@ export function newSentence(textId: string, s: SplitSentence, extra: Partial<Sen
     words: null,
     audio_path_2: null,
     words_2: null,
+    lesson: null,
+    studied_at: null,
     ...extra,
   };
 }

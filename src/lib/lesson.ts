@@ -44,19 +44,20 @@ const DECOYS = 3;
 type Source = Pick<Sentence, "content" | "translation" | "image_path" | "emoji"> & Partial<Pick<Sentence, "reading" | "start_s">>;
 type Random = () => number;
 
-export function buildStep(step: TextStep, sentences: Source[], lang: string, random: Random = Math.random): Exercise[] {
-  const all = sentences.map((_, i) => i);
+/** `only`: the ones to practise, when it is a lesson of a longer text. What they are mixed with comes from all of it. */
+export function buildStep(step: TextStep, sentences: Source[], lang: string, random: Random = Math.random, only?: number[]): Exercise[] {
+  const all = only ?? sentences.map((_, i) => i);
   switch (step) {
     case "listen":
       return all.map((s) => ({ kind: "meet", s }));
     case "recite":
       return all.map((s) => ({ kind: "recall", s }));
     case "understand":
-      return sample(distinct(sentences), PER_STEP, random).map((s, n) => understand(sentences, s, n, lang, random));
+      return sample(distinct(sentences, all), PER_STEP, random).map((s, n) => understand(sentences, s, n, lang, random));
     case "build":
-      return sample(distinct(sentences), PER_STEP, random).map((s, n) => build(sentences, s, n, lang, random));
+      return sample(distinct(sentences, all), PER_STEP, random).map((s, n) => build(sentences, s, n, lang, random));
     case "produce":
-      return sample(distinct(sentences), WRITTEN, random).map((s) => produce(sentences, s, lang, random));
+      return sample(distinct(sentences, all), WRITTEN, random).map((s) => produce(sentences, s, lang, random));
   }
 }
 
@@ -185,14 +186,15 @@ function claim(pieces: Piece[], from: number, item: Item) {
   if (mine.every((p) => !p.item)) mine.forEach((p) => (p.item = item));
 }
 
-const same = (w: string) => w.normalize("NFC").toLocaleLowerCase().replace(/[^\p{L}\p{M}\p{N}\s]/gu, "").trim();
+/** A word, or a sentence, as it is compared: neither capitals nor punctuation. */
+export const same = (w: string) => w.normalize("NFC").toLocaleLowerCase().replace(/[^\p{L}\p{M}\p{N}\s]/gu, "").trim();
 const startsBig = (w: string) => w[0] !== w[0]?.toLocaleLowerCase();
 
 /** One of each: a story can repeat a sentence, and asking twice is no exercise. */
-function distinct(sentences: Source[]): number[] {
+function distinct(sentences: Source[], among: number[]): number[] {
   const seen = new Set<string>();
-  return sentences.flatMap((s, i) => {
-    const key = same(s.content);
+  return among.flatMap((i) => {
+    const key = same(sentences[i].content);
     if (!key || seen.has(key)) return [];
     seen.add(key);
     return [i];

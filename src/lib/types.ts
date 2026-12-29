@@ -53,6 +53,10 @@ export type Sentence = {
   /** The same, read by another voice. */
   audio_path_2: string | null;
   words_2: Sentence["words"];
+  /** The lesson it was given, in a long text of yours. Null: none yet, or the text is learned whole. */
+  lesson: number | null;
+  /** When it was first practised. */
+  studied_at: string | null;
 };
 
 /** A text everyone is offered, in the order of the path. */
@@ -74,6 +78,13 @@ export type CatalogText = {
 
 export type TextSource = "paste" | "photo" | "video" | "audio" | "writing" | "catalog";
 export type TextStep = "listen" | "understand" | "build" | "produce" | "recite";
+
+export type Steps = Partial<Record<TextStep, true>>;
+/**
+ * How far you are in a text. `whole`: with all of it. `lessons`: only in one of yours
+ * too long for one sitting, the ones it is cut into; those still to come are empty.
+ */
+export type Progress = { whole: Steps; lessons: { n: number; steps: Steps }[] };
 
 export type TextRow = {
   id: string;

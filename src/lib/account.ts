@@ -6,7 +6,7 @@ const BUCKET = "media";
 const PAGE = 1000;
 /** With the column that puts them in order, so that no row is skipped between pages. */
 const TABLES: Record<string, string[]> = {
-  profiles: ["id"], texts: ["id"], sentences: ["id"], text_steps: ["text_id", "step"], items: ["id"], cards: ["id"], review_logs: ["id"],
+  profiles: ["id"], texts: ["id"], sentences: ["id"], text_steps: ["text_id", "lesson", "step"], items: ["id"], cards: ["id"], review_logs: ["id"],
   study_sessions: ["id"], recitations: ["id"], writings: ["id"], coach_messages: ["id"], events: ["id"],
 };
 

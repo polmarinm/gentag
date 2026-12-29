@@ -27,7 +27,7 @@ export default function MinePage() {
   );
 }
 
-function Tile({ title, cover, source_type, steps }: Mine) {
+function Tile({ title, cover, source_type, progress }: Mine) {
   const { langs } = useApp();
   return (
     <span className="block space-y-1.5">
@@ -38,8 +38,8 @@ function Tile({ title, cover, source_type, steps }: Mine) {
           <span aria-hidden className="flex aspect-square w-full items-center justify-center rounded-2xl bg-accent-soft text-6xl">{FACE[source_type]}</span>
         )}
         <span className="absolute end-2 top-2 flex size-11 items-center justify-center rounded-full bg-background">
-          <StepRing steps={steps} />
-          {isDone(steps) && (steps.recite ? <Star className="size-5 fill-current text-recite" /> : <Check className="size-5 text-accent" strokeWidth={4} />)}
+          <StepRing progress={progress} />
+          {isDone(progress) && (progress.whole.recite ? <Star className="size-5 fill-current text-recite" /> : <Check className="size-5 text-accent" strokeWidth={4} />)}
         </span>
       </span>
       <span lang={langs.targetCode} dir={textDir(langs.targetCode)} className="block font-extrabold leading-tight">{title}</span>

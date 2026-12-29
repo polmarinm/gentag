@@ -1,8 +1,8 @@
 import { BookHeart, Ear, Layers, Lightbulb, PenLine, Puzzle, Star, type LucideIcon } from "lucide-react";
 import type { Key } from "@/lib/i18n";
 import { CORE_STEPS } from "@/lib/lesson";
-import type { Steps } from "@/lib/path";
-import type { TextStep } from "@/lib/types";
+import { complete, stepsIn } from "@/lib/path";
+import type { Progress, TextStep } from "@/lib/types";
 
 /** Each step has an icon and a colour, the same everywhere. */
 export const STEP_LOOK: Record<TextStep | "review", { icon: LucideIcon; color: string; bg: string; label: Key }> = {
@@ -25,16 +25,24 @@ export function Level({ n, className = "size-5" }: { n: number; className?: stri
 
 const COLORS = ["var(--listen)", "var(--understand)", "var(--build)"];
 
-/** A piece for each step the path asks for, in its colour when it is done. By heart is extra: a star. */
-export function StepRing({ steps }: { steps: Steps }) {
+/**
+ * A piece for each step the path asks for, in its colour when it is done. By heart is
+ * extra: a star. A long text of yours has one for each lesson, pale while it is half-way.
+ */
+export function StepRing({ progress: { whole, lessons } }: { progress: Progress }) {
+  const pieces = lessons.length && !complete(whole)
+    ? lessons.map((l) => stepsIn({ whole }, l)).map((steps) => (complete(steps) ? "var(--accent)" : CORE_STEPS.some((s) => steps[s]) ? "color-mix(in srgb, var(--accent) 45%, var(--border))" : "var(--border)"))
+    : CORE_STEPS.map((s, i) => (whole[s] ? COLORS[i] : "var(--border)"));
   const r = 47;
   const around = 2 * Math.PI * r;
-  const piece = around / CORE_STEPS.length;
-  const gap = 6;
+  const piece = around / pieces.length;
+  // Round ends need room between them; with many lessons there isn't any.
+  const many = pieces.length > 12;
+  const gap = pieces.length === CORE_STEPS.length ? 6 : many ? piece / 4 : 9;
   return (
     <svg viewBox="0 0 100 100" className="absolute inset-0 -rotate-90" aria-hidden>
-      {CORE_STEPS.map((s, i) => (
-        <circle key={s} cx="50" cy="50" r={r} fill="none" stroke={steps[s] ? COLORS[i] : "var(--border)"} strokeWidth="6" strokeLinecap="round"
+      {pieces.map((colour, i) => (
+        <circle key={i} cx="50" cy="50" r={r} fill="none" stroke={colour} strokeWidth="6" strokeLinecap={many ? "butt" : "round"}
           strokeDasharray={`${piece - gap} ${around}`} strokeDashoffset={-(i * piece + gap / 2)} />
       ))}
     </svg>

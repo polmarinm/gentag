@@ -11,6 +11,7 @@ import { chime } from "@/lib/chimes";
 import { useT, type Key } from "@/lib/i18n";
 import { useRoomAboveKeyboard } from "@/lib/keyboard";
 import { hasSound, inClip } from "@/lib/texts";
+import type { Fixed } from "@/lib/ready";
 import type { Item, Sentence, TextWithSentences } from "@/lib/types";
 import { lettersOf } from "@/lib/words";
 import type { Player } from "../text/useSentencePlayer";
@@ -25,7 +26,7 @@ export type ExerciseProps = {
   /** Goes on. `right` says whether it was right the first time. */
   onNext: (right: boolean) => void;
   /** Puts right what is written, in a text of yours. */
-  onFix?: (content: string) => Promise<void>;
+  onFix?: (now: Fixed) => Promise<void>;
 };
 
 /** A screen that stays still under the finger, and makes room for the keyboard. */

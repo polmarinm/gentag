@@ -6,7 +6,7 @@ vi.mock("@/lib/supabase", () => ({ supabase: {}, must: (r: { data: unknown }) =>
 vi.mock("@/lib/sync", () => ({ outbox: () => ({ pending: () => [] }) }));
 const { whatNext } = await import("@/lib/session");
 
-const stops = [{ id: "a", position: 1, steps: { listen: true } }] as unknown as Stop[];
+const stops = [{ id: "a", position: 1, progress: { whole: { listen: true }, lessons: [] } }] as unknown as Stop[];
 const cards = (n: number) => Array.from({ length: n }, (_, i) => ({ id: `${i}` })) as QueueCard[];
 const queue = (due: number, fresh = 0, more = 0): Queue => ({ due: cards(due), fresh: cards(fresh), more: cards(more) });
 

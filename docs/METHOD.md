@@ -103,15 +103,19 @@ De ahí sale cómo se mueve el camino: sigue desde la lección en la que estás 
 
 | Pieza | Qué es | ¿Hecho? |
 |---|---|---|
-| **Camino** | Lo básico, los cuentos y, al final, lo tuyo. El orden es fijo, y todo se puede saltar. | Sí, salvo que 15 de las 26 lecciones básicas esperan voz |
-| **Lección** | Un círculo del camino, o un trozo de 4 a 6 frases de un texto tuyo, empezando por las que ya casi entiendes. | Los tuyos aún no se parten |
+| **Camino** | Lo básico, los cuentos y, al final, lo tuyo. El orden es fijo, y todo se puede saltar. | Sí, salvo que una de las 26 lecciones básicas espera voz |
+| **Lección** | Un círculo del camino, o un trozo de 4 a 6 frases de un texto tuyo, empezando por las que ya casi entiendes. | Sí |
 | **Tarjeta** | Una palabra o expresión, con su frase, su escena, su voz y su imagen. Todas van a una sola colección. | Sí |
 | **Repaso** | Lo que vuelve hoy. En Anki, las tarjetas pendientes. Va antes que lo nuevo. | Sí |
 | **Tarjeta suelta** | Una que añades tú, sin texto. Va la primera entre las nuevas, porque la acabas de elegir. | Sí |
 
 **Pestañas:** Aprender (el camino, con las lecciones de lo tuyo al final), Tarjetas (lo que vuelve hoy, la colección entera y crear una), Lo mío (tus textos, sus tarjetas y sus transcripciones) y Yo.
 
-**Cómo se mide la dificultad.** Contando cuántas palabras de la frase no sabes todavía. A igualdad, primero la más corta. No hace falta IA: es gratis y cambia según aprendes. Lo mismo hace AnkiMorphs, un añadido de Anki que [ordena las tarjetas nuevas por palabras desconocidas](https://mortii.github.io/anki-morphs/user_guide/usage/recalc.html). Solo sirve para partir un texto tuyo en lecciones: no coloca nada en el camino.
+**Cómo se parte un texto tuyo.** Con más de 6 frases, va por lecciones. Cada una se hace cuando toca, con lo que sabes en ese momento, y ya no cambia. Sus palabras pasan a tus tarjetas cuando la has oído, no antes. El texto entero sigue ahí, en su orden y con todos los ejercicios, para quien quiera hacerlo de una vez. En el camino es un solo círculo, con un trozo de anillo por lección.
+
+**Dónde se corrige.** En «Lo mío», dentro de cada texto: con el lápiz encendido, tocas una frase y cambias lo que dice o lo que significa, o la quitas. Al lado, sus tarjetas.
+
+**Cómo se mide la dificultad.** Contando cuántas palabras no has visto todavía. Van juntas las frases que entre todas traen menos palabras nuevas: «Jeg er her» con «Er du her?», y no con otra igual de corta que no comparte nada. A igualdad, las más cortas. No hace falta IA: es gratis y cambia según aprendes. Lo mismo hace AnkiMorphs, un añadido de Anki que [ordena las tarjetas nuevas por palabras desconocidas](https://mortii.github.io/anki-morphs/user_guide/usage/recalc.html). Solo sirve para partir un texto tuyo en lecciones: no coloca nada en el camino.
 
 ### Lo que dicen los datos
 
@@ -145,7 +149,6 @@ En esas 11 no salían «él», «ella» ni «ellos», ni comer, beber, dormir o 
 
 ## 8. Lo que falta para seguir
 
-Ya no queda ninguna pregunta sobre el método. Faltan dos cosas:
+Ya no queda ninguna pregunta sobre el método, y está construido. Falta una cosa pequeña:
 
-1. **Grabar las 15 lecciones básicas nuevas.** Ya están escritas y en su sitio. Hace falta un presupuesto de Pol, y que escuche 20 clips antes de grabarlo todo.
-2. **Partir lo tuyo en lecciones** de 4 a 6 frases, de las que ya casi entiendes a las más difíciles.
+1. **Acabar de grabar.** La grabación se paró al llegar al tope de gasto. Faltan 20 clips, entre ellos la única voz de una frase de «phrases-why», que hasta entonces no sale en la app. También falta repetir las palabras sueltas que suenan distinto de una voz a otra.

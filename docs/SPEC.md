@@ -107,8 +107,8 @@ stored under the learner's **local** day, which is what streaks and weekly goals
 | `invite_codes` | Codes created by the owner, with remaining uses and, if they include one, a reference to the encrypted AI key. |
 | `collections` | Not used any more: your texts are one list. Kept for older data. |
 | `texts` | Title, source (paste / photo / video / audio / writing / catalog), media path, whether it is in the path, status (`new` → `studied` → `memorized`). `content` is its sentences joined. |
-| `sentences` | **The unit of every text**: content, translation, reading aid, picture and sound. It sounds like its own `audio_path` or like a stretch (`start_s`–`end_s`) of the text's recording. `audio_path_2` is the same read by another voice. Those of the catalog also know when each word sounds. |
-| `text_steps` | Which steps of a text are done (listen, understand, build and, if you want, produce and recite), how many times and the best score. |
+| `sentences` | **The unit of every text**: content, translation, reading aid, picture and sound. It sounds like its own `audio_path` or like a stretch (`start_s`–`end_s`) of the text's recording. `audio_path_2` is the same read by another voice. Those of the catalog also know when each word sounds. `lesson` is the one it has been given in a long text of yours, and `studied_at` when you first practised it: its cards wait for that. |
+| `text_steps` | Which steps of a text are done (listen, understand, build and, if you want, produce and recite), how many times and the best score. `lesson` 0 is the text as a whole. |
 | `items` | A chunk: target text, meaning, the text and sentence it comes from (none if it is a loose card), mnemonic, images, audio. |
 | `cards` | FSRS state for one direction of an item: `recognition` or `production`. |
 | `review_logs` | Every review: rating, previous state, timings, and the card as it was (to undo). |
@@ -194,6 +194,13 @@ What you get wrong comes back at the end of the step, up to three times. If you 
 way, "Listen" remembers the sentence; the other steps take two minutes and start again.
 Finishing "Listen" marks the text **studied** and unlocks its cards.
 
+**A text of yours with more than six sentences goes by lessons** of four to six (`src/lib/split.ts`).
+Each is made when it is needed, with the sentences that together bring the fewest words you haven't
+met, and then it stays as it is on every device. It has the same three steps, the wrong options come
+from the whole text, and only its own cards are unlocked. A lesson can be done again, and the next
+one started before finishing the last. The whole text keeps its five steps, and finishing them
+also finishes it. In the path it is one circle, whose ring has a piece for each lesson.
+
 ### Languages with other letters
 - **How each word is read** goes on top of it: our letters, kana (in Japanese) or nothing, with
   one button that changes it everywhere. It is stored in `sentences.reading` as
@@ -264,7 +271,9 @@ words and the voices arrive while you are already in it. What fails is tried aga
 Editing a text keeps the voice and translation of every sentence you didn't touch.
 
 A text's page has its steps, **one button that goes on with the next one**, the whole text to play
-(also slowly, with or without translation) and its words, folded. The rest is in its menu. Videos add **scene passes**: 1 no subtitles → 2 target-language
+(also slowly, with or without translation) and, in a second tab, its cards. In yours, a **pencil** next to the sound corrects them: with it
+on, tapping a line opens what it says and what it means, and removes it if you want. What you don't
+write yourself, the meaning and the voice of what you have changed, comes by itself. The rest is in its menu. Videos add **scene passes**: 1 no subtitles → 2 target-language
 subtitles → 3 base-language subtitles → 4 target-language subtitles.
 
 ### Extra practice
