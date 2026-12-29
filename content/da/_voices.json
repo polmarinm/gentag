@@ -653,8 +653,8 @@
       {"file":"b365341f72678d74.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.87,"words":[{"t":"Det","s":0,"e":0.14},{"t":"er","s":0.14,"e":0.22},{"t":"for","s":0.22,"e":0.46},{"t":"dyrt.","s":0.46,"e":0.82}],"heard":"Det er for dyrt.","score":1,"place":1}
     ],
     "Det er for varmt.": [
-      {"file":"0561bd286598afb4.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.5,"words":[{"t":"Det","s":0,"e":0.24},{"t":"er","s":0.24,"e":0.58},{"t":"for","s":0.58,"e":0.93},{"t":"varmt.","s":0.93,"e":1.5}],"heard":"Det er forvarmt.","score":1,"place":17},
-      {"file":"d5621c03fab8861a.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.16,"words":[{"t":"Det","s":0.24,"e":0.44},{"t":"er","s":0.44,"e":0.56},{"t":"for","s":0.56,"e":0.72},{"t":"varmt.","s":0.72,"e":0.98}],"heard":"Det er forvarmt.","score":1,"place":7}
+      {"file":"0a1500c2257e8d9c.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.28,"words":[{"t":"Det","s":0.04,"e":0.26},{"t":"er","s":0.26,"e":0.28},{"t":"for","s":0.28,"e":0.66},{"t":"varmt.","s":0.66,"e":1.28}],"heard":"Det er forvarmt!","score":1,"place":1},
+      {"file":"72d0fcfb176db7b7.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.9,"words":[{"t":"Det","s":0.08,"e":0.14},{"t":"er","s":0.16,"e":0.22},{"t":"for","s":0.24,"e":0.38},{"t":"varmt.","s":0.44,"e":0.82}],"heard":"Det er for varmt.","score":1,"place":1}
     ],
     "Det er godt at være hjemme.": [
       {"file":"c40967d311bc0b00.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.64,"words":[{"t":"Det","s":0.02,"e":0.2},{"t":"er","s":0.2,"e":0.26},{"t":"godt","s":0.26,"e":0.62},{"t":"at","s":0.62,"e":0.82},{"t":"være","s":0.82,"e":0.94},{"t":"hjemme.","s":0.94,"e":1.64}],"heard":"Det er godt at være hjemme.","score":1,"place":1},
@@ -689,8 +689,8 @@
       {"file":"e48ad44d20719dd4.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":2.34,"words":[{"t":"Det","s":0.04,"e":0.2},{"t":"er","s":0.2,"e":0.44},{"t":"mig,","s":0.44,"e":0.76},{"t":"der","s":0.76,"e":1.18},{"t":"lukker","s":1.18,"e":1.38},{"t":"solen","s":1.38,"e":1.88},{"t":"ind.","s":1.88,"e":2.34}],"heard":"Det er mig, der lukker solen ind.","score":1,"place":1}
     ],
     "Det er min kone.": [
-      {"file":"4c428da9c4544c02.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.45,"words":[{"t":"Det","s":0,"e":0.2},{"t":"er","s":0.2,"e":0.54},{"t":"min","s":0.54,"e":0.78},{"t":"kone.","s":0.78,"e":1.45}],"heard":"Det er min kone.","score":1,"place":14},
-      {"file":"76361a0efc6cee25.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.92,"words":[{"t":"Det","s":0,"e":0.14},{"t":"er","s":0.14,"e":0.22},{"t":"min","s":0.22,"e":0.38},{"t":"kone.","s":0.38,"e":0.92}],"heard":"Det er min kone.","score":1,"place":20}
+      {"file":"0efc51372d68bfdb.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.28,"words":[{"t":"Det","s":0,"e":0.18},{"t":"er","s":0.18,"e":0.4},{"t":"min","s":0.4,"e":0.66},{"t":"kone.","s":0.66,"e":1.28}],"heard":"Det er min kone.","score":1,"place":1},
+      {"file":"a67d0a7902267159.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.14,"words":[{"t":"Det","s":0.04,"e":0.24},{"t":"er","s":0.24,"e":0.28},{"t":"min","s":0.28,"e":0.46},{"t":"kone.","s":0.46,"e":1.14}],"heard":"Det er min kone.","score":1,"place":1}
     ],
     "Det er overskyet.": [
       {"file":"64e4a85c3cb4a8ff.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.47,"words":[{"t":"Det","s":0,"e":0.16},{"t":"er","s":0.16,"e":0.4},{"t":"overskyet.","s":0.4,"e":1.47}],"heard":"Det er overskyet.","score":1,"place":1},
@@ -702,7 +702,7 @@
     ],
     "Det er svært at lære.": [
       {"file":"d91fcf6a9e2a7496.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":2.05,"words":[{"t":"Det","s":0,"e":0.12},{"t":"er","s":0.12,"e":0.38},{"t":"svært","s":0.38,"e":1.04},{"t":"at","s":1.04,"e":1.4},{"t":"lære.","s":1.4,"e":1.8}],"heard":"Det er svært at lære.","score":1,"place":1},
-      {"file":"c54373d9d4331bca.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.52,"words":[{"t":"Det","s":0.04,"e":0.22},{"t":"er","s":0.22,"e":0.36},{"t":"svært","s":0.36,"e":0.74},{"t":"at","s":0.74,"e":0.88},{"t":"lære.","s":0.88,"e":1.52}],"heard":"Det er svært at lære.","score":1,"place":8}
+      {"file":"e6bbdbe5e0b2c520.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.28,"words":[{"t":"Det","s":0,"e":0.16},{"t":"er","s":0.16,"e":0.26},{"t":"svært","s":0.26,"e":0.7},{"t":"at","s":0.7,"e":0.86},{"t":"lære.","s":0.86,"e":1.28}],"heard":"Det er svært at lære.","score":1,"place":3}
     ],
     "Det er tørt.": [
       {"file":"bf6f5581c0f6efb6.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.62,"words":[{"t":"Det","s":0.38,"e":0.54},{"t":"er","s":0.54,"e":0.78},{"t":"tørt.","s":0.78,"e":1.62}],"heard":"Det er tørt.","score":1,"place":1},
@@ -748,8 +748,13 @@
       {"file":"fa81daea26e7a84c.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.38,"words":[{"t":"Det","s":0.3,"e":0.46},{"t":"tordner.","s":0.46,"e":1.38}],"heard":"Det tårtner.","score":0.8,"place":1},
       {"file":"b815be1b140cb73c.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.92,"words":[{"t":"Det","s":0,"e":0.18},{"t":"tordner.","s":0.18,"e":0.92}],"heard":"De tårtner.","score":0.7,"place":1}
     ],
+    "Det tror jeg også": [
+      {"file":"2859912142cb911d.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.97,"place":1},
+      {"file":"fe1ce2c41b9d02ad.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.78,"place":1}
+    ],
     "Det tror jeg også.": [
-      {"file":"28b0b80bee7ef9f0.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.04,"words":[{"t":"Det","s":0.12,"e":0.26},{"t":"tror","s":0.26,"e":0.46},{"t":"jeg","s":0.46,"e":0.6},{"t":"også.","s":0.6,"e":1.04}],"heard":"Det tror jeg også.","score":1}
+      {"file":"28b0b80bee7ef9f0.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.04,"words":[{"t":"Det","s":0.12,"e":0.26},{"t":"tror","s":0.26,"e":0.46},{"t":"jeg","s":0.46,"e":0.6},{"t":"også.","s":0.6,"e":1.04}],"heard":"Det tror jeg også.","score":1,"place":1},
+      {"file":"10da9f56e38d96cc.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.4,"words":[{"t":"Det","s":0.34,"e":0.44},{"t":"tror","s":0.44,"e":0.66},{"t":"jeg","s":0.66,"e":0.78},{"t":"også.","s":0.78,"e":1.4}],"heard":"Det tror jeg også.","score":1,"place":1}
     ],
     "Det var den bus, jeg skulle med.": [
       {"file":"397873bf92a53b94.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.52,"words":[{"t":"Det","s":0,"e":0.12},{"t":"var","s":0.12,"e":0.26},{"t":"den","s":0.26,"e":0.46},{"t":"bus,","s":0.46,"e":0.7},{"t":"jeg","s":0.7,"e":0.84},{"t":"skulle","s":0.84,"e":1.1},{"t":"med.","s":1.1,"e":1.52}],"heard":"Det var den bus, jeg skulle med.","score":1,"place":1},
@@ -800,8 +805,8 @@
       {"file":"af1ce3d27bd69fb8.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.85,"place":1}
     ],
     "Det var sjovt.": [
-      {"file":"917c321e4f0a3ad9.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.82,"words":[{"t":"Det","s":0,"e":0.16},{"t":"var","s":0.16,"e":0.3},{"t":"sjovt.","s":0.3,"e":0.82}],"heard":"Det var sjovt.","score":1,"place":25},
-      {"file":"8cf7e98119c95053.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.45,"words":[{"t":"Det","s":0,"e":0.24},{"t":"var","s":0.24,"e":0.52},{"t":"sjovt.","s":0.52,"e":1.45}],"heard":"Det var sjovt.","score":1,"place":22}
+      {"file":"a66239bdd84321c3.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.3,"words":[{"t":"Det","s":0.22,"e":0.38},{"t":"var","s":0.38,"e":0.58},{"t":"sjovt.","s":0.58,"e":1.28}],"heard":"Det var sjovt!","score":1,"place":1},
+      {"file":"43686efa88cb2c28.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.26,"words":[{"t":"Det","s":0.24,"e":0.42},{"t":"var","s":0.42,"e":0.6},{"t":"sjovt.","s":0.6,"e":1}],"heard":"Det var sjovt.","score":1,"place":1}
     ],
     "Det var så skuffende!": [
       {"file":"474fcd6d96e79e42.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.74,"words":[{"t":"Det","s":0,"e":0.18},{"t":"var","s":0.18,"e":0.34},{"t":"så","s":0.34,"e":0.78},{"t":"skuffende!","s":0.78,"e":1.74}],"heard":"Det var så skuffende.","score":1,"place":1},
@@ -849,7 +854,7 @@
     ],
     "Dit hus er stort.": [
       {"file":"f280e639a13f3beb.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.81,"words":[{"t":"Dit","s":0,"e":0.22},{"t":"hus","s":0.22,"e":0.76},{"t":"er","s":0.76,"e":1.14},{"t":"stort.","s":1.14,"e":1.81}],"heard":"Dit hus er stort.","score":1,"place":1},
-      {"file":"a0cafcb63ce3509a.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.26,"words":[{"t":"Dit","s":0,"e":0.18},{"t":"hus","s":0.18,"e":0.46},{"t":"er","s":0.46,"e":0.72},{"t":"stort.","s":0.72,"e":1.26}],"heard":"Dit hus er stort.","score":1,"place":3}
+      {"file":"557540069243f0fb.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":2.05,"words":[{"t":"Dit","s":0.32,"e":0.56},{"t":"hus","s":0.56,"e":0.96},{"t":"er","s":0.96,"e":1.3},{"t":"stort.","s":1.3,"e":2.05}],"heard":"Dit hus er stort.","score":1,"place":1}
     ],
     "Drej til venstre.": [
       {"file":"b507f5c81dd6eba7.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.33,"words":[{"t":"Drej","s":0,"e":0.3},{"t":"til","s":0.3,"e":0.56},{"t":"venstre.","s":0.56,"e":1.33}],"heard":"Drej til venstre.","score":1,"place":1},
@@ -1000,8 +1005,8 @@
       {"file":"3be500acbf8c7a59.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":2.7,"words":[{"t":"En","s":0.08,"e":0.28},{"t":"dag","s":0.28,"e":0.54},{"t":"tog","s":0.54,"e":0.84},{"t":"de","s":0.84,"e":0.94},{"t":"på","s":0.94,"e":1.12},{"t":"tur","s":1.12,"e":1.46},{"t":"i","s":1.46,"e":1.84},{"t":"en","s":1.84,"e":2.04},{"t":"taxa.","s":2.04,"e":2.48}],"heard":"En dag tog de på tur i en taxa.","score":1,"place":1}
     ],
     "En dreng eller en pige?": [
-      {"file":"5d7526b081ee125d.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.57,"words":[{"t":"En","s":0,"e":0.14},{"t":"dreng","s":0.14,"e":0.5},{"t":"eller","s":0.5,"e":1},{"t":"en","s":1,"e":1.22},{"t":"pige?","s":1.22,"e":1.57}],"heard":"En dreng eller en pige?","score":1,"place":9},
-      {"file":"4b4e203ea9e08ec1.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.16,"words":[{"t":"En","s":0.08,"e":0.26},{"t":"dreng","s":0.26,"e":0.52},{"t":"eller","s":0.52,"e":0.66},{"t":"en","s":0.66,"e":0.86},{"t":"pige?","s":0.86,"e":1.16}],"heard":"En drejning eller en pige?","score":0.86,"place":2}
+      {"file":"a230b677adba3b67.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":2.05,"words":[{"t":"En","s":0.32,"e":0.52},{"t":"dreng","s":0.52,"e":0.84},{"t":"eller","s":0.84,"e":1.24},{"t":"en","s":1.24,"e":1.58},{"t":"pige?","s":1.58,"e":2.05}],"heard":"En dreng eller en pige?","score":1,"place":1},
+      {"file":"4b4e203ea9e08ec1.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.16,"words":[{"t":"En","s":0.08,"e":0.26},{"t":"dreng","s":0.26,"e":0.52},{"t":"eller","s":0.52,"e":0.66},{"t":"en","s":0.66,"e":0.86},{"t":"pige?","s":0.86,"e":1.16}],"heard":"En drejning eller en pige?","score":0.86,"place":1}
     ],
     "En elefant drikker vand sammen med løven.": [
       {"file":"be39e51f875074a6.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":3.15,"words":[{"t":"En","s":0.3,"e":0.5},{"t":"elefant","s":0.5,"e":1.16},{"t":"drikker","s":1.16,"e":1.6},{"t":"vand","s":1.6,"e":1.84},{"t":"sammen","s":1.84,"e":2.38},{"t":"med","s":2.38,"e":2.58},{"t":"løven.","s":2.58,"e":3.15}],"heard":"En elefant drikker vand sammen med løven.","score":1},
@@ -1108,7 +1113,8 @@
       {"file":"e5250dae6b0da467.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.5,"words":[{"t":"Er","s":0,"e":0.2},{"t":"den","s":0.2,"e":0.3},{"t":"ved","s":0.3,"e":0.5},{"t":"siden","s":0.5,"e":0.76},{"t":"af","s":0.76,"e":0.96},{"t":"spanden?","s":0.96,"e":1.5}],"heard":"Er den ved siden af spanden?","score":1,"place":1}
     ],
     "Er der nogen her?": [
-      {"file":"1a3b3b6cdf4b10c0.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.33,"words":[{"t":"Er","s":0,"e":0.16},{"t":"der","s":0.16,"e":0.36},{"t":"nogen","s":0.36,"e":0.82},{"t":"her?","s":0.82,"e":1.1}],"heard":"Er der nogen her?","score":1}
+      {"file":"1a3b3b6cdf4b10c0.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.33,"words":[{"t":"Er","s":0,"e":0.16},{"t":"der","s":0.16,"e":0.36},{"t":"nogen","s":0.36,"e":0.82},{"t":"her?","s":0.82,"e":1.1}],"heard":"Er der nogen her?","score":1,"place":1},
+      {"file":"99a1250512d58e23.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.35,"words":[{"t":"Er","s":0.32,"e":0.4},{"t":"der","s":0.4,"e":0.54},{"t":"nogen","s":0.54,"e":0.8},{"t":"her?","s":0.8,"e":1.35}],"heard":"Er der nogen her?","score":1,"place":1}
     ],
     "Er det din cykel?": [
       {"file":"60a08ba4970a2992.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.26,"words":[{"t":"Er","s":0,"e":0.16},{"t":"det","s":0.16,"e":0.3},{"t":"din","s":0.3,"e":0.68},{"t":"cykel?","s":0.68,"e":1.26}],"heard":"Er det din cykel?","score":1,"place":1},
@@ -1359,8 +1365,8 @@
       {"file":"736d3b52bcdcbc59.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.64,"words":[{"t":"Gæsterne","s":0,"e":0.42},{"t":"spiste","s":0.42,"e":0.86},{"t":"allerede.","s":0.86,"e":1.64}],"heard":"Gæsserne spiste allerede.","score":0.95,"place":1}
     ],
     "Ha!": [
-      {"file":"91be239d3e0fe284.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.58,"words":[{"t":"Ha!","s":0.06,"e":0.46}],"heard":"Ha!","score":1,"place":1},
-      {"file":"0693d32416716239.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.68,"words":[{"t":"Ha!","s":0.12,"e":0.48}],"heard":"Ha!","score":1,"place":4}
+      {"file":"91be239d3e0fe284.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.58,"words":[{"t":"Ha!","s":0.06,"e":0.46}],"heard":"Ha!","score":1,"place":2},
+      {"file":"fb12483dc13de2ad.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.56,"words":[{"t":"Ha!","s":0.08,"e":0.44}],"heard":"Ha!","score":1,"place":2}
     ],
     "Halvfjerds, firs, halvfems, hundrede.": [
       {"file":"a3378f9f3a0fbb7a.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":5,"words":[{"t":"Halvfjerds,","s":0.14,"e":0.96},{"t":"firs,","s":1.72,"e":2.16},{"t":"halvfems,","s":2.8,"e":3.58},{"t":"hundrede.","s":4.24,"e":4.74}],"heard":"Halvfjerds, firs, halvfems, hundrede.","score":1,"place":1},
@@ -1691,8 +1697,8 @@
       {"file":"2471890573a137b5.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.7,"words":[{"t":"Har","s":0,"e":0.22},{"t":"du","s":0.22,"e":0.36},{"t":"børn?","s":0.36,"e":0.66}],"heard":"Har du børn?","score":1,"place":1}
     ],
     "Har du penge?": [
-      {"file":"4629e2cf357f109c.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.68,"words":[{"t":"Har","s":0.04,"e":0.24},{"t":"du","s":0.24,"e":0.3},{"t":"penge?","s":0.3,"e":0.52}],"heard":"Har du penge?","score":1,"place":20},
-      {"file":"06fb52130c582327.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.16,"words":[{"t":"Har","s":0.26,"e":0.42},{"t":"du","s":0.42,"e":0.54},{"t":"penge?","s":0.54,"e":1.16}],"heard":"Har du penge?","score":1,"place":27}
+      {"file":"b027598cc389bda5.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.28,"words":[{"t":"Har","s":0.22,"e":0.46},{"t":"du","s":0.46,"e":0.64},{"t":"penge?","s":0.64,"e":1.04}],"heard":"Har du penge?","score":1,"place":1},
+      {"file":"42da26d3b0f3e51c.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.33,"words":[{"t":"Har","s":0.34,"e":0.6},{"t":"du","s":0.6,"e":0.72},{"t":"penge?","s":0.72,"e":1.33}],"heard":"Har du penge?","score":1,"place":1}
     ],
     "Har du set mit barn?": [
       {"file":"7c80379611040658.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.35,"place":1},
@@ -1768,7 +1774,7 @@
     ],
     "Hjælp!": [
       {"file":"7e894994e8c7f109.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.63,"words":[{"t":"Hjælp!","s":0.04,"e":0.48}],"heard":"Hjælp!","score":1,"place":1},
-      {"file":"d904acf30e46c978.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.68,"words":[{"t":"Hjælp!","s":0,"e":0.56}],"heard":"Hjælp.","score":1,"place":9}
+      {"file":"2c5f1251c7205546.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.68,"words":[{"t":"Hjælp!","s":0,"e":0.5}],"heard":"Hjælp!","score":1,"place":4}
     ],
     "Hun begyndte at samle tabte fjer fra alle deres fuglevenner.": [
       {"file":"7968cf589b71aa02.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":3.56,"words":[{"t":"Hun","s":0,"e":0.2},{"t":"begyndte","s":0.2,"e":0.72},{"t":"at","s":0.72,"e":0.94},{"t":"samle","s":0.94,"e":1.28},{"t":"tabte","s":1.28,"e":1.7},{"t":"fjer","s":1.7,"e":1.94},{"t":"fra","s":2,"e":2.26},{"t":"alle","s":2.26,"e":2.64},{"t":"deres","s":2.64,"e":2.9},{"t":"fuglevenner.","s":2.9,"e":3.56}],"heard":"Hun begyndte at samle tabte fjerd fra alle deres fuglevenner.","score":0.98},
@@ -2091,7 +2097,7 @@
       {"file":"3ea61dd80dd764dd.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.06,"words":[{"t":"Hvad","s":0.08,"e":0.24},{"t":"koster","s":0.24,"e":0.54},{"t":"det?","s":0.54,"e":1.02}],"heard":"Hvad koster det?","score":1,"place":2}
     ],
     "Hvad købte du?": [
-      {"file":"d9f2d0dc9cdc0078.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.06,"words":[{"t":"Hvad","s":0.1,"e":0.44},{"t":"købte","s":0.44,"e":0.76},{"t":"du?","s":0.76,"e":1.06}],"heard":"Hvad købte du?","score":1,"place":3},
+      {"file":"b4541653a523194f.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.92,"words":[{"t":"Hvad","s":0,"e":0.2},{"t":"købte","s":0.2,"e":0.52},{"t":"du?","s":0.52,"e":0.92}],"heard":"Hvad købte du?","score":1,"place":1},
       {"file":"b49d8d383aa4a751.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.8,"words":[{"t":"Hvad","s":0,"e":0.18},{"t":"købte","s":0.18,"e":0.54},{"t":"du?","s":0.54,"e":0.8}],"heard":"Hvad købte du?","score":1,"place":1}
     ],
     "Hvad laver du?": [
@@ -2111,8 +2117,8 @@
       {"file":"f71fa1fbe1ea2c83.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":3.97,"words":[{"t":"Hvad","s":0.26,"e":0.4},{"t":"nu","s":0.4,"e":0.56},{"t":"hvis","s":0.56,"e":0.76},{"t":"hans","s":0.76,"e":1},{"t":"onkel","s":1,"e":1.36},{"t":"havde","s":1.36,"e":1.58},{"t":"ret,","s":1.58,"e":2.04},{"t":"og","s":2.04,"e":2.12},{"t":"at","s":2.12,"e":2.12},{"t":"han","s":2.12,"e":2.32},{"t":"var","s":2.32,"e":2.48},{"t":"for","s":2.48,"e":2.68},{"t":"dum","s":2.68,"e":2.86},{"t":"til","s":2.86,"e":3.02},{"t":"at","s":3.02,"e":3.18},{"t":"lære","s":3.18,"e":3.38},{"t":"noget?","s":3.38,"e":3.97}],"heard":"Hvad nu hvis hans onkel havde ret, og han var for dum til at lære noget?","score":0.96}
     ],
     "Hvad sagde du?": [
-      {"file":"12cbea922af9bfde.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.7,"words":[{"t":"Hvad","s":0,"e":0.22},{"t":"sagde","s":0.22,"e":0.34},{"t":"du?","s":0.34,"e":0.52}],"heard":"Hvad sagde du?","score":1,"place":18},
-      {"file":"ab5ea70d12d7a849.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.59,"words":[{"t":"Hvad","s":0.34,"e":1.02},{"t":"sagde","s":1.02,"e":1.2},{"t":"du?","s":1.2,"e":1.59}],"heard":"Hvad sagde du?","score":1,"place":29}
+      {"file":"3ed91d234bc18000.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.82,"words":[{"t":"Hvad","s":0.04,"e":0.3},{"t":"sagde","s":0.3,"e":0.44},{"t":"du?","s":0.44,"e":0.62}],"heard":"Hvad sagde du?","score":1,"place":1},
+      {"file":"e90b9fbd27308841.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.56,"words":[{"t":"Hvad","s":0.08,"e":0.18},{"t":"sagde","s":0.22,"e":0.38},{"t":"du?","s":0.42,"e":0.5}],"heard":"Hvad sagde du?","score":1,"place":1}
     ],
     "Hvad siger du til det?": [
       {"file":"379b6d7dc5bbc856.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.38,"place":1},
@@ -2129,6 +2135,10 @@
     "Hvad skal vi gøre nu?": [
       {"file":"634e90e98f115dd3.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.33,"words":[{"t":"Hvad","s":0.1,"e":0.26},{"t":"skal","s":0.26,"e":0.42},{"t":"vi","s":0.42,"e":0.56},{"t":"gøre","s":0.56,"e":0.7},{"t":"nu?","s":0.7,"e":0.98}],"heard":"Hvad skal vi gøre nu?","score":1,"place":1},
       {"file":"2bebfc52efe5a460.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.69,"words":[{"t":"Hvad","s":0.4,"e":0.52},{"t":"skal","s":0.52,"e":0.7},{"t":"vi","s":0.7,"e":0.82},{"t":"gøre","s":0.82,"e":1.06},{"t":"nu?","s":1.06,"e":1.69}],"heard":"Hvad skal vi gøre nu?","score":1,"place":1}
+    ],
+    "Hvad skulle jeg gøre uden dig?": [
+      {"file":"cbe34987843bb0ab.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":2.22,"words":[{"t":"Hvad","s":0.36,"e":0.44},{"t":"skulle","s":0.44,"e":0.68},{"t":"jeg","s":0.68,"e":0.82},{"t":"gøre","s":0.82,"e":1.16},{"t":"uden","s":1.16,"e":1.54},{"t":"dig?","s":1.54,"e":2.22}],"heard":"Hvad skulle jeg gøre uden dig?","score":1,"place":1},
+      {"file":"5727134c5b2021bd.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.5,"words":[{"t":"Hvad","s":0.02,"e":0.18},{"t":"skulle","s":0.18,"e":0.36},{"t":"jeg","s":0.36,"e":0.52},{"t":"gøre","s":0.52,"e":0.78},{"t":"uden","s":0.78,"e":1.1},{"t":"dig?","s":1.1,"e":1.5}],"heard":"Hvad skulle jeg gøre uden dig?","score":1,"place":1}
     ],
     "Hvad smiler du ad?": [
       {"file":"5e421bd147853d31.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.5,"place":1},
@@ -2259,7 +2269,7 @@
       {"file":"b4bb4525d75a409f.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.8,"words":[{"t":"Hvor","s":0,"e":0.16},{"t":"meget","s":0.16,"e":0.32},{"t":"bliver","s":0.32,"e":0.54},{"t":"det?","s":0.54,"e":0.8}],"heard":"Hvor meget bliver det?","score":1,"place":1}
     ],
     "Hvor var du": [
-      {"file":"89c5452783b81670.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.11,"place":6},
+      {"file":"c530696d5fd80b9e.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.87,"place":1},
       {"file":"b5a4585fc80c6fce.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.56,"place":1}
     ],
     "Hvor var du i går?": [
@@ -2299,8 +2309,8 @@
       {"file":"d8224cb7bc4d27f4.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":2.6,"words":[{"t":"Hvorfor","s":0.02,"e":0.32},{"t":"skulle","s":0.32,"e":0.46},{"t":"jeg","s":0.46,"e":0.6},{"t":"dele","s":0.6,"e":1},{"t":"denne","s":1,"e":1.36},{"t":"skønne","s":1.36,"e":1.74},{"t":"honning","s":1.74,"e":2.08},{"t":"med","s":2.08,"e":2.24},{"t":"dig?”","s":2.24,"e":2.6}],"heard":"Hvorfor skulle jeg dele denne skøne honning med dig?","score":0.98}
     ],
     "Hvornår går du i seng?": [
-      {"file":"ad7fe1fc61f38738.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":2.05,"words":[{"t":"Hvornår","s":0.32,"e":0.74},{"t":"går","s":0.74,"e":0.98},{"t":"du","s":0.98,"e":1.26},{"t":"i","s":1.26,"e":1.64},{"t":"seng?","s":1.64,"e":2.05}],"heard":"Hvornår går du i seng?","score":1,"place":15},
-      {"file":"0d4c383fef09a53e.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.02,"words":[{"t":"Hvornår","s":0,"e":0.32},{"t":"går","s":0.32,"e":0.48},{"t":"du","s":0.48,"e":0.62},{"t":"i","s":0.62,"e":0.82},{"t":"seng?","s":0.82,"e":1.02}],"heard":"Hvornår går du i seng?","score":1,"place":7}
+      {"file":"32df50749661bf0c.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.38,"words":[{"t":"Hvornår","s":0.02,"e":0.42},{"t":"går","s":0.42,"e":0.62},{"t":"du","s":0.62,"e":0.78},{"t":"i","s":0.78,"e":1},{"t":"seng?","s":1,"e":1.38}],"heard":"Hvornår går du i seng?","score":1,"place":1},
+      {"file":"bb144533572c881e.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.52,"words":[{"t":"Hvornår","s":0.32,"e":0.56},{"t":"går","s":0.56,"e":0.72},{"t":"du","s":0.72,"e":0.86},{"t":"i","s":0.86,"e":1},{"t":"seng?","s":1,"e":1.52}],"heard":"Hvornår går du i seng?","score":1,"place":1}
     ],
     "Hvornår kan vi mødes igen?": [
       {"file":"fbff775314eac818.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.95,"words":[{"t":"Hvornår","s":0.08,"e":0.5},{"t":"kan","s":0.5,"e":0.66},{"t":"vi","s":0.66,"e":0.84},{"t":"mødes","s":0.84,"e":1.2},{"t":"igen?","s":1.2,"e":1.95}],"heard":"Hvornår kan vi mødes igen?","score":1,"place":1},
@@ -2603,7 +2613,7 @@
       {"file":"14dd3fdc982bcd6d.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":2.17,"words":[{"t":"Jeg","s":0.02,"e":0.32},{"t":"hakker","s":0.32,"e":0.88},{"t":"et","s":0.88,"e":1.26},{"t":"kålhoved.","s":1.26,"e":2.17}],"heard":"Jeg hakker et kålhoved.","score":1,"place":1}
     ],
     "Jeg hakker spinaten.": [
-      {"file":"f7b6500a2a9ce95a.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.54,"words":[{"t":"Jeg","s":0.26,"e":0.42},{"t":"hakker","s":0.42,"e":0.74},{"t":"spinaten.","s":0.74,"e":1.54}],"heard":"Jeg hakker spinaten.","score":1,"place":3},
+      {"file":"6b5f191a8354b618.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.64,"words":[{"t":"Jeg","s":0.26,"e":0.44},{"t":"hakker","s":0.44,"e":0.76},{"t":"spinaten.","s":0.76,"e":1.64}],"heard":"Jeg hakker spinaten.","score":1,"place":1},
       {"file":"702e8eeeeba209d8.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":2.31,"words":[{"t":"Jeg","s":0.68,"e":0.86},{"t":"hakker","s":0.86,"e":1.36},{"t":"spinaten.","s":1.36,"e":2.31}],"heard":"Jeg hakker spinaten.","score":1,"place":1}
     ],
     "Jeg har brug for en læge.": [
@@ -2611,8 +2621,8 @@
       {"file":"7db24f51ef46ac2b.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.21,"words":[{"t":"Jeg","s":0,"e":0.12},{"t":"har","s":0.12,"e":0.2},{"t":"brug","s":0.2,"e":0.4},{"t":"for","s":0.4,"e":0.56},{"t":"en","s":0.56,"e":0.72},{"t":"læge.","s":0.72,"e":1.21}],"heard":"Jeg har brug for en læge.","score":1,"place":1}
     ],
     "Jeg har brunt hår.": [
-      {"file":"ef2d9935023b74be.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.62,"words":[{"t":"Jeg","s":0.02,"e":0.22},{"t":"har","s":0.22,"e":0.6},{"t":"brunt","s":0.6,"e":1.02},{"t":"hår.","s":1.02,"e":1.62}],"heard":"Jeg har brunt hår.","score":1,"place":6},
-      {"file":"a33fe4968f11b5e3.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.4,"words":[{"t":"Jeg","s":0.32,"e":0.44},{"t":"har","s":0.44,"e":0.58},{"t":"brunt","s":0.58,"e":0.9},{"t":"hår.","s":0.9,"e":1.4}],"heard":"Jeg har brunt hår.","score":1,"place":5}
+      {"file":"c54232d57fbb1708.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.42,"words":[{"t":"Jeg","s":0.1,"e":0.28},{"t":"har","s":0.28,"e":0.52},{"t":"brunt","s":0.52,"e":0.92},{"t":"hår.","s":0.92,"e":1.42}],"heard":"Jeg har brunt hår.","score":1,"place":1},
+      {"file":"1a8ee0958cf37332.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.09,"words":[{"t":"Jeg","s":0.02,"e":0.18},{"t":"har","s":0.18,"e":0.36},{"t":"brunt","s":0.36,"e":0.76},{"t":"hår.","s":0.76,"e":1.09}],"heard":"Jeg har brunt hår.","score":1,"place":1}
     ],
     "Jeg har det godt": [
       {"file":"5a527b37a5b1af7b.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.11,"place":1},
@@ -2744,7 +2754,7 @@
     ],
     "Jeg klapper": [
       {"file":"05d98de25f98bb12.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.98,"place":1},
-      {"file":"a574d898d3cb2a04.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.02,"place":3}
+      {"file":"2a1e39128284806f.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.78,"place":2}
     ],
     "Jeg klapper.": [
       {"file":"0dff366769ba8b58.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.16,"words":[{"t":"Jeg","s":0.32,"e":0.52},{"t":"klapper.","s":0.52,"e":1.16}],"heard":"Jeg klapper.","score":1,"place":1},
@@ -2851,7 +2861,8 @@
       {"file":"b93b6d41a3acbef8.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.04,"words":[{"t":"Jeg","s":0.06,"e":0.28},{"t":"spiser","s":0.28,"e":0.54},{"t":"ikke","s":0.54,"e":0.78},{"t":"kød.","s":0.78,"e":1.04}],"heard":"Jeg spiser ikke kød.","score":1,"place":1}
     ],
     "Jeg spiser nu, fordi jeg er sulten.": [
-      {"file":"b01e71f05ad1c0c5.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":2.74,"words":[{"t":"Jeg","s":0.38,"e":0.52},{"t":"spiser","s":0.52,"e":0.92},{"t":"nu,","s":0.92,"e":1.62},{"t":"fordi","s":1.62,"e":1.74},{"t":"jeg","s":1.74,"e":2.02},{"t":"er","s":2.02,"e":2.12},{"t":"sulten.","s":2.12,"e":2.74}],"heard":"Jeg spiser nu, fordi jeg er sulten.","score":1}
+      {"file":"b01e71f05ad1c0c5.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":2.74,"words":[{"t":"Jeg","s":0.38,"e":0.52},{"t":"spiser","s":0.52,"e":0.92},{"t":"nu,","s":0.92,"e":1.62},{"t":"fordi","s":1.62,"e":1.74},{"t":"jeg","s":1.74,"e":2.02},{"t":"er","s":2.02,"e":2.12},{"t":"sulten.","s":2.12,"e":2.74}],"heard":"Jeg spiser nu, fordi jeg er sulten.","score":1,"place":1},
+      {"file":"d303a19ee91edbbf.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":2.55,"words":[{"t":"Jeg","s":0.4,"e":0.54},{"t":"spiser","s":0.54,"e":0.92},{"t":"nu,","s":0.92,"e":1.44},{"t":"fordi","s":1.44,"e":1.6},{"t":"jeg","s":1.6,"e":1.8},{"t":"er","s":1.8,"e":1.86},{"t":"sulten.","s":1.86,"e":2.55}],"heard":"Jeg spiser nu, fordi jeg er sulten.","score":1,"place":1}
     ],
     "Jeg står op og tænder ild.": [
       {"file":"a09f5eaafd2c29ee.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.74,"words":[{"t":"Jeg","s":0.12,"e":0.24},{"t":"står","s":0.24,"e":0.46},{"t":"op","s":0.46,"e":0.7},{"t":"og","s":0.7,"e":0.94},{"t":"tænder","s":0.94,"e":1.18},{"t":"ild.","s":1.18,"e":1.54}],"heard":"Jeg står op og tænder ild.","score":1,"place":1},
@@ -3618,8 +3629,8 @@
       {"file":"9279db931032aeeb.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":2.14,"words":[{"t":"Må","s":0,"e":0.16},{"t":"jeg","s":0.16,"e":0.3},{"t":"smage","s":0.3,"e":0.54},{"t":"lidt?”","s":0.54,"e":0.86},{"t":"spurgte","s":0.86,"e":1.74},{"t":"koen.","s":1.74,"e":2.14}],"heard":"Må jeg smage lidt? spurgte kogen.","score":0.96,"place":1}
     ],
     "Må jeg spørge": [
-      {"file":"9e14797e836b7e5a.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.28,"place":13},
-      {"file":"1cbcaec6bfdc0055.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.14,"place":6}
+      {"file":"54b6ece4db812921.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.23,"place":1},
+      {"file":"38e9c988f0a3ced4.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.66,"place":1}
     ],
     "Må jeg spørge dig om noget?": [
       {"file":"3e9d2593c2c7f9ba.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.5,"words":[{"t":"Må","s":0.1,"e":0.22},{"t":"jeg","s":0.22,"e":0.36},{"t":"spørge","s":0.36,"e":0.7},{"t":"dig","s":0.7,"e":0.86},{"t":"om","s":0.86,"e":0.98},{"t":"noget?","s":0.98,"e":1.5}],"heard":"Må jeg spørge dig om noget?","score":1,"place":1},
@@ -3634,8 +3645,8 @@
       {"file":"79a6aa52d69a78d1.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":3.56,"words":[{"t":"Måske","s":0.02,"e":0.42},{"t":"bliver","s":0.42,"e":0.68},{"t":"han","s":0.68,"e":0.84},{"t":"glad","s":0.84,"e":1.08},{"t":"igen,”","s":1.08,"e":1.94},{"t":"sagde","s":1.94,"e":2.16},{"t":"Sakima","s":2.16,"e":2.56},{"t":"til","s":2.56,"e":2.74},{"t":"sine","s":2.74,"e":2.98},{"t":"forældre.","s":2.98,"e":3.56}],"heard":"Måske bliver han glad igen, sagde Sakima til sine forældre.","score":1}
     ],
     "Nej, jeg betaler.": [
-      {"file":"3f158e5d54164af8.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":2.1,"words":[{"t":"Nej,","s":0.3,"e":1.26},{"t":"jeg","s":1.26,"e":1.38},{"t":"betaler.","s":1.38,"e":2.1}],"heard":"Nej, jeg betaler.","score":1,"place":3},
-      {"file":"26b66272337698ab.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.57,"words":[{"t":"Nej,","s":0.4,"e":0.78},{"t":"jeg","s":0.78,"e":0.88},{"t":"betaler.","s":0.88,"e":1.57}],"heard":"Nej, jeg betaler.","score":1,"place":19}
+      {"file":"bf16c541d07373da.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.47,"words":[{"t":"Nej,","s":0.02,"e":0.68},{"t":"jeg","s":0.68,"e":0.78},{"t":"betaler.","s":0.78,"e":1.47}],"heard":"Nej, jeg betaler.","score":1,"place":1},
+      {"file":"740bdffa11caba9a.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.16,"words":[{"t":"Nej,","s":0.02,"e":0.54},{"t":"jeg","s":0.54,"e":0.64},{"t":"betaler.","s":0.64,"e":1.16}],"heard":"Nej, jeg betaler.","score":1,"place":1}
     ],
     "Ngede fløj fra gren til gren, tættere og tættere på jorden.": [
       {"file":"154ccf6e85f89444.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":4.86,"words":[{"t":"Ngede","s":0,"e":0.44},{"t":"fløj","s":0.44,"e":0.78},{"t":"fra","s":0.78,"e":1.08},{"t":"gren","s":1.08,"e":1.46},{"t":"til","s":1.46,"e":1.84},{"t":"gren,","s":1.84,"e":2.82},{"t":"tættere","s":2.82,"e":3.12},{"t":"og","s":3.12,"e":3.38},{"t":"tættere","s":3.38,"e":3.84},{"t":"på","s":3.84,"e":4.22},{"t":"jorden.","s":4.22,"e":4.86}],"heard":"Gile fløj fra gren til gren, tættere og tættere på jorden.","score":0.94},
@@ -3725,8 +3736,13 @@
       {"file":"2dd97de85ead2351.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":4.35,"words":[{"t":"Nu","s":0,"e":0.26},{"t":"er","s":0.26,"e":0.4},{"t":"der","s":0.4,"e":0.5},{"t":"ikke","s":0.5,"e":0.84},{"t":"noget","s":0.84,"e":1.08},{"t":"æg,","s":1.08,"e":1.98},{"t":"ingen","s":1.98,"e":2.22},{"t":"kage","s":2.22,"e":2.8},{"t":"og","s":2.8,"e":3.24},{"t":"ingen","s":3.24,"e":3.66},{"t":"gave.”","s":3.66,"e":4.35}],"heard":"Nu er der ikke noget æg, ingen kage og ingen gave.","score":1},
       {"file":"bb51aa2ddc66b6f6.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":3.08,"words":[{"t":"Nu","s":0,"e":0.16},{"t":"er","s":0.16,"e":0.3},{"t":"der","s":0.3,"e":0.32},{"t":"ikke","s":0.32,"e":0.46},{"t":"noget","s":0.46,"e":0.68},{"t":"æg,","s":0.68,"e":1.38},{"t":"ingen","s":1.38,"e":1.6},{"t":"kage","s":1.6,"e":1.96},{"t":"og","s":1.96,"e":2.28},{"t":"ingen","s":2.28,"e":2.62},{"t":"gave.”","s":2.62,"e":3.08}],"heard":"Nu er der ikke noget æg, ingen kage og ingen gave.","score":1}
     ],
+    "Nu forstår jeg": [
+      {"file":"e9c23ef6a45eb0a0.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.14,"place":1},
+      {"file":"3ebac490b7708ed7.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.97,"place":1}
+    ],
     "Nu forstår jeg.": [
-      {"file":"9da1b3a8e2cc8b58.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.7,"words":[{"t":"Nu","s":0.02,"e":0.22},{"t":"forstår","s":0.22,"e":0.48},{"t":"jeg.","s":0.48,"e":0.7}],"heard":"Nu forstår jeg.","score":1}
+      {"file":"9da1b3a8e2cc8b58.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.7,"words":[{"t":"Nu","s":0.02,"e":0.22},{"t":"forstår","s":0.22,"e":0.48},{"t":"jeg.","s":0.48,"e":0.7}],"heard":"Nu forstår jeg.","score":1,"place":1},
+      {"file":"7bfeeaa37963381d.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.47,"words":[{"t":"Nu","s":0.1,"e":0.52},{"t":"forstår","s":0.52,"e":0.96},{"t":"jeg.","s":0.96,"e":1.47}],"heard":"Nu forstår jeg.","score":1,"place":2}
     ],
     "Nyar-Kanyada betyder ‘datter af Kanyada-folket’ på luo.": [
       {"file":"dbe50b61ed153338.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":4.62,"words":[{"t":"Nyar-Kanyada","s":0,"e":0.96},{"t":"betyder","s":0.96,"e":1.58},{"t":"‘datter","s":1.58,"e":2.2},{"t":"af","s":2.2,"e":2.66},{"t":"Kanyada-folket’","s":2.66,"e":3.9},{"t":"på","s":3.9,"e":4.28},{"t":"luo.","s":4.28,"e":4.56}],"heard":"Nyarkanyada betyder datter af kanyada-folket på lov.","score":0.95},
@@ -4253,7 +4269,7 @@
       {"file":"e075b45d97d42095.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.69,"words":[{"t":"Så","s":0.12,"e":0.22},{"t":"Nozibele","s":0.28,"e":0.88},{"t":"redte","s":0.96,"e":1.18},{"t":"op.","s":1.28,"e":1.46}],"heard":"Så Nosibele redte op.","score":0.94,"place":1}
     ],
     "Så du": [
-      {"file":"8654ad661982a0ba.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.63,"place":14},
+      {"file":"1d5835c70f9f7cf9.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.99,"place":6},
       {"file":"48152c7f67bd8c7d.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.54,"place":1}
     ],
     "Så du min far?": [
@@ -4482,7 +4498,7 @@
     ],
     "Træet er grønt.": [
       {"file":"4dbd9cdfd8780600.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.86,"words":[{"t":"Træet","s":0.1,"e":0.68},{"t":"er","s":0.68,"e":1.18},{"t":"grønt.","s":1.18,"e":1.86}],"heard":"Træet er grønt.","score":1,"place":1},
-      {"file":"733449db78bb851d.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.74,"words":[{"t":"Træet","s":0.44,"e":0.88},{"t":"er","s":0.88,"e":1.12},{"t":"grønt.","s":1.12,"e":1.74}],"heard":"Træet er grønt.","score":1,"place":5}
+      {"file":"deb6cc9306b4f475.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.06,"words":[{"t":"Træet","s":0.08,"e":0.44},{"t":"er","s":0.44,"e":0.7},{"t":"grønt.","s":0.7,"e":1.06}],"heard":"Træet er grønt.","score":1,"place":1}
     ],
     "Træneren satte hænderne i siden.": [
       {"file":"0b5638817fbd9b21.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":2.29,"words":[{"t":"Træneren","s":0.38,"e":0.9},{"t":"satte","s":0.9,"e":1.14},{"t":"hænderne","s":1.14,"e":1.5},{"t":"i","s":1.5,"e":1.66},{"t":"siden.","s":1.66,"e":2.29}],"heard":"Træneren satte hænderne i siden.","score":1,"place":1},
@@ -4546,7 +4562,7 @@
     ],
     "VIK-torr!”": [
       {"file":"45646461155961a9.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.09,"words":[{"t":"VIK-torr!”","s":0.32,"e":0.72}],"heard":"Victor","score":0.71,"place":1},
-      {"file":"5710edee2bbd81b7.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.97,"words":[{"t":"VIK-torr!”","s":0.02,"e":0.97}],"heard":"Victor!","score":0.71,"place":3}
+      {"file":"6ba4e59d7d449d82.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.11,"words":[{"t":"VIK-torr!”","s":0.4,"e":0.88}],"heard":"Viktor.","score":0.86,"place":2}
     ],
     "Vask dine hænder.": [
       {"file":"7eba3477943a76f9.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.04,"words":[{"t":"Vask","s":0.08,"e":0.32},{"t":"dine","s":0.32,"e":0.6},{"t":"hænder.","s":0.6,"e":1.04}],"heard":"Vask dine hænder.","score":1,"place":1},
@@ -4605,8 +4621,8 @@
       {"file":"ae4ef9ab38f59040.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.09,"words":[{"t":"Vi","s":0,"e":0.16},{"t":"har","s":0.16,"e":0.34},{"t":"seks","s":0.34,"e":0.76},{"t":"æg.","s":0.76,"e":1.09}],"heard":"Vi har seks æg.","score":1,"place":1}
     ],
     "Vi havde en kat.": [
-      {"file":"f4446a6f4a1c4b1b.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.78,"words":[{"t":"Vi","s":0.52,"e":0.68},{"t":"havde","s":0.68,"e":1.02},{"t":"en","s":1.02,"e":1.3},{"t":"kat.","s":1.3,"e":1.78}],"heard":"Vi havde en kat.","score":1,"place":3},
-      {"file":"6dfd6d2e2f86069d.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.45,"words":[{"t":"Vi","s":0.34,"e":0.5},{"t":"havde","s":0.5,"e":0.76},{"t":"en","s":0.76,"e":0.96},{"t":"kat.","s":0.96,"e":1.45}],"heard":"Vi havde en kat.","score":1,"place":4}
+      {"file":"b80cd727073446de.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.21,"words":[{"t":"Vi","s":0.02,"e":0.28},{"t":"havde","s":0.28,"e":0.52},{"t":"en","s":0.52,"e":0.72},{"t":"kat.","s":0.72,"e":1.21}],"heard":"Vi havde en kat.","score":1,"place":1},
+      {"file":"27fe0e6ace6e458d.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.14,"words":[{"t":"Vi","s":0,"e":0.22},{"t":"havde","s":0.22,"e":0.56},{"t":"en","s":0.56,"e":0.8},{"t":"kat.","s":0.8,"e":1.14}],"heard":"Vi havde en kat.","score":1,"place":1}
     ],
     "Vi låste vores døre tidligt på grund af tyve.": [
       {"file":"a8195ad86ae61eca.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":3.42,"words":[{"t":"Vi","s":0.38,"e":0.54},{"t":"låste","s":0.54,"e":0.94},{"t":"vores","s":0.94,"e":1.22},{"t":"døre","s":1.22,"e":1.48},{"t":"tidligt","s":1.48,"e":2.06},{"t":"på","s":2.06,"e":2.46},{"t":"grund","s":2.46,"e":2.58},{"t":"af","s":2.58,"e":2.74},{"t":"tyve.","s":2.74,"e":3.42}],"heard":"Vi låste vores døre tidligt på grund af tyve.","score":1},
@@ -4790,7 +4806,7 @@
     ],
     "alt i alt": [
       {"file":"9733ed5f0a278bf1.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.09,"place":1},
-      {"file":"71de8fe8441364a7.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.9,"place":3}
+      {"file":"62e736aea299ed98.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.85,"place":1}
     ],
     "altid": [
       {"file":"9db1e97571b95e44.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.7,"place":2},
@@ -4858,7 +4874,7 @@
     ],
     "begyndte at græde": [
       {"file":"14ab4d8307da13c5.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.78,"place":1},
-      {"file":"8a3f2eac8b693465.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.21,"place":2}
+      {"file":"8a3f2eac8b693465.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.21,"place":1}
     ],
     "begyndte i skole": [
       {"file":"0670636fc5ab4592.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.66,"place":1},
@@ -4961,8 +4977,8 @@
       {"file":"3a43d4c695ff10ab.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.09,"place":1}
     ],
     "brunt": [
-      {"file":"676582b21587bfb5.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.18,"place":28},
-      {"file":"6895103e293c5916.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.46,"place":23}
+      {"file":"6de359cf98d7ef46.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.68,"place":1},
+      {"file":"aaa3fb872b477743.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.04,"place":1}
     ],
     "bryllup": [
       {"file":"6c643e6fcb151936.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.09,"place":1},
@@ -4973,8 +4989,8 @@
       {"file":"147c04b780f64ce0.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.06,"place":1}
     ],
     "brød": [
-      {"file":"e7ee6b2c9d728888.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.66,"place":4},
-      {"file":"5f22cc7271ae9237.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.75,"place":17}
+      {"file":"76bbfa8a0e7115bd.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.54,"place":1},
+      {"file":"516c26098d2dc89e.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.97,"place":1}
     ],
     "butikken": [
       {"file":"a850a15505d5393f.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.78,"place":1},
@@ -5029,7 +5045,7 @@
       {"file":"e6c5c4fd94cb9337.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.26,"place":1}
     ],
     "de passer godt": [
-      {"file":"0c99c27e63814873.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.64,"place":2},
+      {"file":"0c99c27e63814873.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.64,"place":1},
       {"file":"4988b7f1838a235c.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.85,"place":2}
     ],
     "de tog": [
@@ -5209,8 +5225,8 @@
       {"file":"e1e8e5b866593621.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.82,"place":1}
     ],
     "dit barn": [
-      {"file":"164f88173a9973c9.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.97,"place":1},
-      {"file":"6e9235446432ea18.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.16,"place":12}
+      {"file":"164f88173a9973c9.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.97,"place":4},
+      {"file":"657bf561f52aeb57.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.82,"place":9}
     ],
     "drak": [
       {"file":"7517b18a596d5543.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.06,"place":1},
@@ -5229,12 +5245,12 @@
       {"file":"93e2302585794622.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.21,"place":2}
     ],
     "du skal": [
-      {"file":"60cbc89ca55b1492.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.14,"place":2},
+      {"file":"60cbc89ca55b1492.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.14,"place":1},
       {"file":"a43f653ed685f8f5.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.68,"place":1}
     ],
     "duft af": [
       {"file":"c9c6ae5642554e63.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.85,"place":1},
-      {"file":"b57890c6bae9d8e6.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.21,"place":3}
+      {"file":"24d4d0df0acfbb2a.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.16,"place":1}
     ],
     "dygtig": [
       {"file":"2746679bd77d8f4d.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.61,"place":1},
@@ -5505,8 +5521,8 @@
       {"file":"fa7a9512dc891efa.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.78,"place":1}
     ],
     "finde": [
-      {"file":"85c16a5125e90f6b.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.74,"place":15},
-      {"file":"83b9a9279e8ad976.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.14,"place":30}
+      {"file":"97f1890521721567.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.02,"place":2},
+      {"file":"5a7b8284a8a07ac2.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.61,"place":6}
     ],
     "finde ud af": [
       {"file":"d4dfe91930ee2532.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.4,"place":1},
@@ -5556,8 +5572,12 @@
       {"file":"019b5dc16100da84.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.33,"place":1},
       {"file":"7f73e29cb3946c83.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.54,"place":1}
     ],
+    "for gammel": [
+      {"file":"a67960c4f4f28c9a.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.11,"place":1},
+      {"file":"a9779fd8369ecfdd.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.68,"place":1}
+    ],
     "for hurtigt": [
-      {"file":"515b64840f8fd7e4.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.9,"place":10},
+      {"file":"4a1ddc55963b56cf.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.99,"place":1},
       {"file":"8052272f42d09dbe.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.09,"place":1}
     ],
     "for kort": [
@@ -5757,8 +5777,8 @@
       {"file":"4c8a7338919c1e77.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.64,"place":1}
     ],
     "glad": [
-      {"file":"ef9dcd80cb7ba482.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.7,"place":24},
-      {"file":"5c5d6ab038470eb8.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.92,"place":18}
+      {"file":"f39fad47b15f1752.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.04,"place":12},
+      {"file":"f22c6903090bc66b.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.51,"place":10}
     ],
     "glad for at se": [
       {"file":"aae8a91bc24334dd.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.4,"place":1},
@@ -5785,8 +5805,8 @@
       {"file":"f5908a13bedefedc.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.7,"place":1}
     ],
     "grå": [
-      {"file":"03acdba5dae99cbb.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.63,"place":14},
-      {"file":"837ac87ddc0bdf81.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.06,"place":18}
+      {"file":"03acdba5dae99cbb.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.63,"place":8},
+      {"file":"48961c459545044e.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.68,"place":8}
     ],
     "grådig": [
       {"file":"1dc9880a60668265.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.06,"place":1},
@@ -5993,8 +6013,8 @@
       {"file":"027da4e9d0ba7838.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.73,"place":1}
     ],
     "hovedet": [
-      {"file":"cc7b5e4f4d84a9cd.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.92,"place":5},
-      {"file":"538381761f9031b2.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.06,"place":6}
+      {"file":"3947f0a0a0e358e1.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.75,"place":1},
+      {"file":"4107547679f0351d.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.94,"place":1}
     ],
     "hovedpine": [
       {"file":"5addbcc9f24c16e7.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.4,"place":1},
@@ -6070,7 +6090,7 @@
     ],
     "hvid": [
       {"file":"197459d6b97e2219.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.73,"place":1},
-      {"file":"365a3202c50cde91.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.02,"place":3}
+      {"file":"c14211cdcaf74a36.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.97,"place":1}
     ],
     "hvile sig": [
       {"file":"996a59a28648da79.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.8,"place":1},
@@ -6238,7 +6258,7 @@
     ],
     "i toppen af": [
       {"file":"6af81c68687c1b7c.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.45,"place":1},
-      {"file":"2e2ce58d243092dc.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.97,"place":4}
+      {"file":"c20befd223e66c28.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.94,"place":1}
     ],
     "i verden": [
       {"file":"011354c7ba569747.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.75,"place":2},
@@ -6325,8 +6345,8 @@
       {"file":"538cb5b3c2d015b5.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.76,"place":1}
     ],
     "jeg drikker": [
-      {"file":"72fded3592065ae7.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.99,"place":18},
-      {"file":"c6316ccbe952a67e.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.85,"place":12}
+      {"file":"ecb52b4dd3d1a0cf.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.78,"place":1},
+      {"file":"870237c87b4cc954.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.7,"place":1}
     ],
     "jeg er for gammel til": [
       {"file":"6555bbfc49ba1282.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.47,"place":1},
@@ -6413,8 +6433,8 @@
       {"file":"090f9ec1493bd16e.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.82,"place":1}
     ],
     "jeg spiser ikke": [
-      {"file":"762c16bbe95a4b48.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.33,"place":12},
-      {"file":"76433f154e646361.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.42,"place":10}
+      {"file":"1583d33137179554.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.28,"place":1},
+      {"file":"0023e59b585ddaa9.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.3,"place":1}
     ],
     "jeg står op": [
       {"file":"3dfe9814d3f7a7e1.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.54,"place":1},
@@ -6439,6 +6459,10 @@
     "jeg var hjemme": [
       {"file":"05fb448f897dbfcf.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.16,"place":1},
       {"file":"3ef00cbe9bea25ec.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.3,"place":1}
+    ],
+    "jeg ved ikke": [
+      {"file":"9e37ecfd2ed4f042.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.11,"place":1},
+      {"file":"7bdb11afa44b91ec.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.23,"place":1}
     ],
     "jeg vidste hvorfor": [
       {"file":"dc8ecaf49a0f5f9b.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.35,"place":1},
@@ -6574,7 +6598,7 @@
     ],
     "købe": [
       {"file":"1a6b2fd8ee47a3dd.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.21,"place":3},
-      {"file":"af8add8c19438fef.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.04,"place":1}
+      {"file":"af8add8c19438fef.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.04,"place":2}
     ],
     "køber": [
       {"file":"a897816fc49214c3.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.9,"place":1},
@@ -6602,7 +6626,7 @@
     ],
     "lang": [
       {"file":"8b93da9d27eeec9e.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.56,"place":1},
-      {"file":"be2c267951dcf752.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.02,"place":2}
+      {"file":"be2c267951dcf752.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.02,"place":1}
     ],
     "langs floden": [
       {"file":"349e7d5efc87056d.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.69,"place":1},
@@ -6708,6 +6732,10 @@
       {"file":"0d0e93c5fba31de6.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.71,"place":1},
       {"file":"601972cc7c572b5f.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.28,"place":1}
     ],
+    "lære dansk": [
+      {"file":"a93767a41dc77ae9.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.54,"place":1},
+      {"file":"063aeec287160406.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.42,"place":1}
+    ],
     "læse": [
       {"file":"69c860c8804bbaff.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.87,"place":1},
       {"file":"017d9007955ec36f.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.66,"place":1}
@@ -6748,6 +6776,10 @@
       {"file":"6a8c76cf6ac96d44.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":2,"place":1},
       {"file":"ef608a80a112b9fa.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.83,"place":1}
     ],
+    "man er aldrig": [
+      {"file":"33c006ba0d099f3c.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.23,"place":1},
+      {"file":"1878f4bf167493e9.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.75,"place":1}
+    ],
     "mandag": [
       {"file":"f60384291986c015.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.06,"place":1},
       {"file":"3ec196d1749cea31.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.06,"place":1}
@@ -6770,7 +6802,7 @@
     ],
     "med mælk": [
       {"file":"aa8a0bc96bbfc208.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.35,"place":1},
-      {"file":"32750b93d36acdf6.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.78,"place":12}
+      {"file":"ae0527b08d98f393.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.09,"place":3}
     ],
     "med vilje": [
       {"file":"6254526387b60fed.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.85,"place":1},
@@ -6945,8 +6977,8 @@
       {"file":"baf75b121659dc3c.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.94,"place":1}
     ],
     "ny": [
-      {"file":"82fcb5e19cf9f83c.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.8,"place":27},
-      {"file":"df7174ba1261baf8.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.44,"place":16}
+      {"file":"2683afc4dcfe9e96.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.7,"place":1},
+      {"file":"c732951a6674717c.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.78,"place":1}
     ],
     "nye": [
       {"file":"3c4942a6ec01ecba.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.9,"place":1},
@@ -7001,7 +7033,7 @@
       {"file":"9b128a801f49a17c.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.02,"place":1}
     ],
     "og sådan": [
-      {"file":"9851b99680327d91.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.68,"place":4},
+      {"file":"90cd3f09edd9c20e.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.56,"place":1},
       {"file":"3f579c817890d0b9.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.97,"place":1}
     ],
     "også": [
@@ -7158,7 +7190,7 @@
     ],
     "rødt": [
       {"file":"148ed9e2cdbda9fe.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.61,"place":2},
-      {"file":"6ab72dc428b58476.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.87,"place":9}
+      {"file":"174e55fa267614d8.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.94,"place":7}
     ],
     "røg": [
       {"file":"e591bada70c4d7d6.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.75,"place":2},
@@ -7422,7 +7454,7 @@
     ],
     "stærk nok": [
       {"file":"e42968d71098425b.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.21,"place":1},
-      {"file":"e2ed53b89f468ed2.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.7,"place":4}
+      {"file":"777cb323c4d7a3f3.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.02,"place":1}
     ],
     "støttede ham": [
       {"file":"84018c9679c166eb.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.54,"place":1},
@@ -7481,7 +7513,7 @@
       {"file":"e033db24b351d5bd.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":3.39,"place":1}
     ],
     "søndag": [
-      {"file":"0cc169d086cb48d4.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.75,"place":5},
+      {"file":"8bc6fc83c36b7215.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.04,"place":2},
       {"file":"5b4bde6ed5615e0c.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.99,"place":2}
     ],
     "sørger de altid for at": [
@@ -7558,11 +7590,11 @@
     ],
     "tolv": [
       {"file":"613a373e424566cd.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.73,"place":1},
-      {"file":"c5bfcab7538fa875.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.8,"place":3}
+      {"file":"f914f9680ff32048.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.73,"place":1}
     ],
     "tom": [
       {"file":"27de4a1df3bfbb28.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.49,"place":1},
-      {"file":"c6d5ccb28644c70c.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.7,"place":7}
+      {"file":"c6d5ccb28644c70c.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.7,"place":6}
     ],
     "torsdag": [
       {"file":"c55f9c7cca6df568.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.8,"place":1},
@@ -7585,8 +7617,8 @@
       {"file":"fd1b6e120d30ce51.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.09,"place":1}
     ],
     "træt": [
-      {"file":"5f30166163b65947.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.02,"place":2},
-      {"file":"cb1153e7c76a76d0.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.61,"place":3}
+      {"file":"5f30166163b65947.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.02,"place":1},
+      {"file":"cf5830e405968bfc.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.18,"place":1}
     ],
     "træt af": [
       {"file":"8d879060584abc5c.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":0.92,"place":1},
@@ -7643,6 +7675,10 @@
     "uden at betale": [
       {"file":"4608d747f4530c38.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.76,"place":1},
       {"file":"81375c3332f9ab30.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.16,"place":1}
+    ],
+    "uden dig": [
+      {"file":"af2e1f6f46798a71.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.4,"place":1},
+      {"file":"36117a6bbd44c782.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.85,"place":1}
     ],
     "uden for huset": [
       {"file":"524d119d7f31cac6.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.11,"place":1},
@@ -7737,8 +7773,8 @@
       {"file":"d174626c17c75a28.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":0.85,"place":1}
     ],
     "vi havde": [
-      {"file":"8f7760e705b3bb14.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.23,"place":14},
-      {"file":"67935a3dd86bd3ea.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.16,"place":4}
+      {"file":"397af14f7b621207.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.02,"place":1},
+      {"file":"0e0d6597a9bb6c1e.mp3","by":"google/gemini-3.8-flash-tts/Kore/1","seconds":1.11,"place":1}
     ],
     "vi må ændre vores liv": [
       {"file":"5625136b96343239.mp3","by":"google/gemini-3.8-flash-lite-tts/Puck/1","seconds":1.54,"place":1},

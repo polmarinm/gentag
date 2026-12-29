@@ -148,7 +148,7 @@ computer it is the same column, centred, and the exercises also work with the ke
 ### The first time
 Five taps and straight into the first lesson: your language, the one you want, how much you
 know, what for, and how many minutes a week. Whoever doesn't start from zero can take a
-two-minute test, made with sentences of the five levels, which decides where the path
+two-minute test, made with sentences from each stretch of the path (the basics in two halves, then the stories by level), which decides where it
 starts (`src/lib/placement.ts`). Last comes what is recorded and why, with a clear yes and
 no; saying no changes nothing. No key is needed.
 

@@ -7,7 +7,7 @@ import { ErrorNote, errText, Loading, MediaImage } from "@/components/ui";
 import { useT } from "@/lib/i18n";
 import { textDir, type Langs } from "@/lib/languages";
 import { loadPath, type Stop } from "@/lib/path";
-import { answered, nextQuestion, pathStart, startAt, type Candidate, type Progress, type Question } from "@/lib/placement";
+import { answered, nextQuestion, rungAt, rungsOf, startAt, type Candidate, type Progress, type Question, type Rung } from "@/lib/placement";
 import { playClip, stopSound } from "@/lib/sound";
 import { supabase, must } from "@/lib/supabase";
 import type { Sentence } from "@/lib/types";
@@ -15,13 +15,12 @@ import { nextTake, takesOf } from "@/lib/voices";
 
 type Line = Candidate & Pick<Sentence, "audio_path" | "audio_path_2">;
 
-async function sentencesOf(level: number, langs: Langs): Promise<Line[]> {
+async function sentencesOf({ texts }: Rung, langs: Langs): Promise<Line[]> {
   const rows = must(
     await supabase
       .from("catalog_sentences")
-      .select("id, content, translations, audio_path, audio_path_2, catalog_texts!inner(language, level)")
-      .eq("catalog_texts.language", langs.targetCode)
-      .eq("catalog_texts.level", level)
+      .select("id, content, translations, audio_path, audio_path_2")
+      .in("text_id", texts)
       .limit(400),
   ) as unknown as (Omit<Line, "meaning"> & { translations: Record<string, string> })[];
   return rows.flatMap(({ translations, ...r }) => {
@@ -33,29 +32,35 @@ async function sentencesOf(level: number, langs: Langs): Promise<Line[]> {
 /** Read it, hear it, choose what it means. Without saying how it went: nobody is being marked. */
 export default function PlacementTest({ from, langs, onDone }: { from: number; langs: Langs; onDone: (level: number, start: number) => void }) {
   const t = useT();
-  const [stops, setStops] = useState<Stop[] | null>(null);
+  const [path, setPath] = useState<{ stops: Stop[]; rungs: Rung[] } | null>(null);
   const [turn, setTurn] = useState<{ progress: Progress; question: Question<Line> } | null>(null);
   const [picked, setPicked] = useState<string | null>(null);
-  const [level, setLevel] = useState<number | null>(null);
+  /** The stretch of the path that is yours. */
+  const [found, setFound] = useState<number | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const lines = useRef(new Map<number, Promise<Line[]>>());
   const used = useRef(new Set<string>());
 
-  const linesOf = (l: number) => {
-    const known = lines.current.get(l);
+  const linesOf = (at: number, rungs: Rung[]) => {
+    const known = lines.current.get(at);
     if (known) return known;
-    const loading = sentencesOf(l, langs);
-    lines.current.set(l, loading);
-    loading.catch(() => lines.current.delete(l));
+    const loading = sentencesOf(rungs[at], langs);
+    lines.current.set(at, loading);
+    loading.catch(() => lines.current.delete(at));
     return loading;
   };
 
-  async function ask(progress: Progress) {
+  /** Without `progress`, the first one. */
+  async function ask(progress?: Progress) {
     setErr(null);
     try {
-      const question = nextQuestion(await linesOf(progress.level), used.current);
-      // A level with nothing left to ask: this is as far as we can tell.
-      if (!question) return setLevel(progress.level);
+      const stops = path?.stops ?? (await loadPath(langs)).filter((s) => s.part !== "mine");
+      const rungs = path?.rungs ?? rungsOf(stops);
+      setPath({ stops, rungs });
+      progress ??= startAt(rungAt(rungs, from));
+      const question = nextQuestion(await linesOf(progress.at, rungs), used.current);
+      // Nothing left to ask there: this is as far as we can tell.
+      if (!question) return setFound(progress.at);
       used.current.add(question.sentence.id);
       setPicked(null);
       setTurn({ progress, question });
@@ -68,24 +73,23 @@ export default function PlacementTest({ from, langs, onDone }: { from: number; l
 
   const begin = useRef(ask);
   useEffect(() => {
-    loadPath(langs).then((all) => setStops(all.filter((s) => s.part !== "mine")), (e) => setErr(errText(e)));
-    void begin.current(startAt(from));
+    void begin.current();
     return stopSound;
-  }, [langs, from]);
+  }, []);
 
   function answer(meaning: string | null) {
-    if (!turn || picked !== null) return;
+    if (!turn || !path || picked !== null) return;
     setPicked(meaning ?? "");
-    const next = answered(turn.progress, meaning === turn.question.sentence.meaning);
+    const next = answered(turn.progress, meaning === turn.question.sentence.meaning, path.rungs.length - 1);
     setTimeout(() => {
-      if (next.done) setLevel(next.level);
+      if (next.done) setFound(next.at);
       else void ask(next.progress);
     }, 350);
   }
 
-  if (level !== null && stops) {
-    const start = pathStart(stops, level);
-    const stop = stops.find((s) => s.position >= start);
+  if (found !== null && path) {
+    const { level, start } = path.rungs[found];
+    const stop = path.stops.find((s) => s.position >= start);
     return (
       <>
         <div className="flex flex-1 animate-pop flex-col items-center justify-center gap-5 text-center">
@@ -105,13 +109,13 @@ export default function PlacementTest({ from, langs, onDone }: { from: number; l
       </>
     );
   }
-  if (err) return <ErrorNote message={err} onRetry={() => void ask(turn?.progress ?? startAt(from))} />;
-  if (!turn) return <Loading />;
+  if (err) return <ErrorNote message={err} onRetry={() => void ask(turn?.progress)} />;
+  if (!turn || !path) return <Loading />;
 
   const { sentence, options } = turn.question;
   return (
     <>
-      <div className="flex justify-center"><Level n={turn.progress.level} className="size-6" /></div>
+      <div className="flex justify-center"><Level n={path.rungs[turn.progress.at].level} className="size-6" /></div>
       <div key={sentence.id} className="flex flex-1 flex-col justify-center gap-6 py-2">
         <h1 className="text-center text-xl font-black">{t("ask.means")}</h1>
         <div className="flex flex-col items-center gap-4">

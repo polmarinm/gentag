@@ -1,30 +1,55 @@
 /**
- * The two-minute test for those who don't start from zero: sentences from the
- * five levels, going up while you understand them. It finds the first level
- * where you need help, which is where your path starts.
+ * The two-minute test for those who don't start from zero: sentences from the path,
+ * going up while you understand them. It finds the first stretch of it where you need
+ * help, which is where yours starts.
  */
-export const TOP_LEVEL = 5;
-/** Out of four: three right and you understand the level, two wrong and you don't. */
+import type { Stop } from "./path";
+
+/** Out of four: three right and you understand the stretch, two wrong and you don't. */
 export const PASS = 3;
 export const MISS = 2;
 export const OPTIONS = 4;
+/** The basics are many lessons of one level: knowing the first ones is no reason to skip them all. */
+const BASICS_AT_ONCE = 13;
 
-export type Progress = { level: number; right: number; wrong: number; going: "up" | "down" | null };
-export type Outcome = { done: false; progress: Progress } | { done: true; level: number };
+/** A stretch of the path: its level, where it starts and its texts. */
+export type Rung = { level: number; start: number; texts: string[] };
 
-export const startAt = (level: number): Progress => ({ level, right: 0, wrong: 0, going: null });
+export function rungsOf(stops: Pick<Stop, "id" | "level" | "position" | "part">[]): Rung[] {
+  const basics = stops.filter((s) => s.part === "basics");
+  const stories = stops.filter((s) => s.part === "stories");
+  const parts = Math.ceil(basics.length / BASICS_AT_ONCE);
+  const size = Math.ceil(basics.length / parts);
+  return [
+    ...Array.from({ length: parts }, (_, i) => basics.slice(i * size, (i + 1) * size)),
+    ...[...new Set(stories.map((s) => s.level))].map((level) => stories.filter((s) => s.level === level)),
+  ]
+    .map((g) => ({ level: Math.min(...g.map((s) => s.level)), start: Math.min(...g.map((s) => s.position)), texts: g.map((s) => s.id) }))
+    .sort((a, b) => a.start - b.start)
+    // The first one is the beginning, whatever its number.
+    .map((r, i) => (i ? r : { ...r, start: 0 }));
+}
 
-export function answered(p: Progress, right: boolean): Outcome {
+/** Where the test begins for who says they are about at that level. */
+export const rungAt = (rungs: Rung[], level: number) => (level <= 1 ? 0 : Math.max(0, rungs.findIndex((r) => r.level >= level)));
+
+/** `at`: which stretch is being asked about. */
+export type Progress = { at: number; right: number; wrong: number; going: "up" | "down" | null };
+export type Outcome = { done: false; progress: Progress } | { done: true; at: number };
+
+export const startAt = (at: number): Progress => ({ at, right: 0, wrong: 0, going: null });
+
+export function answered(p: Progress, right: boolean, last: number): Outcome {
   const now = { ...p, right: p.right + (right ? 1 : 0), wrong: p.wrong + (right ? 0 : 1) };
   if (now.right >= PASS) {
-    if (p.level === TOP_LEVEL) return { done: true, level: TOP_LEVEL };
+    if (p.at >= last) return { done: true, at: last };
     // We came down looking for one you understand: the next one is yours.
-    if (p.going === "down") return { done: true, level: p.level + 1 };
-    return { done: false, progress: { ...startAt(p.level + 1), going: "up" } };
+    if (p.going === "down") return { done: true, at: p.at + 1 };
+    return { done: false, progress: { ...startAt(p.at + 1), going: "up" } };
   }
   if (now.wrong >= MISS) {
-    if (p.going === "up" || p.level === 1) return { done: true, level: p.level };
-    return { done: false, progress: { ...startAt(p.level - 1), going: "down" } };
+    if (p.going === "up" || p.at === 0) return { done: true, at: p.at };
+    return { done: false, progress: { ...startAt(p.at - 1), going: "down" } };
   }
   return { done: false, progress: now };
 }
@@ -56,10 +81,4 @@ export function nextQuestion<C extends Candidate>(all: C[], used: Set<string>, r
   const options = [...others];
   options.splice(Math.floor(random() * OPTIONS), 0, sentence.meaning);
   return { sentence, options };
-}
-
-/** Where the path starts for a level: its first text. */
-export function pathStart(stops: { level: number; position: number }[], level: number): number {
-  if (level <= 1) return 0;
-  return Math.min(...stops.filter((s) => s.level >= level).map((s) => s.position), ...(stops.length ? [Math.max(...stops.map((s) => s.position))] : [0]));
 }

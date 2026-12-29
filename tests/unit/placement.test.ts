@@ -1,35 +1,38 @@
 import { describe, expect, it } from "vitest";
-import { answered, nextQuestion, pathStart, startAt, type Outcome } from "@/lib/placement";
+import { answered, nextQuestion, rungAt, rungsOf, startAt, type Outcome } from "@/lib/placement";
+import { readPath, readTexts } from "../../scripts/catalog/format.mts";
 
-/** Someone who understands everything up to a level. */
+const LAST = 6;
+
+/** Someone who understands everything before a stretch of the path. */
 function sit(knows: number, from: number) {
   let out: Outcome = { done: false, progress: startAt(from) };
   let asked = 0;
   while (!out.done) {
-    out = answered(out.progress, out.progress.level <= knows);
+    out = answered(out.progress, out.progress.at < knows, LAST);
     if (++asked > 40) throw new Error("It never ends");
   }
-  return { level: out.level, asked };
+  return { at: out.at, asked };
 }
 
 describe("placement test", () => {
-  it("finds the first level you don't understand, wherever it starts", () => {
-    for (const from of [1, 2, 3])
-      for (const knows of [0, 1, 2, 3, 4]) expect(sit(knows, from).level, `knows ${knows}, from ${from}`).toBe(knows + 1);
-    expect(sit(5, 3).level).toBe(5);
+  it("finds the first stretch you don't understand, wherever it starts", () => {
+    for (const from of [0, 3, 4])
+      for (let knows = 0; knows <= LAST; knows++) expect(sit(knows, from).at, `knows ${knows}, from ${from}`).toBe(knows);
+    expect(sit(LAST + 1, 4).at).toBe(LAST);
   });
   it("is short", () => {
-    for (const from of [1, 2, 3]) for (const knows of [0, 1, 2, 3, 4, 5]) expect(sit(knows, from).asked).toBeLessThanOrEqual(15);
+    for (const from of [0, 3, 4]) for (let knows = 0; knows <= LAST; knows++) expect(sit(knows, from).asked).toBeLessThanOrEqual(21);
   });
   it("one slip doesn't decide anything", () => {
-    let p = startAt(1);
+    let p = startAt(0);
     for (const right of [true, false, true]) {
-      const o = answered(p, right);
+      const o = answered(p, right, LAST);
       expect(o.done).toBe(false);
       if (!o.done) p = o.progress;
     }
-    expect(p.level).toBe(1);
-    expect(answered(p, true)).toMatchObject({ done: false, progress: { level: 2, right: 0, wrong: 0 } });
+    expect(p.at).toBe(0);
+    expect(answered(p, true, LAST)).toMatchObject({ done: false, progress: { at: 1, right: 0, wrong: 0 } });
   });
   it("asks each sentence once, with four different meanings", () => {
     const all = Array.from({ length: 6 }, (_, i) => ({ id: `${i}`, content: `En lang sætning ${i}`, meaning: `Meaning ${i}` }));
@@ -52,9 +55,20 @@ describe("placement test", () => {
     const q = nextQuestion(all, new Set(all.slice(4).map((c) => c.id)))!;
     expect(q.options.every((o) => o.includes("Mia"))).toBe(true);
   });
-  it("the path starts at the first text of the level", () => {
-    const stops = [1, 1, 2, 2, 4].map((level, i) => ({ level, position: i + 1 }));
-    expect([0, 1, 2, 3, 4, 5].map((l) => pathStart(stops, l))).toEqual([0, 0, 3, 5, 5, 5]);
-    expect(pathStart([], 3)).toBe(0);
+  it("the basics are asked about in parts, and each stretch starts at its first text", () => {
+    const texts = new Map(readTexts("da").map((t) => [t.slug, t]));
+    const stops = readPath("da").map((slug, i) => ({ id: slug, position: i + 1, level: texts.get(slug)!.level, part: texts.get(slug)!.kind === "story" ? "stories" as const : "basics" as const }));
+    const rungs = rungsOf(stops);
+    expect(rungs.map((r) => r.level)).toEqual([1, 1, 1, 2, 3, 4, 5]);
+    expect(rungs.flatMap((r) => r.texts)).toEqual(stops.map((s) => s.id));
+    expect(rungs[0].start).toBe(0);
+    for (const r of rungs.slice(1)) expect(r.start).toBe(stops.find((s) => s.id === r.texts[0])!.position);
+    expect([1, 2, 3].map((l) => rungAt(rungs, l))).toEqual([0, 3, 4]);
+  });
+  it("a path of letters only, or none, is no trouble", () => {
+    const letters = [1, 1, 2].map((level, i) => ({ id: `${i}`, level, position: i + 1, part: "basics" as const }));
+    expect(rungsOf(letters)).toEqual([{ level: 1, start: 0, texts: ["0", "1", "2"] }]);
+    expect(rungAt(rungsOf(letters), 3)).toBe(0);
+    expect(rungsOf([])).toEqual([]);
   });
 });

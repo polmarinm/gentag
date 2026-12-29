@@ -27,15 +27,15 @@ Y de **Anki**, el programa de tarjetas que usa mucha gente que aprende idiomas p
 |---|---|---|---|
 | 1 | **Primero entender.** Nunca se te pide nada con una frase que no sabes qué significa. | Los dos | A medias: podía faltar la traducción sin que la app lo dijera. Corregido el 29 de diciembre. |
 | 2 | **Textos reales**, nunca inventados por la IA. | Los dos | Sí |
-| 3 | **Empaparse.** Lo mismo vuelve muchas veces hasta que es tuyo. Cuándo vuelve lo deciden tus respuestas, no un número de días. | Ilis y Anki | **No** (5.1) |
+| 3 | **Empaparse.** Lo mismo vuelve muchas veces hasta que es tuyo. Cuándo vuelve lo deciden tus respuestas, no un número de días. | Ilis y Anki | A medias: las frases vuelven con sus tarjetas; el texto entero, no (5.1) |
 | 4 | **Las palabras salen de un texto que ya has visto.** También puedes añadir una suelta, si la eliges tú. | Los dos; la excepción, Pol | Sí |
 | 5 | **Repasar justo antes de olvidar.** | Taylor | Sí con las palabras; con los textos, no |
 | 6 | **Reconocer antes que producir.** Primero entiendes, luego lo dices, y escribir es lo último. | Los dos | Sí, desde el 29 de diciembre: escribir ya no lo pide el camino |
 | 7 | **Decirlo en voz alta** desde el principio, por tu cuenta. Gentag no te graba ni te corrige: se equivocaría y costaría dinero. | Los dos; el modo, Pol | Sí, desde el 29 de diciembre: Gentag ya no usa el micrófono |
 | 8 | **Sin gramática.** Ni lecciones ni ejercicios de reglas. Si quieres saber por qué, lo preguntas. | Ilis | Sí |
-| 9 | **Lo que traes tú vale más** que lo que trae Gentag: importa y se recuerda. | Los dos | Sí, pero sin mirar si te queda grande (5.4) |
+| 9 | **Lo que traes tú vale más** que lo que trae Gentag: importa y se recuerda. | Los dos | Sí |
 | 10 | **Los trucos de memoria, solo si una palabra se te resiste** o si te apetece. | Taylor, suavizado por Pol | Sí |
-| 11 | **De lo fácil a lo difícil.** En el camino, con un orden fijo e igual para todos. En lo tuyo, empezando por las frases que ya casi entiendes. | Pol y Anki | A medias (5.4 y 5.5) |
+| 11 | **De lo fácil a lo difícil.** En el camino, con un orden fijo e igual para todos. En lo tuyo, empezando por las frases que ya casi entiendes. | Pol y Anki | Sí, desde el 29 de diciembre |
 | 12 | **El contenido lo pones tú.** Gentag da las bases, la estructura y las herramientas. | Pol | A medias |
 | 13 | **Medir sin engañarse**, y premiar el esfuerzo, no el acierto. | Taylor | Sí |
 
@@ -55,10 +55,10 @@ Y de **Anki**, el programa de tarjetas que usa mucha gente que aprende idiomas p
 
 ## 5. Dónde se ha desviado Gentag
 
-1. **Falta empaparse, que es la mitad del método.** Cada texto se trabaja una vez y no vuelve. Vuelven sus palabras sueltas. Saberlo de memoria, que era la meta, quedó como un extra.
+1. **Falta empaparse, que es la mitad del método.** Cada texto se trabaja una vez y no vuelve. Vuelven sus palabras sueltas. Saberlo de memoria, que era la meta, quedó como un extra. *A medias: cuando ya sabes una palabra, su tarjeta te enseña la frase entera. Falta que vuelva el texto.*
 2. **El dictado llega demasiado pronto.** No es gramática, e Ilis lo hacía, pero con textos que ya había oído y leído decenas de veces. En Gentag es el cuarto paso, a los pocos minutos de oír la frase por primera vez, y sin él no se avanza. *Corregido: es opcional.*
 3. **La meta es hablar y nada te hace hablar.** El ejercicio de repetir en voz alta se quitó el 28 de diciembre. *Contestado: Pol ya repite lo que oye y no quiere un ejercicio para eso.*
-4. **Lo tuyo entra sin mirar el nivel.** Los primeros textos del camino tienen entre 14 y 45 palabras. Un clip de un minuto de una película tiene más de cien y se trata igual.
+4. **Lo tuyo entra sin mirar el nivel.** Los primeros textos del camino tienen entre 14 y 45 palabras. Un clip de un minuto de una película tiene más de cien y se trata igual. *Corregido el 29 de diciembre: se parte en lecciones y empieza por las frases con menos palabras nuevas.*
 5. **El camino no prioriza lo más útil.** Las frases de cada día son 11 de los 51 textos y 92 de las 747 palabras, y se reparten hasta la parada 31. De las 1.786 palabras distintas de todo el camino, 1.119 (el 63 %) solo salen en un texto. En noviembre la columna iba a ser un libro de texto, por el orden de su vocabulario; al cambiarlo por cuentos se perdió ese orden. *Corregido el 29 de diciembre: lo básico va entero antes del primer cuento.*
 6. **La app nunca cuenta el porqué.** Enseña qué toca, pero no por qué hay textos, palabras y repasos, ni cómo se relacionan. *Empezado: la pestaña Tarjetas ya dice para qué sirve.*
 
@@ -103,7 +103,7 @@ De ahí sale cómo se mueve el camino: sigue desde la lección en la que estás 
 
 | Pieza | Qué es | ¿Hecho? |
 |---|---|---|
-| **Camino** | Lo básico, los cuentos y, al final, lo tuyo. El orden es fijo, y todo se puede saltar. | Sí, salvo que una de las 26 lecciones básicas espera voz |
+| **Camino** | Lo básico, los cuentos y, al final, lo tuyo. El orden es fijo, y todo se puede saltar. | Sí |
 | **Lección** | Un círculo del camino, o un trozo de 4 a 6 frases de un texto tuyo, empezando por las que ya casi entiendes. | Sí |
 | **Tarjeta** | Una palabra o expresión, con su frase, su escena, su voz y su imagen. Todas van a una sola colección. | Sí |
 | **Repaso** | Lo que vuelve hoy. En Anki, las tarjetas pendientes. Va antes que lo nuevo. | Sí |
@@ -149,6 +149,4 @@ En esas 11 no salían «él», «ella» ni «ellos», ni comer, beber, dormir o 
 
 ## 8. Lo que falta para seguir
 
-Ya no queda ninguna pregunta sobre el método, y está construido. Falta una cosa pequeña:
-
-1. **Acabar de grabar.** La grabación se paró al llegar al tope de gasto. Faltan 20 clips, entre ellos la única voz de una frase de «phrases-why», que hasta entonces no sale en la app. También falta repetir las palabras sueltas que suenan distinto de una voz a otra.
+El método está construido, salvo una cosa: **que un texto entero vuelva** (5.1). Hoy vuelven sus frases, con las tarjetas. Cómo tiene que volver el texto es una decisión de Pol.

@@ -228,8 +228,10 @@ Hecho:
 - [x] Lo tuyo va al final del camino, nunca en medio. Cualquier lección se puede saltar, y Continuar sigue desde donde estás.
 - [x] Lo tuyo se aprende en lecciones de 4 a 6 frases, de las que ya casi entiendes a las más difíciles. Y en «Lo mío» se corrige cada frase, su traducción y sus tarjetas.
 - [x] Todas las lecciones básicas, antes del primer cuento.
-- [x] Las lecciones básicas que faltaban, con frases reales de Tatoeba y Wikivoyage: 14 de 15 ya tienen voz y salen en la app.
-- [ ] Acabar de grabar: 20 clips, la lección que falta y las palabras sueltas dudosas. Espera presupuesto.
+- [x] La prueba de nivel mira lo básico por partes. Antes, tres aciertos te saltaban las 26 lecciones de golpe.
+- [x] Ensayo del recorrido entero antes de tu semana de uso: alta, prueba de nivel, primera lección y un clip de un minuto por lecciones. En local y a tamaño de móvil.
+- [x] Las lecciones básicas que faltaban, con frases reales de Tatoeba y Wikivoyage: las 26 tienen ya sus dos voces y salen en la app.
+- [ ] Que alguien danés escuche los 17 audios dudosos de los 4.120, casi todos de palabras sueltas: glad, grå, dit barn, købe…
 - [x] En un clip, cada palabra suena como en la escena; ya no la lee una voz que la confundía con inglés. Y si falta la traducción, la app lo dice y la pide.
 - [ ] Que alguien danés revise la transcripción de un clip. La referencia de las pruebas la hice yo.
 - [ ] Probar un vídeo grabado con un iPhone de verdad. Lo he probado en el simulador.
