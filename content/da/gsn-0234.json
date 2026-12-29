@@ -48,13 +48,11 @@
     {"s":6,"text":"for piger","kind":"phrase","en":"for girls","es":"para chicas"},
     {"s":7,"text":"blev ked af det","kind":"phrase","en":"became sad","es":"se puso triste"},
     {"s":8,"text":"næste dag","kind":"phrase","en":"the next day","es":"al día siguiente"},
-    {"s":9,"text":"syg","kind":"word","en":"sick","es":"enfermo"},
     {"s":10,"text":"få lov til at","kind":"phrase","en":"be allowed to","es":"tener permiso para"},
     {"s":11,"text":"hvad han skulle gøre","kind":"phrase","en":"what to do","es":"qué hacer"},
     {"s":12,"text":"besluttede sig for","kind":"phrase","en":"decided","es":"decidió"},
     {"s":13,"text":"kampen var hård","kind":"clause","en":"the match was tough","es":"el partido fue duro"},
     {"s":15,"text":"en af drengene","kind":"phrase","en":"one of the boys","es":"uno de los chicos"},
-    {"s":16,"text":"hurtigt","kind":"word","en":"fast","es":"rápido"},
     {"s":17,"text":"scorede et mål","kind":"phrase","en":"scored a goal","es":"anotó un gol"},
     {"s":19,"text":"siden den dag","kind":"phrase","en":"since that day","es":"desde ese día"}
   ]

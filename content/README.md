@@ -23,6 +23,7 @@ The stories marked CC BY-NC can't be used to make money.
 
 - `sentences`: the text (`text`), its translations (`en`, `es`), its page, and a
   picture (`image`) or an emoji.
+- `phrases-*` come first in the path: they are the basics. The stories go after all of them.
 - `items`: the cards. `s` is the sentence they come from, and `text` must appear
   in it as it is written. A card is taught only once in the whole path.
 - `reading`, in languages with other letters: how each word is read, as in
@@ -76,5 +77,8 @@ transcribers listen to each piece, and what counts is how it sounds, however the
 write it: 火 and 日 are both right for ひ.
 
 You can stop it at any moment and run it again: it goes on where it was. Publishing
-also updates the texts that learners have already started. The reasons for each
+also updates the texts that learners have already started. Lessons without a voice wait: they are not offered, and their place is kept.
+
+Where a learner goes on is a place in the path (`profiles.path_start`), not a lesson: before publishing
+another order, look at who has one. The reasons for each
 model are in [docs/MODELS.md](../docs/MODELS.md).

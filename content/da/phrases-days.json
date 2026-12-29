@@ -1,0 +1,44 @@
+{
+  "slug": "phrases-days",
+  "kind": "phrases",
+  "level": 1,
+  "title": "Er det fredag i dag?",
+  "titles": {
+    "en": "Is it Friday today?",
+    "es": "¿Hoy es viernes?"
+  },
+  "emoji": "📅",
+  "source": "Wikivoyage and Tatoeba",
+  "source_url": "https://en.wikivoyage.org/wiki/Danish_phrasebook",
+  "license": "CC BY-SA 4.0 (Wikivoyage), CC BY 2.0 FR (Tatoeba)",
+  "credits": {
+    "author": "Wikivoyage and Tatoeba contributors",
+    "changes": "Sentences chosen, translated and put in order by Gentag"
+  },
+  "sentences": [
+    {"page":1,"text":"Mandag, tirsdag, onsdag, torsdag.","en":"Monday, Tuesday, Wednesday, Thursday.","es":"Lunes, martes, miércoles, jueves.","emoji":"📅","from":"wikivoyage"},
+    {"page":2,"text":"Fredag, lørdag, søndag.","en":"Friday, Saturday, Sunday.","es":"Viernes, sábado, domingo.","emoji":"🎈","from":"wikivoyage"},
+    {"page":3,"text":"I går var det torsdag.","en":"Yesterday was Thursday.","es":"Ayer fue jueves.","emoji":"⏪","from":"tatoeba:1945282"},
+    {"page":4,"text":"Er det fredag i dag?","en":"Is it Friday today?","es":"¿Hoy es viernes?","emoji":"🤔","from":"tatoeba:3697824"},
+    {"page":5,"text":"Er det lørdag i morgen?","en":"Is it Saturday tomorrow?","es":"¿Mañana es sábado?","emoji":"⏩","from":"tatoeba:3697866"},
+    {"page":6,"text":"Vi mødes i morgen.","en":"We'll meet tomorrow.","es":"Nos vemos mañana.","emoji":"🤝","from":"tatoeba:8604548"},
+    {"page":7,"text":"Vi tager ud og spiser på fredag.","en":"We're going out to eat on Friday.","es":"El viernes salimos a comer.","emoji":"🍝","from":"tatoeba:2485243"},
+    {"page":8,"text":"Vi arbejder aldrig om søndagen.","en":"We never work on Sundays.","es":"Nunca trabajamos los domingos.","emoji":"😌","from":"tatoeba:1858800"},
+    {"page":9,"text":"De kom sidste uge.","en":"They came last week.","es":"Vinieron la semana pasada.","emoji":"🧳","from":"tatoeba:3751506"},
+    {"page":10,"text":"Vi ses i næste uge!","en":"See you next week!","es":"¡Nos vemos la semana que viene!","emoji":"👋","from":"tatoeba:3751430"}
+  ],
+  "items": [
+    {"s":0,"text":"mandag","kind":"word","en":"Monday","es":"lunes"},
+    {"s":0,"text":"tirsdag","kind":"word","en":"Tuesday","es":"martes"},
+    {"s":0,"text":"torsdag","kind":"word","en":"Thursday","es":"jueves"},
+    {"s":1,"text":"fredag","kind":"word","en":"Friday","es":"viernes"},
+    {"s":1,"text":"lørdag","kind":"word","en":"Saturday","es":"sábado"},
+    {"s":1,"text":"søndag","kind":"word","en":"Sunday","es":"domingo"},
+    {"s":2,"text":"i går","kind":"phrase","en":"yesterday","es":"ayer"},
+    {"s":3,"text":"i dag","kind":"phrase","en":"today","es":"hoy"},
+    {"s":4,"text":"i morgen","kind":"phrase","en":"tomorrow","es":"mañana"},
+    {"s":7,"text":"aldrig","kind":"word","en":"never","es":"nunca"},
+    {"s":8,"text":"sidste uge","kind":"phrase","en":"last week","es":"la semana pasada"},
+    {"s":9,"text":"næste uge","kind":"phrase","en":"next week","es":"la semana que viene"}
+  ]
+}

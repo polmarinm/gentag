@@ -34,7 +34,6 @@
     {"s":0,"text":"drikke vand","kind":"phrase","en":"drink water","es":"beber agua"},
     {"s":2,"text":"tre","kind":"word","en":"three","es":"tres"},
     {"s":2,"text":"fire fugle","kind":"phrase","en":"four birds","es":"cuatro pájaros"},
-    {"s":2,"text":"også","kind":"word","en":"also","es":"también"},
     {"s":3,"text":"fem","kind":"word","en":"five","es":"cinco"},
     {"s":3,"text":"seks","kind":"word","en":"six","es":"seis"},
     {"s":4,"text":"syv","kind":"word","en":"seven","es":"siete"},

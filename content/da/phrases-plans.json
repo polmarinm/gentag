@@ -1,0 +1,42 @@
+{
+  "slug": "phrases-plans",
+  "kind": "phrases",
+  "level": 1,
+  "title": "Vil du med?",
+  "titles": {
+    "en": "Do you want to come?",
+    "es": "¿Te vienes?"
+  },
+  "emoji": "🙋",
+  "source": "Tatoeba",
+  "source_url": "https://tatoeba.org",
+  "license": "CC BY 2.0 FR",
+  "credits": {
+    "author": "Tatoeba contributors",
+    "changes": "Sentences chosen, translated and put in order by Gentag"
+  },
+  "sentences": [
+    {"page":1,"text":"Vil du med?","en":"Do you want to come?","es":"¿Te vienes?","emoji":"🙋","from":"tatoeba:8831970"},
+    {"page":2,"text":"Kommer du også?","en":"Are you coming too?","es":"¿Tú también vienes?","emoji":"🧑‍🤝‍🧑","from":"tatoeba:10688716"},
+    {"page":3,"text":"Kom hvis du kan.","en":"Come if you can.","es":"Ven si puedes.","emoji":"📨","from":"tatoeba:3268082"},
+    {"page":4,"text":"Jeg kommer når jeg kan.","en":"I'll come when I can.","es":"Iré cuando pueda.","emoji":"🏃","from":"tatoeba:620574"},
+    {"page":5,"text":"Vent lidt!","en":"Wait a moment!","es":"¡Espera un poco!","emoji":"✋","from":"tatoeba:4311880"},
+    {"page":6,"text":"Jeg kan ikke finde min telefon.","en":"I can't find my phone.","es":"No encuentro mi móvil.","emoji":"📱","from":"tatoeba:9630873"},
+    {"page":7,"text":"Må jeg spørge dig om noget?","en":"May I ask you something?","es":"¿Puedo preguntarte algo?","emoji":"❓","from":"tatoeba:3597720"},
+    {"page":8,"text":"Kan du skrive det ned for mig?","en":"Can you write it down for me?","es":"¿Me lo puedes escribir?","emoji":"📝","from":"tatoeba:10698016"},
+    {"page":9,"text":"Hvad skal vi gøre nu?","en":"What should we do now?","es":"¿Qué hacemos ahora?","emoji":"🤷","from":"tatoeba:3365575"},
+    {"page":10,"text":"Lad os gå hjem.","en":"Let's go home.","es":"Vámonos a casa.","emoji":"🏠","from":"tatoeba:619046"}
+  ],
+  "items": [
+    {"s":0,"text":"Vil du med?","kind":"clause","en":"Do you want to come?","es":"¿Te vienes?"},
+    {"s":1,"text":"også","kind":"word","en":"also","es":"también"},
+    {"s":2,"text":"hvis du kan","kind":"phrase","en":"if you can","es":"si puedes"},
+    {"s":3,"text":"når jeg kan","kind":"phrase","en":"when I can","es":"cuando pueda"},
+    {"s":4,"text":"Vent lidt!","kind":"clause","en":"Wait a moment!","es":"¡Espera un poco!"},
+    {"s":5,"text":"finde","kind":"word","en":"to find","es":"encontrar"},
+    {"s":6,"text":"Må jeg spørge","kind":"phrase","en":"may I ask","es":"puedo preguntar"},
+    {"s":7,"text":"skrive det ned","kind":"phrase","en":"to write it down","es":"escribirlo"},
+    {"s":8,"text":"Hvad skal vi gøre nu?","kind":"clause","en":"What should we do now?","es":"¿Qué hacemos ahora?"},
+    {"s":9,"text":"gå hjem","kind":"phrase","en":"to go home","es":"ir a casa"}
+  ]
+}

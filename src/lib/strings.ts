@@ -206,6 +206,8 @@ export const STRINGS = {
   "goal.week": ["{time} a week", "{time} a la semana"],
   "goal.day": ["{n} min a day", "{n} min al día"],
   level: ["Level {n}", "Nivel {n}"],
+  "path.basics": ["The basics", "Lo básico"],
+  "path.stories": ["Stories", "Cuentos"],
   "path.add": ["In my path", "En mi camino"],
   "path.yours": ["Add something of yours", "Añade algo tuyo"],
   "path.none": ["Bring your first text: a song, a message, a page.", "Trae tu primer texto: una canción, un mensaje, una página."],

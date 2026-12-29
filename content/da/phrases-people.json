@@ -1,0 +1,43 @@
+{
+  "slug": "phrases-people",
+  "kind": "phrases",
+  "level": 1,
+  "title": "Hvem er den mand?",
+  "titles": {
+    "en": "Who is that man?",
+    "es": "¿Quién es ese hombre?"
+  },
+  "emoji": "🧑‍🤝‍🧑",
+  "source": "Tatoeba",
+  "source_url": "https://tatoeba.org",
+  "license": "CC BY 2.0 FR",
+  "credits": {
+    "author": "Tatoeba contributors",
+    "changes": "Sentences chosen, translated and put in order by Gentag"
+  },
+  "sentences": [
+    {"page":1,"text":"Hvem er den mand?","en":"Who is that man?","es":"¿Quién es ese hombre?","emoji":"🧔","from":"tatoeba:654681"},
+    {"page":2,"text":"Han er min lærer.","en":"He is my teacher.","es":"Es mi profesor.","emoji":"🧑‍🏫","from":"tatoeba:1528827"},
+    {"page":3,"text":"Hvem er den kvinde?","en":"Who is that woman?","es":"¿Quién es esa mujer?","emoji":"👩","from":"tatoeba:1940292"},
+    {"page":4,"text":"Hun er min veninde.","en":"She is my friend.","es":"Es mi amiga.","emoji":"👭","from":"tatoeba:1130962"},
+    {"page":5,"text":"Jeg kender hende godt.","en":"I know her well.","es":"La conozco bien.","emoji":"🤗","from":"tatoeba:10601734"},
+    {"page":6,"text":"En dreng eller en pige?","en":"A boy or a girl?","es":"¿Un niño o una niña?","emoji":"👶","from":"tatoeba:1925637"},
+    {"page":7,"text":"Vi er venner.","en":"We are friends.","es":"Somos amigos.","emoji":"🧑‍🤝‍🧑","from":"tatoeba:3548973"},
+    {"page":8,"text":"De har mange venner.","en":"They have many friends.","es":"Tienen muchos amigos.","emoji":"🎉","from":"tatoeba:6175437"},
+    {"page":9,"text":"Hvor er I nu?","en":"Where are you all now?","es":"¿Dónde estáis ahora?","emoji":"📍","from":"tatoeba:4870167"},
+    {"page":10,"text":"Jeg elsker ham.","en":"I love him.","es":"Lo quiero.","emoji":"❤️","from":"tatoeba:8116987"}
+  ],
+  "items": [
+    {"s":0,"text":"Hvem er den mand?","kind":"clause","en":"Who is that man?","es":"¿Quién es ese hombre?"},
+    {"s":1,"text":"min lærer","kind":"phrase","en":"my teacher","es":"mi profesor"},
+    {"s":2,"text":"den kvinde","kind":"phrase","en":"that woman","es":"esa mujer"},
+    {"s":3,"text":"hun er","kind":"phrase","en":"she is","es":"ella es"},
+    {"s":4,"text":"jeg kender hende","kind":"phrase","en":"I know her","es":"la conozco"},
+    {"s":5,"text":"en dreng","kind":"phrase","en":"a boy","es":"un niño"},
+    {"s":5,"text":"en pige","kind":"phrase","en":"a girl","es":"una niña"},
+    {"s":6,"text":"Vi er venner","kind":"clause","en":"we are friends","es":"somos amigos"},
+    {"s":7,"text":"de har","kind":"phrase","en":"they have","es":"ellos tienen"},
+    {"s":8,"text":"Hvor er I nu?","kind":"clause","en":"Where are you all now?","es":"¿Dónde estáis ahora?"},
+    {"s":9,"text":"ham","kind":"word","en":"him","es":"a él"}
+  ]
+}

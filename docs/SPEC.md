@@ -157,8 +157,9 @@ The path of your language: real texts from the catalog, by level, each with a ri
 shows its finished steps. **Start** always knows what comes next, and says it (`src/lib/session.ts`):
 up to 12 cards that are due or new, or the next step of the path: one kind of thing per
 session. It takes a few minutes and ends with three rings: minutes, exercises, and how many
-different kinds of exercise you did today. The path has a fixed order: Gentag's lessons, then what you brought, oldest first, and at the
-very end an invitation to add something more. What you add never cuts in; it can be taken out from its menu.
+different kinds of exercise you did today. The path has a fixed order, in three named parts: the basics (everyday phrases), the
+stories, and what you brought, oldest first. At the
+very end there is an invitation to add something more. What you add never cuts in; it can be taken out from its menu.
 
 Nothing is locked. Any circle opens with a tap, and **Skip**, under the one that comes next, moves
 on to the following one. The path goes on from the lesson you are working on, even if you jumped to

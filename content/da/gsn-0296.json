@@ -45,7 +45,6 @@
     {"s":1,"text":"går til markedet","kind":"phrase","en":"goes to the market","es":"va al mercado"},
     {"s":1,"text":"for at sælge","kind":"phrase","en":"to sell","es":"para vender"},
     {"s":2,"text":"køber","kind":"word","en":"buys","es":"compra"},
-    {"s":3,"text":"ingen","kind":"word","en":"nobody","es":"nadie"},
     {"s":4,"text":"vil hellere","kind":"phrase","en":"would rather","es":"prefiere"},
     {"s":5,"text":"kun kvinder","kind":"phrase","en":"only women","es":"sólo mujeres"},
     {"s":7,"text":"giver ikke op","kind":"phrase","en":"does not give up","es":"no se rinde"},

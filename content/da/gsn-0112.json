@@ -36,7 +36,6 @@
     {"s":3,"text":"svømme","kind":"word","en":"swim","es":"nadar"},
     {"s":5,"text":"sparke","kind":"word","en":"kick","es":"dar patadas"},
     {"s":6,"text":"stikke af","kind":"phrase","en":"escape, run off","es":"escaparse"},
-    {"s":7,"text":"aldrig","kind":"word","en":"never","es":"nunca"},
     {"s":7,"text":"flyve","kind":"word","en":"fly","es":"volar"}
   ]
 }

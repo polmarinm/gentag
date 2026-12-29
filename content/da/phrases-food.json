@@ -1,0 +1,44 @@
+{
+  "slug": "phrases-food",
+  "kind": "phrases",
+  "level": 1,
+  "title": "Te eller kaffe?",
+  "titles": {
+    "en": "Tea or coffee?",
+    "es": "¿Té o café?"
+  },
+  "emoji": "🍽️",
+  "source": "Tatoeba",
+  "source_url": "https://tatoeba.org",
+  "license": "CC BY 2.0 FR",
+  "credits": {
+    "author": "Tatoeba contributors",
+    "changes": "Sentences chosen, translated and put in order by Gentag"
+  },
+  "sentences": [
+    {"page":1,"text":"Vil du have te eller kaffe?","en":"Do you want tea or coffee?","es":"¿Quieres té o café?","emoji":"🫖","from":"tatoeba:2251813"},
+    {"page":2,"text":"Jeg drikker kaffe med mælk.","en":"I drink coffee with milk.","es":"Bebo café con leche.","emoji":"🥛","from":"tatoeba:8263924"},
+    {"page":3,"text":"En øl, tak!","en":"A beer, please!","es":"¡Una cerveza, por favor!","emoji":"🍺","from":"tatoeba:7287441"},
+    {"page":4,"text":"Vil du have kød eller fisk?","en":"Do you want meat or fish?","es":"¿Quieres carne o pescado?","emoji":"🥩","from":"tatoeba:593749"},
+    {"page":5,"text":"Jeg spiser ikke kød.","en":"I don't eat meat.","es":"No como carne.","emoji":"🥗","from":"tatoeba:10697974"},
+    {"page":6,"text":"Jeg spiser frugt og drikker vand.","en":"I eat fruit and drink water.","es":"Como fruta y bebo agua.","emoji":"🍎","from":"tatoeba:1191162"},
+    {"page":7,"text":"Der er ikke nok brød.","en":"There isn't enough bread.","es":"No hay suficiente pan.","emoji":"🍞","from":"tatoeba:3386636"},
+    {"page":8,"text":"Vi har seks æg.","en":"We have six eggs.","es":"Tenemos seis huevos.","emoji":"🥚","from":"tatoeba:2530678"},
+    {"page":9,"text":"Hvornår spiser du morgenmad?","en":"When do you have breakfast?","es":"¿Cuándo desayunas?","emoji":"🥣","from":"tatoeba:2527171"},
+    {"page":10,"text":"Jeg elsker at lave mad.","en":"I love cooking.","es":"Me encanta cocinar.","emoji":"🧑‍🍳","from":"tatoeba:3327021"}
+  ],
+  "items": [
+    {"s":0,"text":"Vil du have","kind":"phrase","en":"do you want","es":"quieres"},
+    {"s":0,"text":"te","kind":"word","en":"tea","es":"té"},
+    {"s":1,"text":"jeg drikker","kind":"phrase","en":"I drink","es":"bebo"},
+    {"s":1,"text":"med mælk","kind":"phrase","en":"with milk","es":"con leche"},
+    {"s":2,"text":"En øl, tak!","kind":"clause","en":"A beer, please!","es":"¡Una cerveza, por favor!"},
+    {"s":3,"text":"kød eller fisk","kind":"phrase","en":"meat or fish","es":"carne o pescado"},
+    {"s":4,"text":"jeg spiser ikke","kind":"phrase","en":"I don't eat","es":"no como"},
+    {"s":5,"text":"frugt","kind":"word","en":"fruit","es":"fruta"},
+    {"s":6,"text":"brød","kind":"word","en":"bread","es":"pan"},
+    {"s":7,"text":"æg","kind":"word","en":"eggs","es":"huevos"},
+    {"s":8,"text":"morgenmad","kind":"word","en":"breakfast","es":"desayuno"},
+    {"s":9,"text":"lave mad","kind":"phrase","en":"to cook","es":"cocinar"}
+  ]
+}

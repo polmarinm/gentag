@@ -66,7 +66,6 @@
     {"s":4,"text":"meget langt","kind":"phrase","en":"very far","es":"muy lejos"},
     {"s":6,"text":"der må være","kind":"phrase","en":"there must be","es":"tiene que haber"},
     {"s":7,"text":"en brillant idé","kind":"phrase","en":"a brilliant idea","es":"una idea brillante"},
-    {"s":9,"text":"lad os","kind":"phrase","en":"let's","es":"vamos a"},
     {"s":11,"text":"den eneste","kind":"phrase","en":"the only one","es":"el único"},
     {"s":12,"text":"smukke vinger","kind":"phrase","en":"beautiful wings","es":"hermosas alas"},
     {"s":13,"text":"træt af","kind":"phrase","en":"tired of","es":"cansado de"},
@@ -79,7 +78,6 @@
     {"s":30,"text":"hvis du ikke kan finde","kind":"phrase","en":"if you can't find","es":"si no encuentras"},
     {"s":30,"text":"en af dine","kind":"phrase","en":"one of your","es":"uno de tus"},
     {"s":32,"text":"fangede","kind":"word","en":"caught","es":"atrapó"},
-    {"s":34,"text":"altid","kind":"word","en":"always","es":"siempre"},
     {"s":36,"text":"Skynd jer","kind":"clause","en":"Hurry up (to several people)","es":"Dense prisa"},
     {"s":37,"text":"Vi er ikke dumme","kind":"clause","en":"We are not stupid","es":"No somos tontos"}
   ]

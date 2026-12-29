@@ -58,7 +58,6 @@
     {"page":13,"text":"Siden da har kyllinger og tusindben været fjender.","en":"From that time, chickens and millipedes were enemies.","es":"Desde ese instante, los pollos y los milpiés fueron enemigos.","image":"0141/13"}
   ],
   "items": [
-    {"s":0,"text":"venner","kind":"word","en":"friends","es":"amigos"},
     {"s":2,"text":"den bedste spiller","kind":"phrase","en":"the best player","es":"el mejor jugador"},
     {"s":4,"text":"hurtigere","kind":"word","en":"faster","es":"más rápido"},
     {"s":5,"text":"længere","kind":"word","en":"further","es":"más lejos"},

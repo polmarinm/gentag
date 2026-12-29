@@ -1,0 +1,42 @@
+{
+  "slug": "phrases-colours",
+  "kind": "phrases",
+  "level": 1,
+  "title": "Hvad er din yndlingsfarve?",
+  "titles": {
+    "en": "What is your favourite colour?",
+    "es": "¿Cuál es tu color favorito?"
+  },
+  "emoji": "🎨",
+  "source": "Tatoeba",
+  "source_url": "https://tatoeba.org",
+  "license": "CC BY 2.0 FR",
+  "credits": {
+    "author": "Tatoeba contributors",
+    "changes": "Sentences chosen, translated and put in order by Gentag"
+  },
+  "sentences": [
+    {"page":1,"text":"Hvad er din yndlingsfarve?","en":"What is your favourite colour?","es":"¿Cuál es tu color favorito?","emoji":"🎨","from":"tatoeba:1996953"},
+    {"page":2,"text":"Æblet er rødt.","en":"The apple is red.","es":"La manzana es roja.","emoji":"🍎","from":"tatoeba:3568172"},
+    {"page":3,"text":"Træet er grønt.","en":"The tree is green.","es":"El árbol es verde.","emoji":"🌳","from":"tatoeba:2120642"},
+    {"page":4,"text":"Hun har blå øjne.","en":"She has blue eyes.","es":"Tiene los ojos azules.","emoji":"👁️","from":"tatoeba:476066"},
+    {"page":5,"text":"Han bor i det gule hus.","en":"He lives in the yellow house.","es":"Vive en la casa amarilla.","emoji":"🟨","from":"tatoeba:3693421"},
+    {"page":6,"text":"Din kat er sort.","en":"Your cat is black.","es":"Tu gato es negro.","emoji":"🐈‍⬛","from":"tatoeba:3239460"},
+    {"page":7,"text":"Min hund er hvid.","en":"My dog is white.","es":"Mi perro es blanco.","emoji":"🐩","from":"tatoeba:10202070"},
+    {"page":8,"text":"Jeg har brunt hår.","en":"I have brown hair.","es":"Tengo el pelo castaño.","emoji":"🟤","from":"tatoeba:5009713"},
+    {"page":9,"text":"Himlen var grå.","en":"The sky was grey.","es":"El cielo estaba gris.","emoji":"🌫️","from":"tatoeba:12409080"},
+    {"page":10,"text":"Har I den her i en anden farve?","en":"Do you have this one in another colour?","es":"¿Tenéis este en otro color?","emoji":"👕","from":"tatoeba:10665350"}
+  ],
+  "items": [
+    {"s":0,"text":"din yndlingsfarve","kind":"phrase","en":"your favourite colour","es":"tu color favorito"},
+    {"s":1,"text":"rødt","kind":"word","en":"red","es":"rojo"},
+    {"s":2,"text":"grønt","kind":"word","en":"green","es":"verde"},
+    {"s":3,"text":"blå","kind":"word","en":"blue","es":"azul"},
+    {"s":4,"text":"gule","kind":"word","en":"yellow","es":"amarilla"},
+    {"s":5,"text":"sort","kind":"word","en":"black","es":"negro"},
+    {"s":6,"text":"hvid","kind":"word","en":"white","es":"blanco"},
+    {"s":7,"text":"brunt","kind":"word","en":"brown","es":"marrón"},
+    {"s":8,"text":"grå","kind":"word","en":"grey","es":"gris"},
+    {"s":9,"text":"i en anden farve","kind":"phrase","en":"in another colour","es":"en otro color"}
+  ]
+}

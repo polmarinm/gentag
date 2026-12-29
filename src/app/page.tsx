@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { Check, Clapperboard, Flame, Play, Plus, SkipForward, Star } from "lucide-react";
+import { BookOpen, Check, Clapperboard, Flame, MessageCircle, Play, Plus, SkipForward, Star, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -11,7 +11,7 @@ import NoTexts from "@/components/NoTexts";
 import { TodayRings } from "@/components/Rings";
 import { Level, StepRing } from "@/components/steps";
 import { ErrorNote, errText, Loading, MediaImage } from "@/components/ui";
-import { useT } from "@/lib/i18n";
+import { useT, type Key } from "@/lib/i18n";
 import { afterStop, currentStop, isDone, openStop, pathQuery, type Stop } from "@/lib/path";
 import { gameOf } from "@/lib/game";
 import { daysQuery } from "@/lib/practice";
@@ -74,6 +74,13 @@ function TargetName() {
 const WINDING = [0, 3.2, 4.6, 3.2, 0, -3.2, -4.6, -3.2];
 const shift = (i: number) => ({ transform: `translateX(${WINDING[i % WINDING.length]}rem)` });
 
+/** The parts of the path, each under its name. */
+const PARTS: Record<Stop["part"], { icon: LucideIcon; name: Key }> = {
+  basics: { icon: MessageCircle, name: "path.basics" },
+  stories: { icon: BookOpen, name: "path.stories" },
+  mine: { icon: Clapperboard, name: "nav.mine" },
+};
+
 function Path({ stops, at, onError }: { stops: Stop[]; at: number; onError: (m: string) => void }) {
   const { langs, saveProfile } = useApp();
   const t = useT();
@@ -102,27 +109,24 @@ function Path({ stops, at, onError }: { stops: Stop[]; at: number; onError: (m: 
       {stops.map((stop, i) => {
         const done = isDone(stop.steps);
         const now = i === at;
-        const newLevel = stop.level > 0 && stops[i - 1]?.level !== stop.level;
+        const before = stops[i - 1];
+        const newPart = before?.part !== stop.part;
+        const newLevel = stop.level > 0 && (newPart || before.level !== stop.level);
+        const { icon: Icon, name } = PARTS[stop.part];
         return (
           <li key={stop.id} ref={now ? here : undefined} className="flex w-full flex-col items-center">
-            {newLevel && (
-              <div className="mb-6 mt-2 flex w-full items-center gap-3 text-recite" aria-label={t("level", { n: stop.level })}>
-                <span className="h-0.5 flex-1 bg-border" />
-                <Level n={stop.level} />
-                <span className="h-0.5 flex-1 bg-border" />
-              </div>
-            )}
-            {stop.own && !stops[i - 1]?.own && (
+            {(newPart || newLevel) && (
               <div className="mb-6 mt-2 flex w-full items-center gap-3 font-extrabold text-muted">
                 <span className="h-0.5 flex-1 bg-border" />
-                <Clapperboard className="size-5" aria-hidden /> {t("nav.mine")}
+                {newPart && <h2 className="flex items-center gap-2"><Icon className="size-5" aria-hidden /> {t(name)}</h2>}
+                {newLevel && <span role="img" aria-label={t("level", { n: stop.level })}><Level n={stop.level} /></span>}
                 <span className="h-0.5 flex-1 bg-border" />
               </div>
             )}
             <button onClick={() => open(stop)} disabled={!!opening} aria-current={now ? "step" : undefined}
               className={`flex w-40 flex-col items-center gap-1.5 ${opening === stop.id ? "animate-pulse" : ""}`}
               style={shift(i)}>
-              <StopFace stop={stop} state={done ? "done" : now ? "now" : i < at || at < 0 || stop.own ? "open" : "later"} />
+              <StopFace stop={stop} state={done ? "done" : now ? "now" : i < at || at < 0 || stop.part === "mine" ? "open" : "later"} />
               <span lang={langs.targetCode} className={`text-center text-sm font-extrabold leading-tight ${now ? "text-base" : done ? "" : "text-muted"}`}>{stop.title}</span>
               {now && <span className="text-center text-sm leading-tight text-muted">{stop.titles[langs.baseCode] ?? stop.titles.en}</span>}
             </button>

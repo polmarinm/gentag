@@ -7,7 +7,7 @@ const { afterStop, currentStop, movedTo, nextStep, placeOfYours } = await import
 
 
 const stop = (position: number, extra: Partial<Stop> = {}): Stop => ({
-  id: `${position}`, title: "", titles: {}, level: 1, position, cover_path: null, emoji: null, textId: null, steps: {}, ...extra,
+  id: `${position}`, part: "basics", title: "", titles: {}, level: 1, position, cover_path: null, emoji: null, textId: null, steps: {}, ...extra,
 });
 const DONE = { listen: true, understand: true, build: true } as const;
 
@@ -19,7 +19,7 @@ it("a text is finished with its three steps: writing and by heart are never aske
 describe("where the path goes on", () => {
   const yours = placeOfYours("2026-12-28T10:00:00Z");
   /** Four lessons and, at the end, something of yours. `done`: the ones that are finished. */
-  const path = (...done: number[]) => [1, 2, 3, 4, yours].map((p) => stop(p, { textId: `t${p}`, steps: done.includes(p) ? DONE : {}, ...(p === yours && { own: true as const }) }));
+  const path = (...done: number[]) => [1, 2, 3, 4, yours].map((p) => stop(p, { textId: `t${p}`, steps: done.includes(p) ? DONE : {}, ...(p === yours && { part: "mine" as const }) }));
 
   it("is never interrupted by what you bring: that goes after all of Gentag's", () => {
     expect(yours).toBeGreaterThan(10_000);
@@ -45,7 +45,7 @@ describe("where the path goes on", () => {
   });
   it("waits for you while you do something of yours, unless that is where you already were", () => {
     expect(movedTo(path(1), 0, `t${yours}`)).toBeNull();
-    const two = [...path(1, 2, 3, 4), stop(yours + 60, { textId: "new", own: true })];
+    const two = [...path(1, 2, 3, 4), stop(yours + 60, { textId: "new", part: "mine" })];
     expect(movedTo(two, 0, "new")).toBe(yours + 60);
   });
 });

@@ -75,7 +75,6 @@
     {"s":14,"text":"Hvad vil du?","kind":"clause","en":"What do you want?","es":"¿Qué quieres?"},
     {"s":15,"text":"jeg har brug for","kind":"phrase","en":"I need","es":"necesito"},
     {"s":15,"text":"et sted at sove","kind":"phrase","en":"a place to sleep","es":"un lugar para dormir"},
-    {"s":16,"text":"Kom ind","kind":"clause","en":"Come in","es":"Entra"},
     {"s":18,"text":"Lav mad til mig!","kind":"clause","en":"Cook for me!","es":"¡Cocina para mí!"},
     {"s":26,"text":"måtte hun","kind":"phrase","en":"she had to","es":"tenía que"},
     {"s":27,"text":"besøge nogle venner","kind":"phrase","en":"visit some friends","es":"visitar a unos amigos"},

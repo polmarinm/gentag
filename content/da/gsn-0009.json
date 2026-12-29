@@ -29,7 +29,6 @@
     {"page":9,"text":"Her er den!","en":"Here it is!","es":"¡Aquí está!","image":"0009/09"}
   ],
   "items": [
-    {"s":0,"text":"hvor er","kind":"phrase","en":"where is","es":"dónde está"},
     {"s":0,"text":"min kat","kind":"phrase","en":"my cat","es":"mi gato"},
     {"s":1,"text":"under sengen","kind":"phrase","en":"under the bed","es":"debajo de la cama"},
     {"s":2,"text":"oven på","kind":"phrase","en":"on top of","es":"encima de"},

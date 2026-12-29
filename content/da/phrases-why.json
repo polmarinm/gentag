@@ -1,0 +1,43 @@
+{
+  "slug": "phrases-why",
+  "kind": "phrases",
+  "level": 1,
+  "title": "Hvorfor er du her?",
+  "titles": {
+    "en": "Why are you here?",
+    "es": "¿Por qué estás aquí?"
+  },
+  "emoji": "🤔",
+  "source": "Tatoeba",
+  "source_url": "https://tatoeba.org",
+  "license": "CC BY 2.0 FR",
+  "credits": {
+    "author": "Tatoeba contributors",
+    "changes": "Sentences chosen, translated and put in order by Gentag"
+  },
+  "sentences": [
+    {"page":1,"text":"Hvorfor er du her?","en":"Why are you here?","es":"¿Por qué estás aquí?","emoji":"❓","from":"tatoeba:1568802"},
+    {"page":2,"text":"Det er på tide at lære dansk.","en":"It's time to learn Danish.","es":"Ya es hora de aprender danés.","emoji":"🇩🇰","from":"tatoeba:10763184"},
+    {"page":3,"text":"Man er aldrig for gammel til at lære.","en":"You are never too old to learn.","es":"Nunca se es demasiado viejo para aprender.","emoji":"👵","from":"tatoeba:10001172"},
+    {"page":4,"text":"Hvorfor gjorde du det?","en":"Why did you do that?","es":"¿Por qué lo has hecho?","emoji":"😮","from":"tatoeba:10649124"},
+    {"page":5,"text":"Jeg ved ikke hvad det er.","en":"I don't know what it is.","es":"No sé qué es.","emoji":"📦","from":"tatoeba:655010"},
+    {"page":6,"text":"Det tror jeg også.","en":"I think so too.","es":"Yo también lo creo.","emoji":"🙂","from":"tatoeba:4249908"},
+    {"page":7,"text":"Nu forstår jeg.","en":"Now I understand.","es":"Ahora lo entiendo.","emoji":"💡","from":"tatoeba:2061040"},
+    {"page":8,"text":"Jeg spiser nu, fordi jeg er sulten.","en":"I'm eating now because I'm hungry.","es":"Como ahora porque tengo hambre.","emoji":"🍽️","from":"tatoeba:11132658"},
+    {"page":9,"text":"Er der nogen her?","en":"Is there anyone here?","es":"¿Hay alguien aquí?","emoji":"🔦","from":"tatoeba:5554682"},
+    {"page":10,"text":"Hvad skulle jeg gøre uden dig?","en":"What would I do without you?","es":"¿Qué haría yo sin ti?","emoji":"🫶","from":"tatoeba:2685393"}
+  ],
+  "items": [
+    {"s":0,"text":"Hvorfor er du her?","kind":"clause","en":"Why are you here?","es":"¿Por qué estás aquí?"},
+    {"s":1,"text":"lære dansk","kind":"phrase","en":"to learn Danish","es":"aprender danés"},
+    {"s":2,"text":"man er aldrig","kind":"phrase","en":"you are never","es":"uno nunca es"},
+    {"s":2,"text":"for gammel","kind":"phrase","en":"too old","es":"demasiado viejo"},
+    {"s":3,"text":"Hvorfor gjorde du det?","kind":"clause","en":"Why did you do that?","es":"¿Por qué lo has hecho?"},
+    {"s":4,"text":"jeg ved ikke","kind":"phrase","en":"I don't know","es":"no sé"},
+    {"s":5,"text":"Det tror jeg også","kind":"clause","en":"I think so too","es":"yo también lo creo"},
+    {"s":6,"text":"Nu forstår jeg","kind":"clause","en":"now I understand","es":"ahora lo entiendo"},
+    {"s":7,"text":"fordi","kind":"word","en":"because","es":"porque"},
+    {"s":8,"text":"Er der nogen her?","kind":"clause","en":"Is there anyone here?","es":"¿Hay alguien aquí?"},
+    {"s":9,"text":"uden dig","kind":"phrase","en":"without you","es":"sin ti"}
+  ]
+}

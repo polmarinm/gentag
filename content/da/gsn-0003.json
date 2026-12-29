@@ -31,10 +31,8 @@
   "items": [
     {"s":0,"text":"denne kjole","kind":"phrase","en":"this dress","es":"este vestido"},
     {"s":0,"text":"lang","kind":"word","en":"long","es":"largo"},
-    {"s":1,"text":"stor","kind":"word","en":"big","es":"grande"},
     {"s":2,"text":"taske","kind":"word","en":"bag","es":"bolso"},
     {"s":3,"text":"dette bælte","kind":"phrase","en":"this belt","es":"este cinturón"},
-    {"s":4,"text":"lille","kind":"word","en":"small","es":"pequeño"},
     {"s":5,"text":"korte","kind":"word","en":"short (several)","es":"cortos"},
     {"s":6,"text":"disse sko","kind":"phrase","en":"these shoes","es":"estos zapatos"},
     {"s":6,"text":"nye","kind":"word","en":"new (several)","es":"nuevos"},

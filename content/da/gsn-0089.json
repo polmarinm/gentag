@@ -55,7 +55,6 @@
     {"s":12,"text":"rundt om","kind":"phrase","en":"around","es":"alrededor de"},
     {"s":14,"text":"kommer hjem","kind":"phrase","en":"comes home","es":"vuelve a casa"},
     {"s":16,"text":"stadig","kind":"word","en":"still","es":"todavía"},
-    {"s":17,"text":"i morgen","kind":"phrase","en":"tomorrow","es":"mañana"},
     {"s":18,"text":"måske","kind":"word","en":"maybe","es":"quizás"}
   ]
 }

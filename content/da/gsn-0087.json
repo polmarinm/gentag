@@ -32,13 +32,9 @@
   "items": [
     {"s":0,"text":"jeg kan lide","kind":"phrase","en":"I like","es":"me gusta"},
     {"s":0,"text":"læse","kind":"word","en":"read","es":"leer"},
-    {"s":1,"text":"hvem","kind":"word","en":"who","es":"quién"},
-    {"s":2,"text":"min søster","kind":"phrase","en":"my sister","es":"mi hermana"},
-    {"s":2,"text":"sover","kind":"word","en":"is sleeping","es":"duerme"},
     {"s":4,"text":"min mor","kind":"phrase","en":"my mother","es":"mi madre"},
     {"s":4,"text":"min bedstemor","kind":"phrase","en":"my grandmother","es":"mi abuela"},
     {"s":4,"text":"har travlt","kind":"phrase","en":"is busy","es":"está ocupado"},
-    {"s":6,"text":"min far","kind":"phrase","en":"my father","es":"mi padre"},
     {"s":6,"text":"min bedstefar","kind":"phrase","en":"my grandfather","es":"mi abuelo"},
     {"s":8,"text":"for mig selv","kind":"phrase","en":"to myself","es":"para mí mismo"}
   ]

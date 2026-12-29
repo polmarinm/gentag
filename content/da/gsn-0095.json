@@ -48,7 +48,6 @@
     {"s":9,"text":"Jeg er stor nu","kind":"clause","en":"I am big now","es":"Ya soy grande"},
     {"s":10,"text":"binde mine sko","kind":"phrase","en":"tie my shoes","es":"atarme los zapatos"},
     {"s":12,"text":"gør jeg altid mit bedste","kind":"clause","en":"I always do my best","es":"siempre doy lo mejor de mí"},
-    {"s":13,"text":"hver dag","kind":"phrase","en":"every day","es":"todos los días"},
     {"s":14,"text":"det, jeg bedst kan lide","kind":"phrase","en":"what I like best","es":"lo que más me gusta"}
   ]
 }

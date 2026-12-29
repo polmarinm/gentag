@@ -1,0 +1,44 @@
+{
+  "slug": "phrases-home",
+  "kind": "phrases",
+  "level": 1,
+  "title": "Kom ind!",
+  "titles": {
+    "en": "Come in!",
+    "es": "¡Entra!"
+  },
+  "emoji": "🏠",
+  "source": "Tatoeba",
+  "source_url": "https://tatoeba.org",
+  "license": "CC BY 2.0 FR",
+  "credits": {
+    "author": "Tatoeba contributors",
+    "changes": "Sentences chosen, translated and put in order by Gentag"
+  },
+  "sentences": [
+    {"page":1,"text":"Kan jeg komme ind?","en":"Can I come in?","es":"¿Puedo entrar?","emoji":"🚪","from":"tatoeba:5518871"},
+    {"page":2,"text":"Velkommen!","en":"Welcome!","es":"¡Bienvenidos!","emoji":"🤗","from":"tatoeba:599545"},
+    {"page":3,"text":"Kom ind!","en":"Come in!","es":"¡Entra!","emoji":"🏠","from":"tatoeba:5996389"},
+    {"page":4,"text":"Tag en stol.","en":"Take a chair.","es":"Coge una silla.","emoji":"🪑","from":"tatoeba:11917187"},
+    {"page":5,"text":"Hvor er køkkenet?","en":"Where is the kitchen?","es":"¿Dónde está la cocina?","emoji":"🍳","from":"tatoeba:4790375"},
+    {"page":6,"text":"Bogen er på bordet.","en":"The book is on the table.","es":"El libro está en la mesa.","emoji":"📕","from":"tatoeba:2346238"},
+    {"page":7,"text":"Katten er under bordet.","en":"The cat is under the table.","es":"El gato está debajo de la mesa.","emoji":"🐈","from":"tatoeba:1837175"},
+    {"page":8,"text":"Hun er på sit værelse.","en":"She is in her room.","es":"Está en su habitación.","emoji":"🛏️","from":"tatoeba:10631830"},
+    {"page":9,"text":"Luk døren.","en":"Close the door.","es":"Cierra la puerta.","emoji":"🔒","from":"tatoeba:615221"},
+    {"page":10,"text":"Der er en have foran huset.","en":"There is a garden in front of the house.","es":"Hay un jardín delante de la casa.","emoji":"🌷","from":"tatoeba:4441261"},
+    {"page":11,"text":"Det er godt at være hjemme.","en":"It's good to be home.","es":"Es bueno estar en casa.","emoji":"🛋️","from":"tatoeba:1122260"}
+  ],
+  "items": [
+    {"s":0,"text":"Kan jeg komme ind?","kind":"clause","en":"Can I come in?","es":"¿Puedo entrar?"},
+    {"s":1,"text":"Velkommen!","kind":"clause","en":"Welcome!","es":"¡Bienvenidos!"},
+    {"s":2,"text":"Kom ind!","kind":"clause","en":"Come in!","es":"¡Entra!"},
+    {"s":3,"text":"en stol","kind":"phrase","en":"a chair","es":"una silla"},
+    {"s":4,"text":"køkkenet","kind":"word","en":"the kitchen","es":"la cocina"},
+    {"s":5,"text":"på bordet","kind":"phrase","en":"on the table","es":"en la mesa"},
+    {"s":6,"text":"under bordet","kind":"phrase","en":"under the table","es":"debajo de la mesa"},
+    {"s":7,"text":"på sit værelse","kind":"phrase","en":"in her room","es":"en su habitación"},
+    {"s":8,"text":"Luk døren","kind":"clause","en":"close the door","es":"cierra la puerta"},
+    {"s":9,"text":"foran huset","kind":"phrase","en":"in front of the house","es":"delante de la casa"},
+    {"s":10,"text":"hjemme","kind":"word","en":"at home","es":"en casa"}
+  ]
+}

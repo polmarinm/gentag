@@ -1,0 +1,40 @@
+{
+  "slug": "phrases-body",
+  "kind": "phrases",
+  "level": 1,
+  "title": "Det gør ondt her",
+  "titles": {
+    "en": "It hurts here",
+    "es": "Me duele aquí"
+  },
+  "emoji": "🩹",
+  "source": "Tatoeba",
+  "source_url": "https://tatoeba.org",
+  "license": "CC BY 2.0 FR",
+  "credits": {
+    "author": "Tatoeba contributors",
+    "changes": "Sentences chosen, translated and put in order by Gentag"
+  },
+  "sentences": [
+    {"page":1,"text":"Det gør ondt her.","en":"It hurts here.","es":"Me duele aquí.","emoji":"🩹","from":"tatoeba:3658051"},
+    {"page":2,"text":"Jeg har ondt i hovedet.","en":"My head hurts.","es":"Me duele la cabeza.","emoji":"🤕","from":"tatoeba:612508"},
+    {"page":3,"text":"Jeg har ondt i maven.","en":"My stomach hurts.","es":"Me duele la barriga.","emoji":"🤢","from":"tatoeba:615212"},
+    {"page":4,"text":"Jeg har ondt i min fod.","en":"My foot hurts.","es":"Me duele el pie.","emoji":"🦶","from":"tatoeba:689339"},
+    {"page":5,"text":"Åbn munden!","en":"Open your mouth!","es":"¡Abre la boca!","emoji":"👄","from":"tatoeba:1787440"},
+    {"page":6,"text":"Luk dine øjne.","en":"Close your eyes.","es":"Cierra los ojos.","emoji":"😌","from":"tatoeba:1799019"},
+    {"page":7,"text":"Vask dine hænder.","en":"Wash your hands.","es":"Lávate las manos.","emoji":"🧼","from":"tatoeba:3610210"},
+    {"page":8,"text":"Jeg er syg.","en":"I'm ill.","es":"Estoy enfermo.","emoji":"🤒","from":"tatoeba:695667"},
+    {"page":9,"text":"Du skal til læge.","en":"You need to see a doctor.","es":"Tienes que ir al médico.","emoji":"🩺","from":"tatoeba:12141684"}
+  ],
+  "items": [
+    {"s":0,"text":"Det gør ondt","kind":"phrase","en":"it hurts","es":"duele"},
+    {"s":1,"text":"hovedet","kind":"word","en":"the head","es":"la cabeza"},
+    {"s":2,"text":"Jeg har ondt i maven","kind":"clause","en":"my stomach hurts","es":"me duele la barriga"},
+    {"s":3,"text":"min fod","kind":"phrase","en":"my foot","es":"mi pie"},
+    {"s":4,"text":"Åbn munden!","kind":"clause","en":"Open your mouth!","es":"¡Abre la boca!"},
+    {"s":5,"text":"dine øjne","kind":"phrase","en":"your eyes","es":"tus ojos"},
+    {"s":6,"text":"dine hænder","kind":"phrase","en":"your hands","es":"tus manos"},
+    {"s":7,"text":"Jeg er syg","kind":"clause","en":"I'm ill","es":"estoy enfermo"},
+    {"s":8,"text":"du skal","kind":"phrase","en":"you have to","es":"tienes que"}
+  ]
+}

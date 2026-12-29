@@ -43,7 +43,6 @@
     {"s":2,"text":"derhjemme","kind":"word","en":"at home","es":"en casa"},
     {"s":3,"text":"måtte ikke","kind":"phrase","en":"were not allowed to","es":"no tenían permiso de"},
     {"s":3,"text":"i nærheden af","kind":"phrase","en":"near","es":"cerca de"},
-    {"s":4,"text":"om natten","kind":"phrase","en":"at night","es":"por la noche"},
     {"s":5,"text":"lavet af","kind":"phrase","en":"made of","es":"hecho de"},
     {"s":6,"text":"længtes efter","kind":"phrase","en":"longed for","es":"anhelaba"},
     {"s":9,"text":"det var for sent","kind":"clause","en":"it was too late","es":"era demasiado tarde"},

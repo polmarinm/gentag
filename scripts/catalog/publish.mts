@@ -4,7 +4,8 @@
  * Checks the texts of a language and puts them in the database with their
  * pictures and voices. It can be repeated: it only uploads what is new, and the
  * texts that leave the path stop being offered. It refuses to publish texts with
- * mistakes or without voice (--silent lets the second pass, to try things out).
+ * mistakes. Those without voice wait until they are recorded, and their place in the
+ * path is kept for them (--silent lets them pass, to try things out).
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -21,16 +22,18 @@ const AT_ONCE = 8;
 const [lang, ...flags] = process.argv.slice(2);
 if (!lang || lang.startsWith("-")) throw new Error("Usage: npm run catalog:publish -- <language code>");
 
-const texts = readTexts(lang);
+const all = readTexts(lang);
 const path = readPath(lang);
 const voices = readVoices(lang);
 const clips = (text: string) => clipsOf(voices, text).filter((c) => existsSync(audioFile(lang, c.file)));
 
-const wrong = problems(texts, path, !language(lang).noSpaces);
-const mute = toSay(texts, lang).filter((x) => !clips(x.text).length).length;
+const wrong = problems(all, path, !language(lang).noSpaces);
+const isMute = (t: CatalogText) => toSay([t], lang).some((x) => !clips(x.text).length);
+const waiting = flags.includes("--silent") ? [] : all.filter(isMute);
+const texts = all.filter((t) => !waiting.includes(t));
+const mute = texts.filter(isMute).length;
 const alone = toSay(texts, lang).filter((x) => clips(x.text).length === 1).length;
-if (!texts.length) wrong.push(`there is nothing in content/${lang}`);
-if (mute && !flags.includes("--silent")) wrong.push(`${mute} sentences or cards have no voice: npm run catalog:voice -- ${lang}`);
+if (!texts.length) wrong.push(`there is nothing with a voice in content/${lang}`);
 if (wrong.length) {
   console.error(wrong.join("\n"));
   process.exit(1);
@@ -128,10 +131,11 @@ async function publish(t: CatalogText, position: number) {
 }
 
 await files();
-await inParallel(texts.map((t, i) => [t, i + 1] as const), ([t, position]) => publish(t, position));
+await inParallel(texts, (t) => publish(t, path.indexOf(t.slug) + 1));
 // Whoever has already started a text hears the new recordings too.
 const renewed = ok(await db.rpc("refresh_voices", { p_language: lang }));
 const gone = ok(await db.from("catalog_texts").select("id, slug").eq("language", lang).eq("published", true))
   .filter((t) => !path.includes(t.slug) && !t.slug.startsWith("test-"));
 if (gone.length) ok(await db.from("catalog_texts").update({ published: false }).in("id", gone.map((t) => t.id)).select("id"));
 console.log(`${texts.length} texts published in ${new URL(url).host}${gone.length ? `, ${gone.length} withdrawn` : ""}${mute ? `, ${mute} without voice` : ""}${alone ? `, ${alone} with only one voice` : ""}. ${renewed} recordings renewed in texts already started.`);
+if (waiting.length) console.log(`${waiting.length} wait for their voice (npm run catalog:voice -- ${lang}): ${waiting.map((t) => t.slug).join(", ")}`);

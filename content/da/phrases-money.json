@@ -1,0 +1,42 @@
+{
+  "slug": "phrases-money",
+  "kind": "phrases",
+  "level": 1,
+  "title": "Har du penge?",
+  "titles": {
+    "en": "Do you have money?",
+    "es": "¿Tienes dinero?"
+  },
+  "emoji": "💰",
+  "source": "Tatoeba",
+  "source_url": "https://tatoeba.org",
+  "license": "CC BY 2.0 FR",
+  "credits": {
+    "author": "Tatoeba contributors",
+    "changes": "Sentences chosen, translated and put in order by Gentag"
+  },
+  "sentences": [
+    {"page":1,"text":"Har du penge?","en":"Do you have money?","es":"¿Tienes dinero?","emoji":"💰","from":"tatoeba:688616"},
+    {"page":2,"text":"Jeg har ingen penge.","en":"I don't have any money.","es":"No tengo dinero.","emoji":"💸","from":"tatoeba:599580"},
+    {"page":3,"text":"Hvor kan jeg købe en billet?","en":"Where can I buy a ticket?","es":"¿Dónde puedo comprar un billete?","emoji":"🎫","from":"tatoeba:8809587"},
+    {"page":4,"text":"Hvor meget bliver det?","en":"How much does it come to?","es":"¿Cuánto es en total?","emoji":"🧾","from":"tatoeba:9940186"},
+    {"page":5,"text":"Det er ikke billigt.","en":"It's not cheap.","es":"No es barato.","emoji":"😬","from":"tatoeba:4953312"},
+    {"page":6,"text":"Har I noget der er billigere?","en":"Do you have anything cheaper?","es":"¿Tenéis algo más barato?","emoji":"🏷️","from":"tatoeba:7271725"},
+    {"page":7,"text":"Kan jeg betale med kreditkort?","en":"Can I pay by credit card?","es":"¿Puedo pagar con tarjeta?","emoji":"💳","from":"tatoeba:497842"},
+    {"page":8,"text":"Nej, jeg betaler.","en":"No, I'm paying.","es":"No, pago yo.","emoji":"🙅","from":"tatoeba:9483368"},
+    {"page":9,"text":"Hvad købte du?","en":"What did you buy?","es":"¿Qué has comprado?","emoji":"🛍️","from":"tatoeba:7303688"},
+    {"page":10,"text":"Penge er ikke alt.","en":"Money isn't everything.","es":"El dinero no lo es todo.","emoji":"🌅","from":"tatoeba:2485310"}
+  ],
+  "items": [
+    {"s":0,"text":"Har du penge?","kind":"clause","en":"Do you have money?","es":"¿Tienes dinero?"},
+    {"s":1,"text":"jeg har ingen","kind":"phrase","en":"I don't have any","es":"no tengo"},
+    {"s":2,"text":"købe","kind":"word","en":"to buy","es":"comprar"},
+    {"s":3,"text":"Hvor meget bliver det?","kind":"clause","en":"How much does it come to?","es":"¿Cuánto es en total?"},
+    {"s":4,"text":"billigt","kind":"word","en":"cheap","es":"barato"},
+    {"s":5,"text":"billigere","kind":"word","en":"cheaper","es":"más barato"},
+    {"s":6,"text":"betale med kreditkort","kind":"phrase","en":"to pay by credit card","es":"pagar con tarjeta"},
+    {"s":7,"text":"jeg betaler","kind":"phrase","en":"I'm paying","es":"pago yo"},
+    {"s":8,"text":"Hvad købte du?","kind":"clause","en":"What did you buy?","es":"¿Qué has comprado?"},
+    {"s":9,"text":"alt","kind":"word","en":"everything","es":"todo"}
+  ]
+}

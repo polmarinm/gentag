@@ -34,7 +34,6 @@
     {"s":3,"text":"rører i gryden","kind":"phrase","en":"stir the pot","es":"revuelvo la olla"},
     {"s":4,"text":"fejer gulvet","kind":"phrase","en":"sweep the floor","es":"barro el piso"},
     {"s":5,"text":"vasker op","kind":"phrase","en":"do the dishes","es":"lavo los platos"},
-    {"s":6,"text":"hvorfor","kind":"word","en":"why","es":"por qué"},
     {"s":6,"text":"arbejder","kind":"word","en":"work","es":"trabajo (trabajar)"},
     {"s":6,"text":"så hårdt","kind":"phrase","en":"so hard","es":"tan duro"},
     {"s":6,"text":"lege","kind":"word","en":"play","es":"jugar"}

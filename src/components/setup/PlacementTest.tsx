@@ -68,7 +68,7 @@ export default function PlacementTest({ from, langs, onDone }: { from: number; l
 
   const begin = useRef(ask);
   useEffect(() => {
-    loadPath(langs).then((all) => setStops(all.filter((s) => !s.own)), (e) => setErr(errText(e)));
+    loadPath(langs).then((all) => setStops(all.filter((s) => s.part !== "mine")), (e) => setErr(errText(e)));
     void begin.current(startAt(from));
     return stopSound;
   }, [langs, from]);

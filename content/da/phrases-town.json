@@ -1,0 +1,44 @@
+{
+  "slug": "phrases-town",
+  "kind": "phrases",
+  "level": 1,
+  "title": "Lad os tage toget",
+  "titles": {
+    "en": "Let's take the train",
+    "es": "Cojamos el tren"
+  },
+  "emoji": "🚆",
+  "source": "Tatoeba",
+  "source_url": "https://tatoeba.org",
+  "license": "CC BY 2.0 FR",
+  "credits": {
+    "author": "Tatoeba contributors",
+    "changes": "Sentences chosen, translated and put in order by Gentag"
+  },
+  "sentences": [
+    {"page":1,"text":"Jeg bor i byen.","en":"I live in the city.","es":"Vivo en la ciudad.","emoji":"🏙️","from":"tatoeba:6908056"},
+    {"page":2,"text":"Hvordan kommer jeg til hotellet?","en":"How do I get to the hotel?","es":"¿Cómo llego al hotel?","emoji":"🏨","from":"tatoeba:8825331"},
+    {"page":3,"text":"Jeg kender vejen.","en":"I know the way.","es":"Conozco el camino.","emoji":"🧭","from":"tatoeba:3526614"},
+    {"page":4,"text":"Hvilken bus kører til stationen?","en":"Which bus goes to the station?","es":"¿Qué autobús va a la estación?","emoji":"🚏","from":"tatoeba:6157491"},
+    {"page":5,"text":"Der kommer vores bus!","en":"Here comes our bus!","es":"¡Ahí viene nuestro autobús!","emoji":"🚌","from":"tatoeba:2255553"},
+    {"page":6,"text":"Lad os tage toget.","en":"Let's take the train.","es":"Cojamos el tren.","emoji":"🚆","from":"tatoeba:761275"},
+    {"page":7,"text":"Er det din cykel?","en":"Is that your bike?","es":"¿Es esa tu bicicleta?","emoji":"🚲","from":"tatoeba:2325505"},
+    {"page":8,"text":"Det er hendes bil.","en":"It's her car.","es":"Es el coche de ella.","emoji":"🚗","from":"tatoeba:11169500"},
+    {"page":9,"text":"Butikken lukker klokken syv.","en":"The shop closes at seven o'clock.","es":"La tienda cierra a las siete.","emoji":"🏪","from":"tatoeba:3610499"},
+    {"page":10,"text":"God rejse!","en":"Have a good trip!","es":"¡Buen viaje!","emoji":"🧳","from":"tatoeba:1742992"}
+  ],
+  "items": [
+    {"s":0,"text":"i byen","kind":"phrase","en":"in the city","es":"en la ciudad"},
+    {"s":1,"text":"hvordan kommer jeg til","kind":"phrase","en":"how do I get to","es":"cómo llego a"},
+    {"s":2,"text":"vejen","kind":"word","en":"the way","es":"el camino"},
+    {"s":3,"text":"hvilken bus","kind":"phrase","en":"which bus","es":"qué autobús"},
+    {"s":4,"text":"vores","kind":"word","en":"our","es":"nuestro"},
+    {"s":5,"text":"lad os","kind":"phrase","en":"let's","es":"vamos a"},
+    {"s":5,"text":"toget","kind":"word","en":"the train","es":"el tren"},
+    {"s":6,"text":"din cykel","kind":"phrase","en":"your bike","es":"tu bicicleta"},
+    {"s":7,"text":"hendes bil","kind":"phrase","en":"her car","es":"su coche (de ella)"},
+    {"s":8,"text":"butikken","kind":"word","en":"the shop","es":"la tienda"},
+    {"s":8,"text":"lukker","kind":"word","en":"closes","es":"cierra"},
+    {"s":9,"text":"God rejse!","kind":"clause","en":"Have a good trip!","es":"¡Buen viaje!"}
+  ]
+}

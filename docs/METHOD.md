@@ -59,7 +59,7 @@ Y de **Anki**, el programa de tarjetas que usa mucha gente que aprende idiomas p
 2. **El dictado llega demasiado pronto.** No es gramática, e Ilis lo hacía, pero con textos que ya había oído y leído decenas de veces. En Gentag es el cuarto paso, a los pocos minutos de oír la frase por primera vez, y sin él no se avanza. *Corregido: es opcional.*
 3. **La meta es hablar y nada te hace hablar.** El ejercicio de repetir en voz alta se quitó el 28 de diciembre. *Contestado: Pol ya repite lo que oye y no quiere un ejercicio para eso.*
 4. **Lo tuyo entra sin mirar el nivel.** Los primeros textos del camino tienen entre 14 y 45 palabras. Un clip de un minuto de una película tiene más de cien y se trata igual.
-5. **El camino no prioriza lo más útil.** Las frases de cada día son 11 de los 51 textos y 92 de las 747 palabras, y se reparten hasta la parada 31. De las 1.786 palabras distintas de todo el camino, 1.119 (el 63 %) solo salen en un texto. En noviembre la columna iba a ser un libro de texto, por el orden de su vocabulario; al cambiarlo por cuentos se perdió ese orden.
+5. **El camino no prioriza lo más útil.** Las frases de cada día son 11 de los 51 textos y 92 de las 747 palabras, y se reparten hasta la parada 31. De las 1.786 palabras distintas de todo el camino, 1.119 (el 63 %) solo salen en un texto. En noviembre la columna iba a ser un libro de texto, por el orden de su vocabulario; al cambiarlo por cuentos se perdió ese orden. *Corregido el 29 de diciembre: lo básico va entero antes del primer cuento.*
 6. **La app nunca cuenta el porqué.** Enseña qué toca, pero no por qué hay textos, palabras y repasos, ni cómo se relacionan. *Empezado: la pestaña Tarjetas ya dice para qué sirve.*
 
 ## 6. Lo que Pol ha decidido (29 de diciembre)
@@ -103,7 +103,7 @@ De ahí sale cómo se mueve el camino: sigue desde la lección en la que estás 
 
 | Pieza | Qué es | ¿Hecho? |
 |---|---|---|
-| **Camino** | Lo básico, los cuentos y, al final, lo tuyo. El orden es fijo, y todo se puede saltar. | A medias: faltan lecciones básicas, y las que hay están mezcladas con los cuentos |
+| **Camino** | Lo básico, los cuentos y, al final, lo tuyo. El orden es fijo, y todo se puede saltar. | Sí, salvo que 15 de las 26 lecciones básicas esperan voz |
 | **Lección** | Un círculo del camino, o un trozo de 4 a 6 frases de un texto tuyo, empezando por las que ya casi entiendes. | Los tuyos aún no se parten |
 | **Tarjeta** | Una palabra o expresión, con su frase, su escena, su voz y su imagen. Todas van a una sola colección. | Sí |
 | **Repaso** | Lo que vuelve hoy. En Anki, las tarjetas pendientes. Va antes que lo nuevo. | Sí |
@@ -128,24 +128,24 @@ Medido con el camino danés y con un clip real de un minuto: 12 frases y 61 pala
 - **Las frases de cada día cunden mucho más que los cuentos** para entender lo tuyo.
 - Es un solo clip: sirve para orientarse, no para demostrar nada.
 
-**Cuánto cubre lo básico.** Comparado con una lista de 227 palabras básicas que hice yo por temas (personas, verbos, sitios, números, días, familia, comida, casa, colores…):
+**Cuánto cubría lo básico** antes de escribir las lecciones que faltaban. Comparado con una lista de 227 palabras básicas que hice yo por temas (personas, verbos, sitios, números, días, familia, comida, casa, colores…):
 
 | Hasta dónde | Palabras de la lista que salen |
 |---|---|
-| Las 11 lecciones básicas de hoy | 85 |
+| Las 11 lecciones básicas que había | 85 |
 | Con los cuentos del nivel 1 | 128 |
 | Con los del nivel 2 | 175 |
 | El camino entero | 198 |
 
-En las 11 lecciones no salen «él», «ella» ni «ellos», ni comer, beber, dormir o comprar, ni casi toda la familia, la comida, los colores y los días. Para cubrirlo hacen falta unas 12 o 14 lecciones más, hasta unas 25.
+En esas 11 no salían «él», «ella» ni «ellos», ni comer, beber, dormir o comprar, ni casi toda la familia, la comida, los colores y los días. Hay 15 lecciones más, con 150 frases reales de Tatoeba y Wikivoyage. **Las 26 cubren 211 de las 227 palabras**, y con los cuentos se llega a 222. De las que faltan, algunas salen en otra forma: «la mesa» en vez de «mesa».
 
-**Cuánto dura el camino.** Son 51 textos y 1.100 frases, y casi todo son cuentos: 1.004 frases. A unos 40 segundos por frase, son unas 12 horas de lecciones, y unas 30 contando los repasos. Con 30 minutos al día, unos dos meses; con 90 a la semana, unos cinco. Lo básico solo son entre una y dos horas de lecciones. Sale de pocas sesiones, todas de Pol: es una orientación.
+**Cuánto dura el camino.** Son 66 textos y 1.250 frases, y casi todo son cuentos: 1.004 frases. A unos 40 segundos por frase, son unas 14 horas de lecciones, y más del doble contando los repasos. Lo básico solo son unas tres horas de lecciones. Sale de pocas sesiones, todas de Pol: es una orientación.
 
 **Un aviso de quienes usan Anki.** Refold, una de las guías más seguidas, [aconseja saber unas mil palabras](https://refold.la/?p=53361) antes de sacar frases de contenido propio. Pol lo sabe y prefiere no esperar tanto, por la motivación. Lo compensamos con la traducción, la escena y empezando por las frases fáciles, pero hay que vigilarlo.
 
 ## 8. Lo que falta para seguir
 
-Ya no queda ninguna pregunta sobre el método. Falta construir dos cosas:
+Ya no queda ninguna pregunta sobre el método. Faltan dos cosas:
 
-1. **Las lecciones básicas que faltan**, unas 12 o 14, y ponerlas todas antes del primer cuento. Hacen falta dos permisos de Pol: bajar frases reales (Tatoeba o Wikivoyage) y un presupuesto para grabarlas.
+1. **Grabar las 15 lecciones básicas nuevas.** Ya están escritas y en su sitio. Hace falta un presupuesto de Pol, y que escuche 20 clips antes de grabarlo todo.
 2. **Partir lo tuyo en lecciones** de 4 a 6 frases, de las que ya casi entiendes a las más difíciles.

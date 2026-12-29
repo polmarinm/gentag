@@ -8,11 +8,11 @@ import type { CatalogText, TextRow, TextSource, TextStep } from "./types";
 
 export type Steps = Partial<Record<TextStep, true>>;
 export type Stop = Pick<CatalogText, "id" | "title" | "titles" | "level" | "position" | "cover_path" | "emoji"> & {
+  /** The path has three parts, in this order. The last is what you brought. */
+  part: "basics" | "stories" | "mine";
   /** Your copy, once you have opened it. */
   textId: string | null;
   steps: Steps;
-  /** One you brought. */
-  own?: true;
 };
 
 /** Stands in for the picture of a text of yours. */
@@ -34,19 +34,20 @@ export async function loadPath(langs: Langs): Promise<Stop[]> {
   const [catalog, brought] = await Promise.all([
     supabase
       .from("catalog_texts")
-      .select("id, title, titles, level, position, cover_path, emoji, mine:texts(id, text_steps(step))")
+      .select("id, kind, title, titles, level, position, cover_path, emoji, mine:texts(id, text_steps(step))")
       .eq("language", langs.targetCode)
       .order("position"),
     ownTexts().not("path_position", "is", null).order("created_at"),
   ]);
-  const theirs = (must(catalog) as (Omit<Stop, "textId" | "steps" | "own"> & { mine: Done[] })[]).map(({ mine: [mine], ...stop }): Stop => ({
+  const theirs = (must(catalog) as (Omit<Stop, "textId" | "steps" | "part"> & { kind: string; mine: Done[] })[]).map(({ mine: [mine], kind, ...stop }): Stop => ({
     ...stop,
+    part: kind === "story" ? "stories" : "basics",
     textId: mine?.id ?? null,
     steps: mine ? withPending(mine.id, mine.text_steps.map((s) => s.step)) : {},
   }));
   const yours = (must(brought) as (Done & Covered & { title: string; source_type: TextSource; created_at: string })[]).map((x): Stop => ({
-    id: x.id, title: x.title, titles: {}, level: 0, position: placeOfYours(x.created_at), cover_path: coverOf(x), emoji: FACE[x.source_type],
-    textId: x.id, steps: withPending(x.id, x.text_steps.map((s) => s.step)), own: true,
+    id: x.id, part: "mine", title: x.title, titles: {}, level: 0, position: placeOfYours(x.created_at), cover_path: coverOf(x), emoji: FACE[x.source_type],
+    textId: x.id, steps: withPending(x.id, x.text_steps.map((s) => s.step)),
   }));
   return [...theirs, ...yours];
 }
@@ -82,10 +83,10 @@ export const afterStop = (stops: Pick<Stop, "position">[], at: number): number =
  * back to what they have skipped. Null when it stays where it was: going over a finished
  * one is only practice, and something of yours, halfway along the path, is a detour.
  */
-export function movedTo(stops: Pick<Stop, "position" | "steps" | "own" | "textId">[], pathStart: number, textId: string): number | null {
+export function movedTo(stops: Pick<Stop, "position" | "steps" | "part" | "textId">[], pathStart: number, textId: string): number | null {
   const now = stops[currentStop(stops, pathStart)];
   const to = stops.find((s) => s.textId === textId);
-  if (!to || to === now || isDone(to.steps) || (to.own && now && !now.own)) return null;
+  if (!to || to === now || isDone(to.steps) || (to.part === "mine" && now && now.part !== "mine")) return null;
   return to.position;
 }
 

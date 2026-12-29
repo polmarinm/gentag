@@ -110,7 +110,6 @@
     {"s":0,"text":"døde","kind":"word","en":"died","es":"murió"},
     {"s":1,"text":"gjorde sit bedste","kind":"phrase","en":"did his best","es":"hizo lo mejor que pudo"},
     {"s":1,"text":"tage sig af","kind":"phrase","en":"take care of","es":"cuidar de"},
-    {"s":2,"text":"uden","kind":"word","en":"without","es":"sin"},
     {"s":3,"text":"hver morgen","kind":"phrase","en":"every morning","es":"cada mañana"},
     {"s":4,"text":"lavede de aftensmad","kind":"clause","en":"they made dinner","es":"preparaban la cena"},
     {"s":5,"text":"lektierne","kind":"word","en":"the homework","es":"los deberes"},

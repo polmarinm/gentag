@@ -1,0 +1,43 @@
+{
+  "slug": "phrases-everyday",
+  "kind": "phrases",
+  "level": 1,
+  "title": "Hver dag",
+  "titles": {
+    "en": "Every day",
+    "es": "Todos los días"
+  },
+  "emoji": "⏰",
+  "source": "Tatoeba",
+  "source_url": "https://tatoeba.org",
+  "license": "CC BY 2.0 FR",
+  "credits": {
+    "author": "Tatoeba contributors",
+    "changes": "Sentences chosen, translated and put in order by Gentag"
+  },
+  "sentences": [
+    {"page":1,"text":"Jeg vågner meget tidligt.","en":"I wake up very early.","es":"Me despierto muy temprano.","emoji":"⏰","from":"tatoeba:1807383"},
+    {"page":2,"text":"Om morgenen drikker jeg altid en kop kaffe.","en":"In the morning I always drink a cup of coffee.","es":"Por la mañana siempre bebo una taza de café.","emoji":"☕","from":"tatoeba:5014735"},
+    {"page":3,"text":"Jeg går på arbejde hver dag.","en":"I go to work every day.","es":"Voy a trabajar todos los días.","emoji":"💼","from":"tatoeba:673463"},
+    {"page":4,"text":"Børnene er i skole.","en":"The children are at school.","es":"Los niños están en la escuela.","emoji":"🏫","from":"tatoeba:3303822"},
+    {"page":5,"text":"Hvad læser du?","en":"What are you reading?","es":"¿Qué lees?","emoji":"📖","from":"tatoeba:1097197"},
+    {"page":6,"text":"Jeg ser tv om aftenen.","en":"I watch TV in the evening.","es":"Veo la tele por la noche.","emoji":"📺","from":"tatoeba:1734398"},
+    {"page":7,"text":"De arbejder om natten.","en":"They work at night.","es":"Trabajan de noche.","emoji":"🌙","from":"tatoeba:1783205"},
+    {"page":8,"text":"Hvornår går du i seng?","en":"When do you go to bed?","es":"¿Cuándo te vas a la cama?","emoji":"🛏️","from":"tatoeba:13161967"},
+    {"page":9,"text":"Jeg sover ikke så meget.","en":"I don't sleep that much.","es":"No duermo mucho.","emoji":"🥱","from":"tatoeba:1568762"},
+    {"page":10,"text":"Sov godt!","en":"Sleep well!","es":"¡Que duermas bien!","emoji":"😴","from":"tatoeba:8141917"}
+  ],
+  "items": [
+    {"s":0,"text":"meget tidligt","kind":"phrase","en":"very early","es":"muy temprano"},
+    {"s":1,"text":"om morgenen","kind":"phrase","en":"in the morning","es":"por la mañana"},
+    {"s":1,"text":"altid","kind":"word","en":"always","es":"siempre"},
+    {"s":2,"text":"hver dag","kind":"phrase","en":"every day","es":"todos los días"},
+    {"s":3,"text":"i skole","kind":"phrase","en":"at school","es":"en la escuela"},
+    {"s":4,"text":"Hvad læser du?","kind":"clause","en":"What are you reading?","es":"¿Qué lees?"},
+    {"s":5,"text":"om aftenen","kind":"phrase","en":"in the evening","es":"por la noche"},
+    {"s":6,"text":"om natten","kind":"phrase","en":"at night","es":"de noche"},
+    {"s":7,"text":"i seng","kind":"phrase","en":"to bed","es":"a la cama"},
+    {"s":8,"text":"jeg sover","kind":"phrase","en":"I sleep","es":"duermo"},
+    {"s":9,"text":"Sov godt!","kind":"clause","en":"Sleep well!","es":"¡Que duermas bien!"}
+  ]
+}

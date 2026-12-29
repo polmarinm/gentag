@@ -1,0 +1,43 @@
+{
+  "slug": "phrases-relatives",
+  "kind": "phrases",
+  "level": 1,
+  "title": "Min familie",
+  "titles": {
+    "en": "My family",
+    "es": "Mi familia"
+  },
+  "emoji": "👨‍👩‍👧‍👦",
+  "source": "Tatoeba",
+  "source_url": "https://tatoeba.org",
+  "license": "CC BY 2.0 FR",
+  "credits": {
+    "author": "Tatoeba contributors",
+    "changes": "Sentences chosen, translated and put in order by Gentag"
+  },
+  "sentences": [
+    {"page":1,"text":"Det er min kone.","en":"That's my wife.","es":"Es mi mujer.","emoji":"👰","from":"tatoeba:1881737"},
+    {"page":2,"text":"Min mand er på arbejde.","en":"My husband is at work.","es":"Mi marido está en el trabajo.","emoji":"👷","from":"tatoeba:3303819"},
+    {"page":3,"text":"Hvor er din mor?","en":"Where is your mother?","es":"¿Dónde está tu madre?","emoji":"👩‍🦰","from":"tatoeba:4343246"},
+    {"page":4,"text":"Min far er læge.","en":"My father is a doctor.","es":"Mi padre es médico.","emoji":"🧑‍⚕️","from":"tatoeba:6992285"},
+    {"page":5,"text":"Min søster kan lide at danse.","en":"My sister likes to dance.","es":"A mi hermana le gusta bailar.","emoji":"💃","from":"tatoeba:4748913"},
+    {"page":6,"text":"Hvad hedder dit barn?","en":"What is your child's name?","es":"¿Cómo se llama tu hijo?","emoji":"🧒","from":"tatoeba:10697148"},
+    {"page":7,"text":"Hans søn er otte år.","en":"His son is eight years old.","es":"Su hijo tiene ocho años.","emoji":"👦","from":"tatoeba:3349401"},
+    {"page":8,"text":"Jeg har også en datter.","en":"I also have a daughter.","es":"También tengo una hija.","emoji":"👧","from":"tatoeba:8282069"},
+    {"page":9,"text":"De elsker deres børn.","en":"They love their children.","es":"Quieren a sus hijos.","emoji":"🥰","from":"tatoeba:4341904"},
+    {"page":10,"text":"Vi er en familie på fem.","en":"We are a family of five.","es":"Somos una familia de cinco.","emoji":"👨‍👩‍👧‍👦","from":"tatoeba:2293842"}
+  ],
+  "items": [
+    {"s":0,"text":"min kone","kind":"phrase","en":"my wife","es":"mi mujer"},
+    {"s":1,"text":"min mand","kind":"phrase","en":"my husband","es":"mi marido"},
+    {"s":1,"text":"på arbejde","kind":"phrase","en":"at work","es":"en el trabajo"},
+    {"s":2,"text":"din mor","kind":"phrase","en":"your mother","es":"tu madre"},
+    {"s":3,"text":"min far","kind":"phrase","en":"my father","es":"mi padre"},
+    {"s":4,"text":"min søster","kind":"phrase","en":"my sister","es":"mi hermana"},
+    {"s":5,"text":"dit barn","kind":"phrase","en":"your child","es":"tu hijo"},
+    {"s":6,"text":"hans søn","kind":"phrase","en":"his son","es":"su hijo"},
+    {"s":7,"text":"en datter","kind":"phrase","en":"a daughter","es":"una hija"},
+    {"s":8,"text":"deres børn","kind":"phrase","en":"their children","es":"sus hijos"},
+    {"s":9,"text":"en familie","kind":"phrase","en":"a family","es":"una familia"}
+  ]
+}

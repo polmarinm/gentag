@@ -27,9 +27,7 @@
   ],
   "items": [
     {"s":0,"text":"små","kind":"word","en":"small (several)","es":"pequeños"},
-    {"s":0,"text":"hænder","kind":"word","en":"hands","es":"manos"},
     {"s":1,"text":"fødder","kind":"word","en":"feet","es":"pies"},
-    {"s":2,"text":"øjne","kind":"word","en":"eyes","es":"ojos"},
     {"s":3,"text":"ører","kind":"word","en":"ears","es":"orejas"},
     {"s":3,"text":"til at lytte med","kind":"phrase","en":"to listen with","es":"para escuchar"},
     {"s":4,"text":"arme","kind":"word","en":"arms","es":"brazos"},

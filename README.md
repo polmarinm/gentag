@@ -44,7 +44,7 @@ all its words into Chinese characters to check that a screen still makes sense.
 
 | Language | What is ready |
 | --- | --- |
-| Danish | A path from zero: 40 illustrated stories and 11 sets of everyday phrases |
+| Danish | A path from zero: 26 lessons with the basics and then 40 illustrated stories |
 | English, Italian | On hold until Danish is finished: 40 illustrated stories, still without voices |
 | Japanese | Short lessons that teach you to read. 40 illustrated stories are on hold, still without voices |
 | Korean, Chinese | Short lessons that teach you to read. After them, you bring your own texts |

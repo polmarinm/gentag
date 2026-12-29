@@ -50,7 +50,6 @@
     {"s":10,"text":"ked af det","kind":"phrase","en":"sorry, sad","es":"arrepentido, triste"},
     {"s":12,"text":"snart","kind":"word","en":"soon","es":"pronto"},
     {"s":13,"text":"begynder at","kind":"phrase","en":"starts to","es":"empieza a"},
-    {"s":14,"text":"Jeg har ondt i maven","kind":"clause","en":"My stomach hurts","es":"Me duele el estómago"},
     {"s":15,"text":"vidste","kind":"word","en":"knew","es":"sabía"},
     {"s":17,"text":"siger Rahim undskyld","kind":"clause","en":"Rahim says sorry","es":"Rahim pide perdón"},
     {"s":19,"text":"vi tror alle på ham","kind":"clause","en":"we all believe him","es":"todos le creemos"}

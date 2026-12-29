@@ -1,0 +1,42 @@
+{
+  "slug": "phrases-yesterday",
+  "kind": "phrases",
+  "level": 1,
+  "title": "Hvor var du i går?",
+  "titles": {
+    "en": "Where were you yesterday?",
+    "es": "¿Dónde estabas ayer?"
+  },
+  "emoji": "⏪",
+  "source": "Tatoeba",
+  "source_url": "https://tatoeba.org",
+  "license": "CC BY 2.0 FR",
+  "credits": {
+    "author": "Tatoeba contributors",
+    "changes": "Sentences chosen, translated and put in order by Gentag"
+  },
+  "sentences": [
+    {"page":1,"text":"Hvor var du i går?","en":"Where were you yesterday?","es":"¿Dónde estabas ayer?","emoji":"🕵️","from":"tatoeba:666856"},
+    {"page":2,"text":"Jeg var hjemme.","en":"I was at home.","es":"Estaba en casa.","emoji":"🏠","from":"tatoeba:1945111"},
+    {"page":3,"text":"Jeg drak kaffe.","en":"I drank coffee.","es":"Bebí café.","emoji":"☕","from":"tatoeba:8773933"},
+    {"page":4,"text":"Vi spiste æg.","en":"We ate eggs.","es":"Comimos huevos.","emoji":"🍳","from":"tatoeba:1764361"},
+    {"page":5,"text":"Så du min far?","en":"Did you see my father?","es":"¿Viste a mi padre?","emoji":"👀","from":"tatoeba:8906010"},
+    {"page":6,"text":"Han kom ikke.","en":"He didn't come.","es":"No vino.","emoji":"🚷","from":"tatoeba:2401111"},
+    {"page":7,"text":"Hvad sagde du?","en":"What did you say?","es":"¿Qué has dicho?","emoji":"👂","from":"tatoeba:551860"},
+    {"page":8,"text":"Vi havde en kat.","en":"We had a cat.","es":"Teníamos un gato.","emoji":"🐱","from":"tatoeba:8612490"},
+    {"page":9,"text":"Jeg gik hjem.","en":"I went home.","es":"Me fui a casa.","emoji":"🚶","from":"tatoeba:1884950"},
+    {"page":10,"text":"Det var sjovt.","en":"It was fun.","es":"Fue divertido.","emoji":"😄","from":"tatoeba:3334512"}
+  ],
+  "items": [
+    {"s":0,"text":"Hvor var du","kind":"phrase","en":"where were you","es":"dónde estabas"},
+    {"s":1,"text":"jeg var hjemme","kind":"clause","en":"I was at home","es":"estaba en casa"},
+    {"s":2,"text":"drak","kind":"word","en":"drank","es":"bebí"},
+    {"s":3,"text":"spiste","kind":"word","en":"ate","es":"comimos"},
+    {"s":4,"text":"Så du","kind":"phrase","en":"did you see","es":"viste"},
+    {"s":5,"text":"Han kom ikke","kind":"clause","en":"he didn't come","es":"no vino"},
+    {"s":6,"text":"Hvad sagde du?","kind":"clause","en":"What did you say?","es":"¿Qué has dicho?"},
+    {"s":7,"text":"vi havde","kind":"phrase","en":"we had","es":"teníamos"},
+    {"s":8,"text":"Jeg gik hjem","kind":"clause","en":"I went home","es":"me fui a casa"},
+    {"s":9,"text":"Det var sjovt","kind":"clause","en":"it was fun","es":"fue divertido"}
+  ]
+}

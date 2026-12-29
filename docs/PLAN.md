@@ -227,7 +227,8 @@ Hecho:
 - [x] El camino pide tres pasos: oír, entender y construir. Escribir y decirlo de memoria son opcionales, y Gentag ya no usa el micrófono.
 - [x] Lo tuyo va al final del camino, nunca en medio. Cualquier lección se puede saltar, y Continuar sigue desde donde estás.
 - [ ] Partir lo tuyo en lecciones de 4 a 6 frases y convertir «Lo mío» en el sitio donde se corrige.
-- [ ] Las lecciones básicas que faltan, unas 12 o 14, y todas antes del primer cuento. Esperan permiso para bajar frases reales y presupuesto para grabarlas.
+- [x] Todas las lecciones básicas, antes del primer cuento.
+- [ ] Las 15 lecciones básicas que faltaban: escritas con frases reales de Tatoeba y Wikivoyage. Esperan presupuesto para grabarlas; hasta entonces no salen en la app.
 - [x] En un clip, cada palabra suena como en la escena; ya no la lee una voz que la confundía con inglés. Y si falta la traducción, la app lo dice y la pide.
 - [ ] Que alguien danés revise la transcripción de un clip. La referencia de las pruebas la hice yo.
 - [ ] Probar un vídeo grabado con un iPhone de verdad. Lo he probado en el simulador.

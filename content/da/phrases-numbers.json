@@ -1,0 +1,42 @@
+{
+  "slug": "phrases-numbers",
+  "kind": "phrases",
+  "level": 1,
+  "title": "Hvor gammel er han?",
+  "titles": {
+    "en": "How old is he?",
+    "es": "¿Cuántos años tiene?"
+  },
+  "emoji": "🔢",
+  "source": "Wikivoyage and Tatoeba",
+  "source_url": "https://en.wikivoyage.org/wiki/Danish_phrasebook",
+  "license": "CC BY-SA 4.0 (Wikivoyage), CC BY 2.0 FR (Tatoeba)",
+  "credits": {
+    "author": "Wikivoyage and Tatoeba contributors",
+    "changes": "Sentences chosen, translated and put in order by Gentag"
+  },
+  "sentences": [
+    {"page":1,"text":"Elleve, tolv, tretten, fjorten, femten.","en":"Eleven, twelve, thirteen, fourteen, fifteen.","es":"Once, doce, trece, catorce, quince.","emoji":"🔢","from":"wikivoyage"},
+    {"page":2,"text":"Seksten, sytten, atten, nitten, tyve.","en":"Sixteen, seventeen, eighteen, nineteen, twenty.","es":"Dieciséis, diecisiete, dieciocho, diecinueve, veinte.","emoji":"🧮","from":"wikivoyage"},
+    {"page":3,"text":"Hvor gammel er han?","en":"How old is he?","es":"¿Cuántos años tiene?","emoji":"🎂","from":"tatoeba:2478612"},
+    {"page":4,"text":"Han er elleve år gammel.","en":"He is eleven years old.","es":"Tiene once años.","emoji":"👦","from":"tatoeba:2706957"},
+    {"page":5,"text":"Tredive, fyrre, halvtreds, tres.","en":"Thirty, forty, fifty, sixty.","es":"Treinta, cuarenta, cincuenta, sesenta.","emoji":"📈","from":"wikivoyage"},
+    {"page":6,"text":"Halvfjerds, firs, halvfems, hundrede.","en":"Seventy, eighty, ninety, a hundred.","es":"Setenta, ochenta, noventa, cien.","emoji":"💯","from":"wikivoyage"},
+    {"page":7,"text":"Jeg er tredive år gammel.","en":"I am thirty years old.","es":"Tengo treinta años.","emoji":"🥳","from":"tatoeba:3389518"},
+    {"page":8,"text":"Et år har tolv måneder.","en":"A year has twelve months.","es":"Un año tiene doce meses.","emoji":"📅","from":"tatoeba:513208"},
+    {"page":9,"text":"Klokken er tyve minutter over ti.","en":"It is twenty past ten.","es":"Son las diez y veinte.","emoji":"🕙","from":"tatoeba:12187561"},
+    {"page":10,"text":"Vi har kun en time.","en":"We only have an hour.","es":"Solo tenemos una hora.","emoji":"⏳","from":"tatoeba:10354425"}
+  ],
+  "items": [
+    {"s":0,"text":"elleve","kind":"word","en":"eleven","es":"once"},
+    {"s":0,"text":"tolv","kind":"word","en":"twelve","es":"doce"},
+    {"s":1,"text":"tyve","kind":"word","en":"twenty","es":"veinte"},
+    {"s":3,"text":"år gammel","kind":"phrase","en":"years old","es":"años de edad"},
+    {"s":4,"text":"tredive","kind":"word","en":"thirty","es":"treinta"},
+    {"s":4,"text":"halvtreds","kind":"word","en":"fifty","es":"cincuenta"},
+    {"s":5,"text":"hundrede","kind":"word","en":"a hundred","es":"cien"},
+    {"s":7,"text":"måneder","kind":"word","en":"months","es":"meses"},
+    {"s":8,"text":"minutter over","kind":"phrase","en":"minutes past","es":"minutos pasados de"},
+    {"s":9,"text":"kun en time","kind":"phrase","en":"only an hour","es":"solo una hora"}
+  ]
+}

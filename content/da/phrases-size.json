@@ -1,0 +1,43 @@
+{
+  "slug": "phrases-size",
+  "kind": "phrases",
+  "level": 1,
+  "title": "Stor eller lille?",
+  "titles": {
+    "en": "Big or small?",
+    "es": "¿Grande o pequeño?"
+  },
+  "emoji": "🐘",
+  "source": "Tatoeba",
+  "source_url": "https://tatoeba.org",
+  "license": "CC BY 2.0 FR",
+  "credits": {
+    "author": "Tatoeba contributors",
+    "changes": "Sentences chosen, translated and put in order by Gentag"
+  },
+  "sentences": [
+    {"page":1,"text":"Stor eller lille?","en":"Big or small?","es":"¿Grande o pequeño?","emoji":"🐘","from":"tatoeba:3114434"},
+    {"page":2,"text":"Dit hus er stort.","en":"Your house is big.","es":"Tu casa es grande.","emoji":"🏡","from":"tatoeba:2138553"},
+    {"page":3,"text":"Er din bil ny?","en":"Is your car new?","es":"¿Es nuevo tu coche?","emoji":"🚘","from":"tatoeba:3946083"},
+    {"page":4,"text":"Det er meget nemt.","en":"It's very easy.","es":"Es muy fácil.","emoji":"👌","from":"tatoeba:7899957"},
+    {"page":5,"text":"Det er svært at lære.","en":"It's hard to learn.","es":"Es difícil de aprender.","emoji":"🧠","from":"tatoeba:6214036"},
+    {"page":6,"text":"Du kører for hurtigt.","en":"You're driving too fast.","es":"Conduces demasiado rápido.","emoji":"🏎️","from":"tatoeba:4956721"},
+    {"page":7,"text":"Det er for varmt.","en":"It's too hot.","es":"Hace demasiado calor.","emoji":"🥵","from":"tatoeba:1959606"},
+    {"page":8,"text":"Hun er meget smuk.","en":"She is very beautiful.","es":"Es muy guapa.","emoji":"😍","from":"tatoeba:1826859"},
+    {"page":9,"text":"Er du glad nu?","en":"Are you happy now?","es":"¿Estás contento ahora?","emoji":"😊","from":"tatoeba:8601328"},
+    {"page":10,"text":"Ikke dårligt!","en":"Not bad!","es":"¡No está mal!","emoji":"👍","from":"tatoeba:5893719"}
+  ],
+  "items": [
+    {"s":0,"text":"stor","kind":"word","en":"big","es":"grande"},
+    {"s":0,"text":"lille","kind":"word","en":"small","es":"pequeño"},
+    {"s":2,"text":"ny","kind":"word","en":"new","es":"nuevo"},
+    {"s":3,"text":"meget nemt","kind":"phrase","en":"very easy","es":"muy fácil"},
+    {"s":4,"text":"svært","kind":"word","en":"hard","es":"difícil"},
+    {"s":4,"text":"at lære","kind":"phrase","en":"to learn","es":"aprender"},
+    {"s":5,"text":"for hurtigt","kind":"phrase","en":"too fast","es":"demasiado rápido"},
+    {"s":6,"text":"varmt","kind":"word","en":"hot","es":"caliente"},
+    {"s":7,"text":"smuk","kind":"word","en":"beautiful","es":"guapa"},
+    {"s":8,"text":"glad","kind":"word","en":"happy","es":"contento"},
+    {"s":9,"text":"Ikke dårligt!","kind":"clause","en":"Not bad!","es":"¡No está mal!"}
+  ]
+}

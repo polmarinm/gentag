@@ -62,7 +62,6 @@
     {"s":21,"text":"blev ved med at","kind":"phrase","en":"kept on","es":"siguió"},
     {"s":22,"text":"er væk","kind":"phrase","en":"is gone","es":"ya no está"},
     {"s":23,"text":"smukke","kind":"word","en":"beautiful","es":"hermoso"},
-    {"s":25,"text":"den dag i dag","kind":"phrase","en":"to this day","es":"hasta el día de hoy"},
-    {"s":25,"text":"fordi","kind":"word","en":"because","es":"porque"}
+    {"s":25,"text":"den dag i dag","kind":"phrase","en":"to this day","es":"hasta el día de hoy"}
   ]
 }
