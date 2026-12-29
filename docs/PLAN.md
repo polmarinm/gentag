@@ -140,7 +140,7 @@ Cada fase acaba con algo que puedes abrir y probar, y con un commit. No se empie
 - [x] Un cactus en lugar del loro.
 - [x] Los ajustes se guardan solos.
 - [x] Todo el camino con las dos voces nuevas, también los cuentos.
-- [ ] «Escribe y dilo» con la voz de Pol.
+- [x] «Escribe y dilo» con la voz de Pol: descartado, Gentag ya no usa el micrófono.
 
 ### Fase 4. El alta (hecha el 27 de diciembre)
 - [x] Bienvenida, nivel, objetivo, aviso de datos y directo a la primera lección.
