@@ -1,13 +1,13 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { AudioLines, Lightbulb, Plus, Sparkles } from "lucide-react";
+import { AudioLines, Images, Lightbulb, Plus, Sparkles } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useApp } from "@/components/AppShell";
-import { AudioButton, ErrorNote, errText, Loading, NATIVE } from "@/components/ui";
+import { AudioButton, ErrorNote, errText, FileInput, Loading, NATIVE } from "@/components/ui";
 import { cache, keys, optimistic } from "@/lib/cache";
-import { createItems, itemsQuery, linkToSentences, voiceItems, type ItemWithCards } from "@/lib/items";
+import { createItems, itemsQuery, keepItemImage, linkToSentences, voiceItems, type ItemWithCards } from "@/lib/items";
 import { useT } from "@/lib/i18n";
 import { askForKey } from "@/lib/openrouter";
 import { addWords } from "@/lib/ready";
@@ -23,6 +23,8 @@ export default function Words({ text }: Pick<TextProps, "text">) {
   const [err, setErr] = useState<string | null>(null);
   const [target, setTarget] = useState("");
   const [meaning, setMeaning] = useState("");
+  const [photo, setPhoto] = useState<{ file: File; url: string } | null>(null);
+  useEffect(() => () => void (photo && URL.revokeObjectURL(photo.url)), [photo]);
 
   async function run(label: string, job: () => Promise<unknown>) {
     if (!askForKey()) return;
@@ -40,11 +42,16 @@ export default function Words({ text }: Pick<TextProps, "text">) {
     // Ready for the next one: this one is already in the list.
     setTarget("");
     setMeaning("");
+    setPhoto(null);
     const shown = { ...chunk, text_id: text.id, position: 0, cards: [], mnemonic: null, audio_path: null, audio_path_2: null } as unknown as ItemWithCards;
     optimistic(
       [keys.items(text.id)],
       () => cache.setQueryData<ItemWithCards[]>(keys.items(text.id), (all = []) => [...all, shown]),
-      () => createItems(userId, text.id, [chunk], settings, langs.targetCode),
+      async () => {
+        const [made] = await createItems(userId, text.id, [chunk], settings, langs.targetCode);
+        // The word is already saved: if only the photo fails, it isn't written again.
+        if (made && photo) await keepItemImage(userId, made, photo.file, "meaning").catch((e) => setErr(errText(e)));
+      },
     ).catch((e) => {
       setErr(errText(e));
       setTarget((now) => now || typed.target);
@@ -91,7 +98,15 @@ export default function Words({ text }: Pick<TextProps, "text">) {
           <input {...NATIVE} className="input" lang={langs.targetCode} placeholder={langs.targetNative} aria-label={langs.targetNative} value={target} onChange={(e) => setTarget(e.target.value)} />
           <input className="input" placeholder={langs.baseNative} aria-label={langs.baseNative} value={meaning} onChange={(e) => setMeaning(e.target.value)} />
         </div>
-        <button className="btn" disabled={!target.trim() || !meaning.trim()}><Plus className="size-5" /> {t("words.add")}</button>
+        <div className="flex gap-2">
+          <label className="btn btn-icon relative cursor-pointer overflow-hidden" title={t("picture.add")}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            {photo ? <img src={photo.url} alt="" className="absolute inset-0 size-full object-cover" /> : <Images className="size-6" aria-hidden />}
+            <span className="sr-only">{t("picture.add")}</span>
+            <FileInput accept="image/*" onFile={(file) => setPhoto({ file, url: URL.createObjectURL(file) })} />
+          </label>
+          <button className="btn flex-1" disabled={!target.trim() || !meaning.trim()}><Plus className="size-5" /> {t("words.add")}</button>
+        </div>
       </form>
     </div>
   );

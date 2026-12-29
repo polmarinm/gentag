@@ -74,24 +74,30 @@ export async function generateItemAudio(userId: string, item: Item, settings: Se
   return recorded;
 }
 
-export async function generateItemImage(
-  userId: string,
-  item: Item,
-  settings: Settings,
-  which: "meaning" | "mnemonic",
-): Promise<string> {
+/** The two pictures of a card: what it means, and the trick to remember it. */
+export type PictureOf = "meaning" | "mnemonic";
+const PLACE = { meaning: "image_path", mnemonic: "mnemonic_image_path" } as const;
+
+export async function generateItemImage(userId: string, item: Item, settings: Settings, which: PictureOf) {
   const prompt =
     which === "meaning"
       ? meaningImagePrompt(item.meaning, item.context, settings.imageStylePrompt)
       : mnemonicImagePrompt(item.mnemonic ?? "", settings.imageStylePrompt);
-  const raw = await generateImage(settings.models.image, prompt);
-  const small = await shrink(raw, 512, 0.8);
-  const path = await uploadMedia(userId, "images", small.blob, small.ext);
-  const field = which === "meaning" ? "image_path" : "mnemonic_image_path";
-  must(await supabase.from("items").update({ [field]: path }).eq("id", item.id));
-  patchItem(item.id, { [field]: path });
-  await removeMedia([which === "meaning" ? item.image_path : item.mnemonic_image_path]);
-  return path;
+  return keepItemImage(userId, item, await generateImage(settings.models.image, prompt), which);
+}
+
+/** Puts a picture on a card, drawn by the AI or from your own photos, instead of the one it had. */
+export async function keepItemImage(userId: string, item: Item, picture: Blob, which: PictureOf) {
+  const small = await shrink(picture, 640, 0.8);
+  return setItemImage(item, which, await uploadMedia(userId, "images", small.blob, small.ext));
+}
+
+export async function setItemImage(item: Item, which: PictureOf, path: string | null): Promise<Partial<Item>> {
+  const fields = { [PLACE[which]]: path };
+  must(await supabase.from("items").update(fields).eq("id", item.id));
+  patchItem(item.id, fields);
+  await removeMedia([item[PLACE[which]]]);
+  return fields;
 }
 
 export async function deleteItem(item: Item) {

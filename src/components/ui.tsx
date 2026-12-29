@@ -76,6 +76,19 @@ export function MediaImage({ path, alt, className = "", lazy = false }: { path: 
   return <img loading={lazy ? "lazy" : undefined} src={url} alt={alt} className={`rounded-2xl object-cover ${className}`} />;
 }
 
+/** Goes inside a label, which is what is pressed. It opens the phone's own chooser. */
+export function FileInput({ accept, onFile, disabled }: { accept: string; onFile: (file: File) => void; disabled?: boolean }) {
+  return (
+    <input type="file" className="sr-only" accept={accept} disabled={disabled}
+      onChange={(e) => {
+        const file = e.target.files?.[0];
+        // The same one can be chosen again.
+        e.target.value = "";
+        if (file) onFile(file);
+      }} />
+  );
+}
+
 /** Microphone recorder. */
 export function useRecorder() {
   const [recording, setRecording] = useState(false);

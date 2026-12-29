@@ -7,7 +7,7 @@ import { useApp } from "@/components/AppShell";
 import Trim from "@/components/clip/Trim";
 import Working from "@/components/clip/Working";
 import { StillScreen } from "@/components/learn/parts";
-import { ErrorNote, errText, Loading, NATIVE, TopBar } from "@/components/ui";
+import { ErrorNote, errText, FileInput, Loading, NATIVE, TopBar } from "@/components/ui";
 import { transcribePhoto } from "@/lib/ai";
 import { addClip, type Stage } from "@/lib/clip";
 import { shapeOf, type Piece, type Shape } from "@/lib/cut";
@@ -195,13 +195,7 @@ function Way({ icon: Icon, label, how, accept, onFile, onClick, main = false }: 
   return (
     <label className={look}>
       {inside}
-      <input type="file" className="sr-only" accept={accept}
-        onChange={(e) => {
-          const file = e.target.files?.[0];
-          // The same one can be chosen again.
-          e.target.value = "";
-          if (file) onFile?.(file);
-        }} />
+      <FileInput accept={accept} onFile={(file) => onFile?.(file)} />
     </label>
   );
 }

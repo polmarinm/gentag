@@ -108,7 +108,7 @@ export default function ReviewBlock({ cards, onProgress, onDone }: {
   const short = !!language(langs.targetCode).reads && lettersOf(item.target).length < 3;
   const intervals = previewIntervals(card);
   const leech = isLeech(card);
-  const mnemonics = !item.mnemonic && settings.mnemonicMode !== "off";
+  const mnemonics = !item.mnemonic && !item.mnemonic_image_path && settings.mnemonicMode !== "off";
   // Always there if you want it; asked for when the card keeps slipping.
   const askMnemonic = mnemonics && (leech || settings.mnemonicMode === "full");
   const setItem = (i: Item) => {
@@ -143,7 +143,7 @@ export default function ReviewBlock({ cards, onProgress, onDone }: {
             <AudioButton key={`${showing}:${production}`} of={item} line={lineOf(item)} autoPlay big />
           </div>
         )}
-        {revealed && item.mnemonic && (
+        {revealed && (item.mnemonic || item.mnemonic_image_path) && (
           <div className="rounded-2xl bg-accent-soft p-3 text-center font-bold">
             <Lightbulb className="me-1 inline size-5 text-accent" /> {item.mnemonic}
             <MediaImage path={item.mnemonic_image_path} alt="" className="mx-auto mt-2 size-40" />
@@ -196,10 +196,12 @@ function GradeButton({ icon: Icon, label, when, onClick, given, className = "" }
   );
 }
 
-/** The card's own picture or, failing that, the one of the sentence it comes from. */
+/** The card's own picture, whole, or, failing that, the one of the sentence it comes from. */
 function Picture({ item }: { item: QueueCard["item"] }) {
   const path = item.image_path ?? item.sentence?.image_path;
-  if (path) return <MediaImage path={path} alt="" className={`mx-auto min-h-20 shrink! bg-white ${path === item.sentence?.image_path && inClip(item.sentence) ? "h-[26dvh] w-auto max-w-full" : "aspect-square h-44"}`} />;
+  // One you chose or drew says more than a borrowed one: it gives way less when there is little room.
+  const size = item.image_path ? "h-44 min-h-36 w-auto max-w-full" : item.sentence && inClip(item.sentence) ? "h-[26dvh] min-h-20 w-auto max-w-full" : "aspect-square h-44 min-h-20";
+  if (path) return <MediaImage path={path} alt="" className={`mx-auto shrink! bg-white ${size}`} />;
   if (!item.sentence?.emoji) return null;
   return <p aria-hidden className="text-center text-7xl">{item.sentence.emoji}</p>;
 }

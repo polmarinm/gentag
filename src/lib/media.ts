@@ -39,7 +39,9 @@ export async function mediaUrl(path: string): Promise<string> {
 
 /** Makes a picture small: a WebP or, where the browser can't make one (iPhone), a JPEG. */
 export async function shrink(blob: Blob, maxSide = 512, quality = 0.8): Promise<{ blob: Blob; ext: string }> {
-  const bitmap = await createImageBitmap(blob);
+  const bitmap = await createImageBitmap(blob).catch(() => {
+    throw new Error(tr("err.photo"));
+  });
   const scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height));
   const canvas = document.createElement("canvas");
   canvas.width = Math.round(bitmap.width * scale);
