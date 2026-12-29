@@ -8,6 +8,7 @@
 export const STRINGS = {
   // ── Everywhere
   "nav.today": ["Learn", "Aprender"],
+  "nav.cards": ["Cards", "Tarjetas"],
   "nav.mine": ["Mine", "Lo mío"],
   "nav.practice": ["Extra practice", "Practicar más"],
   "nav.me": ["Me", "Yo"],
@@ -39,7 +40,6 @@ export const STRINGS = {
   listenSlowly: ["Listen slowly", "Escuchar despacio"],
   playAll: ["Play all", "Escuchar todo"],
   stop: ["Stop", "Parar"],
-  record: ["Record", "Grabar"],
   translation: ["Translation", "Traducción"],
   signOut: ["Sign out", "Salir"],
   signOutAsk: [
@@ -54,7 +54,6 @@ export const STRINGS = {
   "meaning.get": ["See what it means", "Ver qué significa"],
   "busy.translating": ["Translating…", "Traduciendo…"],
   "busy.voice": ["Recording the voice…", "Grabando la voz…"],
-  "busy.listening": ["Listening…", "Escuchando…"],
   "busy.photo": ["Reading the photo…", "Leyendo la foto…"],
   "busy.uploading": ["Uploading…", "Subiendo…"],
   "busy.correcting": ["Correcting…", "Corrigiendo…"],
@@ -65,8 +64,6 @@ export const STRINGS = {
   // ── When something goes wrong
   "err.server": ["Gentag isn't answering. Check your connection.", "Gentag no responde. Mira tu conexión."],
   "err.offline": ["No connection. Try again in a moment.", "Sin conexión. Vuelve a probar en un momento."],
-  "err.mic": ["The microphone isn't working.", "El micrófono no funciona."],
-  "err.micDenied": ["Allow the microphone in your browser to speak.", "Permite el micrófono en el navegador para hablar."],
   "err.emptyText": ["There is no text to save.", "No hay texto que guardar."],
   "err.title": ["Give it a title.", "Ponle un título."],
   "err.translation": ["The translation came back incomplete. Try again.", "La traducción ha llegado incompleta. Vuelve a probar."],
@@ -220,10 +217,12 @@ export const STRINGS = {
   "step.produce": ["Write", "Escribe"],
   "step.recite": ["By heart", "De memoria"],
   "step.review": ["Review", "Repaso"],
+  "steps.extra": ["If you want more", "Si quieres más"],
 
   "reading.aid": ["How it reads", "Cómo se lee"],
   "ask.hear": ["What do you hear?", "¿Qué oyes?"],
   "ask.hearMeans": ["Listen. What does it mean?", "Escucha. ¿Qué significa?"],
+  "ask.marked": ["What does the marked part mean?", "¿Qué significa lo marcado?"],
   "ask.knew": ["Did you know it?", "¿Lo sabías?"],
   "ask.listen": ["Listen and read", "Escucha y lee"],
   "ask.same": ["Is this what they say?", "¿Es esto lo que dicen?"],
@@ -275,17 +274,11 @@ export const STRINGS = {
   "words.add": ["Add word", "Añadir palabra"],
   "text.notes": ["My notes", "Mis notas"],
   "text.addVoice": ["Give a voice to the one missing|Give a voice to the {n} missing", "Poner voz a la que falta|Poner voz a las {n} que faltan"],
-  "text.reciteAll": ["Say it all by heart", "Decirlo entero de memoria"],
   "text.editNote": ["Sentences you change get a new voice and translation. The rest stay as they are.", "Las frases que cambies tendrán voz y traducción nuevas. Las demás se quedan igual."],
   "text.deleteAsk": ["Delete “{title}” with its words and its progress?", "¿Borrar «{title}» con sus palabras y su progreso?"],
   "scene.none": ["No subtitles", "Sin subtítulos"],
   "scene.target": ["{target}", "{target}"],
   "scene.base": ["{base}", "{base}"],
-  "recite.title": ["By heart", "De memoria"],
-  "recite.how": ["Say the whole text without looking.", "Di el texto entero sin mirar."],
-  "recite.star": ["I know it by heart", "Me lo sé de memoria"],
-  "recite.accept": ["Did you say a word right? Tap it.", "¿Esa palabra la has dicho bien? Tócala."],
-  "recite.before": ["Before", "Antes"],
 
   "new.from": ["What do you want to learn with?", "¿Con qué quieres aprender?"],
   "new.clip": ["Video or audio", "Vídeo o audio"],
@@ -321,6 +314,21 @@ export const STRINGS = {
   "clip.name": ["Give it a name", "Ponle nombre"],
 
   // ── Cards
+  "cards.how": ["Each one comes back just before you forget it.", "Cada una vuelve justo antes de que la olvides."],
+  "cards.enough": [
+    "That's today done. You can go on, but each new word comes back about eight times: the more you add today, the more there is to review in the coming days.",
+    "Lo de hoy ya está. Puedes seguir, pero cada palabra nueva vuelve unas ocho veces: cuantas más metas hoy, más repasos tendrás los próximos días.",
+  ],
+  "cards.none": ["The words of your lessons will come here. You can also add your own.", "Aquí llegarán las palabras de tus lecciones. También puedes añadir las tuyas."],
+  "cards.more": ["More new ones", "Más nuevas"],
+  "cards.create": ["New card", "Tarjeta nueva"],
+  "cards.createHow": ["A word you've heard or read anywhere.", "Una palabra que hayas oído o leído en cualquier sitio."],
+  "cards.search": ["Search", "Buscar"],
+  "cards.noneFound": ["None like that.", "Ninguna así."],
+  "cards.all": ["All", "Todas"],
+  "cards.new": ["New", "Nuevas"],
+  "cards.learning": ["Learning", "Aprendiendo"],
+  "cards.known": ["Known", "Sabidas"],
   "cards.hard": ["Keeps slipping", "Se resiste"],
   "card.recognition": ["Understand it", "Entenderla"],
   "card.production": ["Say it", "Decirla"],
@@ -409,7 +417,7 @@ export const STRINGS = {
 
   // ── Settings
   newPerDay: ["New words a day", "Palabras nuevas al día"],
-  "newPerDay.hint": ["Set from your weekly goal. Change it if you want.", "Sale de tu objetivo semanal. Cámbialo si quieres."],
+  "newPerDay.hint": ["Set from your weekly goal. When you get there Gentag tells you, and you can go on.", "Sale de tu objetivo semanal. Al llegar, Gentag te avisa y tú decides si sigues."],
   voices: ["Voices", "Voces"],
   "voices.both": ["Both, in turns", "Las dos, por turnos"],
   "voices.first": ["Woman", "Mujer"],
@@ -424,7 +432,7 @@ export const STRINGS = {
   "models.chat": ["AI for explaining and correcting", "IA para explicar y corregir"],
   "models.vision": ["AI for reading photos", "IA para leer fotos"],
   "models.image": ["AI for drawing", "IA para dibujar"],
-  "models.stt": ["AI for listening to you", "IA para escucharte"],
+  "models.stt": ["AI for writing down your clips", "IA para transcribir tus clips"],
   "models.tts": ["AI for the first voice", "IA para la primera voz"],
   "models.tts2": ["AI for the second voice", "IA para la segunda voz"],
   "models.voice": ["Voice", "Voz"],

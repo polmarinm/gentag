@@ -13,7 +13,7 @@ const SEND_EVERY_MS = 15_000;
 /**
  * Counts practice while a screen is open and saves it as it grows, so closing
  * the app loses at most a few seconds. Nothing is saved until there has been
- * some real activity. `handsFree(true)` while audio plays or the mic records.
+ * some real activity. `handsFree(true)` while audio plays.
  */
 export function usePractice(kind: PracticeKind, textId: string | null = null) {
   const meter = useRef<ActivityMeter | null>(null);

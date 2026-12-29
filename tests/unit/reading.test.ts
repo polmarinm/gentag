@@ -1,12 +1,10 @@
 import { describe, expect, it } from "vitest";
-import type { Ear } from "@/lib/ai";
-import { closestDiff, wordDiff } from "@/lib/diff";
-import { asWritten, forgive, judgeSaid } from "@/lib/heard";
+import { wordDiff } from "@/lib/diff";
 import { buildStep, judgeWriting, piecesOf, spellIsRight, STEPS } from "@/lib/lesson";
 import { asItSounds, blockOf, cutReading, makeReading, romaji, withHelp, type Aid } from "@/lib/reading";
 import type { Item } from "@/lib/types";
 import { spanOf } from "@/lib/voices";
-import { bitsOf, lettersOf, wordsOf } from "@/lib/words";
+import { bitsOf, lettersOf, placeOf, wordsOf } from "@/lib/words";
 
 const JA = "私は学生です。";
 const READ = "{私|わたし}は{学生|がくせい}です。";
@@ -35,6 +33,18 @@ describe("words", () => {
     const words = ["min", "kat,", "min", "kat"].map((t, s) => ({ t, s, e: s }));
     expect(spanOf("min kat, min kat", words, 2)).toEqual({ from: 9, to: 12 });
     expect(spanOf("another text", words, 2)).toBeNull();
+  });
+});
+
+describe("a word inside its sentence", () => {
+  it("is found as it is written there, and never inside another word", () => {
+    expect(placeOf("min kat", "Hvor er Min kat?", "da")).toEqual(["Hvor er ", "Min kat", "?"]);
+    expect(placeOf("en", "Mange venner har en hund", "da")).toEqual(["Mange venner har ", "en", " hund"]);
+    expect(placeOf("Godt, tak!", "Godt, tak. Og dig?", "da")).toEqual(["", "Godt, tak", ". Og dig?"]);
+    expect(placeOf("学生", JA, "ja")).toEqual(["私は", "学生", "です。"]);
+  });
+  it("has no place if it isn't there or there is nothing else", () => {
+    for (const [word, sentence] of [["hund", "Hvor er min kat?"], ["Godmorgen!", "Godmorgen!"], ["(...)", "Hej"], ["", "Hej"]]) expect(placeOf(word, sentence, "da"), word).toBeNull();
   });
 });
 
@@ -97,7 +107,7 @@ describe("how it is read", () => {
   });
 });
 
-describe("writing and saying without spaces", () => {
+describe("writing without spaces", () => {
   it("counts letters, not whole sentences", () => {
     expect(wordDiff(JA, "私は学生です", "ja").accuracy).toBe(1);
     const { accuracy, tokens } = wordDiff(JA, "私は先生です", "ja");
@@ -109,83 +119,6 @@ describe("writing and saying without spaces", () => {
     expect(judgeWriting(JA, "わたしはがくせいです", "ja", READ)).toBe("right");
     expect(judgeWriting(JA, "ワタシはがくせいです", "ja", READ)).toBe("right");
     expect(judgeWriting(JA, "わたしはせんせいです", "ja", READ)).not.toBe("right");
-    expect(closestDiff([JA, asItSounds(JA, READ)], "わたしはがくせいです", "ja").accuracy).toBe(1);
-  });
-
-  it("writes Chinese like the text does, simplified or traditional", async () => {
-    expect(await asWritten("我是學生", "我是学生。", "zh")).toBe("我是学生");
-    expect(await asWritten("我是学生", "我是學生。", "yue")).toBe("我是學生");
-    expect(await asWritten("Jeg er her", "Jeg er her", "da")).toBe("Jeg er her");
-    for (const [said, text] of [["10", "十"], ["12", "十二"], ["3人", "三人"], ["25", "二十五"]]) expect(await asWritten(said, text, "zh")).toBe(text);
-    expect(await asWritten("今日は10日", "今日は十日", "ja")).toBe("今日は十日");
-    for (const [said, text] of [["10", "10"], ["3", "二"], ["100", "百"]]) expect(await asWritten(said, text, "zh")).toBe(said);
-    // In Korean, vowels and final consonants that nobody tells apart, and a lone letter taken for one of ours.
-    for (const [said, text] of [["에", "애"], ["왜?", "외"], ["앞", "압"], ["게", "개"], ["옫", "옷"]]) expect(await asWritten(said, text, "ko"), `${said} ${text}`).toBe(text);
-    for (const [said, text] of [["자", "차"], ["아", "어"], ["나아", "나비"], ["아이", "아이유"]]) expect(await asWritten(said, text, "ko"), `${said} ${text}`).toBe(said);
-    // "I" and "you" sound the same, and each one stays where it was.
-    expect(await asWritten("내가 네가", "내가 하고 네가 한다", "ko")).toBe("내가 네가");
-  });
-
-  describe("what is said counts by its sound", () => {
-    /** Stands for the AI: how each character sounds. */
-    const no = async () => {
-      throw new Error("not needed");
-    };
-    const never: Ear = { sounds: no, inWords: no };
-    const ear = (sounds: Record<string, string>): Ear => ({
-      ...never,
-      sounds: async (lines) => lines.map((l) => [...l.replace(/[。\s]/g, "")].map((text) => ({ text, reading: sounds[text] ?? text }))),
-    });
-    const right = async (said: string, content: string, lang: string, by = never) => (await judgeSaid(said, [{ content }], lang, by)).accuracy === 1;
-
-    it("in Japanese, however it is written down", async () => {
-      expect(await right("赤", "あか", "ja", ear({ 赤: "あか" }))).toBe(true);
-      expect(await right("秋", "あか", "ja", ear({ 秋: "あき" }))).toBe(false);
-      expect(await right("てれび", "テレビ", "ja")).toBe(true);
-    });
-
-    it("a lone letter, however it was drawn out or cut short", async () => {
-      for (const [said, text] of [["さあ。", "さ"], ["へっ", "へ"], ["ピー", "ピ"], ["B", "び"], ["9", "ク"], ["は、", "わ"], ["うん。", "ん"], ["ザ・ザ・ザ。", "ざ"], ["ず", "づ"], ["10", "じゅ"], ["ぞー", "ぞう"]])
-        expect(await right(said, text, "ja"), `${said} ${text}`).toBe(true);
-      for (const [said, text] of [["はい", "は"], ["え？", "い"], ["", "あ"], ["いや", "や"], ["すき", "スキー"]]) expect(await right(said, text, "ja"), `${said} ${text}`).toBe(false);
-      for (const [said, text] of [["의의.", "의"], ["E", "이"], ["차아~", "차"], ["왜?", "외"], ["4.", "사"]]) expect(await right(said, text, "ko"), `${said} ${text}`).toBe(true);
-      // As the lessons have it, with its reading in our letters.
-      expect((await judgeSaid("E", [{ content: "이", reading: "{이|i}" }], "ko", never)).accuracy).toBe(1);
-      for (const [said, text] of [["자", "차"], ["아이", "아"]]) expect(await right(said, text, "ko"), `${said} ${text}`).toBe(false);
-    });
-
-    it("in Chinese, with its tone", async () => {
-      const sounds = ear({ 是: "shì", 事: "shì", 四: "sì" });
-      expect(await right("是", "事", "zh", sounds)).toBe(true);
-      expect(await right("四", "事", "zh", sounds)).toBe(false);
-    });
-
-    it("with its numbers in words", async () => {
-      const counting: Ear = { ...never, inWords: async (lines) => lines.map((l) => l.replace("3", "tre").replace("4", "fire")) };
-      expect(await right("Jeg har 3 katte", "Jeg har tre katte.", "da", counting)).toBe(true);
-      expect(await right("Jeg har tre katte", "Jeg har 3 katte.", "da", counting)).toBe(true);
-      expect(await right("Jeg har 4 katte", "Jeg har tre katte.", "da", counting)).toBe(false);
-    });
-
-    it("whatever spaces it is written with", async () => {
-      expect(await right("God dag.", "Goddag!", "da")).toBe(true);
-      expect(await right("Hejhej, mor", "Hej hej, mor!", "da")).toBe(true);
-      expect(await right("사과 세개 주세요", "사과 세 개 주세요.", "ko")).toBe(true);
-      expect(await right("God nat", "Goddag!", "da")).toBe(false);
-    });
-
-    it("by heart, forgives how a name is spelt but not a word left out", async () => {
-      const recital = async (said: string) => forgive((await judgeSaid(said, [{ content: "Khalai taler med planter." }, { content: "Hun er syv år." }], "da", never)).tokens);
-      expect((await recital("Kalai taler med planter. Hun er syv år.")).accuracy).toBe(1);
-      const short = await recital("Khalai taler med. Hun er syv år.");
-      expect(short.tokens.filter((t) => t.status !== "ok")).toEqual([{ word: "planter.", status: "missing" }]);
-    });
-
-    it("asks nobody in the other languages, and does without when nobody answers", async () => {
-      expect(await right("Jeg er her", "Jeg er her.", "da")).toBe(true);
-      expect(await right("Jeg er der", "Jeg er her.", "da")).toBe(false);
-      expect(await right("赤", "あか", "ja")).toBe(false);
-    });
   });
 });
 

@@ -23,9 +23,9 @@ export function Level({ n, className = "size-5" }: { n: number; className?: stri
   );
 }
 
-const COLORS = ["var(--listen)", "var(--understand)", "var(--build)", "var(--produce)"];
+const COLORS = ["var(--listen)", "var(--understand)", "var(--build)"];
 
-/** Four pieces, one for each step the path asks for, in its colour when it is done. By heart is extra: a star. */
+/** A piece for each step the path asks for, in its colour when it is done. By heart is extra: a star. */
 export function StepRing({ steps }: { steps: Steps }) {
   const r = 47;
   const around = 2 * Math.PI * r;

@@ -5,14 +5,14 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { explainWhy } from "@/lib/ai";
-import { accept, type DiffToken } from "@/lib/diff";
+import type { DiffToken } from "@/lib/diff";
 import { tr, useT } from "@/lib/i18n";
 import { textDir } from "@/lib/languages";
 import { mediaUrl } from "@/lib/media";
 import { notify } from "@/lib/notice";
 import { playTake } from "@/lib/sound";
 import type { Item } from "@/lib/types";
-import { nextTake, soundsOf, type Line } from "@/lib/voices";
+import { nextTake, soundsOf, type Line, type Take } from "@/lib/voices";
 import { glueOf } from "@/lib/words";
 import { useApp } from "./AppShell";
 
@@ -36,13 +36,13 @@ export function useMediaUrl(path: string | null | undefined) {
   return resolved && resolved.path === path ? resolved.url : null;
 }
 
-/** A loudspeaker for a card, that says it by itself if `autoPlay`. With two voices, each time it is the other one. `line`: where it comes from, if it is a clip. */
-export function AudioButton({ of: said, line = null, autoPlay = false, big = false }: { of: Pick<Item, "target" | "audio_path" | "audio_path_2">; line?: Line | null; autoPlay?: boolean; big?: boolean }) {
+/** A loudspeaker for a card, that says it by itself if `autoPlay`. With two voices, each time it is the other one. `line`: where it comes from, if it is a clip. `instead`: something else to say. */
+export function AudioButton({ of: said, line = null, instead, autoPlay = false, big = false }: { of: Pick<Item, "target" | "audio_path" | "audio_path_2">; line?: Line | null; instead?: Take[]; autoPlay?: boolean; big?: boolean }) {
   const t = useT();
   const { settings: { voices }, langs } = useApp();
   const [on, setOn] = useState(false);
   const alive = useRef(true);
-  const sounds = soundsOf(said, line, langs.targetCode, voices);
+  const sounds = instead?.length ? instead : soundsOf(said, line, langs.targetCode, voices);
   const latest = useRef(sounds);
   useEffect(() => void (latest.current = sounds));
   const play = useCallback(() => {
@@ -89,81 +89,15 @@ export function FileInput({ accept, onFile, disabled }: { accept: string; onFile
   );
 }
 
-/** Microphone recorder. */
-export function useRecorder() {
-  const [recording, setRecording] = useState(false);
-  const [blob, setBlob] = useState<Blob | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const rec = useRef<MediaRecorder | null>(null);
-  /** Leaving the card, or the page, lets go of the microphone and of what was half said. */
-  const here = useRef(false);
-  useEffect(() => {
-    here.current = true;
-    const letGo = () => rec.current?.state === "recording" && rec.current.stop();
-    // Another app, or the phone in the pocket: nobody expects to be still recorded.
-    const away = () => document.hidden && letGo();
-    document.addEventListener("visibilitychange", away);
-    return () => {
-      here.current = false;
-      document.removeEventListener("visibilitychange", away);
-      letGo();
-    };
-  }, []);
-
-  const start = useCallback(async () => {
-    setError(null);
-    setBlob(null);
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      if (!here.current) return stream.getTracks().forEach((t) => t.stop());
-      const chunks: Blob[] = [];
-      const r = new MediaRecorder(stream);
-      r.ondataavailable = (e) => e.data.size && chunks.push(e.data);
-      r.onstop = () => {
-        stream.getTracks().forEach((t) => t.stop());
-        if (here.current) setBlob(new Blob(chunks, { type: r.mimeType || "audio/webm" }));
-        setRecording(false);
-      };
-      rec.current = r;
-      r.start();
-      setRecording(true);
-    } catch (e) {
-      setError((e as Error)?.name === "NotAllowedError" ? tr("err.micDenied") : tr("err.mic"));
-    }
-  }, []);
-
-  const stop = useCallback(() => rec.current?.state === "recording" && rec.current.stop(), []);
-  const reset = useCallback(() => setBlob(null), []);
-  return { recording, blob, error, start, stop, reset };
-}
-
-export function BlobAudio({ blob }: { blob: Blob | null }) {
-  const [entry, setEntry] = useState<{ blob: Blob; url: string } | null>(null);
-  useEffect(() => {
-    if (!blob) return;
-    const url = URL.createObjectURL(blob);
-    setEntry({ blob, url });
-    return () => URL.revokeObjectURL(url);
-  }, [blob]);
-  if (!blob || entry?.blob !== blob) return null;
-  return <audio controls src={entry.url} className="h-9 w-full max-w-sm" />;
-}
-
-/** What was said against what it should be. The ear can fail too: tapping a word says it was right. */
-export function DiffView({ tokens, onAccept }: { tokens: DiffToken[]; onAccept?: (tokens: DiffToken[]) => void }) {
+/** What was written against what it should be. */
+export function DiffView({ tokens }: { tokens: DiffToken[] }) {
   const { langs } = useApp();
   const glue = glueOf(langs.targetCode);
   return (
     <p lang={langs.targetCode} dir={textDir(langs.targetCode)} className="leading-9">
-      {tokens.map((x, i) => {
-        if (x.status === "ok") return <span key={i}>{x.word}{glue}</span>;
-        const look = x.status === "missing" ? "bg-danger/15 text-danger underline decoration-dotted" : "bg-warn/15 text-warn line-through";
-        return onAccept ? (
-          <button key={i} type="button" className={`me-1 rounded px-1 ${look}`} onClick={() => onAccept(accept(tokens, i))}>{x.word}</button>
-        ) : (
-          <span key={i} className={`me-1 rounded px-1 ${look}`}>{x.word}</span>
-        );
-      })}
+      {tokens.map((x, i) => x.status === "ok" ? <span key={i}>{x.word}{glue}</span> : (
+        <span key={i} className={`me-1 rounded px-1 ${x.status === "missing" ? "bg-danger/15 text-danger underline decoration-dotted" : "bg-warn/15 text-warn line-through"}`}>{x.word}</span>
+      ))}
     </p>
   );
 }

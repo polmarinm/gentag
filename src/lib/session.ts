@@ -29,7 +29,8 @@ const first = ({ due, fresh }: Queue, most: number): Next<Stop> | null => {
 
 /** Decided with what is already here, so that the button can say what it does. */
 export function whatNext(stops: Stop[], queue: Queue, pathStart: number, want: Pick<Want, "only" | "after"> = {}): Next<Stop> | null {
-  if (want.only === "review") return first(queue, CARDS_ONLY);
+  // Whoever asks for words gets them, also past the new ones of the day.
+  if (want.only === "review") return first(queue, CARDS_ONLY) ?? (queue.more.length ? { kind: "review", cards: queue.more } : null);
   const stop = stops[currentStop(stops, pathStart)];
   const step = stop && nextStep(stop.steps);
   const path: Next<Stop> | null = step ? { kind: "step", stop, step } : null;

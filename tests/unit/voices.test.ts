@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { piecesOfRow, soundIn, soundsLike } from "../../scripts/catalog/rows.mts";
-import { momentOf, nextTake, soundsOf, takesOf } from "@/lib/voices";
+import { momentOf, nextTake, sentenceSounds, soundsOf, takesOf } from "@/lib/voices";
 
 const two = (name: string) => ({ audio_path: `${name}/1`, audio_path_2: `${name}/2` });
 
@@ -52,6 +52,12 @@ describe("a word of a clip", () => {
     expect(paths(null)).toEqual(["u/clip.mp4"]);
     expect(paths("u/audio/1.mp3", null)).toEqual(["u/audio/1.mp3"]);
   });
+});
+
+it("a whole sentence sounds as in its clip, or else read", () => {
+  const read = { ...two("s"), start_s: null, end_s: null };
+  expect(sentenceSounds({ ...read, start_s: 2, end_s: 4 }, "clip.mp4", "both")).toEqual([{ path: "clip.mp4", words: null, piece: { start: 2, end: 4 } }]);
+  expect(sentenceSounds(read, null, "first").map((t) => t.path)).toEqual(["s/1"]);
 });
 
 describe("letters recited in a row", () => {

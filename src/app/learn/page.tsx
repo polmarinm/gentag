@@ -8,7 +8,7 @@ import type { Block, Want } from "@/lib/session";
 import type { TextStep } from "@/lib/types";
 
 /** The pages a session can be started from, besides Today. */
-const ORIGIN = /^\/(practice|texts\/[\w-]+)$/;
+const ORIGIN = /^\/(practice|cards|texts\/[\w-]+)$/;
 
 /**
  * /learn · /learn?only=review · /learn?text=<id>&step=listen, and &from=<page to go back to>.

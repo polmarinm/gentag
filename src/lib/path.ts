@@ -81,10 +81,10 @@ export function withPending(textId: string, done: TextStep[]): Steps {
 }
 
 export const isDone = (steps: Steps) => CORE_STEPS.every((s) => steps[s]);
-/** The first one missing; null when the text is finished. By heart is never asked for. */
+/** The first one missing; null when the text is finished. The extra ones are never asked for. */
 export const nextStep = (steps: Steps): TextStep | null => CORE_STEPS.find((s) => !steps[s]) ?? null;
 
-/** Where you are: the first text without its four steps. -1 when there are none left. */
+/** Where you are: the first text that isn't finished. -1 when there are none left. */
 /** Those you brought always count, wherever your level made the path start. */
 export function currentStop(stops: Pick<Stop, "position" | "steps" | "own">[], pathStart: number): number {
   return stops.findIndex((s) => (s.own || s.position >= pathStart) && !isDone(s.steps));

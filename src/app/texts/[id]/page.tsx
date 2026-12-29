@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { Check, ChevronDown, Clapperboard, EllipsisVertical, Layers, ListChecks, Mic, Pencil, Play, RotateCcw, Route, Star, Trash2 } from "lucide-react";
+import { Check, ChevronDown, Clapperboard, EllipsisVertical, Layers, ListChecks, Pencil, Play, RotateCcw, Route, Star, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
@@ -10,7 +10,6 @@ import { STEP_LOOK } from "@/components/steps";
 import Credits from "@/components/text/Credits";
 import EditText from "@/components/text/EditText";
 import ReadListen from "@/components/text/ReadListen";
-import Recite from "@/components/text/Recite";
 import type { TextProps } from "@/components/text/props";
 import ScenePasses from "@/components/text/ScenePasses";
 import Words from "@/components/text/Words";
@@ -18,14 +17,14 @@ import { ErrorNote, errText, Loading, Sheet, Switch, TopBar } from "@/components
 import { cache, keys, optimistic, patchText, stale } from "@/lib/cache";
 import { useT } from "@/lib/i18n";
 import { itemsQuery } from "@/lib/items";
-import { CORE_STEPS } from "@/lib/lesson";
+import { CORE_STEPS, EXTRA_STEPS } from "@/lib/lesson";
 import { removeMedia } from "@/lib/media";
 import { notify } from "@/lib/notice";
 import { joinPath, nextStep, type Mine, type Steps, type Stop } from "@/lib/path";
 import { getReady } from "@/lib/ready";
 import { supabase, must } from "@/lib/supabase";
 import { isRecording, stepsQuery, textQuery } from "@/lib/texts";
-import type { TextRow, TextWithSentences } from "@/lib/types";
+import type { TextRow, TextStep, TextWithSentences } from "@/lib/types";
 
 /** What the list or the path already knew of it, while the rest arrives. */
 const knownTitle = (id: string) =>
@@ -42,7 +41,7 @@ export default function TextPage() {
   const { data: steps = {} } = useQuery(stepsQuery(id));
   const { data: items } = useQuery(itemsQuery(id));
   const [words, setWords] = useState(false);
-  const [open, setOpen] = useState<"menu" | "edit" | "recite" | "scene" | null>(null);
+  const [open, setOpen] = useState<"menu" | "edit" | "scene" | null>(null);
   const [err, setErr] = useState<string | null>(null);
 
   const loaded = !!text;
@@ -110,7 +109,6 @@ export default function TextPage() {
           {open === "menu" && (
             <div className="grid grid-cols-1 gap-2">
               {text.source_type === "video" && <button className="btn btn-big justify-start" onClick={() => setOpen("scene")}><Clapperboard className="size-6 text-listen" /> {t("text.scene")}</button>}
-              <button className="btn btn-big justify-start" onClick={() => setOpen("recite")}><Mic className="size-6 text-recite" /> {t("text.reciteAll")}</button>
               {isRecording(text) && <Link href={`/texts/${id}/check`} className="btn btn-big justify-start"><ListChecks className="size-6" /> {t("clip.check")}</Link>}
               {!text.catalog_text_id && <button className="btn btn-big justify-start" onClick={() => setOpen("edit")}><Pencil className="size-6" /> {t("edit")}</button>}
               {!text.catalog_text_id && <Switch on={text.path_position !== null} icon={Route} label={t("path.add")} onChange={setInPath} />}
@@ -119,7 +117,6 @@ export default function TextPage() {
           )}
           {open === "scene" && <ScenePasses text={text} update={update} />}
           {open === "edit" && <EditText text={text} onSaved={(saved) => { stale(keys.own, keys.path); void getReady(saved, { userId, settings, langs }); }} onClose={() => setOpen(null)} />}
-          {open === "recite" && <Recite text={text} update={update} />}
         </Sheet>
       )}
     </div>
@@ -128,28 +125,32 @@ export default function TextPage() {
 
 const learn = (id: string, step?: string) => `/learn?text=${id}${step ? `&step=${step}` : ""}&from=/texts/${id}`;
 
-/** The four steps, lit as they are done. Tapping one does it again. */
+/** The steps, lit as they are done. Tapping one does it again. Behind the line, the ones nobody asks for. */
 function StepsRow({ id, steps }: { id: string; steps: Steps }) {
   const t = useT();
   const now = nextStep(steps);
+  const one = (step: TextStep, extra = false) => {
+    const { icon: Icon, label, bg } = STEP_LOOK[step];
+    const done = !!steps[step];
+    const lit = done || step === now;
+    return (
+      <li key={step}>
+        <Link href={learn(id, step)} aria-current={step === now ? "step" : undefined} className="flex flex-col items-center gap-1 py-1 text-center">
+          <span className={`relative flex size-13 items-center justify-center rounded-full ${lit ? `text-white ${bg}` : extra ? "border-2 border-dashed border-muted/50 text-muted" : "bg-border text-muted"} ${step === now ? "outline-3 outline-offset-3 outline-accent" : ""}`}>
+            <Icon className="size-7" />
+            {done && <span className="absolute -bottom-1 -end-1 flex size-6 items-center justify-center rounded-full border-2 border-background bg-accent text-surface"><Check className="size-3.5" strokeWidth={5} aria-label={t("done")} /></span>}
+          </span>
+          <span className={`text-xs font-extrabold ${lit ? "" : "text-muted"}`}>{t(label)}</span>
+        </Link>
+      </li>
+    );
+  };
   return (
-    <ol className="grid grid-cols-4 gap-1">
-      {CORE_STEPS.map((step) => {
-        const { icon: Icon, label, bg } = STEP_LOOK[step];
-        const done = !!steps[step];
-        return (
-          <li key={step}>
-            <Link href={learn(id, step)} aria-current={step === now ? "step" : undefined} className="flex flex-col items-center gap-1 py-1 text-center">
-              <span className={`relative flex size-14 items-center justify-center rounded-full ${done || step === now ? `text-white ${bg}` : "bg-border text-muted"} ${step === now ? "outline-3 outline-offset-3 outline-accent" : ""}`}>
-                <Icon className="size-7" />
-                {done && <span className="absolute -bottom-1 -end-1 flex size-6 items-center justify-center rounded-full border-2 border-background bg-accent text-surface"><Check className="size-3.5" strokeWidth={5} aria-label={t("done")} /></span>}
-              </span>
-              <span className={`text-xs font-extrabold ${done || step === now ? "" : "text-muted"}`}>{t(label)}</span>
-            </Link>
-          </li>
-        );
-      })}
-    </ol>
+    <div className="flex items-start gap-2">
+      <ol className="grid flex-3 grid-cols-3">{CORE_STEPS.map((step) => one(step))}</ol>
+      <span className="mt-1 h-13 w-0.5 shrink-0 rounded-full bg-border" aria-hidden />
+      <ul className="grid flex-2 grid-cols-2" aria-label={t("steps.extra")}>{EXTRA_STEPS.map((step) => one(step, true))}</ul>
+    </div>
   );
 }
 

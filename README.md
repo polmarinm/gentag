@@ -4,7 +4,7 @@
 
 <h1 align="center">Gentag</h1>
 
-<p align="center">Learn a language from real texts: listen to them, say them, know them by heart.</p>
+<p align="center">Learn a language from real texts: listen to them, understand them, make them yours.</p>
 
 *Gentag* is Danish for "repeat". It is a web app for learning a language on your phone, a few
 minutes a day, even if you start from zero. You open it, press **Start**, and it knows what
@@ -15,23 +15,23 @@ This is an early version.
 
 ## How it works
 
-Everything you learn comes from a text. Gentag brings children's stories and everyday phrases to
+What you learn comes from a text. Gentag brings children's stories and everyday phrases to
 start with, but the point is what you bring: a scene from a film you love, a song, a voice message,
 a page of a book. The AI never makes up the texts.
 
 With a video or an audio, you cut the piece you want in the phone, check line by line what
 was understood, and learn it while you watch it: with its original sound, or with a clear voice.
 
-Each text is learned in five short steps:
+Each text is learned in three short steps:
 
 1. **Listen** to it sentence by sentence, with pictures and translation.
 2. **Understand** it: hear a sentence and pick what it means.
 3. **Build** its sentences by putting the words in order.
-4. **Write** what you hear.
-5. Say it **by heart**. This one is optional.
+
+If you want more, you can also **write** what you hear, or say it **by heart**.
 
 The words and phrases of a text become cards, and [FSRS](https://github.com/open-spaced-repetition/ts-fsrs)
-decides when you see each one again. When a card keeps failing you, Gentag asks you to make up a
+decides when you see each one again, like in Anki. You can also add loose cards of your own. When a card keeps failing you, Gentag asks you to make up a
 trick to remember it, and can draw it for you.
 
 There are points, streaks, daily rings and medals, but no lives, no penalties and no rankings. The
@@ -64,7 +64,7 @@ The path, the exercises and the cards work without any AI. With your own
 [OpenRouter](https://openrouter.ai) account, which you connect with a button, Gentag can also:
 
 - write down what is said in your videos and audios
-- correct what you write, and check what you recite
+- correct what you write
 - explain why something is said the way it is
 - translate and read aloud the texts you bring, and pick their words for you
 - draw your memory tricks
@@ -78,7 +78,7 @@ chosen are in [docs/MODELS.md](docs/MODELS.md).
 - Your OpenRouter key is kept encrypted in the database, so that it works on all your devices,
   with a copy in each browser. Only your account can ask for it.
 - Each person can only read their own data, and the database itself enforces it.
-- How you use the app is only recorded if you say yes. Voice recordings, photos, your name and your
+- How you use the app is only recorded if you say yes. Your videos, photos, name and
   email are never part of it.
 - In Settings you can download everything you have, or delete your account and all that is in it.
 

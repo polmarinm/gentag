@@ -8,9 +8,9 @@ type Stop = Parameters<typeof inOrder>[0][number];
 const stop = (position: number, extra: Partial<Stop> = {}): Stop => ({
   id: `${position}`, title: "", titles: {}, level: 1, position, cover_path: null, emoji: null, textId: null, steps: {}, ...extra,
 });
-const DONE = { listen: true, understand: true, build: true, produce: true } as const;
+const DONE = { listen: true, understand: true, build: true } as const;
 
-it("a text is finished with its four steps: by heart is never asked for", () => {
+it("a text is finished with its three steps: writing and by heart are never asked for", () => {
   expect(nextStep({ listen: true })).toBe("understand");
   expect(nextStep(DONE)).toBeNull();
 });

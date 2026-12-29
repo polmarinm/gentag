@@ -25,9 +25,10 @@ export type Exercise =
   /** Say it from memory, with the picture as the only help. */
   | { kind: "recall"; s: number };
 
-export const CORE_STEPS = ["listen", "understand", "build", "produce"] as const satisfies readonly TextStep[];
-/** By heart comes last and can wait: it doesn't hold up the path. */
-export const STEPS = [...CORE_STEPS, "recite"] as const satisfies readonly TextStep[];
+export const CORE_STEPS = ["listen", "understand", "build"] as const satisfies readonly TextStep[];
+/** For whoever wants more: they don't hold up the path. Writing and saying it by heart come long after understanding it. */
+export const EXTRA_STEPS = ["produce", "recite"] as const satisfies readonly TextStep[];
+export const STEPS = [...CORE_STEPS, ...EXTRA_STEPS] as const satisfies readonly TextStep[];
 
 /** Longer steps stop being a couple of minutes. */
 const PER_STEP = 8;

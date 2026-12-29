@@ -2,7 +2,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { Ear, Mic, Pause, Play, Trash2 } from "lucide-react";
-import { useParams, useRouter } from "next/navigation";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import ItemEditor from "@/components/ItemEditor";
 import { ErrorNote, errText, Loading, TopBar } from "@/components/ui";
@@ -21,6 +21,8 @@ export default function ItemPage() {
   const t = useT();
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
+  /** Opened from the collection, it goes back to it. */
+  const fromCards = useSearchParams().get("from") === "/cards";
   const { data: item, error, refetch } = useQuery({ queryKey: keys.item(id), initialData: () => listed(id), initialDataUpdatedAt: 0, queryFn: async () => must(await supabase.from("items").select(WITH_SENTENCE).eq("id", id).single()) as QueueCard["item"] });
   const cardsKey = ["cards", id];
   const { data: cards = [], dataUpdatedAt: loadedAt } = useQuery({ queryKey: cardsKey, queryFn: async () => must(await supabase.from("cards").select("*").eq("item_id", id).order("direction", { ascending: false })) as CardRow[] });
@@ -45,7 +47,7 @@ export default function ItemPage() {
   if (!item) return error ? <ErrorNote message={errText(error)} onRetry={() => void refetch()} /> : <Loading />;
   return (
     <div className="space-y-6">
-      <TopBar title={item.target} back={item.text_id ? `/texts/${item.text_id}` : "/texts"}
+      <TopBar title={item.target} back={item.text_id && !fromCards ? `/texts/${item.text_id}` : "/cards"}
         action={<button className="btn btn-corner px-0 text-danger" onClick={() => remove(item)} aria-label={t("delete")}><Trash2 className="size-6" /></button>} />
       <ItemEditor item={item} onChange={(i) => cache.setQueryData(keys.item(id), i)} />
       <ErrorNote message={err} />

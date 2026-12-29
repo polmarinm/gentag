@@ -31,7 +31,7 @@ export class ActivityMeter {
     this.lastTouch = now;
   }
 
-  /** Audio or the microphone started (true) or stopped (false). */
+  /** Audio started (true) or stopped (false). */
   setHandsFree(on: boolean, now: number) {
     if (on === this.handsFree) return;
     this.settle(now);

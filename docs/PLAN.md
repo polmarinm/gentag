@@ -222,7 +222,11 @@ Hecho:
 - [x] La clave de la IA va con la cuenta, cifrada: se conecta una vez y vale en todos los dispositivos.
 - [x] Nada espera: cada pantalla enseña al momento lo que ya sabía, los cambios se ven antes de guardarse y el paso siguiente está preparado.
 - [x] Todo más simple: tres secciones, un botón por pantalla que dice qué viene, y las palabras sin aprobarlas una a una.
-- [ ] **Primero, el método (29 de diciembre).** Pol quiere tener clara la estructura de caminos, textos, sesiones y palabras antes de seguir. Pol ha contestado a la primera ronda. Lo decidido y la estructura que sale de ahí están en [METHOD.md](METHOD.md), partes 6 y 7; quedan las preguntas de la 8, y hasta entonces no se construye.
+- [ ] **Primero, el método (29 de diciembre).** Pol ha contestado a las dos rondas de preguntas. Lo decidido, la estructura y lo que falta están en [METHOD.md](METHOD.md), partes 6 a 8. Queda una pregunta: cuándo se abre la puerta a lo tuyo.
+- [x] Tarjetas como en Anki: pestaña propia con toda la colección, tarjetas sueltas, un límite diario que avisa y no frena, y la frase por delante cuando ya sabes la palabra.
+- [x] El camino pide tres pasos: oír, entender y construir. Escribir y decirlo de memoria son opcionales, y Gentag ya no usa el micrófono.
+- [ ] Sacar lo tuyo del camino, partirlo en lecciones y convertir «Lo mío» en el sitio donde se corrige. Espera a esa pregunta.
+- [ ] Las lecciones básicas que faltan, unas 12 o 14. Esperan permiso para bajar frases reales y presupuesto para grabarlas.
 - [x] En un clip, cada palabra suena como en la escena; ya no la lee una voz que la confundía con inglés. Y si falta la traducción, la app lo dice y la pide.
 - [ ] Que alguien danés revise la transcripción de un clip. La referencia de las pruebas la hice yo.
 - [ ] Probar un vídeo grabado con un iPhone de verdad. Lo he probado en el simulador.
@@ -230,7 +234,7 @@ Hecho:
 ## Lo que he decidido yo (dime si algo no te cuadra)
 
 - Cada persona paga su propia IA, salvo que tú le incluyas una clave con límite.
-- Las grabaciones de voz no entran en los análisis.
+- Tus vídeos y audios no entran en los análisis.
 - Las tarjetas tienen tres respuestas y no dos: sin «Muy fácil», lo que ya sabes de sobra vuelve tan a menudo como lo que casi no recordabas.
 - Sin vidas ni penalizaciones por fallar, aunque Duolingo las tenga.
 - El japonés, el chino y el coreano van al final, para que tú empieces antes.

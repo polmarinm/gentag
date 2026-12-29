@@ -52,6 +52,11 @@ export function soundsOf(item: Pick<Item, "target" | "audio_path" | "audio_path_
   return piece ? [{ path: line!.media_path!, words: null, piece }] : all;
 }
 
+/** How a whole sentence can be heard: as it was said in its clip or, if it doesn't come from one, read. */
+export function sentenceSounds(s: Voiced & Pick<Sentence, "start_s" | "end_s">, media_path: string | null, choice: VoiceChoice): Take[] {
+  return media_path && s.start_s !== null && s.end_s !== null ? [{ path: media_path, words: null, piece: { start: s.start_s, end: s.end_s } }] : takesOf(s, choice);
+}
+
 /** Which stretch of a sentence one of its words takes up. They are found in order: the same one can come twice. */
 export function spanOf(content: string, words: NonNullable<Sentence["words"]>, i: number): { from: number; to: number } | null {
   let to = 0;

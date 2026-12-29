@@ -33,6 +33,20 @@ export function bitsOf(text: string, lang: string): Bit[] {
 
 export const wordsOf = (text: string, lang: string) => bitsOf(text, lang).flatMap((b) => (b.word ? [b.text] : []));
 
+/**
+ * Where some words are in their sentence: what comes before, how they are written
+ * there, and what comes after. Null if they aren't there, or if there is nothing else.
+ */
+export function placeOf(target: string, content: string, lang: string): [string, string, string] | null {
+  const wanted = target.trim().replace(/[\p{P}\s]+$/u, "").replace(/[\\^$.*+?()[\]{}|/]/g, "\\$&");
+  if (!wanted) return null;
+  const [start, end] = language(lang).noSpaces ? ["", ""] : ["(?<![\\p{L}\\p{M}\\p{N}])", "(?![\\p{L}\\p{M}\\p{N}])"];
+  const found = new RegExp(`${start}${wanted}${end}`, "iu").exec(content);
+  if (!found) return null;
+  const [before, after] = [content.slice(0, found.index), content.slice(found.index + found[0].length)];
+  return lettersOf(before + after).length ? [before, found[0], after] : null;
+}
+
 /** What goes between two words. */
 export const glueOf = (lang: string) => (language(lang).noSpaces ? "" : " ");
 

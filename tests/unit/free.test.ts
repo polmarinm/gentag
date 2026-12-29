@@ -2,7 +2,7 @@ import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
-import { coachTurn, correctWriting, explainWhy, inWords, suggestChunks, translateSegments } from "@/lib/ai";
+import { coachTurn, correctWriting, explainWhy, suggestChunks, translateSegments } from "@/lib/ai";
 import { langsOf } from "@/lib/languages";
 import { generateImage, keyStatus, setGift, transcribe } from "@/lib/openrouter";
 import { resolveSettings } from "@/lib/settings";
@@ -25,7 +25,6 @@ describe("the pretend AI answers all that the app asks", () => {
   it("in writing", async () => {
     const lines = ["Hej med dig.", "Jeg har 3 katte."];
     expect(await translateSegments("m", lines, langs)).toHaveLength(2);
-    expect(await inWords("m", lines, langs)).toEqual(lines);
     expect((await suggestChunks("m", lines.join(" "), [], langs))[0].target).toBe("Hej");
     expect((await correctWriting("m", lines[0], langs)).corrected).toBe(lines[0]);
     expect(await explainWhy("m", "med dig", null, langs)).toBeTruthy();

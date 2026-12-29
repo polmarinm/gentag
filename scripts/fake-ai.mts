@@ -27,8 +27,6 @@ function talk(body: Ask): string {
   switch (body.response_format?.json_schema?.name) {
     case undefined: return "[Pretend AI] This is where the answer goes.";
     case "translations": return JSON.stringify({ translations: (JSON.parse(last) as string[]).map((t, i) => ({ translation: `[${t}]`, emoji: ["🌵", "🐟", "🚲", "☕️"][i % 4], words: [] })) });
-    case "lines": return JSON.stringify({ lines: JSON.parse(last) });
-    case "sounds": return JSON.stringify({ lines: [] });
     case "chunks": return JSON.stringify({ chunks: words.map((w) => ({ target: w, meaning: `[${w}]`, context: "", kind: "word" })) });
     case "writing_feedback": return JSON.stringify({ corrected: last, mistakes: [{ original: words[0], correction: words[0], explanation: "[Pretend AI] The reason goes here." }], chunks: [{ target: words[0], meaning: `[${words[0]}]` }], comment: "[Pretend AI] A kind word goes here." });
     case "coach_reply": return JSON.stringify({ message: "[Pretend AI] What the coach says goes here.", proposals: [{ key: "newCardsPerDay", value: "8", reason: "[Pretend AI] To see a proposal." }] });

@@ -95,7 +95,7 @@ export function submitReview(row: CardRow, grade: Grade, durationMs: number, set
   });
   // Answered: it is not waiting any more.
   const others = (list: QueueCard[]) => list.filter((c) => c.id !== row.id);
-  cache.setQueriesData<Queue>({ queryKey: keys.queue }, (q) => q && { due: others(q.due), fresh: others(q.fresh) });
+  cache.setQueriesData<Queue>({ queryKey: keys.queue }, (q) => q && { due: others(q.due), fresh: others(q.fresh), more: others(q.more) });
   return { reviewId, next };
 }
 
@@ -127,12 +127,15 @@ export async function newCardsDoneToday(): Promise<number> {
   return count ?? 0;
 }
 
-export type Queue = { due: QueueCard[]; fresh: QueueCard[] };
+/** `fresh`: the new ones that fit in a day. `more`: the next ones, for whoever wants to go on: the day's number warns, it doesn't stop anyone. */
+export type Queue = { due: QueueCard[]; fresh: QueueCard[]; more: QueueCard[] };
+/** How many more at a time. */
+const MORE = 10;
 export const queueQuery = ({ newCardsPerDay }: Pick<Settings, "newCardsPerDay">) => ({ queryKey: [...keys.queue, newCardsPerDay], queryFn: () => buildQueue({ newCardsPerDay }) });
 
 /**
- * Builds the review queue: due learning/review cards first, then new cards
- * (within today's limit, only from texts studied at least once, in the order studied).
+ * Builds the review queue: due learning/review cards first, then new cards: the
+ * ones you added by hand and those of the texts you have studied, in that order.
  */
 export async function buildQueue(settings: Pick<Settings, "newCardsPerDay">): Promise<Queue> {
   // Answers still on the device would make their cards look unanswered: send them
@@ -152,11 +155,9 @@ export async function buildQueue(settings: Pick<Settings, "newCardsPerDay">): Pr
   ) as QueueCard[];
 
   const remaining = Math.max(0, settings.newCardsPerDay - (await newCardsDoneToday()));
-  const fresh = remaining
-    ? (must(await supabase.rpc("next_new_cards", { p_limit: remaining }).select(WITH_ITEM)) as unknown as QueueCard[])
-    : [];
+  const next = must(await supabase.rpc("next_new_cards", { p_limit: remaining + MORE }).select(WITH_ITEM)) as unknown as QueueCard[];
   const unanswered = (c: QueueCard) => !waiting.has(c.id);
-  return { due: due.filter(unanswered), fresh: fresh.filter(unanswered) };
+  return { due: due.filter(unanswered), fresh: next.slice(0, remaining).filter(unanswered), more: next.slice(remaining).filter(unanswered) };
 }
 
 export function isLeech(card: Pick<CardRow, "lapses">) {

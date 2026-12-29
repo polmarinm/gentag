@@ -13,10 +13,10 @@ import Scene from "@/components/clip/Scene";
 import { inClip } from "@/lib/texts";
 import { usePractice } from "@/lib/practice";
 import { prepare } from "@/lib/sound";
-import { isLeech, previewIntervals, Rating, submitReview, undoReview, type Grade, type QueueCard } from "@/lib/srs";
+import { isLeech, previewIntervals, Rating, State, submitReview, undoReview, type Grade, type QueueCard } from "@/lib/srs";
 import type { Item } from "@/lib/types";
-import { lineOf, soundsOf } from "@/lib/voices";
-import { lettersOf } from "@/lib/words";
+import { lineOf, sentenceSounds, soundsOf } from "@/lib/voices";
+import { lettersOf, placeOf, wordsOf } from "@/lib/words";
 import { Footer, Meaning, Moves, Stage, Target } from "./parts";
 
 /** "Hard" still works from the keyboard (2), but three buttons are enough. */
@@ -26,6 +26,19 @@ const KEYS: Record<string, Grade> = { 1: Rating.Again, 2: Rating.Hard, 3: Rating
 const LEARN_AHEAD_MS = 20 * 60 * 1000;
 /** The second half of a double tap lands on whatever has just appeared. */
 const DOUBLE_TAP_MS = 350;
+
+/** A longer sentence is a text, not a card. */
+const MAX_WORDS = 14;
+/**
+ * A word starts alone. Once you have learnt it, what you see is its sentence, with
+ * the word marked: you have already studied it, and that is how you will meet it.
+ */
+function sentenceFront({ item, state, direction }: QueueCard, lang: string) {
+  const s = item.sentence;
+  if (!s || direction !== "recognition" || state !== State.Review || language(lang).reads || wordsOf(s.content, lang).length > MAX_WORDS) return null;
+  const place = placeOf(item.target, s.content, lang);
+  return place && { place, s };
+}
 
 /**
  * Cards that are due, one after the other. Going back shows an answered card
@@ -60,7 +73,10 @@ export default function ReviewBlock({ cards, onProgress, onDone }: {
     answered.current = null;
   }, [showing]);
   useEffect(() => onProgress(at, done.length + queue.length, done.length), [at, done.length, queue.length, onProgress]);
-  useEffect(() => prepare(queue.slice(0, 3).flatMap((c) => soundsOf(c.item, lineOf(c.item), langs.targetCode, settings.voices))), [queue, settings.voices, langs.targetCode]);
+  useEffect(() => prepare(queue.slice(0, 3).flatMap((c) => {
+    const front = sentenceFront(c, langs.targetCode);
+    return front ? sentenceSounds(front.s, front.s.text.media_path, settings.voices) : soundsOf(c.item, lineOf(c.item), langs.targetCode, settings.voices);
+  })), [queue, settings.voices, langs.targetCode]);
 
   const reveal = useCallback(() => {
     if (!showing || Date.now() - changedAt.current < DOUBLE_TAP_MS) return;
@@ -106,6 +122,7 @@ export default function ReviewBlock({ cards, onProgress, onDone }: {
   const production = card.direction === "production";
   /** A letter or two of another script: that is the picture. */
   const short = !!language(langs.targetCode).reads && lettersOf(item.target).length < 3;
+  const front = sentenceFront(card, langs.targetCode);
   const intervals = previewIntervals(card);
   const leech = isLeech(card);
   const mnemonics = !item.mnemonic && !item.mnemonic_image_path && settings.mnemonicMode !== "off";
@@ -117,19 +134,30 @@ export default function ReviewBlock({ cards, onProgress, onDone }: {
   };
   // Its own picture, if you had one made, or else the moment where you met it.
   const scene = !item.image_path && item.sentence && inClip(item.sentence) ? item.sentence : null;
-  const picture = scene && revealed ? <Scene line={scene} autoPlay={!production} /> : <Picture item={item} />;
+  const picture = scene && revealed ? <Scene line={scene} autoPlay={!production} written={!front} /> : <Picture item={item} />;
   /** On a card you came back to: whether this is what you answered. */
   const given = (g: Grade) => (now?.grade ? now.grade === g : undefined);
 
   return (
     <Moves value={{ back: at > 0 ? back : null, skip: later && (() => setLine(later)) }}>
-      <Stage key={showing} ask={revealed ? "ask.knew" : production ? "ask.howToSay" : "ask.hearMeans"} onClick={revealed ? undefined : reveal}>
+      <Stage key={showing} ask={revealed ? "ask.knew" : production ? "ask.howToSay" : front ? "ask.marked" : "ask.hearMeans"} onClick={revealed ? undefined : reveal}>
         {card.state === 0 && <span className="chip mx-auto text-sm">{t("new")}</span>}
         {production ? (
           <>
             {picture}
             <Meaning>{item.meaning}</Meaning>
             {revealed && <div className="animate-pop"><Target className={short ? "text-8xl" : ""}><Read content={item.target} reading={item.reading} meaning={item.meaning} /></Target></div>}
+          </>
+        ) : front ? (
+          <>
+            <Target>{front.place[0]}<mark className="rounded-xl bg-accent-soft px-1.5 text-accent">{front.place[1]}</mark>{front.place[2]}</Target>
+            {revealed && (
+              <div className="animate-pop space-y-1">
+                <p lang={langs.baseCode} dir="auto" className="text-center text-2xl font-black text-accent">{item.meaning}</p>
+                {front.s.translation && <Meaning>{front.s.translation}</Meaning>}
+              </div>
+            )}
+            {revealed && picture}
           </>
         ) : (
           <>
@@ -140,7 +168,7 @@ export default function ReviewBlock({ cards, onProgress, onDone }: {
         )}
         {(revealed || !production) && (
           <div className="flex justify-center" onClick={(e) => e.stopPropagation()}>
-            <AudioButton key={`${showing}:${production}`} of={item} line={lineOf(item)} autoPlay big />
+            <AudioButton key={`${showing}:${production}`} of={item} line={lineOf(item)} instead={front ? sentenceSounds(front.s, front.s.text.media_path, settings.voices) : undefined} autoPlay big />
           </div>
         )}
         {revealed && (item.mnemonic || item.mnemonic_image_path) && (

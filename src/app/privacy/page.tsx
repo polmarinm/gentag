@@ -19,13 +19,13 @@ const NOTICE: Record<"en" | "es", [string, string[]][]> = {
     ["What it always keeps", [
       "Your email and your password, which is stored scrambled: nobody can read it.",
       "The language you speak and the one you are learning, why, your level and your weekly goal.",
-      "Your texts, cards, answers, writing, corrections, recordings, conversations with the coach and practice time. They are your progress: without them there is nothing to review.",
+      "Your texts, cards, answers, writing, corrections, videos, audios, photos, conversations with the coach and practice time. They are your progress: without them there is nothing to review.",
       "Only you can open them. Whoever runs this Gentag looks after the database, but the app never shows them to anyone else.",
     ]],
     ["What it records only if you say yes", [
       "The screens you open, the buttons you use, where you leave a lesson, how long things take and the errors you run into.",
       "Your answers, writing, corrections and conversations with the coach can then be studied, together with everyone else's and with no name on them, to find out what helps people learn. An AI may do that analysis.",
-      "Never your name, email, OpenRouter key, photos, videos or voice recordings. Of your voice, only the written transcript and whether you got it right.",
+      "Never your name, email, OpenRouter key, photos, videos or audios. Gentag doesn't use the microphone.",
       "You can change your mind whenever you like, in Me › Settings.",
     ]],
     ["The AI", [
@@ -47,13 +47,13 @@ const NOTICE: Record<"en" | "es", [string, string[]][]> = {
     ["Lo que guarda siempre", [
       "Tu correo y tu contraseña, que se guarda cifrada de forma que nadie puede leerla.",
       "El idioma que hablas y el que aprendes, para qué, tu nivel y tu objetivo semanal.",
-      "Tus textos, tarjetas, respuestas, escritos, correcciones, grabaciones, charlas con el entrenador y tiempo de práctica. Son tu progreso: sin ellos no hay nada que repasar.",
+      "Tus textos, tarjetas, respuestas, escritos, correcciones, vídeos, audios, fotos, charlas con el entrenador y tiempo de práctica. Son tu progreso: sin ellos no hay nada que repasar.",
       "Solo los puedes abrir tú. Quien lleva este Gentag cuida de la base de datos, pero la app no se los enseña a nadie más.",
     ]],
     ["Lo que registra solo si dices que sí", [
       "Las pantallas que abres, los botones que usas, dónde dejas una lección, cuánto tardan las cosas y los errores que te salen.",
       "Tus respuestas, escritos, correcciones y charlas con el entrenador se pueden estudiar entonces, junto con los de los demás y sin nombre, para saber qué ayuda a aprender. Ese análisis puede hacerlo una IA.",
-      "Nunca tu nombre, tu correo, tu clave de OpenRouter, tus fotos, tus vídeos ni tus grabaciones de voz. De tu voz, solo la transcripción escrita y si acertaste.",
+      "Nunca tu nombre, tu correo, tu clave de OpenRouter, tus fotos, tus vídeos ni tus audios. Gentag no usa el micrófono.",
       "Puedes cambiar de idea cuando quieras, en Yo › Ajustes.",
     ]],
     ["La IA", [

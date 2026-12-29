@@ -80,79 +80,6 @@ And "words": the words of the line in order, each copied exactly as written in "
   }));
 }
 
-export type Sounds = { text: string; reading: string }[];
-
-/** The same lines with their numbers in words, as they are said. */
-export async function inWords(model: string, lines: string[], langs: Langs): Promise<string[]> {
-  const out = await chatJSON<{ lines: string[] }>(
-    model,
-    [
-      {
-        role: "system",
-        content: `Each line is something said in ${langs.target}. Give it back with every number written in digits put into words, as it is said there. Everything else stays exactly as it is, mistakes included. The lines have nothing to do with each other. Exactly one entry per line, same order.`,
-      },
-      { role: "user", content: JSON.stringify(lines) },
-    ],
-    "lines",
-    {
-      type: "object",
-      properties: { lines: { type: "array", items: { type: "string" } } },
-      required: ["lines"],
-      additionalProperties: false,
-    },
-  );
-  return lines.map((l, i) => out.lines[i] ?? l);
-}
-
-/** What the comparison of a voice with a text needs from the AI, when it needs anything. */
-export const earOf = (model: string, langs: Langs) => ({
-  sounds: (lines: string[]) => soundsOf(model, lines, langs),
-  inWords: (lines: string[]) => inWords(model, lines, langs),
-});
-export type Ear = ReturnType<typeof earOf>;
-
-/**
- * How each line sounds, bit by bit. It is not told which one is the text and which
- * one was heard, so that it doesn't hide a mistake out of kindness.
- */
-export async function soundsOf(model: string, lines: string[], langs: Langs): Promise<Sounds[]> {
-  const { reads } = language(langs.targetCode);
-  const bits = langs.targetCode === "ja" ? "words" : "single characters";
-  const out = await chatJSON<{ lines: { bits: Sounds }[] }>(
-    model,
-    [
-      {
-        role: "system",
-        content: `Each line is something said in ${langs.target}. For each one, "bits": its ${bits} in order, each copied exactly as written in "text", with how it is read in "reading", in ${reads}. Digits are also read. Leave punctuation out. The lines have nothing to do with each other and can be odd: never correct them. Exactly one entry per line, same order.`,
-      },
-      { role: "user", content: JSON.stringify(lines) },
-    ],
-    "sounds",
-    {
-      type: "object",
-      properties: {
-        lines: {
-          type: "array",
-          items: {
-            type: "object",
-            properties: {
-              bits: {
-                type: "array",
-                items: { type: "object", properties: { text: { type: "string" }, reading: { type: "string" } }, required: ["text", "reading"], additionalProperties: false },
-              },
-            },
-            required: ["bits"],
-            additionalProperties: false,
-          },
-        },
-      },
-      required: ["lines"],
-      additionalProperties: false,
-    },
-  );
-  return lines.map((_, i) => out.lines[i]?.bits ?? []);
-}
-
 // ───────────── chunks ─────────────
 
 export type ChunkSuggestion = {
@@ -302,7 +229,7 @@ const REASONS: Record<Reason, string> = {
 export type Who = { reason: Reason | null; weeklyMinutes: number };
 
 const COACH_SYSTEM = (langs: Langs, settings: Settings, who: Who) => `You are the learning coach inside Gentag, a language app for a ${langs.base} speaker learning ${langs.target}.
-The method: learners study short texts until they know them by heart (listening a lot, reading aloud, reciting), and extract small chunks into spaced-repetition cards that they encode with audio, images and self-written mnemonics. Grammar is learned implicitly. Progress is measured honestly.
+The method: learners study short texts sentence by sentence (listening, understanding, rebuilding them), and their words become spaced-repetition cards, like in Anki, with audio, images and self-written mnemonics. They can also add loose cards. They repeat aloud on their own: the app never records or corrects their voice. New cards a day are a recommendation: going past it only shows a warning. Grammar is learned implicitly. Progress is measured honestly.
 ${who.reason ? `They are learning ${REASONS[who.reason]}. ` : ""}Their goal is ${who.weeklyMinutes} minutes of practice a week; it is theirs to change, on the "Me" page.
 Your job: look at the learner's real metrics, spot what is and isn't working, ask about it, and suggest concrete adjustments. Be brief, warm and direct. Answer in ${langs.base}.
 You can PROPOSE (never apply) changes to these settings:

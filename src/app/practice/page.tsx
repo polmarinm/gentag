@@ -27,6 +27,7 @@ export default function PracticePage() {
   const queue = useQuery(queueQuery(settings));
   const texts = useQuery(knownQuery);
   const cards = queue.data && queue.data.due.length + queue.data.fresh.length;
+  const some = !!cards || !!queue.data?.more.length;
   const known = texts.data ?? [];
   const failed = (!queue.data && queue.error) || (!texts.data && texts.error);
 
@@ -41,7 +42,7 @@ export default function PracticePage() {
       <TopBar title={t("nav.practice")} back="/me" />
       <ErrorNote message={failed ? errText(failed) : null} onRetry={() => { void queue.refetch(); void texts.refetch(); }} />
       <div className="grid grid-cols-2 gap-3">
-        <Tile {...STEP_LOOK.review} href={cards ? "/learn?only=review&from=/practice" : null} count={cards} />
+        <Tile {...STEP_LOOK.review} href={some ? "/learn?only=review&from=/practice" : null} count={cards} />
         {STEPS.map((step) => {
           const id = rusty(step);
           return <Tile key={step} {...STEP_LOOK[step]} href={id && `/learn?text=${id}&step=${step}&from=/practice`} />;

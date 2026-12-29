@@ -1,12 +1,13 @@
 import { removeMedia, shrink, uploadMedia } from "./media";
 import { findApiKey, generateImage } from "./openrouter";
 import { meaningImagePrompt, mnemonicImagePrompt } from "./ai";
-import { keys, patchItem, stale } from "./cache";
+import { cache, keys, optimistic, patchItem, stale } from "./cache";
 import { cutReading } from "./reading";
 import { supabase, must } from "./supabase";
 import type { Settings } from "./settings";
-import type { CardRow, Item, Sentence } from "./types";
-import { isReserve } from "./voices";
+import { LEECH_LAPSES, State } from "./srs";
+import type { CardRow, Item, Sentence, TextRow, TextWithSentences } from "./types";
+import { isReserve, type Line } from "./voices";
 import { eachOf, record } from "./voicing";
 
 /** Keep the same `id` when trying again: a chunk is saved only once. */
@@ -31,11 +32,11 @@ export function linkToSentences(chunks: NewChunk[], sentences: Sentence[]): NewC
   });
 }
 
-/** Saves chunks as items with a recognition card each. Their voices arrive later, on their own. */
-export async function createItems(userId: string, textId: string, chunks: NewChunk[], settings: Settings, lang: string): Promise<Item[]> {
+/** Saves chunks as items with a recognition card each. Their voices arrive later, on their own. Without a text, they are loose. */
+export async function createItems(userId: string, textId: string | null, chunks: NewChunk[], settings: Settings, lang: string): Promise<Item[]> {
   if (!chunks.length) return [];
   const items = must(await supabase.rpc("save_items", { p_text_id: textId, p_items: chunks })) as Item[];
-  stale(keys.items(textId), keys.queue);
+  stale(["items"], keys.queue);
   void findApiKey().then((key) => (key ? voiceItems(userId, items, settings, lang) : 0));
   return items;
 }
@@ -45,6 +46,44 @@ export const itemsQuery = (textId: string) => ({
   queryKey: keys.items(textId),
   queryFn: async () => must(await supabase.from("items").select("*, cards(direction, state, lapses)").eq("text_id", textId).order("position").order("created_at")) as ItemWithCards[],
 });
+
+/** How well you know a word: from no bars, a new one, to three, when you can also say it. */
+export function strengthOf({ cards }: Pick<ItemWithCards, "cards">): { bars: 0 | 1 | 2 | 3; hard: boolean } {
+  const state = cards.find((c) => c.direction === "recognition")?.state ?? State.New;
+  const says = cards.some((c) => c.direction === "production");
+  return { bars: state === State.New ? 0 : state !== State.Review ? 1 : says ? 3 : 2, hard: cards.some((c) => c.lapses >= LEECH_LAPSES) };
+}
+
+/** A word of the collection. `line`: the moment of its clip, if it comes from one. */
+export type Kept = ItemWithCards & { sentence: (Omit<Line, "media_path"> & { text: Pick<TextRow, "media_path"> }) | null; text: Pick<TextRow, "first_studied_at"> | null };
+const PAGE = 1000;
+
+/** Every word you are learning, the latest first: those of the texts you have studied and the loose ones. */
+export const collectionQuery = {
+  queryKey: keys.collection,
+  queryFn: async (): Promise<Kept[]> => {
+    const all: Kept[] = [];
+    // The API never returns more at once.
+    for (let from = 0; ; from += PAGE) {
+      const page = must(await supabase.from("items")
+        .select("*, cards(direction, state, lapses), sentence:sentences(words, start_s, end_s, text:texts(media_path)), text:texts!items_text_id_fkey(first_studied_at)")
+        .order("created_at", { ascending: false }).order("position").order("id").range(from, from + PAGE - 1)) as unknown as Kept[];
+      all.push(...page);
+      if (page.length < PAGE) return all.filter((i) => !i.text_id || i.text?.first_studied_at);
+    }
+  },
+};
+
+/** One written by hand: it is in the list at once, and saved behind. `onPhotoFailed`: the word is safe, its picture isn't. */
+export async function addWord(userId: string, text: TextWithSentences | null, typed: { target: string; meaning: string }, photo: Blob | null, settings: Settings, lang: string, onPhotoFailed: (e: unknown) => void) {
+  const [chunk] = linkToSentences([{ id: crypto.randomUUID(), ...typed }], text?.sentences ?? []);
+  const list = text ? keys.items(text.id) : keys.collection;
+  const shown = { ...chunk, text_id: text?.id ?? null, position: 0, cards: [], mnemonic: null, audio_path: null, audio_path_2: null, sentence: null } as unknown as Kept;
+  await optimistic([list], () => cache.setQueryData<ItemWithCards[]>(list, (all = []) => (text ? [...all, shown] : [shown, ...all])), async () => {
+    const [made] = await createItems(userId, text?.id ?? null, [chunk], settings, lang);
+    if (made && photo) await keepItemImage(userId, made, photo, "meaning").catch(onPhotoFailed);
+  });
+}
 
 /** Generates the audio that is missing, or that only the reserve voice could read. Returns how many are still without it. */
 export async function voiceItems(userId: string, items: Item[], settings: Settings, lang: string): Promise<number> {

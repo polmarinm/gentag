@@ -1,7 +1,7 @@
 "use client";
 
 import { QueryClientProvider } from "@tanstack/react-query";
-import { Clapperboard, CloudOff, House, UserRound, type LucideIcon } from "lucide-react";
+import { Clapperboard, CloudOff, House, Layers, UserRound, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, useSyncExternalStore } from "react";
@@ -54,6 +54,7 @@ const isStill = (pathname: string) => pathname.startsWith("/learn");
 
 const NAV: { href: string; label: Key; icon: LucideIcon; also?: string[] }[] = [
   { href: "/", label: "nav.today", icon: House },
+  { href: "/cards", label: "nav.cards", icon: Layers, also: ["/items"] },
   { href: "/texts", label: "nav.mine", icon: Clapperboard },
   { href: "/me", label: "nav.me", icon: UserRound, also: ["/practice", "/writing", "/settings", "/coach", "/stats"] },
 ];
@@ -264,7 +265,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       </main>
       {!full && (
         <nav className="in-[body:has([data-still])]:hidden fixed inset-x-0 bottom-0 z-30 border-t-2 border-border bg-background pb-[env(safe-area-inset-bottom)]">
-          <div className="mx-auto grid max-w-lg grid-cols-3">
+          <div className="mx-auto grid max-w-lg grid-cols-4">
             {NAV.map(({ href, label, icon: Icon, also = [] }) => {
               const active = href === "/" ? pathname === "/" : [href, ...also].some((r) => pathname.startsWith(r));
               return (

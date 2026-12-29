@@ -1,5 +1,5 @@
 /**
- * Compares a text with what the learner said or wrote: word by word or, where
+ * Compares a text with what the learner wrote: word by word or, where
  * words are written together, letter by letter.
  */
 import { language } from "./languages";
@@ -19,8 +19,8 @@ export function tokenize(text: string, lang = ""): string[] {
 }
 
 /**
- * LCS-based diff. "missing" = in the reference but not said/typed,
- * "extra" = said/typed but not in the reference.
+ * LCS-based diff. "missing" = in the reference but not written,
+ * "extra" = written but not in the reference.
  */
 export function wordDiff(reference: string, attempt: string, lang = ""): { tokens: DiffToken[]; accuracy: number } {
   const a = tokenize(reference, lang);
@@ -52,30 +52,9 @@ export function wordDiff(reference: string, attempt: string, lang = ""): { token
   return { tokens, accuracy: accuracyOf(tokens) };
 }
 
-/** Against the text and against how it is read, and keeps the kinder one: writing 私 or わたし is saying the same. */
-export function closestDiff(ways: string[], attempt: string, lang: string) {
-  return [...new Set(ways)].map((way) => wordDiff(way, attempt, lang)).reduce((a, b) => (b.accuracy > a.accuracy ? b : a));
-}
-
 /** Penalizes both missing and extra words, relative to the length of the reference. */
 export function accuracyOf(tokens: DiffToken[]): number {
   const count = (status: DiffToken["status"]) => tokens.filter((t) => t.status === status).length;
   const reference = count("ok") + count("missing");
   return reference ? Math.max(0, (count("ok") - count("extra") * 0.5) / reference) : 0;
-}
-
-/**
- * The learner says that word was right: whoever listened got it wrong. A word
- * heard in place of another goes away with it.
- */
-export function accept(tokens: DiffToken[], i: number): DiffToken[] {
-  if (tokens[i].status === "ok") return tokens;
-  let from = i;
-  while (from > 0 && tokens[from - 1].status !== "ok") from--;
-  let to = i;
-  while (to < tokens.length && tokens[to].status !== "ok") to++;
-  const at = (status: DiffToken["status"]) => Array.from({ length: to - from }, (_, k) => from + k).filter((k) => tokens[k].status === status);
-  const [missing, extra] = [at("missing"), at("extra")];
-  const pair = (tokens[i].status === "missing" ? missing : extra).indexOf(i);
-  return tokens.flatMap((t, k): DiffToken[] => (k === extra[pair] ? [] : k === missing[pair] ? [{ ...t, status: "ok" }] : [t]));
 }

@@ -81,4 +81,12 @@ describe("next_new_cards", () => {
     expect(cards.map((c) => c.item.target)).toEqual(["a", "b", "c"]);
     expect(ok(await eva.db.rpc("next_new_cards", { p_limit: 99 }))).toHaveLength(4);
   });
+  it("a loose card waits for no text and goes first", async () => {
+    const iben = await newLearner("iben");
+    await textWithCard(iben, "fra en tekst");
+    const [loose] = ok(await iben.db.rpc("save_items", { p_text_id: null, p_items: [{ id: uuid(), target: "på gaden", meaning: "en la calle" }] })) as { text_id: string | null }[];
+    expect(loose.text_id).toBeNull();
+    const cards = ok(await iben.db.rpc("next_new_cards", { p_limit: 9 }).select("*, item:items(target)")) as unknown as { item: { target: string } }[];
+    expect(cards.map((c) => c.item.target)).toEqual(["på gaden", "fra en tekst"]);
+  });
 });

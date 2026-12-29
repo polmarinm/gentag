@@ -19,7 +19,7 @@ The goal is not the perfect method for everyone, but a simple tool that implemen
 
 ## 1. Principles
 
-1. **Texts are the root object.** Everything you learn comes from a text you studied.
+1. **Texts are the root object.** What you learn comes from a text you studied. The one exception is a loose card, which you add by hand.
 2. **Context before card.** A text's chunk cards only enter review after you studied that text once.
 3. **You do the encoding.** You write your own mnemonics; the app only renders them
    (image) and voices them (audio). Making the mnemonic *is* part of memorizing.
@@ -96,7 +96,7 @@ the page itself still needs one.
 
 `usePractice(kind, textId)` counts real practice, not time with the app open: it runs
 while you touch, type or answer, and stops 30 seconds after the last sign of life.
-While audio plays or the microphone records it runs on its own, up to 10 minutes. It is
+While audio plays it runs on its own, up to 10 minutes. It is
 stored under the learner's **local** day, which is what streaks and weekly goals use.
 
 ## 3. Data model
@@ -108,12 +108,12 @@ stored under the learner's **local** day, which is what streaks and weekly goals
 | `collections` | Not used any more: your texts are one list. Kept for older data. |
 | `texts` | Title, source (paste / photo / video / audio / writing / catalog), media path, place in the path, status (`new` → `studied` → `memorized`). `content` is its sentences joined. |
 | `sentences` | **The unit of every text**: content, translation, reading aid, picture and sound. It sounds like its own `audio_path` or like a stretch (`start_s`–`end_s`) of the text's recording. `audio_path_2` is the same read by another voice. Those of the catalog also know when each word sounds. |
-| `text_steps` | Which of the five steps of a text are done (listen, understand, build, produce, recite), how many times and the best score. |
-| `items` | A chunk: target text, meaning, the sentence it comes from, mnemonic, images, audio. |
+| `text_steps` | Which steps of a text are done (listen, understand, build and, if you want, produce and recite), how many times and the best score. |
+| `items` | A chunk: target text, meaning, the text and sentence it comes from (none if it is a loose card), mnemonic, images, audio. |
 | `cards` | FSRS state for one direction of an item: `recognition` or `production`. |
 | `review_logs` | Every review: rating, previous state, timings, and the card as it was (to undo). |
 | `study_sessions` | Every stretch of practice: kind, local day, real seconds, and what was done in it. |
-| `recitations` | A recorded recital of a text: transcript, accuracy, word diff. |
+| `recitations` | Not used any more: Gentag no longer records your voice. Kept for older data, and part of what you can download. |
 | `writings` | Your writing (saved before it is corrected), its correction, mistakes found. |
 | `coach_messages` | Coach chat history, including proposals and whether you accepted them. |
 | `events` | Usage log, only with the learner's consent. Can be added to, never changed. |
@@ -130,7 +130,7 @@ at all: `record_review`, `undo_review`, `record_practice`, `complete_step`, `sav
 They save themselves as you touch them.
 
 - `uiLanguage`: `en` (default) · `es`
-- `newCardsPerDay`: unless you change it, it follows your weekly goal (one new card a day for every 18 minutes a week, from 3 to 20)
+- `newCardsPerDay`: unless you change it, it follows your weekly goal (one new card a day for every 18 minutes a week, from 3 to 20). It warns, it doesn't stop you: past it, **Cards** offers ten more and says what they will cost you in reviews
 - `mnemonicMode`: when the app *asks* for a mnemonic. `leeches` (cards you keep failing, the default) · `full` (every card) · `off`. The button to write one is always there unless `off`.
 - `imageStylePrompt` — appended to every image prompt
 - `productionUnlockDays` — a recognition card spawns its production card once its stability passes this (default 3)
@@ -141,8 +141,8 @@ They save themselves as you touch them.
 
 ## 4. Features
 
-The app is made for a phone held in one hand: a bottom bar with three tabs (**Learn**: the
-path; **Mine**: what you brought; **Me**), and one big button at the bottom of each exercise. On a
+The app is made for a phone held in one hand: a bottom bar with four tabs (**Learn**: the
+path; **Cards**: what comes back today and every word you have; **Mine**: what you brought; **Me**), and one big button at the bottom of each exercise. On a
 computer it is the same column, centred, and the exercises also work with the keyboard.
 
 ### The first time
@@ -161,8 +161,8 @@ different kinds of exercise you did today. The path always ends in an invitation
 something of yours. What you add joins the path by itself and is the
 next thing to do; it can be taken out from its menu. You can also open any text of the path.
 
-### The five steps of a text
-Every text, yours or Gentag's, is learned in the same steps. The exercises are made from
+### The steps of a text
+Every text, yours or Gentag's, is learned in the same three steps, and two more for whoever wants them. The exercises are made from
 the text itself (`src/lib/lesson.ts`), with no network and no AI:
 
 1. **Listen**: sentence by sentence, with picture, sound and translation. Tap the
@@ -170,16 +170,13 @@ the text itself (`src/lib/lesson.ts`), with no network and no AI:
    A translation that isn't there yet is never just a gap: it says it is on its way, or how to get it.
 2. **Understand**: hear a sentence and choose its picture or its meaning.
 3. **Build**: put the words in order, find the missing one, or choose the sentence.
-4. **Write**: write what you hear.
-5. **By heart**: say it from memory with the picture as the only help. It is optional: it doesn't
-   hold up the path, and its ring closes with the other four. Doing it earns the gold star.
-   With a key, what you say is transcribed and compared; without one you hear yourself next to
-   the original and you decide. If the transcription only writes it
-   in another way (3 for "tre", 赤 for あか, 是 for 事), it counts as right, and so do words it joins or splits ("God dag"): what is judged is
-   the sound (`src/lib/heard.ts`). Whoever listens is not always right either, above all with
-   short words: it is enough that the letters look alike, and an ear shows what was heard.
-   A lone letter counts however it was drawn out or cut short (さあ, へっ): said by the voices
-   of the course, 311 of 314 are accepted in Japanese and 79 of 84 in Korean.
+
+Behind a line, and never asked for by the path:
+
+4. **Write**: write what you hear. It comes long after understanding it.
+5. **By heart**: say it from memory, aloud and to yourself, with the picture as the only help. Then
+   you see it, hear it and say if you knew it. Doing it earns the gold star. Nothing is recorded:
+   Gentag never asks for the microphone.
 
 An exercise is always laid out the same: what it asks on top, a tall **Continue** at the
 bottom and, under it, **Previous** and **Skip**. The sound can always be heard again, also slowly.
@@ -201,7 +198,7 @@ Finishing "Listen" marks the text **studied** and unlocks its cards.
   the same steps, cards and voices.
 - **Writing without that keyboard**: short words are written by tapping their letters.
 - **Without spaces** (Japanese, Chinese, Thai), words are cut by the browser (`src/lib/words.ts`)
-  and what you write or say is compared letter by letter. Writing 私 or わたし is the same, and so
+  and what you write is compared letter by letter. Writing 私 or わたし is the same, and so
   are simplified and traditional characters.
 
 ### The game
@@ -221,8 +218,14 @@ nothing can get out of step.
   you can add, edit or delete any. On screen they are called **words**, and their session, **review**.
 - Each item starts with a **recognition** card (target → meaning). When it's stable, a
   **production** card is added (meaning and picture → recall it → reveal).
-- **Review**: FSRS queue of due cards, then new ones (within the daily limit, only from
-  studied texts, in the order you studied them). The sound plays by itself. You think of the
+- **Loose cards**: in **Cards**, the + adds a word that comes from no text, with one of your photos if
+  you want. It goes before the other new ones: you have just chosen it.
+- **What is on the front**: a new word goes alone. Once it is learnt, its whole sentence is shown with
+  the word marked, if it has one of 14 words or fewer: that is how you will meet it.
+- **The collection** (**Cards**): every word of the texts you have studied and the loose ones, to look
+  for, hear and change. The bars say how well you know each.
+- **Review**: FSRS queue of due cards, then new ones (up to the daily limit: first the loose ones, then
+  those of studied texts, in the order you studied them). The sound plays by itself. You think of the
   answer, tap **Check**, and then say if you knew it: **No** / **Yes** / **Very easy**, each with its
   next date, no waiting for the network, and one answer per showing. There are three on purpose:
   with two, what you know too well comes back as often as what you barely knew.
@@ -256,13 +259,10 @@ Editing a text keeps the voice and translation of every sentence you didn't touc
 
 A text's page has its steps, **one button that goes on with the next one**, the whole text to play
 (also slowly, with or without translation) and its words, folded. The rest is in its menu. Videos add **scene passes**: 1 no subtitles → 2 target-language
-subtitles → 3 base-language subtitles → 4 target-language subtitles. **Recite** records the
-whole text from memory and highlights missing or wrong words. Whoever listens can be wrong
-too: tap a word and it counts as right. At ≥95% accuracy you can mark
-the text **memorized**.
+subtitles → 3 base-language subtitles → 4 target-language subtitles.
 
 ### Extra practice
-In **Me**, for when you don't want the path: only cards, writing, or one of the five steps, with the
+In **Me**, for when you don't want the path: only cards, writing, or one of the steps, with the
 text you have gone longest without practising that way.
 
 ### Writing

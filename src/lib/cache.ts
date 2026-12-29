@@ -85,6 +85,8 @@ export const keys = {
   text: (id: string) => ["text", id] as const,
   steps: (id: string) => ["steps", id] as const,
   items: (textId: string) => ["items", textId] as const,
+  /** All of them. It starts like those of a text, so that a change in a word reaches both. */
+  collection: ["items", "all"] as const,
   item: (id: string) => ["item", id] as const,
 };
 
