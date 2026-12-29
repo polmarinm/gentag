@@ -10,18 +10,18 @@ import { cache, keys, optimistic } from "@/lib/cache";
 import { useT } from "@/lib/i18n";
 import { notify } from "@/lib/notice";
 import { deleteItem } from "@/lib/items";
-import { formatInterval } from "@/lib/srs";
+import { formatInterval, WITH_SENTENCE, type QueueCard } from "@/lib/srs";
 import { supabase, must } from "@/lib/supabase";
 import type { CardRow, Item } from "@/lib/types";
 
 /** As it is in the list of its text, until the database answers. */
-const listed = (id: string) => cache.getQueriesData<Item[]>({ queryKey: ["items"] }).flatMap(([, all]) => all ?? []).find((i) => i.id === id);
+const listed = (id: string) => cache.getQueriesData<QueueCard["item"][]>({ queryKey: ["items"] }).flatMap(([, all]) => all ?? []).find((i) => i.id === id);
 
 export default function ItemPage() {
   const t = useT();
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
-  const { data: item, error, refetch } = useQuery({ queryKey: keys.item(id), initialData: () => listed(id), initialDataUpdatedAt: 0, queryFn: async () => must(await supabase.from("items").select("*").eq("id", id).single()) as Item });
+  const { data: item, error, refetch } = useQuery({ queryKey: keys.item(id), initialData: () => listed(id), initialDataUpdatedAt: 0, queryFn: async () => must(await supabase.from("items").select(WITH_SENTENCE).eq("id", id).single()) as QueueCard["item"] });
   const cardsKey = ["cards", id];
   const { data: cards = [], dataUpdatedAt: loadedAt } = useQuery({ queryKey: cardsKey, queryFn: async () => must(await supabase.from("cards").select("*").eq("item_id", id).order("direction", { ascending: false })) as CardRow[] });
   const [err, setErr] = useState<string | null>(null);

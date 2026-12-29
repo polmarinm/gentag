@@ -108,7 +108,8 @@ export function undoReview(reviewId: string) {
 
 /** With the picture of the sentence it comes from: most cards have none of their own. */
 export type QueueCard = CardRow & { item: Item & { sentence?: (Sentence & { text: Pick<TextRow, "media_path" | "source_type"> }) | null } };
-const WITH_ITEM = "*, item:items(*, sentence:sentences(*, text:texts(media_path, source_type)))";
+export const WITH_SENTENCE = "*, sentence:sentences(*, text:texts(media_path, source_type))";
+const WITH_ITEM = `*, item:items(${WITH_SENTENCE})` as const;
 
 function startOfToday() {
   const d = new Date();

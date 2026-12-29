@@ -51,6 +51,7 @@ export const STRINGS = {
 
   "busy.saving": ["Saving…", "Guardando…"],
   "busy.thinking": ["Thinking…", "Pensando…"],
+  "meaning.get": ["See what it means", "Ver qué significa"],
   "busy.translating": ["Translating…", "Traduciendo…"],
   "busy.voice": ["Recording the voice…", "Grabando la voz…"],
   "busy.drawing": ["Drawing…", "Dibujando…"],

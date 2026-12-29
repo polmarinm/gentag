@@ -15,7 +15,7 @@ import { usePractice } from "@/lib/practice";
 import { prepare } from "@/lib/sound";
 import { isLeech, previewIntervals, Rating, submitReview, undoReview, type Grade, type QueueCard } from "@/lib/srs";
 import type { Item } from "@/lib/types";
-import { takesOf } from "@/lib/voices";
+import { lineOf, soundsOf } from "@/lib/voices";
 import { lettersOf } from "@/lib/words";
 import { Footer, Meaning, Moves, Stage, Target } from "./parts";
 
@@ -60,7 +60,7 @@ export default function ReviewBlock({ cards, onProgress, onDone }: {
     answered.current = null;
   }, [showing]);
   useEffect(() => onProgress(at, done.length + queue.length, done.length), [at, done.length, queue.length, onProgress]);
-  useEffect(() => prepare(queue.slice(0, 3).flatMap((c) => takesOf(c.item, settings.voices))), [queue, settings.voices]);
+  useEffect(() => prepare(queue.slice(0, 3).flatMap((c) => soundsOf(c.item, lineOf(c.item), langs.targetCode, settings.voices))), [queue, settings.voices, langs.targetCode]);
 
   const reveal = useCallback(() => {
     if (!showing || Date.now() - changedAt.current < DOUBLE_TAP_MS) return;
@@ -140,7 +140,7 @@ export default function ReviewBlock({ cards, onProgress, onDone }: {
         )}
         {(revealed || !production) && (
           <div className="flex justify-center" onClick={(e) => e.stopPropagation()}>
-            <AudioButton key={`${showing}:${production}`} of={item} autoPlay big />
+            <AudioButton key={`${showing}:${production}`} of={item} line={lineOf(item)} autoPlay big />
           </div>
         )}
         {revealed && item.mnemonic && (

@@ -2,8 +2,8 @@
 
 > *Gentag* (Danish/Norwegian): "repeat".
 
-This describes how Gentag works **today**. Where it is going and in what order is in
-[PLAN.md](PLAN.md).
+This describes how Gentag works **today**. The method behind it, and why each thing exists, is in
+[METHOD.md](METHOD.md) (in Spanish), which comes first; where it is going and in what order, in [PLAN.md](PLAN.md).
 
 Gentag is a small, open-source language learning web app built for one learner's
 method, combining two approaches:
@@ -166,7 +166,8 @@ Every text, yours or Gentag's, is learned in the same steps. The exercises are m
 the text itself (`src/lib/lesson.ts`), with no network and no AI:
 
 1. **Listen**: sentence by sentence, with picture, sound and translation. Tap the
-   words with a card to see what they mean.
+   words with a card to see what they mean and hear them: in a clip, the very moment they are said.
+   A translation that isn't there yet is never just a gap: it says it is on its way, or how to get it.
 2. **Understand**: hear a sentence and choose its picture or its meaning.
 3. **Build**: put the words in order, find the missing one, or choose the sentence.
 4. **Write**: write what you hear.
@@ -247,6 +248,8 @@ transcribes it), or bringing a **video** or an **audio**:
 
 Texts are split into sentences, and each one gets its own
 two voices (recordings use their own sound, and each sentence knows its place in it).
+With too little credit for the good voices, a reserve one reads whole sentences, but never a lone word:
+it can't be told the language, and "god" came out in English. The words are tried again each time the app opens.
 The text is saved first and opens at once; its translation, an emoji for each sentence, its
 words and the voices arrive while you are already in it. What fails is tried again the next time. A title is optional: without one, it is called by how it begins.
 Editing a text keeps the voice and translation of every sentence you didn't touch.

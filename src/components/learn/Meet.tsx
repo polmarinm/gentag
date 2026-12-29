@@ -5,14 +5,15 @@ import { useEffect, useMemo, useState } from "react";
 import { useApp } from "@/components/AppShell";
 import FixLine from "@/components/clip/FixLine";
 import { AidButton, Over, useAid } from "@/components/Read";
+import NoMeaning from "@/components/text/NoMeaning";
 import { useT } from "@/lib/i18n";
 import { language } from "@/lib/languages";
 import { piecesOf } from "@/lib/lesson";
 import { blockOf, withHelp } from "@/lib/reading";
 import { useRemembered } from "@/lib/remembered";
-import { playClip } from "@/lib/sound";
+import { playTake } from "@/lib/sound";
 import type { Item } from "@/lib/types";
-import { nextTake, takesOf } from "@/lib/voices";
+import { nextTake, soundsOf } from "@/lib/voices";
 import { lettersOf } from "@/lib/words";
 import { Cue, Footer, isLetter, Meaning, Speakers, Stage, Target, type ExerciseProps } from "./parts";
 
@@ -24,7 +25,7 @@ function useTranslationOpen(): [boolean, () => void] {
 }
 
 /** See it, hear it, and tap what you don't know. */
-export default function Meet({ sentences, s, items, player, onNext, onFix }: ExerciseProps) {
+export default function Meet({ text, sentences, s, items, player, onNext, onFix }: ExerciseProps) {
   const t = useT();
   const { settings, langs } = useApp();
   const [aid] = useAid();
@@ -50,8 +51,8 @@ export default function Meet({ sentences, s, items, player, onNext, onFix }: Exe
     // A word without a card of its own: the whole sentence explains it.
     if (!item) return open ? undefined : toggle();
     setTapped(item);
-    const take = nextTake(takesOf(item, settings.voices));
-    if (take) void playClip(take.path).catch(() => {});
+    const take = nextTake(soundsOf(item, { ...sentence, media_path: text.media_path }, langs.targetCode, settings.voices));
+    if (take) void playTake(take).catch(() => {});
   }
 
   return (
@@ -86,7 +87,7 @@ export default function Meet({ sentences, s, items, player, onNext, onFix }: Exe
                 {tapped.target} <span className="font-bold text-foreground">= {tapped.meaning}</span>
               </p>
             )}
-            {open && sentence.translation && <Meaning big={letter}>{sentence.translation}</Meaning>}
+            {!sentence.translation ? <NoMeaning text={text} /> : open && <Meaning big={letter}>{sentence.translation}</Meaning>}
           </div>
           {onFix ? (
             <button className="btn btn-ghost size-11 shrink-0 px-0" onClick={() => setFixing(true)} aria-label={t("clip.fix")}><Pencil className="size-5" /></button>

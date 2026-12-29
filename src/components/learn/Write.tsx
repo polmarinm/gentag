@@ -4,6 +4,7 @@ import { Lightbulb } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useApp } from "@/components/AppShell";
 import { DiffView, NATIVE } from "@/components/ui";
+import NoMeaning from "@/components/text/NoMeaning";
 import { wordDiff } from "@/lib/diff";
 import { useT } from "@/lib/i18n";
 import { textDir } from "@/lib/languages";
@@ -12,7 +13,7 @@ import { hasSound } from "@/lib/texts";
 import { Answer, CueAndSound, Footer, Hear, Meaning, Stage, type ExerciseProps } from "./parts";
 
 /** Write what you hear. */
-export default function Write({ sentences, s, player, onNext }: ExerciseProps) {
+export default function Write({ text, sentences, s, player, onNext }: ExerciseProps) {
   const t = useT();
   const { langs } = useApp();
   const sentence = sentences[s];
@@ -35,7 +36,7 @@ export default function Write({ sentences, s, player, onNext }: ExerciseProps) {
         <CueAndSound s={s} sentences={sentences} player={player} />
         <div className="flex items-center gap-2">
           <span className="w-11 shrink-0" />
-          <div className="min-w-0 flex-1">{sentence.translation && <Meaning>{sentence.translation}</Meaning>}</div>
+          <div className="flex min-w-0 flex-1 justify-center">{sentence.translation ? <Meaning>{sentence.translation}</Meaning> : <NoMeaning text={text} />}</div>
           <button className={`btn btn-ghost size-11 shrink-0 px-0 ${hint ? "text-accent" : ""} ${result ? "invisible" : ""}`} onPointerDown={(e) => e.preventDefault()} onClick={() => setHint(true)} aria-label={t("hint")}><Lightbulb className="size-6" /></button>
         </div>
         {hint && !result && <p lang={langs.targetCode} className="text-center font-mono text-lg tracking-widest text-muted">{hintOf(sentence.content)}</p>}

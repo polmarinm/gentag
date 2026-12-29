@@ -60,10 +60,11 @@ export default function Words({ text }: Pick<TextProps, "text">) {
       <div className="grid grid-cols-1 gap-2">
         {items.map((it) => {
           const rec = it.cards.find((c) => c.direction === "recognition");
+          const from = text.sentences.find((s) => s.id === it.sentence_id);
           const lapses = Math.max(0, ...it.cards.map((c) => c.lapses));
           return (
             <div key={it.id} className="panel flex items-center gap-3 p-2.5">
-              <AudioButton of={it} />
+              <AudioButton of={it} line={from && { ...from, media_path: text.media_path }} />
               <Link href={`/items/${it.id}`} className="min-w-0 flex-1 leading-tight">
                 <span lang={langs.targetCode} className="block font-extrabold">{it.target}</span>
                 <span className="block text-sm text-muted">{it.meaning}</span>

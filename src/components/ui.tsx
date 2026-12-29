@@ -10,9 +10,9 @@ import { tr, useT } from "@/lib/i18n";
 import { textDir } from "@/lib/languages";
 import { mediaUrl } from "@/lib/media";
 import { notify } from "@/lib/notice";
-import { playClip } from "@/lib/sound";
+import { playTake } from "@/lib/sound";
 import type { Item } from "@/lib/types";
-import { nextTake, takesOf } from "@/lib/voices";
+import { nextTake, soundsOf, type Line } from "@/lib/voices";
 import { glueOf } from "@/lib/words";
 import { useApp } from "./AppShell";
 
@@ -36,19 +36,21 @@ export function useMediaUrl(path: string | null | undefined) {
   return resolved && resolved.path === path ? resolved.url : null;
 }
 
-/** A loudspeaker for a card, that says it by itself if `autoPlay`. With two voices, each time it is the other one. */
-export function AudioButton({ of: said, autoPlay = false, big = false }: { of: Pick<Item, "audio_path" | "audio_path_2">; autoPlay?: boolean; big?: boolean }) {
+/** A loudspeaker for a card, that says it by itself if `autoPlay`. With two voices, each time it is the other one. `line`: where it comes from, if it is a clip. */
+export function AudioButton({ of: said, line = null, autoPlay = false, big = false }: { of: Pick<Item, "target" | "audio_path" | "audio_path_2">; line?: Line | null; autoPlay?: boolean; big?: boolean }) {
   const t = useT();
-  const { voices } = useApp().settings;
+  const { settings: { voices }, langs } = useApp();
   const [on, setOn] = useState(false);
   const alive = useRef(true);
-  const { audio_path, audio_path_2 } = said;
+  const sounds = soundsOf(said, line, langs.targetCode, voices);
+  const latest = useRef(sounds);
+  useEffect(() => void (latest.current = sounds));
   const play = useCallback(() => {
-    const take = nextTake(takesOf({ audio_path, audio_path_2 }, voices));
+    const take = nextTake(latest.current);
     if (!take) return;
     setOn(true);
-    playClip(take.path).catch(() => notify(tr("err.sound"))).finally(() => alive.current && setOn(false));
-  }, [audio_path, audio_path_2, voices]);
+    playTake(take).catch(() => notify(tr("err.sound"))).finally(() => alive.current && setOn(false));
+  }, []);
   useEffect(() => {
     alive.current = true;
     if (autoPlay) play();
@@ -56,7 +58,7 @@ export function AudioButton({ of: said, autoPlay = false, big = false }: { of: P
       alive.current = false;
     };
   }, [autoPlay, play]);
-  if (!audio_path) return null;
+  if (!sounds.length) return null;
   return (
     <button type="button" aria-label={t("listen")} onClick={play}
       className={`btn btn-icon ${big ? "btn-primary h-20 w-20 rounded-3xl" : on ? "text-accent" : ""}`}>

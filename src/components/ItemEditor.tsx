@@ -11,7 +11,9 @@ import { generateItemAudio, generateItemImage } from "@/lib/items";
 import { removeMedia } from "@/lib/media";
 import { askForKey, getApiKey } from "@/lib/openrouter";
 import { supabase, must } from "@/lib/supabase";
+import type { QueueCard } from "@/lib/srs";
 import type { Item } from "@/lib/types";
+import { lineOf } from "@/lib/voices";
 
 type Making = "voice" | "meaning" | "mnemonic";
 
@@ -20,7 +22,7 @@ type Making = "voice" | "meaning" | "mnemonic";
  * app render it (and a meaning image) in your image style, and voice the chunk.
  * What you write shows at once; drawings and voices are made while you go on.
  */
-export default function ItemEditor({ item, onChange }: { item: Item; onChange: (i: Item) => void }) {
+export default function ItemEditor({ item, onChange }: { item: QueueCard["item"]; onChange: (i: Item) => void }) {
   const t = useT();
   const { userId, settings, langs } = useApp();
   const [draft, setDraft] = useState({ target: item.target, meaning: item.meaning });
@@ -111,7 +113,7 @@ export default function ItemEditor({ item, onChange }: { item: Item; onChange: (
       <ErrorNote message={err} />
 
       <div className="flex items-center gap-2">
-        <AudioButton of={item} />
+        <AudioButton of={item} line={lineOf(item)} />
         <button className="btn flex-1" disabled={making.voice} onClick={() => void make("voice")}>
           <AudioLines className="size-5" /> {t(making.voice ? "busy.voice" : item.audio_path ? "voice.again" : "voice.make")}
         </button>

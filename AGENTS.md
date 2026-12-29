@@ -25,6 +25,11 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - `npm run spend` shows what each run has cost.
 - Libraries can be added when they are needed (Pol, 28 December 2026). Before finishing a big change, check that every one in `package.json` is still used, and remove the rest.
 
+## The method comes first
+
+- `docs/METHOD.md` says what Gentag is for, its principles and why each thing exists. Read it before touching how anything is learned, and check every change against it (Pol, 29 December 2026: "the method behind it matters more" than the code). If the two disagree, ask Pol; don't drift.
+- **Simplify at the root, not on the surface** (Pol, 29 December 2026). Don't remove a tab or a feature just to have fewer: make it clear why each one is there. Be critical, and ask when something in the method doesn't fit.
+
 ## Working with Pol
 
 - **Gentag is a personal project** (Pol, 28 December 2026): for Pol and a few people they invite, not a product open to the public. Don't propose machinery meant for products: CI, commit filters, error services, release branches.

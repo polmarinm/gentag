@@ -6,6 +6,7 @@
  */
 import { afterChime } from "./chimes";
 import { mediaUrl } from "./media";
+import type { Take } from "./voices";
 
 let speaker: HTMLAudioElement | null = null;
 let film: HTMLVideoElement | null = null;
@@ -70,6 +71,30 @@ export function unlockSound() {
 /** Plays one clip. Resolves when it ends or something else starts to sound. */
 export const playClip = (path: string, rate = 1) => playUrl(() => mediaUrl(path), rate);
 
+/** Plays a recording, or only the piece of a clip where something is said. */
+export async function playTake({ path, piece }: Take): Promise<void> {
+  if (!piece) return playClip(path);
+  const mine = takeTurn();
+  const a = projector();
+  hush();
+  const url = await mediaUrl(path);
+  await afterChime();
+  if (!isTurn(mine)) return;
+  await cue(a, url, piece.start);
+  if (!isTurn(mine)) return;
+  a.playbackRate = 1;
+  if (!(await started(a))) return;
+  await finished(a, piece.end, () => !isTurn(mine));
+  if (isTurn(mine)) a.pause();
+}
+
+/** False if another sound took the turn, or the phone wants a tap first: the button is there. */
+const started = (a: HTMLMediaElement) =>
+  a.play().then(() => true, (e: Error) => {
+    if (["AbortError", "NotAllowedError"].includes(e.name)) return false;
+    throw e;
+  });
+
 export async function playUrl(find: () => string | Promise<string>, rate = 1): Promise<void> {
   const mine = takeTurn();
   const a = loudspeaker();
@@ -80,13 +105,7 @@ export async function playUrl(find: () => string | Promise<string>, rate = 1): P
   if (a.src !== url) a.src = url;
   a.currentTime = 0;
   a.playbackRate = rate;
-  try {
-    await a.play();
-  } catch (e) {
-    // Another sound took the turn, or the phone wants a tap first: the button is there.
-    if (["AbortError", "NotAllowedError"].includes((e as Error).name)) return;
-    throw e;
-  }
+  if (!(await started(a))) return;
   await finished(a, null, () => !isTurn(mine));
 }
 

@@ -133,7 +133,7 @@ export function voiceSentence(userId: string, s: Sentence, settings: Settings, l
   const already = recording.get(key);
   if (already) return already;
   const job = (async () => {
-    const recorded = await record(userId, s.content, settings, lang, inClip(s));
+    const recorded = await record(userId, s.content, settings, lang, { one: inClip(s) });
     // Rewritten in the meantime, it would be the voice of something else.
     must(await supabase.from("sentences").update(recorded).eq("id", s.id).eq("content", s.content));
     patchSentence(s, recorded);

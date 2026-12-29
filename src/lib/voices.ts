@@ -1,10 +1,11 @@
-import type { Sentence } from "./types";
+import type { Item, Sentence } from "./types";
+import { wordsOf } from "./words";
 
 /** Who reads: the two voices in turns, or always the same one. */
 export type VoiceChoice = "both" | "first" | "second";
 
-/** One recording of something, and when each of its words sounds. */
-export type Take = { path: string; words: Sentence["words"] };
+/** One recording of something, and when each of its words sounds. `piece`: only that stretch of it, in seconds. */
+export type Take = { path: string; words: Sentence["words"]; piece?: { start: number; end: number } };
 
 type Voiced = Pick<Sentence, "audio_path" | "audio_path_2"> & Partial<Pick<Sentence, "words" | "words_2">>;
 
@@ -15,6 +16,40 @@ export function takesOf(x: Voiced, choice: VoiceChoice): Take[] {
     { path: x.audio_path_2, words: x.words_2 ?? null },
   ].filter((t): t is Take => !!t.path);
   return all.length < 2 || choice === "both" ? all : [all[choice === "first" ? 0 : 1]];
+}
+
+/**
+ * Recorded by the voice for when there is little credit, the only one that comes as an
+ * mp3. It can't be told the language, so a lone word like "god" comes out in English.
+ */
+export const isReserve = (path: string) => path.endsWith(".mp3") && !path.startsWith("catalog/");
+
+/** The line of a clip a word comes from. */
+export type Line = Pick<Sentence, "words" | "start_s" | "end_s"> & { media_path: string | null };
+export const lineOf = ({ sentence }: { sentence?: (Omit<Line, "media_path"> & { text: Pick<Line, "media_path"> }) | null }): Line | null =>
+  sentence ? { ...sentence, media_path: sentence.text.media_path } : null;
+
+/** So that cutting doesn't eat the edges of a word. */
+const EDGE_S = { before: 0.05, after: 0.12 };
+const same = (w: string) => w.toLocaleLowerCase().replace(/[^\p{L}\p{M}\p{N}]/gu, "");
+
+/** When a word, or several in a row, is said in its clip. */
+export function momentOf(target: string, { words, start_s, end_s }: Line, lang: string): Take["piece"] | null {
+  if (start_s === null || !words) return null;
+  const wanted = wordsOf(target, lang).map(same).filter(Boolean);
+  const said = words.filter((w) => same(w.t));
+  const at = wanted.length ? said.findIndex((_, i) => wanted.every((w, j) => said[i + j] && same(said[i + j].t) === w)) : -1;
+  if (at < 0) return null;
+  return { start: Math.max(start_s, said[at].s - EDGE_S.before), end: Math.min(end_s ?? Infinity, said[at + wanted.length - 1].e + EDGE_S.after) };
+}
+
+/** How a card can be heard: read by a good voice or, failing that, as it was said in the clip it comes from. */
+export function soundsOf(item: Pick<Item, "target" | "audio_path" | "audio_path_2">, line: Line | null, lang: string, choice: VoiceChoice): Take[] {
+  const all = takesOf(item, choice);
+  const good = all.filter((t) => !isReserve(t.path));
+  if (good.length) return good;
+  const piece = line?.media_path ? momentOf(item.target, line, lang) : null;
+  return piece ? [{ path: line!.media_path!, words: null, piece }] : all;
 }
 
 /** Which stretch of a sentence one of its words takes up. They are found in order: the same one can come twice. */

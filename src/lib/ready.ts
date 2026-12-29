@@ -5,7 +5,7 @@
  */
 import { recent } from "./cache";
 import { findWords } from "./cards";
-import { createItems, itemsQuery, linkToSentences } from "./items";
+import { createItems, itemsQuery, linkToSentences, voiceItems } from "./items";
 import type { Langs } from "./languages";
 import { notify } from "./notice";
 import { findApiKey } from "./openrouter";
@@ -44,11 +44,20 @@ const lacks = (text: TextWithSentences) => ({
   voice: text.sentences.some((s) => !hasSound(s)),
 });
 
+/** Words without a good voice, for lack of credit: each time the app opens, it is tried again. */
+const retried = new Set<string>();
+async function voiceWords(textId: string, { userId, settings, langs }: Who) {
+  if (retried.has(textId) || !(await findApiKey())) return;
+  retried.add(textId);
+  await voiceItems(userId, await recent(itemsQuery(textId), 0), settings, langs.targetCode);
+}
+
 /** Asks for whatever is missing. Two screens at once ask for it once. */
 export function getReady(text: TextWithSentences, who: Who): Promise<void> {
   const already = working.get(text.id);
   if (already) return already;
   const need = lacks(text);
+  if (!text.catalog_text_id && !need.words) void voiceWords(text.id, who).catch(() => {});
   if (text.catalog_text_id || !(need.meaning || need.words || need.voice)) return Promise.resolve();
   const job = (async () => {
     if (!(await findApiKey())) return;

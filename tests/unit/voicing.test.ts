@@ -35,31 +35,37 @@ describe("a voice when there is little credit", () => {
 
   it("goes on to the next one that fits", async () => {
     const asked = credit([GRANT]);
-    expect((await record("u", "Hej", settings, "da", true)).audio_path.trim()).toBe(GRANT);
+    expect((await record("u", "Hej", settings, "da", { one: true })).audio_path.trim()).toBe(GRANT);
     expect(asked).toEqual(["google/kore", "google/puck", GRANT]);
   });
 
   it("does not ask again, for each sentence, a voice it can't afford", async () => {
     const asked = credit([GRANT]);
-    await record("u", "Hej", settings, "da", true);
-    await record("u", "Farvel", settings, "da", true);
+    await record("u", "Hej", settings, "da", { one: true });
+    await record("u", "Farvel", settings, "da", { one: true });
     expect(asked).toEqual(["google/kore", "google/puck", GRANT, GRANT]);
   });
 
   it("keeps the usual one when it fits", async () => {
     const asked = credit(["google/kore", "google/puck", GRANT]);
-    await record("u", "Hej", settings, "da", true);
+    await record("u", "Hej", settings, "da", { one: true });
     expect(asked).toEqual(["google/kore"]);
   });
 
   it("does not insist when there is no credit at all", async () => {
     const asked = credit([], "{}");
-    await expect(record("u", "Hej", settings, "da", true)).rejects.toThrow(/out of credit/);
+    await expect(record("u", "Hej", settings, "da", { one: true })).rejects.toThrow(/out of credit/);
     expect(asked).toEqual(["google/kore"]);
+  });
+
+  it("leaves a lone word without a voice rather than have it read as if it were English", async () => {
+    const asked = credit([GRANT]);
+    await expect(record("u", "god", settings, "da", { word: true })).rejects.toThrow();
+    expect(asked).not.toContain(GRANT);
   });
 
   it("says why when nothing fits", async () => {
     credit([]);
-    await expect(record("u", "Hej", settings, "sv", true)).rejects.toThrow(/You have credit/);
+    await expect(record("u", "Hej", settings, "sv", { one: true })).rejects.toThrow(/You have credit/);
   });
 });

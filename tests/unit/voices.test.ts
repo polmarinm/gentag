@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { piecesOfRow, soundIn, soundsLike } from "../../scripts/catalog/rows.mts";
-import { nextTake, takesOf } from "@/lib/voices";
+import { momentOf, nextTake, soundsOf, takesOf } from "@/lib/voices";
 
 const two = (name: string) => ({ audio_path: `${name}/1`, audio_path_2: `${name}/2` });
 
@@ -28,6 +28,29 @@ describe("two voices", () => {
     const said = ["c", "d", "e"].map((n) => nextTake(takesOf(two(n), "both"))!.path.slice(-1));
     expect(said[1]).not.toBe(said[0]);
     expect(said[2]).toBe(said[0]);
+  });
+});
+
+describe("a word of a clip", () => {
+  const said = (...all: [string, number, number][]) => all.map(([t, s, e]) => ({ t, s, e }));
+  const line = { start_s: 10, end_s: 12, media_path: "u/clip.mp4", words: said(["Han", 10, 10.2], ["er", 10.2, 10.3], ["god", 10.5, 10.8], ["til", 10.8, 11], ["børn.", 11, 11.6]) };
+  it("is the moment it was said, whatever the punctuation", () => {
+    const { start, end } = momentOf("god til børn", line, "da")!;
+    expect([start, end]).toEqual([expect.closeTo(10.45), expect.closeTo(11.72)]);
+    expect(momentOf("Han", line, "da")!.start).toBe(10);
+  });
+  it("is not made up when it isn't there", () => {
+    expect(momentOf("god mand", line, "da")).toBeNull();
+    expect(momentOf("god", { ...line, words: null }, "da")).toBeNull();
+    expect(momentOf("god", { ...line, start_s: null }, "da")).toBeNull();
+  });
+  it("sounds in a good voice or, failing that, as in the clip, before the one that takes it for English", () => {
+    const paths = (audio_path: string | null, from: typeof line | null = line) => soundsOf({ target: "god", audio_path, audio_path_2: null }, from, "da", "both").map((t) => t.path);
+    expect(paths("u/audio/1.aac")).toEqual(["u/audio/1.aac"]);
+    expect(paths("catalog/da/1.mp3")).toEqual(["catalog/da/1.mp3"]);
+    expect(paths("u/audio/1.mp3")).toEqual(["u/clip.mp4"]);
+    expect(paths(null)).toEqual(["u/clip.mp4"]);
+    expect(paths("u/audio/1.mp3", null)).toEqual(["u/audio/1.mp3"]);
   });
 });
 

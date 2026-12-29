@@ -6,6 +6,7 @@ import { cutReading } from "./reading";
 import { supabase, must } from "./supabase";
 import type { Settings } from "./settings";
 import type { CardRow, Item, Sentence } from "./types";
+import { isReserve } from "./voices";
 import { eachOf, record } from "./voicing";
 
 /** Keep the same `id` when trying again: a chunk is saved only once. */
@@ -45,9 +46,9 @@ export const itemsQuery = (textId: string) => ({
   queryFn: async () => must(await supabase.from("items").select("*, cards(direction, state, lapses)").eq("text_id", textId).order("position").order("created_at")) as ItemWithCards[],
 });
 
-/** Generates the audio that is missing. Returns how many are still without it. */
+/** Generates the audio that is missing, or that only the reserve voice could read. Returns how many are still without it. */
 export async function voiceItems(userId: string, items: Item[], settings: Settings, lang: string): Promise<number> {
-  const missing = items.filter((i) => !i.audio_path);
+  const missing = items.filter((i) => !i.audio_path || (isReserve(i.audio_path) && settings.models.tts.startsWith("google/")));
   let done = 0;
   let failed = 0;
   await eachOf(missing, AT_ONCE, async (item) => {
@@ -66,7 +67,7 @@ export async function voiceItems(userId: string, items: Item[], settings: Settin
 const AT_ONCE = 4;
 
 export async function generateItemAudio(userId: string, item: Item, settings: Settings, lang: string) {
-  const recorded = await record(userId, item.target, settings, lang);
+  const recorded = await record(userId, item.target, settings, lang, { word: true });
   must(await supabase.from("items").update(recorded).eq("id", item.id));
   patchItem(item.id, recorded);
   await removeMedia([item.audio_path, item.audio_path_2]);

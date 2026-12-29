@@ -11,11 +11,12 @@ import { chime } from "@/lib/chimes";
 import { useT, type Key } from "@/lib/i18n";
 import { useRoomAboveKeyboard } from "@/lib/keyboard";
 import { hasSound, inClip } from "@/lib/texts";
-import type { Item, Sentence } from "@/lib/types";
+import type { Item, Sentence, TextWithSentences } from "@/lib/types";
 import { lettersOf } from "@/lib/words";
 import type { Player } from "../text/useSentencePlayer";
 
 export type ExerciseProps = {
+  text: TextWithSentences;
   sentences: Sentence[];
   /** Which sentence it is about. */
   s: number;
@@ -238,7 +239,7 @@ export function Footer({ tone, seen = !!tone, label = "continue", onClick, disab
   useEffect(() => {
     if (!onClick || disabled) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "Enter" || e.repeat || (e.target as HTMLElement)?.closest("button, a")) return;
+      if (e.key !== "Enter" || e.repeat || (e.target as HTMLElement)?.closest("button, a, input")) return;
       e.preventDefault();
       onClick();
     };

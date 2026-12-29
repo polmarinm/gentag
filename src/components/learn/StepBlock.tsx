@@ -130,7 +130,7 @@ export default function StepBlock({ block, onProgress, onDone }: {
   }
 
   function exercise({ e }: Turn) {
-    const props: ExerciseProps = { sentences, items, player, s: e.s, onNext: answered, onFix: text.catalog_text_id ? undefined : (content) => fix(e.s, content) };
+    const props: ExerciseProps = { text: now ?? text, sentences, items, player, s: e.s, onNext: answered, onFix: text.catalog_text_id ? undefined : (content) => fix(e.s, content) };
     switch (e.kind) {
       case "meet": return <Meet {...props} />;
       case "choose": return <Choose e={e} {...props} />;
