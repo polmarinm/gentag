@@ -17,7 +17,7 @@ import { textDir } from "@/lib/languages";
 import { blobToDataUrl, shrink, uploadMedia } from "@/lib/media";
 import { askForKey } from "@/lib/openrouter";
 import { getReady } from "@/lib/ready";
-import { joinPath } from "@/lib/path";
+import { putInPath } from "@/lib/path";
 import { titleOf } from "@/lib/sentences";
 import { createText } from "@/lib/texts";
 import { track } from "@/lib/track";
@@ -28,7 +28,7 @@ type Recording = { file: File; url: string; shape: Shape; before?: Piece };
 export default function NewTextPage() {
   const t = useT();
   const router = useRouter();
-  const { userId, settings, langs, profile } = useApp();
+  const { userId, settings, langs } = useApp();
   /** Null: still choosing what to bring. */
   const [source, setSource] = useState<"paste" | "photo" | null>(() => (hasDraft("new") ? "paste" : null));
   const [title, setTitle, clearTitle] = useDraft("new-title");
@@ -68,7 +68,7 @@ export default function NewTextPage() {
     setRecording({ ...recording, before: piece });
     const started = Date.now();
     try {
-      const text = await addClip({ id: textId, file: recording.file, piece }, { userId, settings, langs, pathStart: profile.path_start }, setStage);
+      const text = await addClip({ id: textId, file: recording.file, piece }, { userId, settings, langs }, setStage);
       track("clip_added", { seconds: Math.round(piece.to - piece.from), video: piece.video, lines: text.sentences.length, ms: Date.now() - started });
       router.replace(`/texts/${text.id}/check`);
     } catch (e) {
@@ -108,8 +108,8 @@ export default function NewTextPage() {
       const text = await createText({ id: textId, title: title.trim() || titleOf(content), content, source: photo ? "photo" : "paste", mediaPath }, langs.targetCode);
       clearTitle();
       clearContent();
-      // It is the next thing to do. What it still lacks arrives while it is already open.
-      void joinPath(text.id, langs, profile.path_start).catch(() => {});
+      // What it still lacks arrives while it is already open.
+      void putInPath(text.id).catch(() => {});
       void getReady(text, { userId, settings, langs });
       router.replace(`/texts/${text.id}`);
     } catch (e) {

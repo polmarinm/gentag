@@ -12,6 +12,7 @@ export type Profile = {
   settings: SavedSettings;
   /** 0 = from zero, 5 = reads long stories. */
   level: number;
+  /** The position the path goes on from: it moves as you skip or jump. */
   path_start: number;
   weekly_goal_minutes: number;
   /** The goals so far and the day each one began. Kept by the database; empty while it has never changed. */
@@ -80,6 +81,7 @@ export type TextRow = {
   title: string;
   position: number;
   level: number | null;
+  /** In the path or not (null). What is yours goes at the end, whatever the number. */
   path_position: number | null;
   /** The sentences joined; kept by save_text. */
   content: string;

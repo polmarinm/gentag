@@ -1,5 +1,5 @@
-/** Gentag's texts and those of yours you want in between, in order, and how far you are in each. */
-import { cache, keys, recent } from "./cache";
+/** Gentag's texts in their order and, after them, what you have brought: and how far you are in each. */
+import { cache, keys, recent, stale } from "./cache";
 import { CORE_STEPS } from "./lesson";
 import type { Langs } from "./languages";
 import { supabase, must } from "./supabase";
@@ -25,7 +25,7 @@ const OF_SENTENCES = { referencedTable: "sentences" };
 
 /** Your own texts, with their steps and their cover. */
 export const ownTexts = () =>
-  supabase.from("texts").select("id, title, source_type, status, path_position, text_steps(step), sentences(image_path)").neq("source_type", "catalog")
+  supabase.from("texts").select("id, title, source_type, status, created_at, text_steps(step), sentences(image_path)").neq("source_type", "catalog")
     .not("sentences.image_path", "is", null).order("position", OF_SENTENCES).limit(1, OF_SENTENCES);
 
 type Done = { id: string; text_steps: { step: TextStep }[] };
@@ -37,41 +37,27 @@ export async function loadPath(langs: Langs): Promise<Stop[]> {
       .select("id, title, titles, level, position, cover_path, emoji, mine:texts(id, text_steps(step))")
       .eq("language", langs.targetCode)
       .order("position"),
-    ownTexts().not("path_position", "is", null),
+    ownTexts().not("path_position", "is", null).order("created_at"),
   ]);
   const theirs = (must(catalog) as (Omit<Stop, "textId" | "steps" | "own"> & { mine: Done[] })[]).map(({ mine: [mine], ...stop }): Stop => ({
     ...stop,
     textId: mine?.id ?? null,
     steps: mine ? withPending(mine.id, mine.text_steps.map((s) => s.step)) : {},
   }));
-  const yours = (must(brought) as (Done & Covered & { title: string; source_type: TextSource; path_position: number })[]).map((x): Stop => ({
-    id: x.id, title: x.title, titles: {}, level: 0, position: x.path_position, cover_path: coverOf(x), emoji: FACE[x.source_type],
+  const yours = (must(brought) as (Done & Covered & { title: string; source_type: TextSource; created_at: string })[]).map((x): Stop => ({
+    id: x.id, title: x.title, titles: {}, level: 0, position: placeOfYours(x.created_at), cover_path: coverOf(x), emoji: FACE[x.source_type],
     textId: x.id, steps: withPending(x.id, x.text_steps.map((s) => s.step)), own: true,
   }));
-  return inOrder([...theirs, ...yours]);
+  return [...theirs, ...yours];
 }
 
-/** Yours count as the level they are in the middle of. */
-export function inOrder(stops: Stop[]): Stop[] {
-  let level = 0;
-  return stops.toSorted((a, b) => a.position - b.position).map((s) => ({ ...s, level: (level = s.own ? level : s.level) }));
-}
+/** What you bring goes after everything of Gentag's, in the order you brought it: the second it was added is a number no lesson reaches. */
+export const placeOfYours = (created: string) => Math.floor(Date.parse(created) / 1000);
 
-/** Where a text of yours goes: it is the next thing you do, after those you had already brought. */
-export function nextPlace(stops: Pick<Stop, "position" | "own">[], at: number): number {
-  if (at < 0) return (stops.at(-1)?.position ?? 0) + 1;
-  let next = at;
-  while (stops[next]?.own) next++;
-  const before = stops[next - 1]?.position ?? stops[next].position - 2;
-  return stops[next] ? (before + stops[next].position) / 2 : before + 1;
-}
-
-export async function joinPath(textId: string, langs: Langs, pathStart: number): Promise<number> {
-  const stops = await recent(pathQuery(langs), 0);
-  const path_position = nextPlace(stops, currentStop(stops, pathStart));
-  must(await supabase.from("texts").update({ path_position }).eq("id", textId));
-  void cache.invalidateQueries({ queryKey: keys.path });
-  return path_position;
+/** Whether a text of yours is in the path. Where never changes: at the end. */
+export async function putInPath(textId: string, yes = true): Promise<void> {
+  must(await supabase.from("texts").update({ path_position: yes ? 1 : null }).eq("id", textId));
+  stale(keys.path);
 }
 
 /** Adds the steps that are done but haven't reached the server yet. */
@@ -84,10 +70,23 @@ export const isDone = (steps: Steps) => CORE_STEPS.every((s) => steps[s]);
 /** The first one missing; null when the text is finished. The extra ones are never asked for. */
 export const nextStep = (steps: Steps): TextStep | null => CORE_STEPS.find((s) => !steps[s]) ?? null;
 
-/** Where you are: the first text that isn't finished. -1 when there are none left. */
-/** Those you brought always count, wherever your level made the path start. */
-export function currentStop(stops: Pick<Stop, "position" | "steps" | "own">[], pathStart: number): number {
-  return stops.findIndex((s) => (s.own || s.position >= pathStart) && !isDone(s.steps));
+/** Where you are: the first text that isn't finished, from where the path goes on (`pathStart`). -1 when there are none left. */
+export const currentStop = (stops: Pick<Stop, "position" | "steps">[], pathStart: number): number =>
+  stops.findIndex((s) => s.position >= pathStart && !isDone(s.steps));
+
+/** Skipping one: the path goes on from the next. It stays there, for whenever you want it. */
+export const afterStop = (stops: Pick<Stop, "position">[], at: number): number => stops[at + 1]?.position ?? stops[at].position + 1;
+
+/**
+ * Working on a text that wasn't the next one, the path goes on from it: nobody is sent
+ * back to what they have skipped. Null when it stays where it was: going over a finished
+ * one is only practice, and something of yours, halfway along the path, is a detour.
+ */
+export function movedTo(stops: Pick<Stop, "position" | "steps" | "own" | "textId">[], pathStart: number, textId: string): number | null {
+  const now = stops[currentStop(stops, pathStart)];
+  const to = stops.find((s) => s.textId === textId);
+  if (!to || to === now || isDone(to.steps) || (to.own && now && !now.own)) return null;
+  return to.position;
 }
 
 /** Your copy of the text, made the first time. */

@@ -4,7 +4,7 @@ import { tr } from "./i18n";
 import { whisperCode, type Langs } from "./languages";
 import { extractAudioWav, removeMedia, uploadMedia } from "./media";
 import { transcribe } from "./openrouter";
-import { joinPath } from "./path";
+import { putInPath } from "./path";
 import { linesOf, newSentence, splitSegments, titleOf, type ClipLine } from "./sentences";
 import type { Settings } from "./settings";
 import { createText } from "./texts";
@@ -25,7 +25,7 @@ async function listen(clip: Blob, settings: Settings, langs: Langs, seconds: num
 /** Saves it whole before anyone looks at it: closing the app from then on loses nothing. */
 export async function addClip(
   { id, file, piece }: { id: string; file: Blob; piece: Piece },
-  { userId, settings, langs, pathStart }: { userId: string; settings: Settings; langs: Langs; pathStart: number },
+  { userId, settings, langs }: { userId: string; settings: Settings; langs: Langs },
   onStage: (stage: Stage) => void,
 ) {
   onStage({ at: "cutting", share: 0 });
@@ -59,6 +59,6 @@ export async function addClip(
       position, start_s: l.start, end_s: l.end, words: l.words.length ? l.words : null, image_path: pictures[position],
     })),
   }, langs.targetCode);
-  await joinPath(text.id, langs, pathStart).catch(() => {});
+  await putInPath(text.id).catch(() => {});
   return text;
 }

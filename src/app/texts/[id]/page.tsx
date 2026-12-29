@@ -20,7 +20,7 @@ import { itemsQuery } from "@/lib/items";
 import { CORE_STEPS, EXTRA_STEPS } from "@/lib/lesson";
 import { removeMedia } from "@/lib/media";
 import { notify } from "@/lib/notice";
-import { joinPath, nextStep, type Mine, type Steps, type Stop } from "@/lib/path";
+import { nextStep, putInPath, type Mine, type Steps, type Stop } from "@/lib/path";
 import { getReady } from "@/lib/ready";
 import { supabase, must } from "@/lib/supabase";
 import { isRecording, stepsQuery, textQuery } from "@/lib/texts";
@@ -36,7 +36,7 @@ export default function TextPage() {
   const t = useT();
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
-  const { userId, settings, langs, profile } = useApp();
+  const { userId, settings, langs } = useApp();
   const { data: text, error, refetch } = useQuery(textQuery(id));
   const { data: steps = {} } = useQuery(stepsQuery(id));
   const { data: items } = useQuery(itemsQuery(id));
@@ -74,11 +74,7 @@ export default function TextPage() {
 
   function setInPath(yes: boolean) {
     setErr(null);
-    const save = yes
-      // Where exactly comes from the path; that it is in it shows now.
-      ? optimistic([keys.text(id)], () => update({ path_position: 0 }), () => joinPath(id, langs, profile.path_start))
-      : patch({ path_position: null }).then(() => stale(keys.path));
-    save.catch((e) => { setErr(errText(e)); setOpen(null); });
+    optimistic([keys.text(id)], () => update({ path_position: yes ? 1 : null }), () => putInPath(id, yes)).catch((e) => { setErr(errText(e)); setOpen(null); });
   }
 
   const menu = <button className="btn btn-corner px-0" onClick={() => setOpen("menu")} disabled={!text} aria-label={t("more")}><EllipsisVertical className="size-7" /></button>;

@@ -8,6 +8,9 @@ import { STEP_LOOK } from "@/components/steps";
 import { ErrorNote, errText, Loading, Sheet } from "@/components/ui";
 import { loadGame, type Game } from "@/lib/game";
 import { useT } from "@/lib/i18n";
+import { cache } from "@/lib/cache";
+import { EXTRA_STEPS } from "@/lib/lesson";
+import { movedTo, pathQuery, type Stop } from "@/lib/path";
 import { planSession, type Block, type Want } from "@/lib/session";
 import { completeStep, isComplete } from "@/lib/texts";
 import { track } from "@/lib/track";
@@ -26,7 +29,7 @@ const SEEN_MS = 10 * 60_000;
 export default function Session({ want, home, onAgain }: { want: Want; home: string; onAgain: (done: Block["kind"], more: string | null) => void }) {
   const t = useT();
   const router = useRouter();
-  const { userId, settings, langs, profile } = useApp();
+  const { userId, settings, langs, profile, saveProfile } = useApp();
   /** undefined = still finding out; null = there is nothing to do. */
   const [block, setBlock] = useState<Block | null | undefined>(undefined);
   const [over, setOver] = useState(false);
@@ -63,12 +66,16 @@ export default function Session({ want, home, onAgain }: { want: Want; home: str
     // Going over it again changes nothing: it is already saved.
     if (block?.kind === "step" && score === null) {
       const { step, text } = block;
+      // Asked before it counts as done. Practising by kind of exercise is no way to choose a lesson.
+      const jump = !EXTRA_STEPS.some((s) => s === step) && home !== "/practice" ? movedTo(cache.getQueryData<Stop[]>(pathQuery(langs).queryKey) ?? [], profile.path_start, text.id) : null;
       if (isComplete(step, result)) completeStep(text.id, step, result);
+      // The step is safe whatever happens; without a connection only the path stays where it was.
+      if (jump !== null) void saveProfile({ path_start: jump }).catch(() => {});
       track("step_done", { step, score: result, text: text.catalog_text_id ?? "own" });
       setScore(result);
     }
     setOver(true);
-  }, [block, score]);
+  }, [block, score, home, langs, profile.path_start, saveProfile]);
 
   function close() {
     // Cards are saved one by one and listening remembers the place: only the

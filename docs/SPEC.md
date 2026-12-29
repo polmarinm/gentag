@@ -106,7 +106,7 @@ stored under the learner's **local** day, which is what streaks and weekly goals
 | `profiles` | One per user: base and target language (ISO codes), level, weekly goal in minutes, data consent, owner flag, `settings` JSON. |
 | `invite_codes` | Codes created by the owner, with remaining uses and, if they include one, a reference to the encrypted AI key. |
 | `collections` | Not used any more: your texts are one list. Kept for older data. |
-| `texts` | Title, source (paste / photo / video / audio / writing / catalog), media path, place in the path, status (`new` → `studied` → `memorized`). `content` is its sentences joined. |
+| `texts` | Title, source (paste / photo / video / audio / writing / catalog), media path, whether it is in the path, status (`new` → `studied` → `memorized`). `content` is its sentences joined. |
 | `sentences` | **The unit of every text**: content, translation, reading aid, picture and sound. It sounds like its own `audio_path` or like a stretch (`start_s`–`end_s`) of the text's recording. `audio_path_2` is the same read by another voice. Those of the catalog also know when each word sounds. |
 | `text_steps` | Which steps of a text are done (listen, understand, build and, if you want, produce and recite), how many times and the best score. |
 | `items` | A chunk: target text, meaning, the text and sentence it comes from (none if it is a loose card), mnemonic, images, audio. |
@@ -157,9 +157,14 @@ The path of your language: real texts from the catalog, by level, each with a ri
 shows its finished steps. **Start** always knows what comes next, and says it (`src/lib/session.ts`):
 up to 12 cards that are due or new, or the next step of the path: one kind of thing per
 session. It takes a few minutes and ends with three rings: minutes, exercises, and how many
-different kinds of exercise you did today. The path always ends in an invitation to add
-something of yours. What you add joins the path by itself and is the
-next thing to do; it can be taken out from its menu. You can also open any text of the path.
+different kinds of exercise you did today. The path has a fixed order: Gentag's lessons, then what you brought, oldest first, and at the
+very end an invitation to add something more. What you add never cuts in; it can be taken out from its menu.
+
+Nothing is locked. Any circle opens with a tap, and **Skip**, under the one that comes next, moves
+on to the following one. The path goes on from the lesson you are working on, even if you jumped to
+it, so nobody is sent back to what they skipped; those stay there, without a tick. Doing something of
+yours halfway along the path is a detour: afterwards the path goes on where it was. All of it is one
+number, `profiles.path_start` (`src/lib/path.ts`).
 
 ### The steps of a text
 Every text, yours or Gentag's, is learned in the same three steps, and two more for whoever wants them. The exercises are made from

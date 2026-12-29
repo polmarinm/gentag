@@ -1,6 +1,6 @@
 # El método
 
-**29 de diciembre de 2026.** Las partes 1 a 4 recogen lo que ya decidimos. La 5 dice dónde se ha desviado Gentag. La 6 es lo que Pol ha decidido, en dos rondas. La 7 es la estructura que sale de ahí, con lo que ya está hecho y lo que no. La 8, lo que falta por contestar.
+**29 de diciembre de 2026.** Las partes 1 a 4 recogen lo que ya decidimos. La 5 dice dónde se ha desviado Gentag. La 6 es lo que Pol ha decidido, en tres rondas. La 7 es la estructura que sale de ahí, con lo que ya está hecho y lo que no. La 8, lo que falta para seguir.
 
 Este documento manda sobre los demás. [SPEC.md](SPEC.md) cuenta cómo funciona la app; si algo de la app contradice al método, lo que está mal es la app.
 
@@ -68,7 +68,7 @@ Y de **Anki**, el programa de tarjetas que usa mucha gente que aprende idiomas p
 
 1. **El dictado sale del camino.** Queda como ejercicio opcional.
 2. **Sin ejercicio de hablar.** Ni grabar ni corregir la voz.
-3. **El camino empieza por lo básico**, que pone Gentag, para tener un mínimo criterio al elegir lo tuyo. Después, cuentos infantiles. *La segunda ronda precisa cuánto y saca lo tuyo del camino.*
+3. **El camino empieza por lo básico**, que pone Gentag, para tener un mínimo criterio al elegir lo tuyo. Después, cuentos infantiles. *Las rondas siguientes precisan cuánto y ponen lo tuyo al final.*
 4. **Lo que importas no se trabaja de golpe.** Se parte según la dificultad de cada frase, y sus palabras entran en la colección de tarjetas cuando les toca.
 5. **El texto o el clip también se guarda entero**, en su orden, con todo lo aprendido de él y con todos los ejercicios.
 6. **Las tarjetas son Anki**, con una forma fácil de entenderlo y de empezar.
@@ -80,12 +80,20 @@ Y de **Anki**, el programa de tarjetas que usa mucha gente que aprende idiomas p
 
 1. **El camino tiene un orden claro**, como Duolingo: todas las lecciones básicas, y después los cuentos, de los de 2 años a los de 6.
 2. **Lo básico son tantas lecciones como hagan falta** para presentar todo el vocabulario básico.
-3. **Lo tuyo no se mete en el camino.** Si mañana añades un texto más fácil que donde estás, no hay ningún «antes» donde ponerlo.
-4. **El camino es la primera fase, y abre la puerta a lo tuyo.** Al terminarlo, la misma pantalla de inicio te da las lecciones de tus textos.
+3. **Lo tuyo no se mete en medio del camino.** Si mañana añades un texto más fácil que donde estás, no hay ningún «antes» donde ponerlo.
+4. **El camino es la primera fase.** Al terminarlo, la misma pantalla de inicio te da las lecciones de tus textos. *La tercera ronda aclara que no hace falta terminarlo.*
 5. **Lo mío es donde se organiza y se corrige**: las tarjetas y la transcripción de cada texto tuyo.
 6. **El límite de tarjetas nuevas avisa y no frena.**
 7. **Se pueden crear tarjetas sueltas.**
 8. **Qué se ve por delante de una tarjeta** lo elige quien desarrolla: la palabra sola mientras es nueva, y su frase, con la palabra marcada, cuando ya la sabes. Sola se aprende antes; en su frase es como te la vas a encontrar.
+
+### Tercera ronda
+
+1. **No hay ninguna puerta.** Lo tuyo está al final del camino, después de los cuentos, pero no hace falta terminarlo para llegar.
+2. **Cualquier lección se puede saltar**, una a una o todas de golpe, para ir a lo que acabas de importar.
+3. **Continuar significa continuar en el camino.** Nunca te lleva a algo tuyo que está a medias en otra parte.
+
+De ahí sale cómo se mueve el camino: sigue desde la lección en la que estás trabajando, aunque hayas saltado hasta ella, y no te devuelve a lo que te has saltado. Hacer algo tuyo a mitad de camino es un desvío: al acabar, sigues donde estabas.
 
 **Por qué lo tuyo importa tanto.** Pol lo compara con el piano: a mucha gente le falta motivación para aprender la base, pero le sobra para tocar la canción que le gusta, aunque tarde mucho más. Lo recomendable es saber muchas palabras antes de aprender con contenido propio; lo que te hace seguir es el contenido propio.
 
@@ -95,13 +103,13 @@ Y de **Anki**, el programa de tarjetas que usa mucha gente que aprende idiomas p
 
 | Pieza | Qué es | ¿Hecho? |
 |---|---|---|
-| **Camino** | Lo básico y los cuentos, en un orden fijo e igual para todos. | A medias: faltan lecciones básicas, y lo tuyo todavía se cuela en medio |
+| **Camino** | Lo básico, los cuentos y, al final, lo tuyo. El orden es fijo, y todo se puede saltar. | A medias: faltan lecciones básicas, y las que hay están mezcladas con los cuentos |
 | **Lección** | Un círculo del camino, o un trozo de 4 a 6 frases de un texto tuyo, empezando por las que ya casi entiendes. | Los tuyos aún no se parten |
 | **Tarjeta** | Una palabra o expresión, con su frase, su escena, su voz y su imagen. Todas van a una sola colección. | Sí |
 | **Repaso** | Lo que vuelve hoy. En Anki, las tarjetas pendientes. Va antes que lo nuevo. | Sí |
 | **Tarjeta suelta** | Una que añades tú, sin texto. Va la primera entre las nuevas, porque la acabas de elegir. | Sí |
 
-**Pestañas:** Aprender (el camino y, al terminarlo, las lecciones de lo tuyo), Tarjetas (lo que vuelve hoy, la colección entera y crear una), Lo mío (tus textos, sus tarjetas y sus transcripciones) y Yo.
+**Pestañas:** Aprender (el camino, con las lecciones de lo tuyo al final), Tarjetas (lo que vuelve hoy, la colección entera y crear una), Lo mío (tus textos, sus tarjetas y sus transcripciones) y Yo.
 
 **Cómo se mide la dificultad.** Contando cuántas palabras de la frase no sabes todavía. A igualdad, primero la más corta. No hace falta IA: es gratis y cambia según aprendes. Lo mismo hace AnkiMorphs, un añadido de Anki que [ordena las tarjetas nuevas por palabras desconocidas](https://mortii.github.io/anki-morphs/user_guide/usage/recalc.html). Solo sirve para partir un texto tuyo en lecciones: no coloca nada en el camino.
 
@@ -135,8 +143,9 @@ En las 11 lecciones no salen «él», «ella» ni «ellos», ni comer, beber, do
 
 **Un aviso de quienes usan Anki.** Refold, una de las guías más seguidas, [aconseja saber unas mil palabras](https://refold.la/?p=53361) antes de sacar frases de contenido propio. Pol lo sabe y prefiere no esperar tanto, por la motivación. Lo compensamos con la traducción, la escena y empezando por las frases fáciles, pero hay que vigilarlo.
 
-## 8. Lo que falta por contestar
+## 8. Lo que falta para seguir
 
-**¿Cuándo se abre la puerta a lo tuyo: al terminar lo básico, o al terminar también los cuentos?** Las dos cosas que ha dicho Pol tiran en direcciones contrarias. El camino entero son meses, y la motivación viene de lo propio. La propuesta es abrirla al terminar lo básico, y que los cuentos sigan en el inicio al lado de lo tuyo. Hasta que conteste, ni se saca lo tuyo del camino ni se parte en lecciones.
+Ya no queda ninguna pregunta sobre el método. Falta construir dos cosas:
 
-Para las lecciones básicas que faltan hacen falta dos permisos de Pol: bajar frases reales (Tatoeba o Wikivoyage) y un presupuesto para grabarlas.
+1. **Las lecciones básicas que faltan**, unas 12 o 14, y ponerlas todas antes del primer cuento. Hacen falta dos permisos de Pol: bajar frases reales (Tatoeba o Wikivoyage) y un presupuesto para grabarlas.
+2. **Partir lo tuyo en lecciones** de 4 a 6 frases, de las que ya casi entiendes a las más difíciles.

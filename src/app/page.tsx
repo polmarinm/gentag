@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { Check, Flame, Play, Plus, Star } from "lucide-react";
+import { Check, Clapperboard, Flame, Play, Plus, SkipForward, Star } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -12,7 +12,7 @@ import { TodayRings } from "@/components/Rings";
 import { Level, StepRing } from "@/components/steps";
 import { ErrorNote, errText, Loading, MediaImage } from "@/components/ui";
 import { useT } from "@/lib/i18n";
-import { currentStop, isDone, openStop, pathQuery, type Stop } from "@/lib/path";
+import { afterStop, currentStop, isDone, openStop, pathQuery, type Stop } from "@/lib/path";
 import { gameOf } from "@/lib/game";
 import { daysQuery } from "@/lib/practice";
 import { localDay } from "@/lib/progress";
@@ -72,9 +72,10 @@ function TargetName() {
 
 /** How far each stop is to the side, in rem: the path winds down the screen. */
 const WINDING = [0, 3.2, 4.6, 3.2, 0, -3.2, -4.6, -3.2];
+const shift = (i: number) => ({ transform: `translateX(${WINDING[i % WINDING.length]}rem)` });
 
 function Path({ stops, at, onError }: { stops: Stop[]; at: number; onError: (m: string) => void }) {
-  const { langs } = useApp();
+  const { langs, saveProfile } = useApp();
   const t = useT();
   const router = useRouter();
   const [opening, setOpening] = useState<string | null>(null);
@@ -94,6 +95,8 @@ function Path({ stops, at, onError }: { stops: Stop[]; at: number; onError: (m: 
     }
   }
 
+  const skip = () => void saveProfile({ path_start: afterStop(stops, at) }).catch((e) => onError(errText(e)));
+
   return (
     <ol className="flex flex-col items-center gap-5 pb-24 pt-6">
       {stops.map((stop, i) => {
@@ -109,18 +112,26 @@ function Path({ stops, at, onError }: { stops: Stop[]; at: number; onError: (m: 
                 <span className="h-0.5 flex-1 bg-border" />
               </div>
             )}
+            {stop.own && !stops[i - 1]?.own && (
+              <div className="mb-6 mt-2 flex w-full items-center gap-3 font-extrabold text-muted">
+                <span className="h-0.5 flex-1 bg-border" />
+                <Clapperboard className="size-5" aria-hidden /> {t("nav.mine")}
+                <span className="h-0.5 flex-1 bg-border" />
+              </div>
+            )}
             <button onClick={() => open(stop)} disabled={!!opening} aria-current={now ? "step" : undefined}
               className={`flex w-40 flex-col items-center gap-1.5 ${opening === stop.id ? "animate-pulse" : ""}`}
-              style={{ transform: `translateX(${WINDING[i % WINDING.length]}rem)` }}>
-              <StopFace stop={stop} state={done ? "done" : now ? "now" : i < at || at < 0 ? "open" : "later"} />
+              style={shift(i)}>
+              <StopFace stop={stop} state={done ? "done" : now ? "now" : i < at || at < 0 || stop.own ? "open" : "later"} />
               <span lang={langs.targetCode} className={`text-center text-sm font-extrabold leading-tight ${now ? "text-base" : done ? "" : "text-muted"}`}>{stop.title}</span>
               {now && <span className="text-center text-sm leading-tight text-muted">{stop.titles[langs.baseCode] ?? stop.titles.en}</span>}
             </button>
+            {now && <button className="btn btn-ghost mt-1 text-sm text-muted" style={shift(i)} onClick={skip}><SkipForward className="size-5" /> {t("skip")}</button>}
           </li>
         );
       })}
       {/* It never ends: from here on, the texts are yours. */}
-      <li ref={at < 0 ? here : undefined} style={{ transform: `translateX(${WINDING[stops.length % WINDING.length]}rem)` }}>
+      <li ref={at < 0 ? here : undefined} style={shift(stops.length)}>
         <Link href="/texts/new" className="flex w-40 flex-col items-center gap-1.5">
           <span className={`flex items-center justify-center rounded-full border-4 border-dashed border-accent bg-accent-soft text-accent ${at < 0 ? "size-32 animate-bob" : "size-24"}`}><Plus className="size-12" strokeWidth={3} /></span>
           <span className="text-center text-sm font-extrabold leading-tight">{t("path.yours")}</span>
