@@ -59,31 +59,53 @@ const value = (name: string) => flag(name)?.split("=")[1];
 class Fatal extends Broke {}
 let budget: Budget | null = null;
 
-async function post(path: string, body: object) {
+/**
+ * OpenRouter sets aside the most each request could cost until it ends, which for
+ * Google's voices is far more than it does cost. So with little credit only a few fit
+ * at once: `room` is how many, and it shrinks when one is refused.
+ */
+let flying = 0;
+let room = AT_ONCE;
+
+async function post(path: string, body: object): Promise<Response> {
   let patience = 10;
   for (let wait = 2000; ; ) {
-    if (!budget) throw new Fatal("This costs money: --max is missing");
-    await budget.check();
-    const res = await fetch(`${API}/${path}`, {
-      method: "POST",
-      headers: { Authorization: `Bearer ${apiKey()}`, "Content-Type": "application/json" },
-      body: JSON.stringify(body),
-      signal: AbortSignal.timeout(60_000),
-    }).catch((e: Error) => e);
-    if (!(res instanceof Error) && res.ok) return res;
-    const status = res instanceof Error ? 0 : res.status;
-    const detail = res instanceof Error ? res.message : (await res.text()).slice(0, 300);
-    // Each call sets some balance aside until it ends: with little left, they take turns.
-    const waiting = status === 402 && detail.includes("in-flight");
-    if (waiting && patience-- > 0) {
-      const asked = Number((res as Response).headers.get("retry-after")) * 1000;
-      await new Promise((r) => setTimeout(r, (asked || 60_000) * (0.25 + Math.random() * 0.75)));
-      continue;
+    while (flying >= room) await new Promise((r) => setTimeout(r, 200));
+    flying++;
+    const { status, answer, detail } = await request(path, body).finally(() => flying--);
+    if (answer) return answer;
+    if (status === 402 && /in-flight|weight_exceeds_budget/.test(detail)) {
+      // Refused with nothing else going on: there is no more room to wait for.
+      patience = flying ? patience - 1 : Math.min(patience - 1, 2);
+      room = Math.max(1, Math.min(room, flying));
+      if (patience > 0) {
+        await new Promise((r) => setTimeout(r, 3000 + Math.random() * 5000));
+        continue;
+      }
     }
     if ([401, 402, 403].includes(status)) throw new Fatal(`OpenRouter says ${status}: ${detail}`);
     if ((status && status !== 429 && status < 500) || wait > 32_000) throw new Error(`${path} ${status}: ${detail}`);
     await new Promise((r) => setTimeout(r, wait * (0.5 + Math.random() / 2)));
     wait *= 2;
+  }
+}
+
+/** Status 0 is no answer at all. All of it has arrived when this ends, so what was set aside is free again. */
+async function request(path: string, body: object): Promise<{ status: number; answer?: Response; detail: string }> {
+  if (!budget) throw new Fatal("This costs money: --max is missing");
+  await budget.check();
+  try {
+    const res = await fetch(`${API}/${path}`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${apiKey()}`, "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(60_000),
+    });
+    if (res.ok) return { status: res.status, answer: new Response(await res.arrayBuffer()), detail: "" };
+    return { status: res.status, detail: (await res.text()).slice(0, 300) };
+  } catch (e) {
+    if (e instanceof Broke) throw e;
+    return { status: 0, detail: (e as Error).message };
   }
 }
 
